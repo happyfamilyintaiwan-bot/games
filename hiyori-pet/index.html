@@ -65,7 +65,7 @@
 {"@context":"https://schema.org","@type":"WebApplication","name":"日和毛孩","url":"https://games.knittinghiyori.com/hiyori-pet/","image":"https://games.knittinghiyori.com/hiyori-pet/og.png","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"zh-Hant","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"description":"免費網頁電子寵物：選一隻像素貓或狗，從蛋開始照顧，每天回來讀牠寫給你的信。","publisher":{"@type":"Organization","name":"編織日和 Knitting Hiyori","url":"https://knittinghiyori.com/"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"日和毛孩要下載或註冊嗎？資料存在哪裡？","acceptedAnswer":{"@type":"Answer","text":"都不用。打開網頁就能玩，毛孩的資料只存在你這台裝置的瀏覽器裡，不會上傳。"}},{"@type":"Question","name":"忘記照顧，毛孩會死掉嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。太久沒照顧，牠會留一張紙條離家出走，按「找牠回來」就會回家。"}},{"@type":"Question","name":"換手機或電腦，毛孩怎麼帶走？","acceptedAnswer":{"@type":"Answer","text":"按「搬家碼」產生一串文字，到新裝置貼上，毛孩、圖鑑、明信片和點心櫃都會一起搬過去。"}},{"@type":"Question","name":"怎麼讓毛孩待在電腦桌面上？","acceptedAnswer":{"@type":"Answer","text":"用電腦版 Chrome 或 Edge 打開，按「放到桌面」，牠會變成一個浮在最上層的小窗。原本的分頁可以縮小，但不要關掉。"}},{"@type":"Question","name":"iPhone 上毛孩不見了怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"Safari 會清掉一陣子沒開的網站資料。把日和毛孩「加入主畫面」就不會被清；也建議偶爾產生一次搬家碼存起來。"}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"日和毛孩要下載或註冊嗎？資料存在哪裡？","acceptedAnswer":{"@type":"Answer","text":"都不用。打開網頁就能玩，毛孩的資料只存在你這台裝置的瀏覽器裡，不會上傳。"}},{"@type":"Question","name":"忘記照顧，毛孩會死掉嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。太久沒照顧，牠會留一張紙條離家出走，按「找牠回來」就會回家。"}},{"@type":"Question","name":"換手機或電腦，毛孩怎麼帶走？","acceptedAnswer":{"@type":"Answer","text":"按「搬家碼」產生一串文字，到新裝置貼上，毛孩、圖鑑、明信片和點心櫃都會一起搬過去。"}},{"@type":"Question","name":"怎麼讓毛孩待在電腦桌面上？","acceptedAnswer":{"@type":"Answer","text":"用電腦版 Chrome 或 Edge 打開，按「放到桌面」，牠會變成一個浮在最上層的小窗。原本的分頁可以縮小，但不要關掉。"}},{"@type":"Question","name":"iPhone 上毛孩不見了怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"Safari 會清掉一陣子沒開的網站資料。把日和毛孩「加入主畫面」就不會被清；也建議偶爾產生一次搬家碼存起來。"}},{"@type":"Question","name":"日和毛孩有 App 嗎？","acceptedAnswer":{"@type":"Answer","text":"有。iPhone 到 App Store 搜尋「日和毛孩」免費下載。App 多了桌面小工具、鎖定畫面、動態島散步倒數，還有不用開著也會提醒你起來走走的通知。"}},{"@type":"Question","name":"日和毛孩網頁版的毛孩可以搬進 App 嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。在網頁版按「搬家碼」，到 App 的「設定 → 搬家碼」貼上，毛孩、圖鑑、明信片和點心櫃都會一起搬過去。"}},{"@type":"Question","name":"日和毛孩有 Android App 嗎？","acceptedAnswer":{"@type":"Answer","text":"還在準備中，之後會推出。在那之前網頁版會一直開著，可以先把網頁「加入主畫面」。"}},{"@type":"Question","name":"日和毛孩 App 要付錢嗎？","acceptedAnswer":{"@type":"Answer","text":"下載和玩都免費，沒有廣告，也不用註冊。成長、信件、旅行、走動提醒全部都能玩到。"}},{"@type":"Question","name":"想支持日和毛孩，可以怎麼做？","acceptedAnswer":{"@type":"Answer","text":"在 App 裡可以請毛孩吃點心，牠會送你一個小配件，例如薄荷綠蝴蝶結、黃色小圍巾、小花頭飾。只是換個樣子，不會讓遊戲變簡單；買一次就一直有，換手機也能拿回來。"}}]}
 </script>
 <style>
 html,body{background:#fff;margin:0;color:#1c1c1e}
@@ -100,6 +100,23 @@ body{padding:8px 12px 32px;font-family:"Noto Sans TC","PingFang TC","Microsoft J
 .hp-appline{max-width:420px;margin:16px auto 0;padding:12px 16px;border-radius:14px;background:#fff4e6;text-align:center;font-size:15px;box-sizing:border-box}
 .hp-appline a{font-weight:700;color:#b8325c;text-underline-offset:3px}
 .hp-appline:has(a[hidden]){display:none}
+/* 網頁版和 App 比較（2026-11-29 Alison） */
+.hp-cmp{overflow-x:auto;margin:10px 0}
+.hp-cmp table{width:100%;border-collapse:collapse;font-size:14px}
+.hp-cmp th,.hp-cmp td{padding:7px 6px;border-bottom:1px dashed #e6d6c3;text-align:left;vertical-align:top}
+.hp-cmp td:first-child{font-weight:700;white-space:nowrap;color:#5b4636}
+.hp-cmp th:last-child,.hp-cmp td:last-child{background:#fff4e6}
+.hp-cmp-go{margin:12px 0 4px;padding:14px 16px;border-radius:14px;background:#fff4e6;display:grid;gap:10px;justify-items:start}
+.hp-cmp-go p{margin:0}
+.page-about a.hp-cmp-btn{display:inline-block;padding:9px 16px;border-radius:999px;background:#d94873;color:#fff;font-weight:700;text-decoration:none}
+.page-about details a.hp-cmp-btn{margin:6px 0 4px}
+.hp-cmp-note{font-size:13px;color:#7a6656}
+.hp-qr{display:none;align-items:center;gap:12px;font-size:13px;color:#5b4636}
+.hp-qr img{background:#fff;padding:6px;border-radius:8px;image-rendering:pixelated}
+@media (hover:hover) and (pointer:fine) and (min-width:700px){.hp-qr{display:flex}}
+html.is-android .hp-app-ios,html.is-android .hp-qr{display:none}
+html.is-android .hp-app-android{display:inline}
+html.is-android p.hp-app-android{display:block}
 .hp-below h2{font-size:18px;margin:0 0 6px;border-left:4px solid var(--hp-accent);padding-left:10px;color:#1c1c1e}
 .hp-below__row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .hp-below a.hp-btn,.hp-below button{font-size:14px;font-weight:700;padding:10px 14px;border-radius:12px;border:2px solid var(--hp-accent);background:var(--hp-accent);color:#fff;text-decoration:none;cursor:pointer;line-height:1.3}
@@ -219,6 +236,7 @@ a.hp-card__trip{display:block;margin:0;text-align:center;text-decoration:underli
 .hp-debug button{font:inherit;padding:6px 10px;border:1px solid #c9b8a6;border-radius:10px;background:#fff;cursor:pointer}
 .page-foot{max-width:420px;margin:28px auto 0;font-size:13px;color:#6b6b70;border-top:1px solid #e7e7ea;padding-top:12px}
 </style>
+<script>if(/Android/i.test(navigator.userAgent)){document.documentElement.classList.add("is-android")}</script>
 </head>
 <!-- google-anno-skip：Google 官方的標記，整頁不放「廣告意圖」連結（不然信件、狀態文字會被自動變成廣告連結）。
      錨定與插頁廣告要另外在 AdSense 後台「網頁排除」加 games.knittinghiyori.com 才會關 -->
@@ -346,9 +364,9 @@ a.hp-card__trip{display:block;margin:0;text-align:center;text-decoration:underli
   </div>
 </div>
 
-<!-- 導流到 App（2026-10-14 Alison：放遊戲正下方比較明顯；網址在 PET_LINKS.app_waitlist，空著就整行藏起來。
+<!-- 導流到 App（2026-10-14 Alison：放遊戲正下方比較明顯。2026-11-29 Alison：App 上架，改成下載連結；Android 改顯示「準備中」。
      下面廣告的 margin-top 150px 從這一行算起，所以和這個連結的距離不變） -->
-<p class="hp-appline"><a href="#" data-aff="app_waitlist" data-cta="app_waitlist_game" data-cta-type="newsletter" target="_blank" rel="noopener">iPhone App 版製作中，想收到消息請<span style="white-space:nowrap">訂閱電子報 →</span></a></p>
+<p class="hp-appline"><a class="hp-app-ios" href="https://apps.apple.com/tw/app/apple-store/id6825799902?pt=129119700&amp;ct=webpage-hiyoripet&amp;mt=8" data-cta="app_download_game" data-cta-type="other" target="_blank" rel="noopener">日和毛孩 iPhone App 上架了！桌面小工具隨時看到牠，<span style="white-space:nowrap">免費下載 →</span></a><span class="hp-app-android" hidden>Android App 準備中，網頁版會一直開著。<a href="#compare" data-cta="app_compare_link" data-cta-type="other">網頁版和 App 有什麼不同？</a></span></p>
 
 <!-- Google AdSense 手動廣告單元（第 1 格：遊戲下方。2026-10-13 Zoe 決定這款放 2 格；
      照 Google 的遊戲頁建議離遊戲區 150px 以上，不做浮在畫面上的廣告，避免誤點） -->
@@ -363,12 +381,42 @@ a.hp-card__trip{display:block;margin:0;text-align:center;text-decoration:underli
   <ul><li>選曼基貓或邊境牧羊犬，從蛋開始養，約 7 天長大，照顧方式不同會長成不同樣子</li><li>餵正餐和點心、陪牠玩接飛盤、清便便和洗澡，晚上牠會自己睡覺</li><li>每天打開信箱，讀牠寫給你的信；心情好牠會自己去旅行，帶明信片回來</li><li>電腦版 Chrome 可以把牠放到桌面上；上班坐太久，牠會提醒你起來走走</li><li>產生串門子連結傳給朋友，牠會去朋友家玩一天</li></ul>
   <h2>適合誰？</h2>
   <ul><li>小時候養過電子雞、想再養一次的人</li><li>想養寵物但現在沒辦法養的人</li><li>工作時想要一個小夥伴陪在桌面上、提醒自己起來動一動的人</li></ul>
+  <!-- 網頁版和 App 比較（2026-11-29 Alison，Zoe 同意共編）：App 有的、網頁沒有的放前面；最後導到下載。打扮毛孩那列等 1.1／1.2 上架再補聖誕帽、毛色、品種 -->
+  <h2 id="compare">網頁版和 App 有什麼不同？</h2>
+  <p>網頁版一直免費，打開就能玩。iPhone App 也免費，多了小工具和通知，存檔不會被瀏覽器清掉。</p>
+  <div class="hp-cmp"><table>
+    <thead><tr><th scope="col"></th><th scope="col">網頁版</th><th scope="col">iPhone App</th></tr></thead>
+    <tbody>
+      <tr><td>價格</td><td>免費</td><td>免費下載</td></tr>
+      <tr><td>怎麼開始</td><td>打開網頁就能玩</td><td>App Store 搜尋「日和毛孩」</td></tr>
+      <tr><td>隨時看到牠</td><td>電腦可以「放到桌面」小窗</td><td>桌面小工具、鎖定畫面小工具</td></tr>
+      <tr><td>走動提醒</td><td>網頁要開著才會提醒</td><td>不用開 App，也會用通知提醒你</td></tr>
+      <tr><td>散步</td><td>走完自己按「走完了」</td><td>用 iPhone 步數確認，倒數出現在動態島</td></tr>
+      <tr><td>存檔</td><td>存在瀏覽器，iPhone 久沒開可能被清掉</td><td>存在手機裡，不會被清</td></tr>
+      <tr><td>打扮毛孩</td><td>—</td><td>小配件（蝴蝶結、圍巾、小花）</td></tr>
+      <tr><td>廣告</td><td>有</td><td>沒有</td></tr>
+      <tr><td>裝置</td><td>任何瀏覽器</td><td>iPhone（Android 準備中）</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hp-cmp-go">
+    <p>網頁版養的毛孩，可以用<b>搬家碼</b>搬進 App，信、圖鑑、明信片和點心櫃都會一起帶過去。</p>
+    <a class="hp-cmp-btn hp-app-ios" href="https://apps.apple.com/tw/app/apple-store/id6825799902?pt=129119700&amp;ct=webpage-hiyoripet&amp;mt=8" data-cta="app_compare" data-cta-type="other" target="_blank" rel="noopener">免費下載 iPhone App →</a>
+    <div class="hp-qr"><img src="app-qr.png" width="112" height="112" alt="日和毛孩 App Store 下載 QR code"><span>在電腦上看嗎？<br>用 iPhone 相機掃這裡下載。</span></div>
+    <p class="hp-cmp-note hp-app-android" hidden>Android App 準備中，在那之前網頁版會一直開著，可以先把網頁「加入主畫面」。</p>
+  </div>
+
   <h2>常見問題</h2>
   <details><summary>要下載或註冊嗎？資料存在哪裡？</summary><p>都不用。打開網頁就能玩，毛孩的資料只存在你這台裝置的瀏覽器裡，不會上傳。</p></details>
   <details><summary>忘記照顧，毛孩會死掉嗎？</summary><p>不會。太久沒照顧，牠會留一張紙條離家出走，按「找牠回來」就會回家。</p></details>
   <details><summary>換手機或電腦，毛孩怎麼帶走？</summary><p>按「搬家碼」產生一串文字，到新裝置貼上，毛孩、圖鑑、明信片和點心櫃都會一起搬過去。</p></details>
   <details><summary>怎麼讓毛孩待在電腦桌面上？</summary><p>用電腦版 Chrome 或 Edge 打開，按「放到桌面」，牠會變成一個浮在最上層的小窗。原本的分頁可以縮小，但不要關掉。</p></details>
   <details><summary>iPhone 上毛孩不見了怎麼辦？</summary><p>Safari 會清掉一陣子沒開的網站資料。把日和毛孩「加入主畫面」就不會被清；也建議偶爾產生一次搬家碼存起來。</p></details>
+  <!-- 2026-11-29 Alison：一路帶到 App 和小配件（照順序） -->
+  <details><summary>日和毛孩有 App 嗎？</summary><p>有。iPhone 到 App Store 搜尋「日和毛孩」免費下載。App 多了桌面小工具、鎖定畫面、動態島散步倒數，還有不用開著也會提醒你起來走走的通知。</p></details>
+  <details><summary>網頁版的毛孩可以搬進 App 嗎？</summary><p>可以。在網頁版按「搬家碼」，到 App 的「設定 → 搬家碼」貼上，毛孩、圖鑑、明信片和點心櫃都會一起搬過去。</p></details>
+  <details><summary>Android 手機有 App 嗎？</summary><p>還在準備中，之後會推出。在那之前網頁版會一直開著，可以先把網頁「加入主畫面」。</p></details>
+  <details><summary>App 要付錢嗎？</summary><p>下載和玩都免費，沒有廣告，也不用註冊。成長、信件、旅行、走動提醒全部都能玩到。</p></details>
+  <details><summary>想支持日和毛孩，可以怎麼做？</summary><p>在 App 裡可以請毛孩吃點心，牠會送你一個小配件，例如薄荷綠蝴蝶結、黃色小圍巾、小花頭飾。只是換個樣子，不會讓遊戲變簡單；買一次就一直有，換手機也能拿回來。</p><a class="hp-cmp-btn hp-app-ios" href="https://apps.apple.com/tw/app/apple-store/id6825799902?pt=129119700&amp;ct=webpage-hiyoripet&amp;mt=8" data-cta="app_download_faq" data-cta-type="other" target="_blank" rel="noopener">到 App Store 看看 →</a></details>
   <!-- MVP 問卷入口：網址空著時自動藏起來 -->
   <p><a href="#" data-aff="feedback" data-cta="feedback_below" data-cta-type="other" target="_blank" rel="noopener">玩得怎麼樣？花 1 分鐘告訴我們你的想法 →</a></p>
   <!-- 連到部落格的介紹文章（文章發布後打開，cta：about_article／article） -->
