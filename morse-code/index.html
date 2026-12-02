@@ -409,7 +409,7 @@ p{margin:0}
 .play-col{display:grid;gap:20px;min-width:0}
 .app-early{border:1.5px solid #F3D9A4;border-radius:24px;background:var(--lamp-wash);padding:18px 20px;display:grid;gap:12px}
 .hero:has([data-view="result"]:not([hidden])) .app-early{display:none}
-.app-early .ae-badge{justify-self:start;display:inline-block;margin:0;padding:4px 12px;border-radius:999px;background:var(--signal);color:#fff;font-size:.82rem;font-weight:700;letter-spacing:.02em}
+.app-early .ae-badge{justify-self:start;display:inline-block;margin:0;padding:4px 12px;border-radius:14px;background:var(--signal);color:#fff;font-size:.82rem;font-weight:700;letter-spacing:.02em}
 .app-early .ae-t{margin:0;font-size:1.08rem;font-weight:700;color:var(--ink);line-height:1.5}
 .app-early .ae-price{margin:0;font-size:.95rem;color:var(--ink-2);line-height:1.7}
 .app-early .ae-price b{color:var(--signal-ink);font-size:1.25rem}
@@ -996,9 +996,9 @@ window.MORSE_LINKS = { eluanbi: 'https://klook.tpk.ro/6eB8W3S8', fuguijiao: 'htt
 <script src="game.js"></script>
 <script src="/lib/hy-fav.js" defer></script>
 <script src="/lib/hy-next.js" defer></script>
-<script>/* App 早鳥卡：倒數天數；2027-01-01（台灣時間）起換成原價文字 */
+<script>/* App 早鳥卡：倒數天數；2027-01-01（訪客當地時間）起換成原價文字 */
 (function(){var b=document.getElementById('aeBadge'),d=document.getElementById('aeDays'),p=document.getElementById('aePrice');if(!b||!p)return;
-var end=Date.UTC(2026,11,31,16,0,0),now=Date.now();
+var end=new Date(2027,0,1).getTime(),now=Date.now();
 if(now>=end){b.style.display='none';p.innerHTML='前 10 盞燈免費。完整版一次買斷 <b>NT$590</b>，沒有訂閱。';return;}
 var left=Math.ceil((end-now)/864e5);if(d&&left<=31)d.textContent='，還剩 '+left+' 天';})();</script>
 <script>/* 結算 App 引導：點亮 5 盞以上，標題換成帶燈數的版本 */
