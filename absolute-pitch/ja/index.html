@@ -136,6 +136,8 @@ p{margin:0}
 .key.miss{background:var(--ng);border-color:var(--ng);color:#fff}
 .key.answer{box-shadow:0 0 0 4px var(--paper),0 0 0 7px var(--ok);animation:fbPulse .7s ease-in-out 3}
 .key.picked{background:var(--ink);color:#fff}
+.key.playing{background:var(--c);border-color:var(--c);color:#fff;transform:translate(-50%,-50%) scale(1.1)}
+.key.playing::after{background:#fff}
 .other{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1.5px solid var(--ink);background:var(--paper);border-radius:999px;padding:7px 18px;font-weight:700;font-size:.92rem;transition:background .18s,color .18s,box-shadow .25s}
 .other:hover:not([disabled]){background:var(--ink);color:#fff}
 .other[disabled]{cursor:default}
@@ -562,6 +564,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
       <div class="controls" id="test">
         <button class="btn btn2" id="trainBtn" type="button"><span id="trainLbl">トレーニング開始</span><small>毎日の練習、1音ずつ解放</small></button>
         <button class="btn line btn2" id="testBtn" type="button"><span>絶対音感テスト</span><small id="testSub">週1回、12音をテスト</small></button>
+        <button class="btn line" id="listenBtn" type="button" aria-pressed="false">まず聞いてみる</button>
         <button class="btn line" id="reviewBtn" type="button" hidden>苦手を復習</button>
         <button class="btn line" id="stopBtn" type="button" hidden>一時停止</button>
       </div>
@@ -673,7 +676,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
           <li><b>1音ずつ増やす</b><span>最初は1音だけ覚え、それ以外は「その他」と答えます。直近20問で正答率90%以上、反応も十分に速くなってから次の音を解放します。</span></li>
           <li><b>鍵盤ではなく音名で覚える</b><span>同じ音名が3つのオクターブでランダムに出るので、高さではなく音の「色」で覚えられます。</span></li>
           <li><b>相対音感を断つ</b><span>問題の間に1秒のノイズを入れ、前の音から計算できないようにします。</span></li>
-          <li><b>聞けるのは1回だけ</b><span>聞き直しはできません。聞いたその瞬間に答えます。研究で使われた標準的な絶対音感テストも、聞き直しは禁止です。間違えたときだけ、選んだ音と正解の音を聞き比べられます。</span></li>
+          <li><b>聞けるのは1回だけ</b><span>聞き直しはできません。聞いたその瞬間に答えます。研究で使われた標準的な絶対音感テストも、聞き直しは禁止です。間違えたときだけ、選んだ音と正解の音を聞き比べられます。先に音を知りたいときは、始める前に「まず聞いてみる」へ。成績には入りません。</span></li>
           <li><b>正確で、速く</b><span>絶対音感とは聞いた瞬間にわかること。そのため反応時間にも合格ラインがあります。</span></li>
           <li><b>音色を変える</b><span>ピアノだけで練習すると、他の楽器で外しやすくなります。音色を混ぜると力が移りやすくなります。</span></li>
           <li><b>毎日少しずつ、数週間</b><span>2019年と2025年の研究は約8週間、週あたり約2.5〜4時間でした。週末に3時間より、毎日10〜20分のほうが効果的です。</span></li>
@@ -896,7 +899,7 @@ var COLORS=['#C34F4B','#BB5D00','#A27000','#798300','#33903C','#009575','#0091A4
 var ORDER=[0,7,4,9,2,5,11,6,1,8,3,10]; /* 解鎖順序：先白鍵，相鄰音盡量分開 */
 var KEY='ap-dojo-v1', GOAL=100, BLOCK=20, RT_MAX=2500, MILES=[100,1000,5000,15327];
 var MILESTONE_EVENTS=[1,10,50,100,500,1000,5000,15327];
-var T={"noteAria": "音名 ", "other": "その他", "bankEmptyHas": "今は直す苦手はありません。間違えた音は自動でここに入り、よく混同する組み合わせが上に並びます。", "bankEmptyNew": "間違えた音は自動でここに入ります。しばらく練習すると、よく混同する組み合わせが上に並びます。", "fixedN": "これまでに{0}組を克服しました。", "pair": "{0}<span class=\"as\">を</span>{1}<span class=\"as\">と聞き間違え</span>", "worst": "全体で間違えやすい音：", "sep": "、", "reviewBtn20": "苦手を復習（20問）", "bankFoot": "残り{0}組{1}。1回正解するごとに回数が1減ります。", "bankFootFixed": "、克服{0}組", "noise": "ノイズ中", "qTest": "<b class=\"num\">{0}</b> / 36 問目", "qReview": "苦手の復習　<b class=\"num\">{0}</b> / {1} 問目", "qTrain": "この音は？", "hit": "<b>正解</b>　{0}、<span class=\"num\">{1}</span> Hz、<span class=\"num\">{2}</span> 秒", "contrast": "{0}まず押した音 {1}、次に正解の {2}<b>{3}</b>", "miss": "<b>不正解</b>　正解は {0}{1}。もう一度聞いてみましょう", "missOther": "（まだ解放前なので「その他」）", "unlockTitle": "新しい音名を解放：{0}", "unlockText": "これからは「その他」ではありません。しばらくはこの音の響きをよく聞いてみましょう。", "allTitle": "12音すべて合格", "allText": "絶対音感テストで、研究の基準に届いているか確かめましょう。", "modeTrain": "トレーニング", "subTrain": "聞こえた音の名前をタップ。まだ解放していない音は「その他」を押します。", "modeTest": "絶対音感テスト", "subTest": "12音がランダムに出題され、オクターブも音色も変わり、正誤は表示されません。直感で答えてください。", "modeReview": "苦手の復習", "subReview": "よく混同する音を集中して練習します。間違えると、押した音と正解を続けて鳴らすので聞き比べられます。", "start": "トレーニング開始", "cont": "トレーニングを続ける", "paused": "一時停止しました。今日の記録は保存されています", "v90": "研究での絶対音感の基準に達しました。数週間後にもう一度テストして、維持できているか確かめましょう。", "v50": "音名の記憶ができつつあり、当てずっぽうを大きく上回っています。毎日の目標を続けましょう。", "v20": "一部の音名はもうつかめています。多くの人が通る段階なので、続けることが大切です。", "v0": "今は当てずっぽうに近い結果です。これは普通のスタート地点で、研究の参加者もここから始めました。", "rAcc": "12音の正答率", "rRt": "秒（反応の中央値）", "rNear": "半音以内の誤差", "barsAria": "音名ごとの正答率", "rNote": "「半音以内」の割合が高く正答率が低い場合は、だいたいの音域はつかめていて、あとは精度です。次のテスト：{0}。", "shareResult": "このテスト結果をシェア：12音の正答率 {0}%。", "testDone": "テスト完了。結果は下にあります", "revTitle": "復習完了", "revBody": "{1}問中{0}問正解{2}。{3}", "revFixed": "、{0}組を克服", "revLeft": "苦手リストに残り{0}組。明日もう一度復習しましょう。", "revClear": "苦手リストが空になりました。通常のトレーニングに戻りましょう。", "revDone": "復習完了", "nFirst": "初めての方は、まず<strong>絶対音感テスト</strong>（36問・約3分）で今の自分を確かめましょう。そのあと<strong>C（ド）</strong>からトレーニングを始められます。", "nRemain": "今日の目標まであと<strong>{0}問</strong>です{1}。", "nStreak": "。{0}日連続をキープしましょう", "nDone": "今日の目標を達成しました。<strong>明日も来れば</strong>{0}日連続になります。", "nTest": "今週のテストを受けられます。", "nBank": "苦手リストに<strong>{0}組</strong>あります。", "mAccN": "直近{0}問の正答率", "mAcc0": "直近20問の正答率", "mRt": "秒（反応の中央値）", "mRt0": "反応時間の中央値", "mNext": "次に解放", "mAll": "<b>全音</b>解放済み", "heatTip": "{0}：{1}問", "trackTip": "{0}問", "chartEmpty": "まだテスト結果がありません。まず1回受けてスタート地点にし、毎週比べてみましょう。", "chartAria": "テスト正答率の推移", "shareGame": "絶対音感養成所で練習中、12音中{0}音を解放しました。大人でも絶対音感は身につく？試してみて", "shareRes": "絶対音感テストの結果：{1}（12音で正答率{0}%）。あなたは絶対音感ある？テストしてみて", "copied": "コピーしました", "testAbort": "テストを中止しました。今回の成績は記録されません", "resetArm": "もう一度押すと消去します。元に戻せません", "resetDone": "消去しました", "resetStatus": "記録を消去しました。Cからやり直します", "trainSub": "毎日の練習、1音ずつ解放", "testSub": "週1回、12音をテスト", "fbAns": "正解", "nAfterTest": "テスト完了！練習するなら<strong>C（ド）</strong>の1音から。毎日10分、1音ずつ解放していきます。", "ansYes": "絶対音感がある可能性が高いです", "ansPart": "絶対音感の兆しがあります", "ansSome": "まだ絶対音感はありませんが、いくつかの音はつかめています", "ansNo": "今は絶対音感はありません（多くの人と同じです）", "ansK": "絶対音感テストの結果", "ansBench": "当てずっぽうの正答率は約8%、研究の基準は12音で正答率90%以上・2秒以内です。1回のテストは目安なので、数日後にもう一度受けるとより正確です。", "ansTrain": "練習してみる？C（ド）からトレーニング", "ansTrainCont": "トレーニングを続ける", "testFirstSub": "36問・約3分、まず今の自分をチェック"},LANG='ja',LOC='ja-JP',PAGE_URL='https://games.knittinghiyori.com/absolute-pitch/ja/';
+var T={"listenBtn": "まず聞いてみる", "listenEnd": "聞き終わった", "modeListen": "まず聞いてみる", "subListen": "解放した音をタップすると、何度でも聞けます。成績には入りません。", "listenTip": "音名をタップして聞いてみましょう", "heard": "<b>{0}</b>　{1} Hz", "listenDone": "準備ができたらトレーニングを始めましょう", "intro": "最初の音です：これが <b>C</b>", "introGo": "次はあなたの番。Cが聞こえたらC、ほかの音は「その他」", "qWarm": "ウォームアップ {0}／{1}：この音は？", "mask": "まず{0}秒間マスキング音を流して、さっき聞いた音の記憶を消します", "noteAria": "音名 ", "other": "その他", "bankEmptyHas": "今は直す苦手はありません。間違えた音は自動でここに入り、よく混同する組み合わせが上に並びます。", "bankEmptyNew": "間違えた音は自動でここに入ります。しばらく練習すると、よく混同する組み合わせが上に並びます。", "fixedN": "これまでに{0}組を克服しました。", "pair": "{0}<span class=\"as\">を</span>{1}<span class=\"as\">と聞き間違え</span>", "worst": "全体で間違えやすい音：", "sep": "、", "reviewBtn20": "苦手を復習（20問）", "bankFoot": "残り{0}組{1}。1回正解するごとに回数が1減ります。", "bankFootFixed": "、克服{0}組", "noise": "ノイズ中", "qTest": "<b class=\"num\">{0}</b> / 36 問目", "qReview": "苦手の復習　<b class=\"num\">{0}</b> / {1} 問目", "qTrain": "この音は？", "hit": "<b>正解</b>　{0}、<span class=\"num\">{1}</span> Hz、<span class=\"num\">{2}</span> 秒", "contrast": "{0}まず押した音 {1}、次に正解の {2}<b>{3}</b>", "miss": "<b>不正解</b>　正解は {0}{1}。もう一度聞いてみましょう", "missOther": "（まだ解放前なので「その他」）", "unlockTitle": "新しい音名を解放：{0}", "unlockText": "これからは「その他」ではありません。しばらくはこの音の響きをよく聞いてみましょう。", "allTitle": "12音すべて合格", "allText": "絶対音感テストで、研究の基準に届いているか確かめましょう。", "modeTrain": "トレーニング", "subTrain": "聞こえた音の名前をタップ。まだ解放していない音は「その他」を押します。", "modeTest": "絶対音感テスト", "subTest": "12音がランダムに出題され、オクターブも音色も変わり、正誤は表示されません。直感で答えてください。", "modeReview": "苦手の復習", "subReview": "よく混同する音を集中して練習します。間違えると、押した音と正解を続けて鳴らすので聞き比べられます。", "start": "トレーニング開始", "cont": "トレーニングを続ける", "paused": "一時停止しました。今日の記録は保存されています", "v90": "研究での絶対音感の基準に達しました。数週間後にもう一度テストして、維持できているか確かめましょう。", "v50": "音名の記憶ができつつあり、当てずっぽうを大きく上回っています。毎日の目標を続けましょう。", "v20": "一部の音名はもうつかめています。多くの人が通る段階なので、続けることが大切です。", "v0": "今は当てずっぽうに近い結果です。これは普通のスタート地点で、研究の参加者もここから始めました。", "rAcc": "12音の正答率", "rRt": "秒（反応の中央値）", "rNear": "半音以内の誤差", "barsAria": "音名ごとの正答率", "rNote": "「半音以内」の割合が高く正答率が低い場合は、だいたいの音域はつかめていて、あとは精度です。次のテスト：{0}。", "shareResult": "このテスト結果をシェア：12音の正答率 {0}%。", "testDone": "テスト完了。結果は下にあります", "revTitle": "復習完了", "revBody": "{1}問中{0}問正解{2}。{3}", "revFixed": "、{0}組を克服", "revLeft": "苦手リストに残り{0}組。明日もう一度復習しましょう。", "revClear": "苦手リストが空になりました。通常のトレーニングに戻りましょう。", "revDone": "復習完了", "nFirst": "初めての方は、まず<strong>絶対音感テスト</strong>（36問・約3分）で今の自分を確かめましょう。そのあと<strong>C（ド）</strong>からトレーニングを始められます。", "nRemain": "今日の目標まであと<strong>{0}問</strong>です{1}。", "nStreak": "。{0}日連続をキープしましょう", "nDone": "今日の目標を達成しました。<strong>明日も来れば</strong>{0}日連続になります。", "nTest": "今週のテストを受けられます。", "nBank": "苦手リストに<strong>{0}組</strong>あります。", "mAccN": "直近{0}問の正答率", "mAcc0": "直近20問の正答率", "mRt": "秒（反応の中央値）", "mRt0": "反応時間の中央値", "mNext": "次に解放", "mAll": "<b>全音</b>解放済み", "heatTip": "{0}：{1}問", "trackTip": "{0}問", "chartEmpty": "まだテスト結果がありません。まず1回受けてスタート地点にし、毎週比べてみましょう。", "chartAria": "テスト正答率の推移", "shareGame": "絶対音感養成所で練習中、12音中{0}音を解放しました。大人でも絶対音感は身につく？試してみて", "shareRes": "絶対音感テストの結果：{1}（12音で正答率{0}%）。あなたは絶対音感ある？テストしてみて", "copied": "コピーしました", "testAbort": "テストを中止しました。今回の成績は記録されません", "resetArm": "もう一度押すと消去します。元に戻せません", "resetDone": "消去しました", "resetStatus": "記録を消去しました。Cからやり直します", "trainSub": "毎日の練習、1音ずつ解放", "testSub": "週1回、12音をテスト", "fbAns": "正解", "nAfterTest": "テスト完了！練習するなら<strong>C（ド）</strong>の1音から。毎日10分、1音ずつ解放していきます。", "ansYes": "絶対音感がある可能性が高いです", "ansPart": "絶対音感の兆しがあります", "ansSome": "まだ絶対音感はありませんが、いくつかの音はつかめています", "ansNo": "今は絶対音感はありません（多くの人と同じです）", "ansK": "絶対音感テストの結果", "ansBench": "当てずっぽうの正答率は約8%、研究の基準は12音で正答率90%以上・2秒以内です。1回のテストは目安なので、数日後にもう一度受けるとより正確です。", "ansTrain": "練習してみる？C（ド）からトレーニング", "ansTrainCont": "トレーニングを続ける", "testFirstSub": "36問・約3分、まず今の自分をチェック"},LANG='ja',LOC='ja-JP',PAGE_URL='https://games.knittinghiyori.com/absolute-pitch/ja/';
 function F(s){var a=arguments;return String(s).replace(/\{(\d)\}/g,function(m,i){return a[+i+1]})}
 var INK='#16161a', IDLE='#c9ccd5';
 
@@ -941,6 +944,7 @@ function tone(f,timbre,dur){
     os.start(t);os.stop(t+dur+0.2);
   }
   kick((dur+0.5)*1000);
+  return out;
 }
 function noise(sec){
   var c=audio(),len=Math.floor(c.sampleRate*sec),b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);
@@ -990,7 +994,7 @@ NAMES.forEach(function(n,pc){
   var b=document.createElement('button');b.type='button';b.className='key';b.textContent=n;
   var a=(pc/12)*2*Math.PI-Math.PI/2;b.style.left=(50+41.5*Math.cos(a))+'%';b.style.top=(50+41.5*Math.sin(a))+'%';
   b.style.setProperty('--c',COLORS[pc]);
-  b.setAttribute('aria-label',T.noteAria+n);b.addEventListener('click',function(){answer(pc)});
+  b.setAttribute('aria-label',T.noteAria+n);b.addEventListener('click',function(){if(listening)listenTap(pc);else answer(pc)});
   $('wheel').appendChild(b);keys.push(b);
 });
 $('otherBtn').addEventListener('click',function(){answer('other')});
@@ -1045,11 +1049,72 @@ function paintWheel(){
     b.className='key';b.removeAttribute('data-fb');
     var on=mode==='test'||act.indexOf(pc)>=0;
     if(!on)b.classList.add('locked');
-    b.disabled=!on||!waiting;
+    b.disabled=!on||!(waiting||listening);
     segs[pc].style.stroke=on?COLORS[pc]:'#e3e4e9';
   });
-  $('otherBtn').hidden=!(mode!=='test'?(S.level<12):false);
+  $('otherBtn').hidden=listening||!(mode!=='test'?(S.level<12):false);
   $('otherBtn').className='other';$('otherBtn').removeAttribute('data-fb');$('otherBtn').disabled=!waiting;$('fb').className='fb';$('status').className='status';
+}
+
+/* ---------- 先聽聽看（2026-12-04 Zoe）：開始前點已解鎖的音來聽，不計分。
+   Wong 等 2025 的訓練也讓學員在每一關開始前試聽學過的音。為了不讓「剛聽過」變成答題的參考音：
+   聽完 5 分鐘內開始訓練，前 WARM_N 題不列入解鎖成績；開始測驗，先放 MASK_SEC 秒干擾音（Shepard 音）。 ---------- */
+var listening=false,warmDue=false,maskDue=false,heardAt=0,warm=0,WARM_N=5,MASK_SEC=20,HEARD_MS=300000,lastOut=null,lastOct=0,hearT=null,maskOut=null,sentListen=false;
+function hush(o){if(!o||!ctx)return;try{o.gain.cancelScheduledValues(ctx.currentTime);o.gain.setTargetAtTime(0,ctx.currentTime,0.02)}catch(e){}}
+function hear(pc,fixedOct){
+  var oct=fixedOct||0;while(!oct||(!fixedOct&&oct===lastOct))oct=4+Math.floor(Math.random()*3); /* 和出題同樣三個八度，連按不會連續同一個高度 */
+  lastOct=oct;hush(lastOut);scopeColor=COLORS[pc];scopeW=2.2;
+  lastOut=tone(freq(pc,oct),S.timbre,1);
+  heardAt=Date.now();warmDue=maskDue=true;
+  return{name:NAMES[pc],oct:oct,hz:freq(pc,oct).toFixed(1)};
+}
+function lightKey(pc){keys.forEach(function(k){k.classList.remove('playing')});clearTimeout(hearT);keys[pc].classList.add('playing');hearT=setTimeout(function(){keys[pc].classList.remove('playing')},1100)}
+function listenTap(pc){
+  var h=hear(pc);lightKey(pc);status(sw(pc)+F(T.heard,h.name+h.oct,h.hz));
+  if(!sentListen){sentListen=true;ev('ap_listen',{option:'wheel',level:lv()})}
+}
+function paintListen(){
+  var b=$('listenBtn');b.hidden=!!mode;b.textContent=listening?T.listenEnd:T.listenBtn;b.setAttribute('aria-pressed',listening?'true':'false');
+}
+function endListen(){if(!listening)return;listening=false;sentListen=false;hush(lastOut)}
+function toggleListen(){
+  if(mode)return;
+  if(listening){endListen();idle(T.listenDone);return}
+  audio();listening=true;$('banner').hidden=true;
+  $('modeLabel').textContent=T.modeListen;$('roomSub').textContent=T.subListen;
+  paintWheel();paintListen();status(T.listenTip);
+  $('wheel').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+}
+$('listenBtn').addEventListener('click',toggleListen);
+/* 干擾音：一直往上爬、聽不出音高的 Shepard 音，起點每次隨機 */
+function shepard(sec){
+  var c=audio(),t=c.currentTime+0.05,out=c.createGain(),N=8,OCT=10,f0=40*Math.pow(2,Math.random()*0.99),step=0.25,n=Math.round(sec/step)+1;
+  out.connect(master);
+  out.gain.setValueAtTime(0.0001,t);out.gain.exponentialRampToValueAtTime(0.11,t+0.4);out.gain.setValueAtTime(0.11,t+sec-0.6);out.gain.exponentialRampToValueAtTime(0.0001,t+sec);
+  for(var k=0;k<N;k++){
+    var o=c.createOscillator(),g=c.createGain(),curve=new Float32Array(n),wrap=(N-k)*OCT;
+    for(var i=0;i<n;i++){var p=(k+i*step/OCT)%N;curve[i]=Math.exp(-Math.pow((p-4)/1.35,2)/2)}
+    o.frequency.setValueAtTime(f0*Math.pow(2,k),t);
+    o.frequency.exponentialRampToValueAtTime(f0*Math.pow(2,k+Math.min(sec,wrap)/OCT),t+Math.min(sec,wrap));
+    if(wrap<sec){o.frequency.setValueAtTime(f0,t+wrap+0.001);o.frequency.exponentialRampToValueAtTime(f0*Math.pow(2,(sec-wrap)/OCT),t+sec)}
+    g.gain.setValueCurveAtTime(curve,t,sec);
+    o.connect(g);g.connect(out);o.start(t);o.stop(t+sec+0.1);
+  }
+  scopeColor=IDLE;scopeW=1.5;kick(sec*1000);
+  return out;
+}
+async function maskThenAsk(){
+  paintWheel();$('otherBtn').hidden=true;status(F(T.mask,MASK_SEC));maskOut=shepard(MASK_SEC);
+  for(var i=MASK_SEC;i>0;i--){$('fb').textContent=i;$('fb').className='fb show';await sleep(1000);if(!mode)return}
+  maskOut=null;maskDue=false;$('fb').className='fb';nextTrial(); /* 放完才算；中途暫停再測驗會重放 */
+}
+/* 第一次練習：先聽三次 C（三個八度），再出第一題 */
+async function introThenAsk(){
+  paintWheel();$('otherBtn').hidden=true;status(T.intro);
+  for(var o=4;o<=6;o++){hear(ORDER[0],o);lightKey(ORDER[0]);await sleep(1400);if(!mode)return}
+  S.intro=1;save();warm=WARM_N;warmDue=false;
+  $('otherBtn').hidden=false;status(T.introGo);await sleep(2600);if(!mode)return;
+  nextTrial();
 }
 
 function pickTrain(){
@@ -1071,7 +1136,7 @@ async function nextTrial(){
   cur={pc:pc,oct:oct};scopeColor=INK;scopeW=2.2;tone(freq(pc,oct),S.timbre,1);t0=performance.now();
   waiting=true;paintWheel();
   if(mode==='review')reviewLeft--;
-  status(mode==='test'?F(T.qTest,36-queue.length):(mode==='review'?F(T.qReview,REVIEW_N-reviewLeft,REVIEW_N):T.qTrain));
+  status(mode==='test'?F(T.qTest,36-queue.length):(mode==='review'?F(T.qReview,REVIEW_N-reviewLeft,REVIEW_N):(warm>0?F(T.qWarm,WARM_N-warm+1,WARM_N):T.qTrain)));
 }
 function bump(){
   var k=dkey(),before=S.days[k]||0;S.days[k]=before+1;S.total++;
@@ -1095,7 +1160,8 @@ async function answer(ans){
     await sleep(350);return nextTrial();
   }
   if(ok)S.correct++;
-  if(mode==='train'){S.recent.push({ok:ok,rt:Math.round(rt)});if(S.recent.length>BLOCK)S.recent.shift()}
+  var warming=mode==='train'&&warm>0;if(warming)warm--; /* 熱身題：照常計入今日題數，不列入解鎖成績 */
+  if(mode==='train'&&!warming){S.recent.push({ok:ok,rt:Math.round(rt)});if(S.recent.length>BLOCK)S.recent.shift()}
   var hz=freq(cur.pc,cur.oct).toFixed(1),c0=cur;
   scopeColor=COLORS[c0.pc];
   if(ok){
@@ -1117,7 +1183,7 @@ async function answer(ans){
       setTimeout(function(){tone(freq(c0.pc,c0.oct),S.timbre,1)},350);
     }
   }
-  if(mode==='train')checkLevel();
+  if(mode==='train'&&!warming)checkLevel();
   save();render();
   await sleep(ok?800:(contrast?3200:2200));nextTrial();
 }
@@ -1150,7 +1216,7 @@ function showBanner(pc,title,text){
 }
 
 function start(m){
-  audio();clearTimeout(timer);mode=m;$('result').hidden=true;$('banner').hidden=true;
+  endListen();audio();clearTimeout(timer);hush(maskOut);maskOut=null;mode=m;$('listenBtn').hidden=true;$('result').hidden=true;$('banner').hidden=true;
   $('trainBtn').hidden=true;$('testBtn').hidden=true;$('reviewBtn').hidden=true;$('stopBtn').hidden=false;$('stopBtn').disabled=false;
   $('noiseOpt').disabled=m==='test';
   if(m==='test'){
@@ -1167,6 +1233,10 @@ function start(m){
     $('modeLabel').textContent=T.modeTrain;$('roomSub').textContent=T.subTrain;$('meters').hidden=false;
   }
   roundOpen(m);
+  if(m==='train'&&!trained()&&!S.intro)return introThenAsk();
+  var justHeard=Date.now()-heardAt<HEARD_MS;
+  if(m==='train'&&warmDue){warmDue=false;if(justHeard)warm=WARM_N}
+  if(m==='test'&&maskDue&&justHeard)return maskThenAsk();
   nextTrial();
 }
 function stop(msg){if(mode)roundClose('quit');idle(msg)}
@@ -1179,7 +1249,7 @@ function paintMainBtn(){
   if(fresh?tb.nextElementSibling!==rb:rb.nextElementSibling!==tb)rb.parentNode.insertBefore(fresh?tb:rb,fresh?rb:tb);
 }
 function idle(msg){
-  mode=null;waiting=false;clearTimeout(timer);paintWheel();
+  mode=null;waiting=false;clearTimeout(timer);endListen();hush(maskOut);maskOut=null;paintWheel();paintListen();
   $('trainBtn').hidden=false;$('testBtn').hidden=false;$('reviewBtn').hidden=!bank().length;$('stopBtn').hidden=true;$('noiseOpt').disabled=false;
   $('trainLbl').textContent=trained()?T.cont:T.start;paintMainBtn();
   $('modeLabel').textContent=T.modeTrain;$('roomSub').textContent=T.subTrain;$('meters').hidden=false;

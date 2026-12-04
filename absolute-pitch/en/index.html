@@ -135,6 +135,8 @@ p{margin:0}
 .key.miss{background:var(--ng);border-color:var(--ng);color:#fff}
 .key.answer{box-shadow:0 0 0 4px var(--paper),0 0 0 7px var(--ok);animation:fbPulse .7s ease-in-out 3}
 .key.picked{background:var(--ink);color:#fff}
+.key.playing{background:var(--c);border-color:var(--c);color:#fff;transform:translate(-50%,-50%) scale(1.1)}
+.key.playing::after{background:#fff}
 .other{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1.5px solid var(--ink);background:var(--paper);border-radius:999px;padding:7px 18px;font-weight:700;font-size:.92rem;transition:background .18s,color .18s,box-shadow .25s}
 .other:hover:not([disabled]){background:var(--ink);color:#fff}
 .other[disabled]{cursor:default}
@@ -553,6 +555,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
       <div class="controls" id="test">
         <button class="btn btn2" id="trainBtn" type="button"><span id="trainLbl">Start training</span><small>Daily practice, one note at a time</small></button>
         <button class="btn line btn2" id="testBtn" type="button"><span>Perfect pitch test</span><small id="testSub">Once a week, all 12 notes</small></button>
+        <button class="btn line" id="listenBtn" type="button" aria-pressed="false">Listen first</button>
         <button class="btn line" id="reviewBtn" type="button" hidden>Review mistakes</button>
         <button class="btn line" id="stopBtn" type="button" hidden>Pause</button>
       </div>
@@ -664,7 +667,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
           <li><b>One more note at a time</b><span>Start with a single note and answer “Other” for everything else. A new note unlocks only after 90% accuracy over 20 trials with a fast enough response.</span></li>
           <li><b>Learn note names, not keys</b><span>Each note appears in three random octaves, so your ear locks onto the color of the note rather than its height.</span></li>
           <li><b>Cut out relative pitch</b><span>A second of noise between notes stops you from working out the answer from the previous note.</span></li>
-          <li><b>Hear each note once</b><span>No replays: you name the note the moment you hear it. Standard absolute pitch tests used in the studies don’t allow repeats either. Only after a wrong answer do you hear your pick and the right note side by side.</span></li>
+          <li><b>Hear each note once</b><span>No replays: you name the note the moment you hear it. Standard absolute pitch tests used in the studies don’t allow repeats either. Only after a wrong answer do you hear your pick and the right note side by side. To get to know the notes, tap “Listen first” before you start; nothing is scored there.</span></li>
           <li><b>Fast and accurate</b><span>Absolute pitch means knowing instantly, not calculating, so response time has to pass too.</span></li>
           <li><b>Change the sound</b><span>Train only on piano and other instruments will trip you up. Mixed sounds help the skill transfer.</span></li>
           <li><b>A little every day, for weeks</b><span>The 2019 and 2025 studies ran about 8 weeks, about 2.5 to 4 hours a week. Ten to twenty minutes a day beats three hours once a week.</span></li>
@@ -886,7 +889,7 @@ var COLORS=['#C34F4B','#BB5D00','#A27000','#798300','#33903C','#009575','#0091A4
 var ORDER=[0,7,4,9,2,5,11,6,1,8,3,10]; /* 解鎖順序：先白鍵，相鄰音盡量分開 */
 var KEY='ap-dojo-v1', GOAL=100, BLOCK=20, RT_MAX=2500, MILES=[100,1000,5000,15327];
 var MILESTONE_EVENTS=[1,10,50,100,500,1000,5000,15327];
-var T={"noteAria": "Note ", "other": "Other", "bankEmptyHas": "Nothing to fix right now. Notes you miss land here, with the pairs you mix up most at the top.", "bankEmptyNew": "Notes you miss land here automatically. After some practice, the pairs you mix up most will show at the top.", "fixedN": "{0} pairs fixed so far.", "pair": "{0}<span class=\"as\">heard as</span>{1}", "worst": "Notes you miss most overall: ", "sep": ", ", "reviewBtn20": "Review mistakes (20)", "bankFoot": "{0} pairs to fix{1}. Each correct answer takes one off the count.", "bankFootFixed": ", {0} fixed", "noise": "Noise break", "qTest": "Question <b class=\"num\">{0}</b> of 36", "qReview": "Review: question <b class=\"num\">{0}</b> of {1}", "qTrain": "Which note is this?", "hit": "<b>Correct</b> · {0}, <span class=\"num\">{1}</span> Hz, <span class=\"num\">{2}</span> s", "contrast": "{0}First your pick, {1}, then the answer, {2}<b>{3}</b>", "miss": "<b>Not quite</b> · It was {0}{1}. Listen again", "missOther": ", not unlocked yet, so “Other”", "unlockTitle": "New note unlocked: {0}", "unlockText": "From now on it is no longer “Other”. Listen for how it sounds over the next few rounds.", "allTitle": "All 12 notes passed", "allText": "Take the perfect pitch test to see whether you reach the level used in the studies.", "modeTrain": "Training", "subTrain": "Tap the name of the note you hear. For notes you have not unlocked yet, tap “Other”.", "modeTest": "Perfect pitch test", "subTest": "All 12 notes in random order, with different octaves and sounds and no feedback. Go with your first instinct.", "modeReview": "Review", "subReview": "Focus on the notes you mix up most. When you miss, you hear your pick and then the answer, back to back.", "start": "Start training", "cont": "Continue training", "paused": "Paused. Today’s progress is saved", "v90": "You reached the absolute pitch level used in the studies. Test again in a few weeks to check it holds.", "v50": "Your note memory is taking shape, well above chance. Keep going with the daily goal.", "v20": "You can already catch some notes. Most people pass through this stage; keep practicing.", "v0": "This is close to chance. That is a normal starting point; the study participants started here too.", "rAcc": "12-note accuracy", "rRt": "s median response", "rNear": "within a semitone", "barsAria": "Accuracy by note", "rNote": "If “within a semitone” is high but accuracy is low, you have found the rough region and need more precision. Next test: {0}.", "shareResult": "Share this test: {0}% on 12 notes.", "testDone": "Test finished. Results below", "revTitle": "Review finished", "revBody": "You got {0} of {1} right{2}. {3}", "revFixed": " and fixed {0} pairs", "revLeft": "{0} pairs left in your log. Come back tomorrow for another round.", "revClear": "Your log is clear. Back to regular training.", "revDone": "Review finished", "nFirst": "First time here? Take the <strong>perfect pitch test</strong> first (36 notes, about 3 minutes) to see where you stand, then start training from <strong>C</strong>.", "nRemain": "<strong>{0} more</strong> to reach today’s goal{1}.", "nStreak": " and keep your {0}-day streak", "nDone": "Today’s goal is done. <strong>Come back tomorrow</strong> to make it a {0}-day streak.", "nTest": " This week’s test is ready.", "nBank": " <strong>{0} pairs</strong> in your mistake log.", "mAccN": "Last {0} accuracy", "mAcc0": "Last 20 accuracy", "mRt": "s median response", "mRt0": "Median response time", "mNext": "Next unlock", "mAll": "<b>All</b> unlocked", "heatTip": "{0}: {1}", "trackTip": "{0} answered", "chartEmpty": "No test scores yet. Take one now as your starting point and compare each week.", "chartAria": "Test accuracy over time", "shareGame": "I am training absolute pitch and have unlocked {0} of 12 notes. Can adults learn perfect pitch? Try it:", "shareRes": "My perfect pitch test result: {1} ({0}% on 12 notes). Do you have perfect pitch? Take the test:", "copied": "Copied", "testAbort": "Test stopped. This attempt is not recorded", "resetArm": "Press again to clear. This cannot be undone", "resetDone": "Cleared", "resetStatus": "Data cleared. Starting again from C", "trainSub": "Daily practice, one note at a time", "testSub": "Once a week, all 12 notes", "fbAns": "Answer", "nAfterTest": "Test done! To start practicing, begin with a single note, <strong>C</strong>: 10 minutes a day, one note at a time.", "ansYes": "You very likely have perfect pitch", "ansPart": "Some signs of perfect pitch", "ansSome": "No perfect pitch yet, but you already catch some notes", "ansNo": "No perfect pitch for now (like most people)", "ansK": "Perfect pitch test result", "ansBench": "Guessing scores about 8%; the research standard is 90% across 12 notes, answered within 2 seconds. One test is only a snapshot, so test again in a few days for a better read.", "ansTrain": "Want to try? Start training with C", "ansTrainCont": "Continue training", "testFirstSub": "36 notes, about 3 min: see where you stand"},LANG='en',LOC='en-US',PAGE_URL='https://games.knittinghiyori.com/absolute-pitch/en/';
+var T={"listenBtn": "Listen first", "listenEnd": "Done listening", "modeListen": "Listen first", "subListen": "Tap any unlocked note, as many times as you like. Nothing is scored here.", "listenTip": "Tap a note name to hear it", "heard": "<b>{0}</b> · {1} Hz", "listenDone": "Ready? Start training", "intro": "Meet your first note: this is <b>C</b>", "introGo": "Your turn. Tap C when you hear C, and “Other” for anything else", "qWarm": "Warm-up {0}/{1}: which note? (Not scored)", "mask": "First, {0} seconds of masking sound to clear the notes you just heard, so the test is fair", "noteAria": "Note ", "other": "Other", "bankEmptyHas": "Nothing to fix right now. Notes you miss land here, with the pairs you mix up most at the top.", "bankEmptyNew": "Notes you miss land here automatically. After some practice, the pairs you mix up most will show at the top.", "fixedN": "{0} pairs fixed so far.", "pair": "{0}<span class=\"as\">heard as</span>{1}", "worst": "Notes you miss most overall: ", "sep": ", ", "reviewBtn20": "Review mistakes (20)", "bankFoot": "{0} pairs to fix{1}. Each correct answer takes one off the count.", "bankFootFixed": ", {0} fixed", "noise": "Noise break", "qTest": "Question <b class=\"num\">{0}</b> of 36", "qReview": "Review: question <b class=\"num\">{0}</b> of {1}", "qTrain": "Which note is this?", "hit": "<b>Correct</b> · {0}, <span class=\"num\">{1}</span> Hz, <span class=\"num\">{2}</span> s", "contrast": "{0}First your pick, {1}, then the answer, {2}<b>{3}</b>", "miss": "<b>Not quite</b> · It was {0}{1}. Listen again", "missOther": ", not unlocked yet, so “Other”", "unlockTitle": "New note unlocked: {0}", "unlockText": "From now on it is no longer “Other”. Listen for how it sounds over the next few rounds.", "allTitle": "All 12 notes passed", "allText": "Take the perfect pitch test to see whether you reach the level used in the studies.", "modeTrain": "Training", "subTrain": "Tap the name of the note you hear. For notes you have not unlocked yet, tap “Other”.", "modeTest": "Perfect pitch test", "subTest": "All 12 notes in random order, with different octaves and sounds and no feedback. Go with your first instinct.", "modeReview": "Review", "subReview": "Focus on the notes you mix up most. When you miss, you hear your pick and then the answer, back to back.", "start": "Start training", "cont": "Continue training", "paused": "Paused. Today’s progress is saved", "v90": "You reached the absolute pitch level used in the studies. Test again in a few weeks to check it holds.", "v50": "Your note memory is taking shape, well above chance. Keep going with the daily goal.", "v20": "You can already catch some notes. Most people pass through this stage; keep practicing.", "v0": "This is close to chance. That is a normal starting point; the study participants started here too.", "rAcc": "12-note accuracy", "rRt": "s median response", "rNear": "within a semitone", "barsAria": "Accuracy by note", "rNote": "If “within a semitone” is high but accuracy is low, you have found the rough region and need more precision. Next test: {0}.", "shareResult": "Share this test: {0}% on 12 notes.", "testDone": "Test finished. Results below", "revTitle": "Review finished", "revBody": "You got {0} of {1} right{2}. {3}", "revFixed": " and fixed {0} pairs", "revLeft": "{0} pairs left in your log. Come back tomorrow for another round.", "revClear": "Your log is clear. Back to regular training.", "revDone": "Review finished", "nFirst": "First time here? Take the <strong>perfect pitch test</strong> first (36 notes, about 3 minutes) to see where you stand, then start training from <strong>C</strong>.", "nRemain": "<strong>{0} more</strong> to reach today’s goal{1}.", "nStreak": " and keep your {0}-day streak", "nDone": "Today’s goal is done. <strong>Come back tomorrow</strong> to make it a {0}-day streak.", "nTest": " This week’s test is ready.", "nBank": " <strong>{0} pairs</strong> in your mistake log.", "mAccN": "Last {0} accuracy", "mAcc0": "Last 20 accuracy", "mRt": "s median response", "mRt0": "Median response time", "mNext": "Next unlock", "mAll": "<b>All</b> unlocked", "heatTip": "{0}: {1}", "trackTip": "{0} answered", "chartEmpty": "No test scores yet. Take one now as your starting point and compare each week.", "chartAria": "Test accuracy over time", "shareGame": "I am training absolute pitch and have unlocked {0} of 12 notes. Can adults learn perfect pitch? Try it:", "shareRes": "My perfect pitch test result: {1} ({0}% on 12 notes). Do you have perfect pitch? Take the test:", "copied": "Copied", "testAbort": "Test stopped. This attempt is not recorded", "resetArm": "Press again to clear. This cannot be undone", "resetDone": "Cleared", "resetStatus": "Data cleared. Starting again from C", "trainSub": "Daily practice, one note at a time", "testSub": "Once a week, all 12 notes", "fbAns": "Answer", "nAfterTest": "Test done! To start practicing, begin with a single note, <strong>C</strong>: 10 minutes a day, one note at a time.", "ansYes": "You very likely have perfect pitch", "ansPart": "Some signs of perfect pitch", "ansSome": "No perfect pitch yet, but you already catch some notes", "ansNo": "No perfect pitch for now (like most people)", "ansK": "Perfect pitch test result", "ansBench": "Guessing scores about 8%; the research standard is 90% across 12 notes, answered within 2 seconds. One test is only a snapshot, so test again in a few days for a better read.", "ansTrain": "Want to try? Start training with C", "ansTrainCont": "Continue training", "testFirstSub": "36 notes, about 3 min: see where you stand"},LANG='en',LOC='en-US',PAGE_URL='https://games.knittinghiyori.com/absolute-pitch/en/';
 function F(s){var a=arguments;return String(s).replace(/\{(\d)\}/g,function(m,i){return a[+i+1]})}
 var INK='#16161a', IDLE='#c9ccd5';
 
@@ -931,6 +934,7 @@ function tone(f,timbre,dur){
     os.start(t);os.stop(t+dur+0.2);
   }
   kick((dur+0.5)*1000);
+  return out;
 }
 function noise(sec){
   var c=audio(),len=Math.floor(c.sampleRate*sec),b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);
@@ -980,7 +984,7 @@ NAMES.forEach(function(n,pc){
   var b=document.createElement('button');b.type='button';b.className='key';b.textContent=n;
   var a=(pc/12)*2*Math.PI-Math.PI/2;b.style.left=(50+41.5*Math.cos(a))+'%';b.style.top=(50+41.5*Math.sin(a))+'%';
   b.style.setProperty('--c',COLORS[pc]);
-  b.setAttribute('aria-label',T.noteAria+n);b.addEventListener('click',function(){answer(pc)});
+  b.setAttribute('aria-label',T.noteAria+n);b.addEventListener('click',function(){if(listening)listenTap(pc);else answer(pc)});
   $('wheel').appendChild(b);keys.push(b);
 });
 $('otherBtn').addEventListener('click',function(){answer('other')});
@@ -1035,11 +1039,72 @@ function paintWheel(){
     b.className='key';b.removeAttribute('data-fb');
     var on=mode==='test'||act.indexOf(pc)>=0;
     if(!on)b.classList.add('locked');
-    b.disabled=!on||!waiting;
+    b.disabled=!on||!(waiting||listening);
     segs[pc].style.stroke=on?COLORS[pc]:'#e3e4e9';
   });
-  $('otherBtn').hidden=!(mode!=='test'?(S.level<12):false);
+  $('otherBtn').hidden=listening||!(mode!=='test'?(S.level<12):false);
   $('otherBtn').className='other';$('otherBtn').removeAttribute('data-fb');$('otherBtn').disabled=!waiting;$('fb').className='fb';$('status').className='status';
+}
+
+/* ---------- 先聽聽看（2026-12-04 Zoe）：開始前點已解鎖的音來聽，不計分。
+   Wong 等 2025 的訓練也讓學員在每一關開始前試聽學過的音。為了不讓「剛聽過」變成答題的參考音：
+   聽完 5 分鐘內開始訓練，前 WARM_N 題不列入解鎖成績；開始測驗，先放 MASK_SEC 秒干擾音（Shepard 音）。 ---------- */
+var listening=false,warmDue=false,maskDue=false,heardAt=0,warm=0,WARM_N=5,MASK_SEC=20,HEARD_MS=300000,lastOut=null,lastOct=0,hearT=null,maskOut=null,sentListen=false;
+function hush(o){if(!o||!ctx)return;try{o.gain.cancelScheduledValues(ctx.currentTime);o.gain.setTargetAtTime(0,ctx.currentTime,0.02)}catch(e){}}
+function hear(pc,fixedOct){
+  var oct=fixedOct||0;while(!oct||(!fixedOct&&oct===lastOct))oct=4+Math.floor(Math.random()*3); /* 和出題同樣三個八度，連按不會連續同一個高度 */
+  lastOct=oct;hush(lastOut);scopeColor=COLORS[pc];scopeW=2.2;
+  lastOut=tone(freq(pc,oct),S.timbre,1);
+  heardAt=Date.now();warmDue=maskDue=true;
+  return{name:NAMES[pc],oct:oct,hz:freq(pc,oct).toFixed(1)};
+}
+function lightKey(pc){keys.forEach(function(k){k.classList.remove('playing')});clearTimeout(hearT);keys[pc].classList.add('playing');hearT=setTimeout(function(){keys[pc].classList.remove('playing')},1100)}
+function listenTap(pc){
+  var h=hear(pc);lightKey(pc);status(sw(pc)+F(T.heard,h.name+h.oct,h.hz));
+  if(!sentListen){sentListen=true;ev('ap_listen',{option:'wheel',level:lv()})}
+}
+function paintListen(){
+  var b=$('listenBtn');b.hidden=!!mode;b.textContent=listening?T.listenEnd:T.listenBtn;b.setAttribute('aria-pressed',listening?'true':'false');
+}
+function endListen(){if(!listening)return;listening=false;sentListen=false;hush(lastOut)}
+function toggleListen(){
+  if(mode)return;
+  if(listening){endListen();idle(T.listenDone);return}
+  audio();listening=true;$('banner').hidden=true;
+  $('modeLabel').textContent=T.modeListen;$('roomSub').textContent=T.subListen;
+  paintWheel();paintListen();status(T.listenTip);
+  $('wheel').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+}
+$('listenBtn').addEventListener('click',toggleListen);
+/* 干擾音：一直往上爬、聽不出音高的 Shepard 音，起點每次隨機 */
+function shepard(sec){
+  var c=audio(),t=c.currentTime+0.05,out=c.createGain(),N=8,OCT=10,f0=40*Math.pow(2,Math.random()*0.99),step=0.25,n=Math.round(sec/step)+1;
+  out.connect(master);
+  out.gain.setValueAtTime(0.0001,t);out.gain.exponentialRampToValueAtTime(0.11,t+0.4);out.gain.setValueAtTime(0.11,t+sec-0.6);out.gain.exponentialRampToValueAtTime(0.0001,t+sec);
+  for(var k=0;k<N;k++){
+    var o=c.createOscillator(),g=c.createGain(),curve=new Float32Array(n),wrap=(N-k)*OCT;
+    for(var i=0;i<n;i++){var p=(k+i*step/OCT)%N;curve[i]=Math.exp(-Math.pow((p-4)/1.35,2)/2)}
+    o.frequency.setValueAtTime(f0*Math.pow(2,k),t);
+    o.frequency.exponentialRampToValueAtTime(f0*Math.pow(2,k+Math.min(sec,wrap)/OCT),t+Math.min(sec,wrap));
+    if(wrap<sec){o.frequency.setValueAtTime(f0,t+wrap+0.001);o.frequency.exponentialRampToValueAtTime(f0*Math.pow(2,(sec-wrap)/OCT),t+sec)}
+    g.gain.setValueCurveAtTime(curve,t,sec);
+    o.connect(g);g.connect(out);o.start(t);o.stop(t+sec+0.1);
+  }
+  scopeColor=IDLE;scopeW=1.5;kick(sec*1000);
+  return out;
+}
+async function maskThenAsk(){
+  paintWheel();$('otherBtn').hidden=true;status(F(T.mask,MASK_SEC));maskOut=shepard(MASK_SEC);
+  for(var i=MASK_SEC;i>0;i--){$('fb').textContent=i;$('fb').className='fb show';await sleep(1000);if(!mode)return}
+  maskOut=null;maskDue=false;$('fb').className='fb';nextTrial(); /* 放完才算；中途暫停再測驗會重放 */
+}
+/* 第一次練習：先聽三次 C（三個八度），再出第一題 */
+async function introThenAsk(){
+  paintWheel();$('otherBtn').hidden=true;status(T.intro);
+  for(var o=4;o<=6;o++){hear(ORDER[0],o);lightKey(ORDER[0]);await sleep(1400);if(!mode)return}
+  S.intro=1;save();warm=WARM_N;warmDue=false;
+  $('otherBtn').hidden=false;status(T.introGo);await sleep(2600);if(!mode)return;
+  nextTrial();
 }
 
 function pickTrain(){
@@ -1061,7 +1126,7 @@ async function nextTrial(){
   cur={pc:pc,oct:oct};scopeColor=INK;scopeW=2.2;tone(freq(pc,oct),S.timbre,1);t0=performance.now();
   waiting=true;paintWheel();
   if(mode==='review')reviewLeft--;
-  status(mode==='test'?F(T.qTest,36-queue.length):(mode==='review'?F(T.qReview,REVIEW_N-reviewLeft,REVIEW_N):T.qTrain));
+  status(mode==='test'?F(T.qTest,36-queue.length):(mode==='review'?F(T.qReview,REVIEW_N-reviewLeft,REVIEW_N):(warm>0?F(T.qWarm,WARM_N-warm+1,WARM_N):T.qTrain)));
 }
 function bump(){
   var k=dkey(),before=S.days[k]||0;S.days[k]=before+1;S.total++;
@@ -1085,7 +1150,8 @@ async function answer(ans){
     await sleep(350);return nextTrial();
   }
   if(ok)S.correct++;
-  if(mode==='train'){S.recent.push({ok:ok,rt:Math.round(rt)});if(S.recent.length>BLOCK)S.recent.shift()}
+  var warming=mode==='train'&&warm>0;if(warming)warm--; /* 熱身題：照常計入今日題數，不列入解鎖成績 */
+  if(mode==='train'&&!warming){S.recent.push({ok:ok,rt:Math.round(rt)});if(S.recent.length>BLOCK)S.recent.shift()}
   var hz=freq(cur.pc,cur.oct).toFixed(1),c0=cur;
   scopeColor=COLORS[c0.pc];
   if(ok){
@@ -1107,7 +1173,7 @@ async function answer(ans){
       setTimeout(function(){tone(freq(c0.pc,c0.oct),S.timbre,1)},350);
     }
   }
-  if(mode==='train')checkLevel();
+  if(mode==='train'&&!warming)checkLevel();
   save();render();
   await sleep(ok?800:(contrast?3200:2200));nextTrial();
 }
@@ -1140,7 +1206,7 @@ function showBanner(pc,title,text){
 }
 
 function start(m){
-  audio();clearTimeout(timer);mode=m;$('result').hidden=true;$('banner').hidden=true;
+  endListen();audio();clearTimeout(timer);hush(maskOut);maskOut=null;mode=m;$('listenBtn').hidden=true;$('result').hidden=true;$('banner').hidden=true;
   $('trainBtn').hidden=true;$('testBtn').hidden=true;$('reviewBtn').hidden=true;$('stopBtn').hidden=false;$('stopBtn').disabled=false;
   $('noiseOpt').disabled=m==='test';
   if(m==='test'){
@@ -1157,6 +1223,10 @@ function start(m){
     $('modeLabel').textContent=T.modeTrain;$('roomSub').textContent=T.subTrain;$('meters').hidden=false;
   }
   roundOpen(m);
+  if(m==='train'&&!trained()&&!S.intro)return introThenAsk();
+  var justHeard=Date.now()-heardAt<HEARD_MS;
+  if(m==='train'&&warmDue){warmDue=false;if(justHeard)warm=WARM_N}
+  if(m==='test'&&maskDue&&justHeard)return maskThenAsk();
   nextTrial();
 }
 function stop(msg){if(mode)roundClose('quit');idle(msg)}
@@ -1169,7 +1239,7 @@ function paintMainBtn(){
   if(fresh?tb.nextElementSibling!==rb:rb.nextElementSibling!==tb)rb.parentNode.insertBefore(fresh?tb:rb,fresh?rb:tb);
 }
 function idle(msg){
-  mode=null;waiting=false;clearTimeout(timer);paintWheel();
+  mode=null;waiting=false;clearTimeout(timer);endListen();hush(maskOut);maskOut=null;paintWheel();paintListen();
   $('trainBtn').hidden=false;$('testBtn').hidden=false;$('reviewBtn').hidden=!bank().length;$('stopBtn').hidden=true;$('noiseOpt').disabled=false;
   $('trainLbl').textContent=trained()?T.cont:T.start;paintMainBtn();
   $('modeLabel').textContent=T.modeTrain;$('roomSub').textContent=T.subTrain;$('meters').hidden=false;
