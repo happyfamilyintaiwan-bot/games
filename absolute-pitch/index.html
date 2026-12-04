@@ -219,6 +219,7 @@ select{font:inherit;font-size:16px;min-height:44px;padding:3px 8px;border:1px so
 .verdict-yes{font-size:1.6rem}
 .res-next{display:flex;flex-wrap:wrap;gap:10px}
 .res-app{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--well);font-size:.92rem;text-align:center}
+#listenApp{margin:0 auto;max-width:460px;background:var(--paper);border:1.5px solid var(--rule)}
 .res-app a{font-weight:700;color:var(--ink);text-underline-offset:3px}
 #test{scroll-margin-top:90px}
 .result .meters{border-top:0;padding-top:0}
@@ -555,6 +556,8 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
         <button class="other" id="otherBtn" type="button">其他</button>
       </div>
       <p class="status" id="status" aria-live="polite">戴上耳機，按「開始訓練」</p>
+
+      <p class="res-app" id="listenApp" hidden></p>
 
       <div class="meters" id="meters">
         <div id="mAcc"><b>—</b>近 20 題正確率</div>
@@ -909,7 +912,7 @@ var COLORS=['#C34F4B','#BB5D00','#A27000','#798300','#33903C','#009575','#0091A4
 var ORDER=[0,7,4,9,2,5,11,6,1,8,3,10]; /* 解鎖順序：先白鍵，相鄰音盡量分開 */
 var KEY='ap-dojo-v1', GOAL=100, BLOCK=20, RT_MAX=2500, MILES=[100,1000,5000,15327];
 var MILESTONE_EVENTS=[1,10,50,100,500,1000,5000,15327];
-var T={"listenBtn": "先聽聽看", "listenEnd": "聽好了", "modeListen": "先聽聽看", "subListen": "點已解鎖的音，想聽幾次都可以。這裡不計分。", "listenTip": "點一個音名，聽聽它的聲音", "heard": "<b>{0}</b>　{1} Hz", "listenDone": "聽好了就開始訓練吧", "intro": "先認識第一個音：這是 <b>C</b>", "introGo": "換你了。聽到 C 就按 C，其他的音按「其他」", "qWarm": "熱身 {0}／{1}：這是哪個音？（不算解鎖）", "mask": "先放 {0} 秒干擾音，蓋掉剛才聽過的音，測驗才準", "noteAria": "音名 ", "other": "其他", "bankEmptyHas": "目前沒有待改正的錯題。答錯的音會自動收進這裡，最常混淆的組合排在最上面。", "bankEmptyNew": "答錯的音會自動收進這裡。練過一陣子後，最常混淆的組合會排在最上面。", "fixedN": "已改正 {0} 組。", "pair": "{0}<span class=\"as\">常被聽成</span>{1}", "worst": "整體最常答錯的音：", "sep": "、", "reviewBtn20": "複習錯題（20 題）", "bankFoot": "待改正 {0} 組{1}。答對一次，次數減 1。", "bankFootFixed": "，已改正 {0} 組", "noise": "噪音遮蔽中", "qTest": "第 <b class=\"num\">{0}</b> / 36 題", "qReview": "錯題複習　第 <b class=\"num\">{0}</b> / {1} 題", "qTrain": "這是哪個音？", "hit": "<b>答對</b>　{0}，<span class=\"num\">{1}</span> Hz，<span class=\"num\">{2}</span> 秒", "contrast": "{0}先聽你按的 {1}，再聽正解 {2}<b>{3}</b>", "miss": "<b>答錯</b>　正解是 {0}{1}，再聽一次", "missOther": "，還沒解鎖，屬於「其他」", "unlockTitle": "解鎖新音名：{0}", "unlockText": "接下來它不再是「其他」。先多聽幾次它出現的樣子。", "allTitle": "12 個音全部達標", "allText": "去做一次絕對音感測試，看看是不是研究中的 AP 水準。", "modeTrain": "訓練模式", "subTrain": "聽到音之後點它的名字。還沒解鎖的音，一律按「其他」。", "modeTest": "絕對音感測試", "subTest": "12 個音隨機出現，八度和音色都會換，沒有對錯提示。憑第一直覺作答。", "modeReview": "錯題複習", "subReview": "集中練你最常混淆的音。答錯時先播你按的音，再播正解，對比著聽。", "start": "開始訓練", "cont": "繼續訓練", "paused": "已暫停，今天的進度已存好", "v90": "達到研究中的絕對音感水準。過幾週再測一次，確認能保持。", "v50": "音名記憶正在成形，明顯高於亂猜。照每日目標繼續練。", "v20": "已經抓得住一部分音名。多數人都會經過這個階段，關鍵是持續練。", "v0": "目前接近亂猜的機率。這是正常的起點，研究參與者也是從這裡開始。", "rAcc": "12 音正確率", "rRt": "秒，反應中位數", "rNear": "誤差在半音內", "barsAria": "各音名正確率", "rNote": "誤差在半音內的比例高、正確率低，代表已抓到大致音區，差在精準度。建議下次測驗：{0}。", "shareResult": "分享這次驗收：12 音正確率 {0}%。", "testDone": "測驗完成，結果在下方", "revTitle": "錯題複習完成", "revBody": "這輪答對 {0} / {1} 題{2}。{3}", "revFixed": "，改正了 {0} 組", "revLeft": "錯題庫還有 {0} 組，明天再來複習一輪。", "revClear": "錯題庫清空了，回到一般訓練吧。", "revDone": "複習完成", "nFirst": "第一次來？先做一次<strong>絕對音感測試</strong>（36 題，約 3 分鐘），看看自己現在在哪裡；測完想練，再從 <strong>C</strong> 開始訓練。", "nRemain": "今天還差 <strong>{0} 題</strong>完成每日目標{1}。", "nStreak": "，保住 {0} 天的連續紀錄", "nDone": "今天的目標完成了。<strong>明天回來</strong>，連續紀錄就會變成 {0} 天。", "nTest": "本週的驗收已開放。", "nBank": "錯題庫有 <strong>{0} 組</strong>待改正。", "mAccN": "近 {0} 題正確率", "mAcc0": "近 20 題正確率", "mRt": "秒，反應中位數", "mRt0": "反應時間中位數", "mNext": "下一個解鎖", "mAll": "<b>全部</b>已解鎖", "heatTip": "{0}：{1} 題", "trackTip": "{0} 題", "chartEmpty": "還沒有驗收紀錄。先測一次當作起點，之後每週回來比較。", "chartAria": "驗收正確率變化", "shareGame": "我在絕對音感養成所練音感，已解鎖 {0} / 12 個音名。成人也能練絕對音感嗎？來試試", "shareRes": "我的絕對音感測試結果：{1}（12 音正確率 {0}%）。你有絕對音感嗎？來測測看", "copied": "已複製", "testAbort": "測驗已中止，這次不記錄成績", "resetArm": "再按一次確認清除，無法復原", "resetDone": "已清除", "resetStatus": "紀錄已清除，從 C 重新開始", "trainSub": "每天練，一個一個解鎖音", "testSub": "每週一次，測 12 個音", "fbAns": "正解", "ansYes": "你很可能有絕對音感", "ansPart": "有部分絕對音感的跡象", "ansSome": "目前還沒有絕對音感，但已經抓得住一些音", "ansNo": "目前沒有絕對音感（和大多數人一樣）", "ansK": "絕對音感測試結果", "ansBench": "亂猜的正確率約 8%；研究的標準是 12 音正確率 90% 以上、2 秒內作答。一次測驗只是參考，過幾天再測一次會更準。", "ansTrain": "想練練看？從 C 開始訓練", "ansTrainCont": "繼續訓練", "testFirstSub": "36 題，約 3 分鐘，先看看自己在哪裡", "nAfterTest": "測完了！想練的話，從 <strong>C</strong> 這一個音開始訓練，每天 10 分鐘，一個一個解鎖。"},LANG='zh',LOC='zh-TW',PAGE_URL='https://games.knittinghiyori.com/absolute-pitch/';
+var T={"lockedTap": "<b>{0}</b> 還沒解鎖，繼續訓練就會輪到它", "atlasAll": "想聽全部 12 個音？", "atlasNow": "想現在就聽 {0}？", "atlasBody": "App 的<b>「12 音圖鑑」</b>點哪個音就聽哪個音（完整版功能，月付第一次可免費試用 7 天）", "listenBtn": "先聽聽看", "listenEnd": "聽好了", "modeListen": "先聽聽看", "subListen": "點已解鎖的音，想聽幾次都可以。這裡不計分。", "listenTip": "點一個音名，聽聽它的聲音", "heard": "<b>{0}</b>　{1} Hz", "listenDone": "聽好了就開始訓練吧", "intro": "先認識第一個音：這是 <b>C</b>", "introGo": "換你了。聽到 C 就按 C，其他的音按「其他」", "qWarm": "熱身 {0}／{1}：這是哪個音？（不算解鎖）", "mask": "先放 {0} 秒干擾音，蓋掉剛才聽過的音，測驗才準", "noteAria": "音名 ", "other": "其他", "bankEmptyHas": "目前沒有待改正的錯題。答錯的音會自動收進這裡，最常混淆的組合排在最上面。", "bankEmptyNew": "答錯的音會自動收進這裡。練過一陣子後，最常混淆的組合會排在最上面。", "fixedN": "已改正 {0} 組。", "pair": "{0}<span class=\"as\">常被聽成</span>{1}", "worst": "整體最常答錯的音：", "sep": "、", "reviewBtn20": "複習錯題（20 題）", "bankFoot": "待改正 {0} 組{1}。答對一次，次數減 1。", "bankFootFixed": "，已改正 {0} 組", "noise": "噪音遮蔽中", "qTest": "第 <b class=\"num\">{0}</b> / 36 題", "qReview": "錯題複習　第 <b class=\"num\">{0}</b> / {1} 題", "qTrain": "這是哪個音？", "hit": "<b>答對</b>　{0}，<span class=\"num\">{1}</span> Hz，<span class=\"num\">{2}</span> 秒", "contrast": "{0}先聽你按的 {1}，再聽正解 {2}<b>{3}</b>", "miss": "<b>答錯</b>　正解是 {0}{1}，再聽一次", "missOther": "，還沒解鎖，屬於「其他」", "unlockTitle": "解鎖新音名：{0}", "unlockText": "接下來它不再是「其他」。先多聽幾次它出現的樣子。", "allTitle": "12 個音全部達標", "allText": "去做一次絕對音感測試，看看是不是研究中的 AP 水準。", "modeTrain": "訓練模式", "subTrain": "聽到音之後點它的名字。還沒解鎖的音，一律按「其他」。", "modeTest": "絕對音感測試", "subTest": "12 個音隨機出現，八度和音色都會換，沒有對錯提示。憑第一直覺作答。", "modeReview": "錯題複習", "subReview": "集中練你最常混淆的音。答錯時先播你按的音，再播正解，對比著聽。", "start": "開始訓練", "cont": "繼續訓練", "paused": "已暫停，今天的進度已存好", "v90": "達到研究中的絕對音感水準。過幾週再測一次，確認能保持。", "v50": "音名記憶正在成形，明顯高於亂猜。照每日目標繼續練。", "v20": "已經抓得住一部分音名。多數人都會經過這個階段，關鍵是持續練。", "v0": "目前接近亂猜的機率。這是正常的起點，研究參與者也是從這裡開始。", "rAcc": "12 音正確率", "rRt": "秒，反應中位數", "rNear": "誤差在半音內", "barsAria": "各音名正確率", "rNote": "誤差在半音內的比例高、正確率低，代表已抓到大致音區，差在精準度。建議下次測驗：{0}。", "shareResult": "分享這次驗收：12 音正確率 {0}%。", "testDone": "測驗完成，結果在下方", "revTitle": "錯題複習完成", "revBody": "這輪答對 {0} / {1} 題{2}。{3}", "revFixed": "，改正了 {0} 組", "revLeft": "錯題庫還有 {0} 組，明天再來複習一輪。", "revClear": "錯題庫清空了，回到一般訓練吧。", "revDone": "複習完成", "nFirst": "第一次來？先做一次<strong>絕對音感測試</strong>（36 題，約 3 分鐘），看看自己現在在哪裡；測完想練，再從 <strong>C</strong> 開始訓練。", "nRemain": "今天還差 <strong>{0} 題</strong>完成每日目標{1}。", "nStreak": "，保住 {0} 天的連續紀錄", "nDone": "今天的目標完成了。<strong>明天回來</strong>，連續紀錄就會變成 {0} 天。", "nTest": "本週的驗收已開放。", "nBank": "錯題庫有 <strong>{0} 組</strong>待改正。", "mAccN": "近 {0} 題正確率", "mAcc0": "近 20 題正確率", "mRt": "秒，反應中位數", "mRt0": "反應時間中位數", "mNext": "下一個解鎖", "mAll": "<b>全部</b>已解鎖", "heatTip": "{0}：{1} 題", "trackTip": "{0} 題", "chartEmpty": "還沒有驗收紀錄。先測一次當作起點，之後每週回來比較。", "chartAria": "驗收正確率變化", "shareGame": "我在絕對音感養成所練音感，已解鎖 {0} / 12 個音名。成人也能練絕對音感嗎？來試試", "shareRes": "我的絕對音感測試結果：{1}（12 音正確率 {0}%）。你有絕對音感嗎？來測測看", "copied": "已複製", "testAbort": "測驗已中止，這次不記錄成績", "resetArm": "再按一次確認清除，無法復原", "resetDone": "已清除", "resetStatus": "紀錄已清除，從 C 重新開始", "trainSub": "每天練，一個一個解鎖音", "testSub": "每週一次，測 12 個音", "fbAns": "正解", "ansYes": "你很可能有絕對音感", "ansPart": "有部分絕對音感的跡象", "ansSome": "目前還沒有絕對音感，但已經抓得住一些音", "ansNo": "目前沒有絕對音感（和大多數人一樣）", "ansK": "絕對音感測試結果", "ansBench": "亂猜的正確率約 8%；研究的標準是 12 音正確率 90% 以上、2 秒內作答。一次測驗只是參考，過幾天再測一次會更準。", "ansTrain": "想練練看？從 C 開始訓練", "ansTrainCont": "繼續訓練", "testFirstSub": "36 題，約 3 分鐘，先看看自己在哪裡", "nAfterTest": "測完了！想練的話，從 <strong>C</strong> 這一個音開始訓練，每天 10 分鐘，一個一個解鎖。"},LANG='zh',LOC='zh-TW',PAGE_URL='https://games.knittinghiyori.com/absolute-pitch/';
 function F(s){var a=arguments;return String(s).replace(/\{(\d)\}/g,function(m,i){return a[+i+1]})}
 var INK='#16161a', IDLE='#c9ccd5';
 
@@ -1059,7 +1062,7 @@ function paintWheel(){
     b.className='key';b.removeAttribute('data-fb');
     var on=mode==='test'||act.indexOf(pc)>=0;
     if(!on)b.classList.add('locked');
-    b.disabled=!on||!(waiting||listening);
+    b.disabled=listening?false:(!on||!waiting); /* 試聽時鎖住的音也能點：引導到 App 的 12 音圖鑑 */
     segs[pc].style.stroke=on?COLORS[pc]:'#e3e4e9';
   });
   $('otherBtn').hidden=listening||!(mode!=='test'?(S.level<12):false);
@@ -1069,7 +1072,7 @@ function paintWheel(){
 /* ---------- 先聽聽看（2026-12-04 Zoe）：開始前點已解鎖的音來聽，不計分。
    Wong 等 2025 的訓練也讓學員在每一關開始前試聽學過的音。為了不讓「剛聽過」變成答題的參考音：
    聽完 5 分鐘內開始訓練，前 WARM_N 題不列入解鎖成績；開始測驗，先放 MASK_SEC 秒干擾音（Shepard 音）。 ---------- */
-var listening=false,warmDue=false,maskDue=false,heardAt=0,warm=0,WARM_N=5,MASK_SEC=20,HEARD_MS=300000,lastOut=null,lastOct=0,hearT=null,maskOut=null,sentListen=false;
+var listening=false,warmDue=false,maskDue=false,heardAt=0,warm=0,WARM_N=5,MASK_SEC=20,HEARD_MS=300000,lastOut=null,lastOct=0,hearT=null,maskOut=null,sentListen=false,sentLocked=false;
 function hush(o){if(!o||!ctx)return;try{o.gain.cancelScheduledValues(ctx.currentTime);o.gain.setTargetAtTime(0,ctx.currentTime,0.02)}catch(e){}}
 function hear(pc,fixedOct){
   var oct=fixedOct||0;while(!oct||(!fixedOct&&oct===lastOct))oct=4+Math.floor(Math.random()*3); /* 和出題同樣三個八度，連按不會連續同一個高度 */
@@ -1079,20 +1082,35 @@ function hear(pc,fixedOct){
   return{name:NAMES[pc],oct:oct,hz:freq(pc,oct).toFixed(1)};
 }
 function lightKey(pc){keys.forEach(function(k){k.classList.remove('playing')});clearTimeout(hearT);keys[pc].classList.add('playing');hearT=setTimeout(function(){keys[pc].classList.remove('playing')},1100)}
+/* App 1.6 的 12 音圖鑑上架後改 true（四語都要改），才在試聽畫面顯示「App 可以聽全部 12 個音」；Android 版還沒有圖鑑，先不顯示 */
+var ATLAS_LIVE=false;
+function atlasLine(pc){
+  var box=$('listenApp'),a=$('apLineLink'),h=a?a.getAttribute('href'):'';
+  if(!ATLAS_LIVE||!listening||IS_ANDROID||!h){box.hidden=true;return}
+  box.innerHTML='<a href="'+h+'" target="_blank" rel="noopener" data-cta="app_listen" data-cta-type="other">'+(pc===undefined?T.atlasAll:F(T.atlasNow,NAMES[pc]))+T.atlasBody+' →</a>';
+  box.hidden=false;
+}
+function lockedTap(pc){
+  hush(lastOut);
+  if(window.AP_LOCKED_TAP)return window.AP_LOCKED_TAP(pc); /* App：免費版開購買畫面，完整版開圖鑑 */
+  status(F(T.lockedTap,NAMES[pc]));atlasLine(pc);
+  if(!sentLocked){sentLocked=true;ev('ap_listen',{option:'locked',level:lv()})}
+}
 function listenTap(pc){
+  if(active().indexOf(pc)<0)return lockedTap(pc);
   var h=hear(pc);lightKey(pc);status(sw(pc)+F(T.heard,h.name+h.oct,h.hz));
   if(!sentListen){sentListen=true;ev('ap_listen',{option:'wheel',level:lv()})}
 }
 function paintListen(){
   var b=$('listenBtn');b.hidden=!!mode;b.textContent=listening?T.listenEnd:T.listenBtn;b.setAttribute('aria-pressed',listening?'true':'false');
 }
-function endListen(){if(!listening)return;listening=false;sentListen=false;hush(lastOut)}
+function endListen(){if(!listening)return;listening=false;sentListen=sentLocked=false;hush(lastOut);atlasLine()}
 function toggleListen(){
   if(mode)return;
   if(listening){endListen();idle(T.listenDone);return}
   audio();listening=true;$('banner').hidden=true;
   $('modeLabel').textContent=T.modeListen;$('roomSub').textContent=T.subListen;
-  paintWheel();paintListen();status(T.listenTip);
+  paintWheel();paintListen();status(T.listenTip);atlasLine();
   $('wheel').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
 }
 $('listenBtn').addEventListener('click',toggleListen);
