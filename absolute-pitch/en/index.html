@@ -695,7 +695,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
       <div class="tablebox cmp">
         <table>
           <thead><tr><th scope="col">Feature</th><th scope="col">Web</th><th scope="col">App (free)</th><th scope="col">App (full version)</th></tr></thead>
-          <tbody><tr><td>Price</td><td>Free</td><td>Free download</td><td>Monthly plan (7-day free trial for new subscribers) or one-time purchase</td></tr><tr><td>Free trial</td><td>—</td><td>Not needed</td><td>Monthly plan only: 7 days, then monthly billing starts unless you cancel. One trial per Apple ID. No trial for the one-time purchase</td></tr><tr><td>Notes you can train</td><td>All 12</td><td>First 3 (C, G, E)</td><td>All 12</td></tr><tr><td>12-note perfect pitch test</td><td>✓</td><td>✓ Unlimited</td><td>✓ Unlimited</td></tr><tr><td>Mistake review</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Daily reminder</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>12-note road and daily goal ring</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>Works offline, plays in Silent mode</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>Progress saved on your device (iCloud backup)</td><td>Browser only; may be cleared</td><td>✓</td><td>✓</td></tr><tr><td>Ads</td><td>Yes</td><td>None</td><td>None</td></tr><tr><td>Bring your web progress</td><td>—</td><td>Up to 6 notes</td><td>All of it</td></tr><tr><td>Devices</td><td>Any browser</td><td>iPhone, iPad, Mac</td><td>iPhone, iPad, Mac</td></tr></tbody>
+          <tbody><tr><td>Price</td><td>Free</td><td>Free download</td><td>Monthly plan (7-day free trial for new subscribers) or one-time purchase</td></tr><tr><td>Free trial</td><td>—</td><td>Not needed</td><td>Monthly plan only: 7 days, then monthly billing starts unless you cancel. One trial per Apple ID. No trial for the one-time purchase</td></tr><tr><td>Notes you can train</td><td>All 12</td><td>First 3 (C, G, E)</td><td>All 12</td></tr><tr><td>12-note perfect pitch test</td><td>✓</td><td>✓ Unlimited</td><td>✓ Unlimited</td></tr><tr><td>Listen first (hear your unlocked notes)</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>12-note library (hear any note)</td><td>—</td><td>—</td><td>✓</td></tr><tr><td>Mistake review</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Daily reminder</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>12-note road and daily goal ring</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>Works offline, plays in Silent mode</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>Progress saved on your device (iCloud backup)</td><td>Browser only; may be cleared</td><td>✓</td><td>✓</td></tr><tr><td>Ads</td><td>Yes</td><td>None</td><td>None</td></tr><tr><td>Bring your web progress</td><td>—</td><td>Up to 6 notes</td><td>All of it</td></tr><tr><td>Devices</td><td>Any browser</td><td>iPhone, iPad, Mac</td><td>iPhone, iPad, Mac</td></tr></tbody>
         </table>
       </div>
       <div class="cmp-go">
@@ -1063,7 +1063,7 @@ function hear(pc,fixedOct){
 }
 function lightKey(pc){keys.forEach(function(k){k.classList.remove('playing')});clearTimeout(hearT);keys[pc].classList.add('playing');hearT=setTimeout(function(){keys[pc].classList.remove('playing')},1100)}
 /* App 1.6 的 12 音圖鑑上架後改 true（四語都要改），才在試聽畫面顯示「App 可以聽全部 12 個音」；Android 版還沒有圖鑑，先不顯示 */
-var ATLAS_LIVE=false;
+var ATLAS_LIVE=true;
 function atlasLine(pc){
   var box=$('listenApp'),a=$('apLineLink'),h=a?a.getAttribute('href'):'';
   if(!ATLAS_LIVE||!listening||IS_ANDROID||!h){box.hidden=true;return}

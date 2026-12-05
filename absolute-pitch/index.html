@@ -715,7 +715,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
       <div class="tablebox cmp">
         <table>
           <thead><tr><th scope="col">功能</th><th scope="col">網頁版</th><th scope="col">App 免費版</th><th scope="col">App 完整版</th></tr></thead>
-          <tbody><tr><td>價格</td><td>免費</td><td>免費下載</td><td>月付 NT$150（第一次可免費試用 7 天）或一次買斷 NT$590</td></tr><tr><td>免費試用</td><td>—</td><td>不需要</td><td>只有月付：第一次 7 天，沒取消就會開始每月扣款；每個 Apple ID 只能一次。一次買斷沒有試用</td></tr><tr><td>可以練的音</td><td>全部 12 個</td><td>前 3 個（C、G、E）</td><td>全部 12 個</td></tr><tr><td>12 音絕對音感測試</td><td>✓</td><td>✓ 不限次數</td><td>✓ 不限次數</td></tr><tr><td>錯題複習</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>每天定時提醒</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>12 音之路、每日目標圈</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>沒網路也能練、靜音模式也有聲音</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>紀錄存在手機、跟著 iCloud 備份</td><td>只存在瀏覽器，可能被清掉</td><td>✓</td><td>✓</td></tr><tr><td>廣告</td><td>有</td><td>沒有</td><td>沒有</td></tr><tr><td>網頁進度搬進 App</td><td>—</td><td>最多 6 個音</td><td>全部保留</td></tr><tr><td>裝置</td><td>任何瀏覽器</td><td>iPhone、iPad、Mac</td><td>iPhone、iPad、Mac</td></tr></tbody>
+          <tbody><tr><td>價格</td><td>免費</td><td>免費下載</td><td>月付 NT$150（第一次可免費試用 7 天）或一次買斷 NT$590</td></tr><tr><td>免費試用</td><td>—</td><td>不需要</td><td>只有月付：第一次 7 天，沒取消就會開始每月扣款；每個 Apple ID 只能一次。一次買斷沒有試用</td></tr><tr><td>可以練的音</td><td>全部 12 個</td><td>前 3 個（C、G、E）</td><td>全部 12 個</td></tr><tr><td>12 音絕對音感測試</td><td>✓</td><td>✓ 不限次數</td><td>✓ 不限次數</td></tr><tr><td>先聽聽看（點已解鎖的音來聽）</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>12 音圖鑑（任何音都能點來聽）</td><td>—</td><td>—</td><td>✓</td></tr><tr><td>錯題複習</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>每天定時提醒</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>12 音之路、每日目標圈</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>沒網路也能練、靜音模式也有聲音</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>紀錄存在手機、跟著 iCloud 備份</td><td>只存在瀏覽器，可能被清掉</td><td>✓</td><td>✓</td></tr><tr><td>廣告</td><td>有</td><td>沒有</td><td>沒有</td></tr><tr><td>網頁進度搬進 App</td><td>—</td><td>最多 6 個音</td><td>全部保留</td></tr><tr><td>裝置</td><td>任何瀏覽器</td><td>iPhone、iPad、Mac</td><td>iPhone、iPad、Mac</td></tr></tbody>
         </table>
       </div>
       <div class="cmp-go">
@@ -1083,7 +1083,7 @@ function hear(pc,fixedOct){
 }
 function lightKey(pc){keys.forEach(function(k){k.classList.remove('playing')});clearTimeout(hearT);keys[pc].classList.add('playing');hearT=setTimeout(function(){keys[pc].classList.remove('playing')},1100)}
 /* App 1.6 的 12 音圖鑑上架後改 true（四語都要改），才在試聽畫面顯示「App 可以聽全部 12 個音」；Android 版還沒有圖鑑，先不顯示 */
-var ATLAS_LIVE=false;
+var ATLAS_LIVE=true;
 function atlasLine(pc){
   var box=$('listenApp'),a=$('apLineLink'),h=a?a.getAttribute('href'):'';
   if(!ATLAS_LIVE||!listening||IS_ANDROID||!h){box.hidden=true;return}

@@ -704,7 +704,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
       <div class="tablebox cmp">
         <table>
           <thead><tr><th scope="col">機能</th><th scope="col">Web版</th><th scope="col">アプリ（無料）</th><th scope="col">アプリ（フル版）</th></tr></thead>
-          <tbody><tr><td>価格</td><td>無料</td><td>無料ダウンロード</td><td>月額プラン（初回 7 日間無料）か買い切り</td></tr><tr><td>無料トライアル</td><td>—</td><td>不要</td><td>月額プランのみ：初回 7 日間。解約しないとその後は毎月課金。Apple ID ごとに 1 回だけ。買い切りにはトライアルなし</td></tr><tr><td>練習できる音</td><td>12音すべて</td><td>最初の3音（C・G・E）</td><td>12音すべて</td></tr><tr><td>12音の絶対音感テスト</td><td>✓</td><td>✓ 回数無制限</td><td>✓ 回数無制限</td></tr><tr><td>間違えた音の復習</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>毎日のお知らせ</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>12音への道・今日の目標リング</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>オフライン練習・消音モードでも音が出る</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>記録を端末に保存（iCloudバックアップ）</td><td>ブラウザのみ（消えることがあります）</td><td>✓</td><td>✓</td></tr><tr><td>広告</td><td>あり</td><td>なし</td><td>なし</td></tr><tr><td>Web版の記録を引き継ぐ</td><td>—</td><td>最大6音</td><td>すべて</td></tr><tr><td>対応端末</td><td>ブラウザ</td><td>iPhone・iPad・Mac</td><td>iPhone・iPad・Mac</td></tr></tbody>
+          <tbody><tr><td>価格</td><td>無料</td><td>無料ダウンロード</td><td>月額プラン（初回 7 日間無料）か買い切り</td></tr><tr><td>無料トライアル</td><td>—</td><td>不要</td><td>月額プランのみ：初回 7 日間。解約しないとその後は毎月課金。Apple ID ごとに 1 回だけ。買い切りにはトライアルなし</td></tr><tr><td>練習できる音</td><td>12音すべて</td><td>最初の3音（C・G・E）</td><td>12音すべて</td></tr><tr><td>12音の絶対音感テスト</td><td>✓</td><td>✓ 回数無制限</td><td>✓ 回数無制限</td></tr><tr><td>まず聞いてみる（解放した音を聞く）</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>12音図鑑（どの音も聞ける）</td><td>—</td><td>—</td><td>✓</td></tr><tr><td>間違えた音の復習</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>毎日のお知らせ</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>12音への道・今日の目標リング</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>オフライン練習・消音モードでも音が出る</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>記録を端末に保存（iCloudバックアップ）</td><td>ブラウザのみ（消えることがあります）</td><td>✓</td><td>✓</td></tr><tr><td>広告</td><td>あり</td><td>なし</td><td>なし</td></tr><tr><td>Web版の記録を引き継ぐ</td><td>—</td><td>最大6音</td><td>すべて</td></tr><tr><td>対応端末</td><td>ブラウザ</td><td>iPhone・iPad・Mac</td><td>iPhone・iPad・Mac</td></tr></tbody>
         </table>
       </div>
       <div class="cmp-go">
@@ -1073,7 +1073,7 @@ function hear(pc,fixedOct){
 }
 function lightKey(pc){keys.forEach(function(k){k.classList.remove('playing')});clearTimeout(hearT);keys[pc].classList.add('playing');hearT=setTimeout(function(){keys[pc].classList.remove('playing')},1100)}
 /* App 1.6 的 12 音圖鑑上架後改 true（四語都要改），才在試聽畫面顯示「App 可以聽全部 12 個音」；Android 版還沒有圖鑑，先不顯示 */
-var ATLAS_LIVE=false;
+var ATLAS_LIVE=true;
 function atlasLine(pc){
   var box=$('listenApp'),a=$('apLineLink'),h=a?a.getAttribute('href'):'';
   if(!ATLAS_LIVE||!listening||IS_ANDROID||!h){box.hidden=true;return}
