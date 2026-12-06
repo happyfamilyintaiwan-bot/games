@@ -1491,7 +1491,9 @@ document.querySelectorAll('[data-share]').forEach(function(b){
 });
 
 /* ---------- 成績卡圖片（驗收結束後產生；浮水印＋底部品牌列，規範 games §6） ---------- */
-var CARD={"make": "做成績卡圖片", "making": "產生中…", "share": "分享圖片", "download": "下載圖片", "hint": "分享圖片後，按「複製連結」貼進貼文或訊息，朋友就能直接點進來玩。手機也可以長按圖片存到相簿。", "fail": "圖片產生失敗，請重新整理後再試一次。", "title": "我的 12 音驗收", "unlocked": "已解鎖", "unit": "/ 12 音", "rt": "反應中位數", "rtUnit": "秒", "near": "誤差半音內", "perNote": "各音正確率", "game": "絕對音感養成所", "brand": "編織日和", "wm": "編織日和", "url": "games.knittinghiyori.com/absolute-pitch", "cta": "免費玩 →", "alt": "絕對音感養成所驗收成績卡：12 音正確率 {0}%，已解鎖 {1} / 12 個音名，附各音正確率與遊戲網址。", "tags": ["很可能有絕對音感", "有部分絕對音感的跡象", "已經抓得住一些音名", "起點：和大多數人一樣"], "copy": "複製連結", "copied": "已複製 ✓"};
+var CARD={"make": "做成績卡圖片", "making": "產生中…", "share": "分享圖片", "download": "下載圖片", "hint": "分享圖片後，按「複製連結」貼進貼文或訊息，朋友點連結就能下載 App 一起練。手機也可以長按圖片存到相簿。", "fail": "圖片產生失敗，請重新整理後再試一次。", "title": "我的 12 音驗收", "unlocked": "已解鎖", "unit": "/ 12 音", "rt": "反應中位數", "rtUnit": "秒", "near": "誤差半音內", "perNote": "各音正確率", "game": "絕對音感養成所", "brand": "編織日和", "wm": "編織日和", "url": "games.knittinghiyori.com/absolute-pitch", "cta": "免費玩 →", "alt": "絕對音感養成所驗收成績卡：12 音正確率 {0}%，已解鎖 {1} / 12 個音名，附各音正確率與遊戲網址。", "tags": ["很可能有絕對音感", "有部分絕對音感的跡象", "已經抓得住一些音名", "起點：和大多數人一樣"], "copy": "複製連結", "copied": "已複製 ✓"};
+/* 成績卡分享（圖片＋複製連結）連到 App Store，各語言一條追蹤連結（2026-12-07 Zoe）；下方一般分享列照舊連網頁版 */
+var CARD_LINK='https://apps.apple.com/app/apple-store/id6822936709?pt=129119700&ct=in%20game%20score%20sharing%20zh&mt=8';
 var lastRes=null,cardUrl=null;
 function cardTag(r){return r.acc>=0.9?(r.med<=2000?CARD.tags[0]:CARD.tags[1]):r.acc>=0.5?CARD.tags[1]:r.acc>=0.2?CARD.tags[2]:CARD.tags[3]}
 function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
@@ -1570,11 +1572,11 @@ async function makeCard(){
     $('cardDl').addEventListener('click',function(){ev('export',{method:'image',content_type:'result'})});
     $('cardCopy').addEventListener('click',function(){
       var b=$('cardCopy'),h=hg();if(h)h.share('copy_link','result');
-      try{navigator.clipboard.writeText(shareText()+' '+shareUrl()).then(function(){b.textContent=CARD.copied},function(){b.textContent=shareUrl()})}catch(e){b.textContent=shareUrl()}
+      try{navigator.clipboard.writeText(shareText()+' '+CARD_LINK).then(function(){b.textContent=CARD.copied},function(){b.textContent=CARD_LINK})}catch(e){b.textContent=CARD_LINK}
     });
     if(canShare)$('cardShare').addEventListener('click',function(){
       var h=hg();if(h)h.share('native','result');
-      navigator.share({files:[file],text:shareText()+' '+shareUrl()}).catch(function(er){if(er?er.name==='AbortError':false)ev('share_cancel',{method:'native',content_type:'result'})});
+      navigator.share({files:[file],text:shareText()+' '+CARD_LINK}).catch(function(er){if(er?er.name==='AbortError':false)ev('share_cancel',{method:'native',content_type:'result'})});
     });
   }catch(e){out.hidden=false;out.textContent=CARD.fail}
   btn.disabled=false;btn.textContent=CARD.make;
