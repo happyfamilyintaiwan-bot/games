@@ -63,7 +63,7 @@ gtag('config','G-ZQZHTYTRMQ',window.HY_DEBUG?{debug_mode:true}:{});
 {"@type":"Question","name":"為什麼是「固定時間」，而不是「早睡早起」？","acceptedAnswer":{"@type":"Answer","text":"研究追蹤的是作息規律程度：每天在同一個時間睡、同一個時間起。早晚是另一回事，所以這個遊戲讓你自己設定目標時間，只計算你和目標差多少。"}},
 {"@type":"Question","name":"幾點起床、幾點睡覺會被上傳嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。打卡時間只存在你這台裝置的瀏覽器裡。網站只統計有多少人在玩、用了哪些功能，不會收到你的起床或就寢時間。"}},
 {"@type":"Question","name":"朋友看得到我的什麼？","acceptedAnswer":{"@type":"Answer","text":"只有你分享出去的那一刻的燈塔名、同步率、連續天數和燈靈階段。沒有任何時間紀錄。想更新給朋友看，就再傳一次邀請連結。"}},
-{"@type":"Question","name":"忘了打卡怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"按「補登時間」，填入你實際起床或就寢的時間。漏掉一天也不會讓同步率歸零，只會讓那一天的分數是零；每 7 天燈靈還會替你守一晚，連續天數不中斷。"}},
+{"@type":"Question","name":"忘了打卡怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"網頁版要在打卡時段內按下才算數，不能補登。漏掉一天也不會讓同步率歸零，只會讓那一天的分數是零；每 7 天燈靈還會替你守一晚，連續天數不中斷。想在忘記時補登，可以用固定作息燈塔 App。"}},
 {"@type":"Question","name":"同步率怎麼算？","acceptedAnswer":{"@type":"Answer","text":"每次打卡和目標相差 30 分鐘內得滿分，差 2 小時以上得零分，中間依比例計分。同步率是最近 7 天每天分數的平均。"}},
 {"@type":"Question","name":"常回來會有什麼驚喜？","acceptedAnswer":{"@type":"Answer","text":"每累積一定次數的準時打卡，燈靈會長大一階，港口也會多出一樣新東西，一共 5 樣。前 21 天每天會翻開一頁守燈人手記，之後每 10 天一頁；朋友燈塔越多，還會解鎖燈號、遠方的燈、聯盟旗和煙火。"}},
 {"@type":"Question","name":"為什麼要選城市？","acceptedAnswer":{"@type":"Answer","text":"用來算你所在地今天的日出與日落時間，畫在燈環外圈。城市只存在你這台裝置，不會上傳。"}},
@@ -181,6 +181,18 @@ button,input,select{font:inherit;color:inherit}
 .light b{display:block;font-family:var(--serif);font-size:17px}
 .light span{display:block;font-size:13px;color:var(--sea);line-height:1.6}
 .light .btn{flex:none;background:var(--lamp);border-color:var(--lamp);color:var(--ink)}
+/* App 預購卡（2026-12-06 Zoe：從比較表上移到打卡按鈕下方，鼓勵下載 App） */
+.appcard{margin-top:14px;border-radius:16px;background:var(--lamp-soft);padding:14px 14px 12px;display:grid;grid-template-columns:52px 1fr;gap:4px 12px;align-items:start}
+.appcard img{grid-row:span 2;border-radius:12px}
+.appcard b{font-family:var(--serif);font-size:17px;line-height:1.4}
+.appcard p{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink)}
+.appcard .row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:8px}
+.appcard .btn{text-decoration:none;display:inline-flex;align-items:center;background:var(--lamp);border-color:var(--lamp);color:var(--ink)}
+.appcard .btn[hidden]{display:none}
+.appcard .more{font-size:14px;font-weight:700;color:var(--ink)}
+#dlgBack a.btn:not(.ghost){text-decoration:none;display:inline-flex;align-items:center;background:var(--lamp);border-color:var(--lamp);color:var(--ink)}
+#dlgBack a.btn[hidden]{display:none}
+.lockapp{font-size:12px;font-weight:700;background:var(--lamp-soft);border-radius:6px;padding:1px 6px;margin-left:4px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .act{appearance:none;border:1.5px solid var(--ink);background:var(--paper);border-radius:14px;padding:12px 10px 10px;min-height:76px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;transition:transform .15s ease}
 .act:active{transform:scale(.98)}
@@ -429,12 +441,23 @@ details p{margin:0 0 14px;color:#33465a}
     </div>
     <div class="subacts">
       <span class="note" style="margin:0" id="lampState"></span>
-      <button class="link" type="button" id="btnBackfill">補登時間</button>
+      <button class="link" type="button" id="btnBackfill">補登時間<span class="lockapp">App</span></button>
     </div>
 
     <div class="light" id="light" hidden>
       <div><b>晨光任務</b><span>起床後 1 小時內，到戶外或窗邊曬 10 分鐘太陽，幫生理時鐘對時。</span></div>
       <button class="btn" type="button" id="btnLight">曬到了</button>
+    </div>
+
+    <div class="appcard" id="appCard">
+      <img src="img/app-icon-104.webp" width="52" height="52" alt="固定作息燈塔 App 圖示">
+      <b><span data-until="2026-12-31">App 版 1/1 上架，現在可預購</span><span data-from="2027-01-01" hidden>App 版上架了</span></b>
+      <p>到點通知上直接點燈、主畫面小工具、Apple Watch 一按就打卡，忘了打卡也能補登。前 7 天免費試用<span data-until="2027-01-31">，1 月上架首月特價 NT$199</span>。</p>
+      <div class="row">
+        <a class="btn" href="#" data-app-link data-cta="app_early_game" data-cta-type="other" target="_blank" rel="noopener" hidden><span data-until="2026-12-31">預購 App →</span><span data-from="2027-01-01" hidden>下載 App →</span></a>
+        <a class="btn" href="https://knittinghiyori.com/apps/sleep-rhythm/" data-app-intro data-cta="app_intro" data-cta-type="article">看 App 介紹 →</a>
+        <a class="more" href="#compare" data-cta="app_compare_link" data-cta-type="other">網頁版和 App 差在哪？</a>
+      </div>
     </div>
 
     <div class="tabs" role="tablist" aria-label="更多">
@@ -540,7 +563,8 @@ details p{margin:0 0 14px;color:#33465a}
           <tbody>
             <tr><td>價格</td><td>免費</td><td>免費下載，<b>前 7 天全部功能免費</b>；之後一次買斷，沒有訂閱</td></tr>
             <tr><td>完整版價格</td><td>—</td><td><span data-until="2027-01-31">上架首月特價 <b>NT$199</b>（2027 年 1 月 1 日到 31 日）<br>2 月 1 日起 NT$590</span><span data-from="2027-02-01" hidden><b>NT$590</b></span></td></tr>
-            <tr><td>每天打卡、補登</td><td>✓</td><td>✓</td></tr>
+            <tr><td>每天打卡</td><td>✓</td><td>✓</td></tr>
+            <tr><td>忘了打卡可以補登</td><td>—</td><td>✓</td></tr>
             <tr><td>港口、燈靈、33 頁守燈人手記</td><td>✓</td><td>✓</td></tr>
             <tr><td>燈塔聯盟（和網頁版朋友互通）</td><td>✓</td><td>✓</td></tr>
             <tr><td>起床、熄燈前提醒</td><td>—</td><td>✓ 通知上直接點燈、熄燈</td></tr>
@@ -563,7 +587,7 @@ details p{margin:0 0 14px;color:#33465a}
       <details><summary>為什麼是「固定時間」，而不是「早睡早起」？</summary><p>研究追蹤的是作息規律程度：每天在同一個時間睡、同一個時間起。早晚是另一回事，所以這個遊戲讓你自己設定目標時間，只計算你和目標差多少。</p></details>
       <details><summary>幾點起床、幾點睡覺會被上傳嗎？</summary><p>不會。打卡時間只存在你這台裝置的瀏覽器裡。網站只統計有多少人在玩、用了哪些功能，不會收到你的起床或就寢時間。</p></details>
       <details><summary>朋友看得到我的什麼？</summary><p>只有你分享出去的那一刻的燈塔名、同步率、連續天數和燈靈階段。沒有任何時間紀錄。想更新給朋友看，就再傳一次邀請連結。</p></details>
-      <details><summary>忘了打卡怎麼辦？</summary><p>按「補登時間」，填入你實際起床或就寢的時間。漏掉一天也不會讓同步率歸零，只會讓那一天的分數是零；每 7 天燈靈還會替你守一晚，連續天數不中斷。</p></details>
+      <details><summary>忘了打卡怎麼辦？</summary><p>網頁版要在打卡時段內按下才算數，不能補登。漏掉一天也不會讓同步率歸零，只會讓那一天的分數是零；每 7 天燈靈還會替你守一晚，連續天數不中斷。想在忘記時補登，可以用固定作息燈塔 App。</p></details>
       <details><summary>同步率怎麼算？</summary><p>每次打卡和目標相差 30 分鐘內得滿分，差 2 小時以上得零分，中間依比例計分。同步率是最近 7 天每天分數的平均。</p></details>
       <details><summary>常回來會有什麼驚喜？</summary><p>每累積一定次數的準時打卡，燈靈會長大一階，港口也會多出一樣新東西，一共 5 樣。前 21 天每天會翻開一頁守燈人手記，之後每 10 天一頁；朋友燈塔越多，還會解鎖燈號、遠方的燈、聯盟旗和煙火。</p></details>
       <details><summary>為什麼要選城市？</summary><p>用來算你所在地今天的日出與日落時間，畫在燈環外圈。城市只存在你這台裝置，不會上傳。</p></details>
@@ -602,14 +626,18 @@ details p{margin:0 0 14px;color:#33465a}
 <dialog id="dlgIntro" aria-labelledby="introH">
   <div class="dlg" id="introBody"></div>
 </dialog>
+<!-- 補登（2026-12-06 Zoe）：網頁版不能補登，補登留給 App；按了顯示 App 說明 -->
 <dialog id="dlgBack" aria-labelledby="backH">
-  <form class="dlg" method="dialog" id="backForm">
-    <h2 id="backH">補登時間</h2>
-    <p class="note">忘了打卡沒關係，填入實際時間就好。</p>
-    <div class="field"><label for="backType">哪一次</label><select id="backType"></select></div>
-    <div class="field"><label for="backTime">實際時間</label><input id="backTime" type="time" required></div>
-    <div class="btn-row"><button class="btn" type="submit" value="ok">記下來</button><button class="btn ghost" type="submit" value="cancel" formnovalidate>取消</button></div>
-  </form>
+  <div class="dlg">
+    <h2 id="backH">補登是 App 的功能</h2>
+    <p class="note">網頁版要在打卡時段內按下才算數。忘了打卡也沒關係：那一天分數是零，同步率不會歸零，每 7 天燈靈還會替你守一晚。</p>
+    <p class="note">想在忘記時補登，或讓燈塔到點提醒你、在手錶上一按就打卡，可以用固定作息燈塔 App：前 7 天免費試用<span data-until="2027-01-31">，1 月上架首月特價 NT$199</span>。</p>
+    <div class="btn-row">
+      <a class="btn" href="#" data-app-link data-cta="app_backfill" data-cta-type="other" target="_blank" rel="noopener" hidden><span data-until="2026-12-31">預購 App →</span><span data-from="2027-01-01" hidden>下載 App →</span></a>
+      <a class="btn ghost" href="#compare" id="backCompare" data-cta="app_compare_link" data-cta-type="other">看網頁版和 App 的差別</a>
+      <button class="btn ghost" type="button" id="backClose">知道了</button>
+    </div>
+  </div>
 </dialog>
 <dialog id="dlgDiary" aria-labelledby="diaryH">
   <div class="dlg">
@@ -912,7 +940,7 @@ var DIARY=[
 {id:'d40',g:'voy',at:40,t:'季節變了',b:'日出的時間慢慢變了。燈塔看著太陽換季，但點燈的時間不跟著跑。',tip:'日出會隨季節變化，但起床時間不必跟著變。天亮得晚時，起床後就開燈或出門曬光。',q:'現在你的起床時間，天亮了嗎？',o:[['已經天亮','很好，起床後多看看天光。'],['還有點暗','先開燈、拉窗簾，出門時再曬太陽。'],['看季節','隨季節調整照光，起床時間不變就好。']]},
 {id:'d50',g:'voy',at:50,t:'第五十天',b:'港口的孩子開始用燈塔對時，說「燈亮了就要起床」。',tip:'偶爾熬夜不會毀掉習慣，隔天回到原本時間就好。',q:'如果今晚有聚會，你會？',o:[['照時間回家','燈靈替你鼓掌。'],['晚一點，隔天照常起','這就是穩定的作息該有的彈性。'],['看情況','好，記得隔天回到原本的時間。']]},
 {id:'d60',g:'voy',at:60,t:'睡得夠嗎',b:'老船長問我：「燈點得準，那你自己睡夠了嗎？」',tip:'成年人一般建議每晚睡 7 小時以上。固定時間也要留夠睡眠的長度。',q:'你目前的就寢到起床大約幾小時？',o:[['7 小時以上','很好，時間和長度都顧到了。'],['6～7 小時','可以試著把就寢提早 15 分鐘。'],['不到 6 小時','先從每週提早 15 分鐘開始，慢慢補回來。']]},
-{id:'d70',g:'voy',at:70,t:'不用想就做到',b:'研究裡的平均是 66 天，你已經走過了。現在點燈像呼吸一樣自然。',tip:'習慣變自然後，偶爾漏一天也影響不大，但別連著好幾天。',q:'現在打卡對你來說？',o:[['很自然了','這就是習慣的樣子。'],['還要提醒自己','也很好，提醒本身就是習慣的一部分。'],['有時會忘','記得還有「補登時間」可以用。']]},
+{id:'d70',g:'voy',at:70,t:'不用想就做到',b:'研究裡的平均是 66 天，你已經走過了。現在點燈像呼吸一樣自然。',tip:'習慣變自然後，偶爾漏一天也影響不大，但別連著好幾天。',q:'現在打卡對你來說？',o:[['很自然了','這就是習慣的樣子。'],['還要提醒自己','也很好，提醒本身就是習慣的一部分。'],['有時會忘','燈靈每 7 天會替你守一晚。想補登，可以用 App。']]},
 {id:'d80',g:'voy',at:80,t:'新來的學徒',b:'港口來了一個想學守燈的年輕人。我把第一頁手記抄給他：「這座燈塔不比誰亮，只比誰準。」',tip:'把自己的做法教給別人，自己也會守得更穩。',q:'如果要教別人一件事，你會說？',o:[['先固定起床','這是你一路驗證過的。'],['早上去曬光','簡單又有效。'],['床只用來睡覺','很實用的一招。']]},
 {id:'d90',g:'voy',at:90,t:'一季',b:'整整一季。港口的人已經記不得，燈塔是從哪天開始這麼準的。',tip:'把這段時間的成績卡存下來，之後想偷懶時拿出來看看。',q:'給三個月前的自己一句話：',o:[['謝謝你開始','第一天的那一下，最重要。'],['其實沒那麼難','一天一點，就走到這裡了。'],['繼續走下去','燈會一直亮著。']]},
 {id:'d100',g:'voy',at:100,t:'燈塔是你的了',b:'第一百天。{spirit}長大了，港口掛滿燈籠。老守燈人說：「這座燈塔現在是你的了。往後每一天，船都會照著你的時間回家。」',tip:'手記寫到這裡，但燈還要繼續點。',q:'接下來呢？',o:[['繼續守燈','好。燈塔會一直在。'],['邀更多朋友','讓更多燈塔亮起來。'],['做一張成績卡留念','到航海日誌按「做成績卡圖片」。']]},
@@ -1190,10 +1218,10 @@ function render(){
   var e=entry(today()),en=entry(nightKey());
   var bw=document.getElementById('btnWake'),bs=document.getElementById('btnSleep');
   if('w' in e){bw.disabled=true;bw.querySelector('.t').textContent='今天已點燈';document.getElementById('wakeSub').textContent=fmt(e.w)+'　目標 '+fmt(S.wake);}
-  else if(!inWin(S.wake,180,300)){bw.disabled=true;bw.querySelector('.t').textContent='還沒到起床時段';document.getElementById('wakeSub').textContent='目標 '+fmt(S.wake)+'，錯過了可補登';}
+  else if(!inWin(S.wake,180,300)){bw.disabled=true;bw.querySelector('.t').textContent='還沒到起床時段';document.getElementById('wakeSub').textContent='目標 '+fmt(S.wake)+'，錯過了可用 App 補登';}
   else{bw.disabled=false;bw.querySelector('.t').textContent='起床・點燈';document.getElementById('wakeSub').textContent='目標 '+fmt(S.wake);}
   if('s' in en){bs.disabled=true;bs.querySelector('.t').textContent=(nightKey()===today()?'今晚':'昨晚')+'已熄燈';document.getElementById('sleepSub').textContent=fmt(en.s)+'　目標 '+fmt(S.sleep);}
-  else if(!inWin(S.sleep,240,300)){bs.disabled=true;bs.querySelector('.t').textContent='還沒到就寢時段';document.getElementById('sleepSub').textContent='目標 '+fmt(S.sleep)+'，錯過了可補登';}
+  else if(!inWin(S.sleep,240,300)){bs.disabled=true;bs.querySelector('.t').textContent='還沒到就寢時段';document.getElementById('sleepSub').textContent='目標 '+fmt(S.sleep)+'，錯過了可用 App 補登';}
   else{bs.disabled=false;bs.querySelector('.t').textContent='就寢・熄燈';document.getElementById('sleepSub').textContent='目標 '+fmt(S.sleep);}
   var sun=sunNow(),cn=cityOf(S.city)[1],sl;
   if(sun.polar){sl='<span><b>'+cn+'</b>今天'+(sun.polar==='day'?'沒有日落':'沒有日出')+'</span>';}
@@ -1515,21 +1543,13 @@ bind('btnLight','click',function(){
   toast('燈靈沾到晨光，閃了一下。',false);render();
 });
 bind('sunline','click',function(e){if(e.target.id==='cityLink'){selectTab('tab-set');var f=document.getElementById('setCity');f.focus();try{f.scrollIntoView({block:'center'});}catch(err){}}});
+/* 補登改成 App 限定（2026-12-06）：只打開說明視窗，不再寫入紀錄 */
+function closeBack(){var d=document.getElementById('dlgBack');try{d.close();}catch(err){d.removeAttribute('open');}}
 bind('btnBackfill','click',function(){
-  var sel=document.getElementById('backType'),opts='';
-  var e=entry(today()),en=entry(nightKey());
-  opts+='<option value="wake">今天起床'+('w' in e?'（改為新時間）':'')+'</option>';
-  opts+='<option value="sleep">'+(nightKey()===today()?'今晚':'昨晚')+'就寢'+('s' in en?'（改為新時間）':'')+'</option>';
-  sel.innerHTML=opts;
-  document.getElementById('backTime').value=fmt(S.wake);
-  sel.onchange=function(){document.getElementById('backTime').value=fmt(sel.value==='wake'?S.wake:S.sleep);};
   var d=document.getElementById('dlgBack');try{d.showModal();}catch(err){d.setAttribute('open','');}
 });
-bind('dlgBack','close',function(){
-  var d=document.getElementById('dlgBack');
-  if(d.returnValue==='ok'){var m=parseHM(document.getElementById('backTime').value);if(m!==null){checkin(document.getElementById('backType').value,m,true);}}
-  d.returnValue='';
-});
+bind('backClose','click',closeBack);
+bind('backCompare','click',closeBack);
 bind('btnCard','click',openCard);
 bind('cardClose','click',function(){var d=document.getElementById('dlgCard');try{d.close();}catch(e){d.removeAttribute('open');}});
 bind('cardDl','click',function(){
