@@ -67,7 +67,7 @@
 {"@type":"Question","name":"有手機 App 嗎？","acceptedAnswer":{"@type":"Answer","text":"有。守燈人摩斯日誌 iPhone、iPad App 已在 App Store 上架：離線也能練、每天提醒值班、可以用震動感受摩斯碼，前 10 盞燈免費。網頁版會一直免費。完整版早鳥價 NT$190（到 2026 年 12 月 31 日），2027 年 1 月 1 日起原價 NT$590。"}}
 ]}]}
 </script>
-<meta name="spec-version" content="core-v1.9.1/games-v1.11.1">
+<meta name="spec-version" content="core-v1.11.1/games-v1.11.2/registry-v1.6.26">
 <style>
 /* 版面概念：黎明的燈塔海岸。白底黑字；顏色只屬於三件事：
    紅（訊號、燈塔紅條、主要按鈕）、琥珀（點亮的燈）、天藍（入門頁的「噠」）。
@@ -122,7 +122,7 @@ p{margin:0}
 .lede q{quotes:"「" "」"}
 @media(min-width:960px){
   .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"title console" "scene console" "lede console";grid-template-rows:auto auto 1fr;column-gap:48px;row-gap:22px;padding-top:34px}
-  .title{grid-area:title}.scene{grid-area:scene}.lede{grid-area:lede}.console{grid-area:console;align-self:start}
+  .title{grid-area:title}.scene{grid-area:scene}.lede{grid-area:lede}.play-col{grid-area:console;align-self:start}
 }
 
 /* 場景 */
@@ -405,6 +405,22 @@ p{margin:0}
 .app-nudge-btns{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .app-nudge .btn{min-height:44px;padding:0 20px;font-size:.95rem;text-decoration:none}
 .app-nudge .inl{font-size:.88rem;color:var(--signal-ink);text-underline-offset:3px}
+/* 遊戲區正下方的 App 早鳥卡（2026-12-02 Alison）：價格改了要一起改；結算畫面時隱藏（避免和 .app-nudge 重複）；App 版由 build_www.py 隱藏（.kh-app-card） */
+.play-col{display:grid;gap:20px;min-width:0}
+.app-early{border:1.5px solid #F3D9A4;border-radius:24px;background:var(--lamp-wash);padding:18px 20px;display:grid;gap:12px}
+.hero:has([data-view="result"]:not([hidden])) .app-early{display:none}
+.app-early .ae-badge{justify-self:start;display:inline-block;margin:0;padding:4px 12px;border-radius:14px;background:var(--signal);color:#fff;font-size:.82rem;font-weight:700;letter-spacing:.02em}
+.app-early .ae-t{margin:0;font-size:1.08rem;font-weight:700;color:var(--ink);line-height:1.5}
+.app-early .ae-price{margin:0;font-size:.95rem;color:var(--ink-2);line-height:1.7}
+.app-early .ae-price b{color:var(--signal-ink);font-size:1.25rem}
+.app-early .ae-price s{color:var(--ink-3)}
+.ae-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.ae-cmp div{background:#fff;border-radius:14px;padding:10px 12px;font-size:.86rem;line-height:1.6;color:var(--ink-2)}
+.ae-cmp dt{font-weight:700;color:var(--ink);margin-bottom:2px}
+.ae-cmp dd{margin:0}
+.app-early .ae-btns{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.app-early .btn{min-height:48px;padding:0 22px;font-size:.98rem;text-decoration:none}
+.app-early .inl{font-size:.88rem;color:var(--signal-ink);text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -476,6 +492,7 @@ p{margin:0}
 
     <p class="lede">霧季來了。老守燈人把電報機和一本日誌留給你，第一頁只寫了一句：<q>別看，用聽的。</q>每學會一個字元，海岸就多亮一盞燈，總共 41 盞。</p>
 
+    <div class="play-col">
     <div class="console" id="console">
       <div class="c-bar">
         <p class="c-label" id="cLabel">值班台</p>
@@ -601,6 +618,22 @@ p{margin:0}
         </div>
         <div class="cardbox" id="rCard" hidden></div>
       </div>
+    </div>
+
+    <!-- App 早鳥卡（2026-12-02 Alison）：遊戲區正下方，一眼看到網頁版和 App 的差別與早鳥價。2027-01-01 起由下方小程式自動換成原價文字 -->
+    <aside class="app-early kh-app-card" id="appEarly" aria-labelledby="aeT">
+      <p class="ae-badge" id="aeBadge">⏰ 早鳥價到 12 月 31 日<span id="aeDays"></span></p>
+      <p class="ae-t" id="aeT">📱 想每天在手機上值班？下載 App</p>
+      <dl class="ae-cmp">
+        <div><dt>網頁版</dt><dd>免費、41 個字全開<br>要連網，紀錄存在瀏覽器</dd></div>
+        <div><dt>App（iPhone、iPad）</dt><dd>離線練、每天提醒、震動摩斯<br>iCloud 備份、沒有廣告</dd></div>
+      </dl>
+      <p class="ae-price" id="aePrice">前 10 盞燈免費。完整版一次買斷：早鳥價 <b>NT$190</b>（原價 <s>NT$590</s>），2027 年 1 月 1 日起恢復原價。沒有訂閱。</p>
+      <div class="ae-btns">
+        <a class="btn" href="https://apps.apple.com/app/apple-store/id6829480462?pt=129119700&amp;ct=webpage-morse-early&amp;mt=8" target="_blank" rel="noopener" data-cta="app_early_game" data-cta-type="other">免費下載 App →</a>
+        <a class="inl" href="#compare" data-cta="app_compare_link" data-cta-type="other">看完整比較</a>
+      </div>
+    </aside>
     </div>
   </section>
 
@@ -963,6 +996,11 @@ window.MORSE_LINKS = { eluanbi: 'https://klook.tpk.ro/6eB8W3S8', fuguijiao: 'htt
 <script src="game.js"></script>
 <script src="/lib/hy-fav.js" defer></script>
 <script src="/lib/hy-next.js" defer></script>
+<script>/* App 早鳥卡：倒數天數；2027-01-01（訪客當地時間）起換成原價文字 */
+(function(){var b=document.getElementById('aeBadge'),d=document.getElementById('aeDays'),p=document.getElementById('aePrice');if(!b||!p)return;
+var end=new Date(2027,0,1).getTime(),now=Date.now();
+if(now>=end){b.style.display='none';p.innerHTML='前 10 盞燈免費。完整版一次買斷 <b>NT$590</b>，沒有訂閱。';return;}
+var left=Math.ceil((end-now)/864e5);if(d&&left<=31)d.textContent='，還剩 '+left+' 天';})();</script>
 <script>/* 結算 App 引導：點亮 5 盞以上，標題換成帶燈數的版本 */
 (function(){var v=document.querySelector('[data-view="result"]'),t=document.getElementById('appNudgeT');if(!v||!t)return;
 function upd(){if(v.hidden)return;var n=parseInt((document.getElementById('litCount')||{}).textContent,10)||0;t.textContent=n>=5?t.getAttribute('data-tn').replace('{n}',n):t.getAttribute('data-t');}

@@ -57,7 +57,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "灯台守のモールス日誌", "url": "https://games.knittinghiyori.com/morse-code/ja/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "description": "コッホ法で欧文モールス 41 文字を耳だけで覚える、無料のモールス信号練習ゲーム。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "name": "Knitting Hiyori", "url": "https://knittinghiyori.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "無料のモールス信号テストはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "あります。この練習サイトは短いテストの連続です。1 回の当直は 25 問で、音を聞いて文字を選び、正答率 90% で次の灯りがともります。無料で、登録も要りません。"}}, {"@type": "Question", "name": "ダウンロードや登録は必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "必要ありません。スマホでもパソコンでも、ページを開けばすぐに練習できます。アカウントもありません。イヤホンがおすすめです。iPhone の場合は、先に消音モードをオフにしてください。"}}, {"@type": "Question", "name": "和文モールス（ひらがな）も練習できますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。このゲームで練習するのは欧文モールスです。アルファベット 26 文字、数字 10 文字、記号 5 文字の計 41 文字で、かなを使う和文モールスは含まれていません。"}}, {"@type": "Question", "name": "問題はどうやって出ますか？", "acceptedAnswer": {"@type": "Answer", "text": "コッホ法の順番で 1 文字ずつ増え、新しい文字と覚えた文字が混ざって出題されます。間違えた文字、しばらく聞いていない文字、ほかの文字と聞き間違えやすい文字は多めに出ます。灯りを 5 つともすと「3 文字」に切り替えて、3 文字ずつ聞き取れます。"}}, {"@type": "Question", "name": "コッホ法とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ドイツの心理学者ルートヴィヒ・コッホ（Ludwig Koch）が 1936 年に提案したモールス信号の訓練法です。K と M のように音の違いが大きい 2 文字から始め、本番に近い速さで練習し、正答率がおよそ 90% になったら次の文字を加えます。今も LCWO などのオンライン講座で使われていて、このゲームの 41 文字の順番も LCWO から取っています。"}}, {"@type": "Question", "name": "速さは変えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "変えられます。「音と速さの設定」で、文字の速さ（毎分 12〜35 語）、実効速度（毎分 5〜35 語）、音の高さ、音量を調整できます。初期設定は文字の速さ 20、実効速度 12 です。文字そのものは本番の速さのまま、文字と文字のあいだの間隔だけを長くしています。"}}, {"@type": "Question", "name": "記録はどこに保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "この端末のブラウザの中だけに保存され、アップロードはされません。機種変更やブラウザのデータ削除をすると、最初の灯りからやり直しになります。日誌のいちばん下で、自分で消すこともできます。"}}, {"@type": "Question", "name": "スマホアプリはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "あります。iPhone・iPad アプリ「灯台守のモールス日誌」を App Store で配信中です。オフラインで練習でき、毎日の当直リマインダーと、振動で感じるモールスも使えます。最初の 10 文字は無料です。ウェブ版はずっと無料です。完全版は早割 ¥800（2026 年 12 月 31 日まで）、2027 年 1 月 1 日から ¥3,000 です。"}}]}]}
 </script>
-<meta name="spec-version" content="core-v1.9.1/games-v1.11.1">
+<meta name="spec-version" content="core-v1.11.1/games-v1.11.2/registry-v1.6.26">
 <style>
 /* 版面概念：黎明的燈塔海岸。白底黑字；顏色只屬於三件事：
    紅（訊號、燈塔紅條、主要按鈕）、琥珀（點亮的燈）、天藍（入門頁的「噠」）。
@@ -112,7 +112,7 @@ p{margin:0}
 .lede q{quotes:"「" "」"}
 @media(min-width:960px){
   .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"title console" "scene console" "lede console";grid-template-rows:auto auto 1fr;column-gap:48px;row-gap:22px;padding-top:34px}
-  .title{grid-area:title}.scene{grid-area:scene}.lede{grid-area:lede}.console{grid-area:console;align-self:start}
+  .title{grid-area:title}.scene{grid-area:scene}.lede{grid-area:lede}.play-col{grid-area:console;align-self:start}
 }
 
 /* 場景 */
@@ -395,6 +395,22 @@ p{margin:0}
 .app-nudge-btns{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .app-nudge .btn{min-height:44px;padding:0 20px;font-size:.95rem;text-decoration:none}
 .app-nudge .inl{font-size:.88rem;color:var(--signal-ink);text-underline-offset:3px}
+/* 遊戲區正下方的 App 早鳥卡（2026-12-02 Alison）：價格改了要一起改；結算畫面時隱藏（避免和 .app-nudge 重複）；App 版由 build_www.py 隱藏（.kh-app-card） */
+.play-col{display:grid;gap:20px;min-width:0}
+.app-early{border:1.5px solid #F3D9A4;border-radius:24px;background:var(--lamp-wash);padding:18px 20px;display:grid;gap:12px}
+.hero:has([data-view="result"]:not([hidden])) .app-early{display:none}
+.app-early .ae-badge{justify-self:start;display:inline-block;margin:0;padding:4px 12px;border-radius:14px;background:var(--signal);color:#fff;font-size:.82rem;font-weight:700;letter-spacing:.02em}
+.app-early .ae-t{margin:0;font-size:1.08rem;font-weight:700;color:var(--ink);line-height:1.5}
+.app-early .ae-price{margin:0;font-size:.95rem;color:var(--ink-2);line-height:1.7}
+.app-early .ae-price b{color:var(--signal-ink);font-size:1.25rem}
+.app-early .ae-price s{color:var(--ink-3)}
+.ae-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.ae-cmp div{background:#fff;border-radius:14px;padding:10px 12px;font-size:.86rem;line-height:1.6;color:var(--ink-2)}
+.ae-cmp dt{font-weight:700;color:var(--ink);margin-bottom:2px}
+.ae-cmp dd{margin:0}
+.app-early .ae-btns{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.app-early .btn{min-height:48px;padding:0 22px;font-size:.98rem;text-decoration:none}
+.app-early .inl{font-size:.88rem;color:var(--signal-ink);text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -466,6 +482,7 @@ p{margin:0}
 
     <p class="lede">霧の季節が来た。老いた灯台守は、電鍵と 1 冊の日誌をあなたに残していった。1 ページ目には、ひとことだけ。<q>見るな、聞け。</q>文字をひとつ覚えるたびに、海岸の灯りがひとつともる。全部で 41。</p>
 
+    <div class="play-col">
     <div class="console" id="console">
       <div class="c-bar">
         <p class="c-label" id="cLabel">当直台</p>
@@ -591,6 +608,22 @@ p{margin:0}
         </div>
         <div class="cardbox" id="rCard" hidden></div>
       </div>
+    </div>
+
+    <!-- App 早鳥卡（2026-12-02 Alison）：遊戲區正下方，一眼看到網頁版和 App 的差別與早鳥價。2027-01-01 起由下方小程式自動換成原價文字；價格改了要一起改 -->
+    <aside class="app-early kh-app-card" id="appEarly" aria-labelledby="aeT">
+      <p class="ae-badge" id="aeBadge">⏰ 早割は 12 月 31 日まで<span id="aeDays"></span></p>
+      <p class="ae-t" id="aeT">📱 スマホで毎日、当直しませんか？アプリはこちら</p>
+      <dl class="ae-cmp">
+        <div><dt>ウェブ版</dt><dd>無料、41 文字すべて<br>ネット接続が必要、記録はブラウザに保存</dd></div>
+        <div><dt>アプリ（iPhone、iPad）</dt><dd>オフライン練習、毎日のリマインダー、振動モールス<br>iCloud バックアップ、広告なし</dd></div>
+      </dl>
+      <p class="ae-price" id="aePrice">最初の 10 の灯りは無料。完全版は買い切りで早割 <b>¥800</b>（通常 <s>¥3,000</s>）、2027 年 1 月 1 日から通常価格に戻ります。サブスクはありません。</p>
+      <div class="ae-btns">
+        <a class="btn" href="https://apps.apple.com/app/apple-store/id6829480462?pt=129119700&amp;ct=webpage-morse-early&amp;mt=8" target="_blank" rel="noopener" data-cta="app_early_game" data-cta-type="other">アプリを無料でダウンロード →</a>
+        <a class="inl" href="#compare" data-cta="app_compare_link" data-cta-type="other">くわしく比べる</a>
+      </div>
+    </aside>
     </div>
   </section>
 
@@ -941,6 +974,11 @@ window.MORSE_LINKS = { eluanbi: 'https://klook.tpk.ro/6eB8W3S8', fuguijiao: 'htt
 <script src="../game.js"></script>
 <script src="/lib/hy-fav.js" defer></script>
 <script src="/lib/hy-next.js" defer></script>
+<script>/* App 早鳥卡：倒數天數；2027-01-01（訪客當地時間）起換成原價文字 */
+(function(){var b=document.getElementById('aeBadge'),d=document.getElementById('aeDays'),p=document.getElementById('aePrice');if(!b||!p)return;
+var end=new Date(2027,0,1).getTime(),now=Date.now();
+if(now>=end){b.style.display='none';p.innerHTML='最初の 10 の灯りは無料。完全版は買い切りで <b>¥3,000</b>。サブスクはありません。';return;}
+var left=Math.ceil((end-now)/864e5);if(d&&left<=31)d.textContent='（あと {n} 日）'.replace('{n}',left);})();</script>
 <script>/* 結算 App 引導：點亮 5 盞以上，標題換成帶燈數的版本 */
 (function(){var v=document.querySelector('[data-view="result"]'),t=document.getElementById('appNudgeT');if(!v||!t)return;
 function upd(){if(v.hidden)return;var n=parseInt((document.getElementById('litCount')||{}).textContent,10)||0;t.textContent=n>=5?t.getAttribute('data-tn').replace('{n}',n):t.getAttribute('data-t');}

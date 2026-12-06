@@ -57,7 +57,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Lighthouse Morse", "url": "https://games.knittinghiyori.com/morse-code/en/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "description": "A free Morse code practice game that teaches 41 characters by ear with the Koch method.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Knitting Hiyori", "url": "https://knittinghiyori.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a free online Morse code quiz?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. This practice site is a series of short quizzes: each shift is 25 questions, you hear a sound and pick the letter, and 90% accuracy lights the next lamp. It is completely free, with no sign-up."}}, {"@type": "Question", "name": "Do I need to download anything or sign up?", "acceptedAnswer": {"@type": "Answer", "text": "No. Open the page on a phone or computer and start practicing; there is no account. Headphones help. On iPhone, turn off Silent mode first."}}, {"@type": "Question", "name": "How are the practice questions chosen?", "acceptedAnswer": {"@type": "Answer", "text": "They follow the Koch order: one new character at a time, mixed with the ones you already know. Characters you miss, haven’t heard in a while, or often confuse with another come up more often. After 5 lamps you can switch to Groups and copy three characters at a time."}}, {"@type": "Question", "name": "What is the Koch method?", "acceptedAnswer": {"@type": "Answer", "text": "The Koch method is a Morse training approach proposed by the German psychologist Ludwig Koch in 1936. You start with two very different sounding characters such as K and M, practice near full speed, and add the next character at about 90% accuracy. Online courses such as LCWO use it today, and this game takes its 41-character order from LCWO."}}, {"@type": "Question", "name": "Can I change the speed of the trainer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In Sound and speed settings you can set the character speed (12 to 35 WPM), the effective speed (5 to 35 WPM), the tone and the volume. The default is 20 and 12: each character stays at full speed and only the gaps between characters get longer."}}, {"@type": "Question", "name": "Where is my progress saved?", "acceptedAnswer": {"@type": "Answer", "text": "Your progress stays in this browser on this device and is never uploaded. If you switch phones or clear your browser data, you start again from the first lamp. You can also erase it yourself at the bottom of the logbook."}}, {"@type": "Question", "name": "Is there a phone app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Lighthouse Morse for iPhone and iPad is on the App Store: practice offline, get a daily watch reminder, and feel Morse as vibration. The first 10 lamps are free. The web version will always be free. The full version is US$4.99 early-bird until December 31, 2026, then US$19.99."}}]}]}
 </script>
-<meta name="spec-version" content="core-v1.9.1/games-v1.11.1">
+<meta name="spec-version" content="core-v1.11.1/games-v1.11.2/registry-v1.6.26">
 <style>
 @font-face{font-family:"KH Latin Punct";src:local("Helvetica Neue"),local("Arial");unicode-range:U+2018-201F,U+2026}
 @font-face{font-family:"KH Latin Punct Serif";src:local("Georgia"),local("Times New Roman");unicode-range:U+2018-201F,U+2026}
@@ -114,7 +114,7 @@ p{margin:0}
 .lede q{quotes:"\201C" "\201D"}
 @media(min-width:960px){
   .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"title console" "scene console" "lede console";grid-template-rows:auto auto 1fr;column-gap:48px;row-gap:22px;padding-top:34px}
-  .title{grid-area:title}.scene{grid-area:scene}.lede{grid-area:lede}.console{grid-area:console;align-self:start}
+  .title{grid-area:title}.scene{grid-area:scene}.lede{grid-area:lede}.play-col{grid-area:console;align-self:start}
 }
 
 /* 場景 */
@@ -397,6 +397,22 @@ p{margin:0}
 .app-nudge-btns{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .app-nudge .btn{min-height:44px;padding:0 20px;font-size:.95rem;text-decoration:none}
 .app-nudge .inl{font-size:.88rem;color:var(--signal-ink);text-underline-offset:3px}
+/* 遊戲區正下方的 App 早鳥卡（2026-12-02 Alison）：價格改了要一起改；結算畫面時隱藏（避免和 .app-nudge 重複）；App 版由 build_www.py 隱藏（.kh-app-card） */
+.play-col{display:grid;gap:20px;min-width:0}
+.app-early{border:1.5px solid #F3D9A4;border-radius:24px;background:var(--lamp-wash);padding:18px 20px;display:grid;gap:12px}
+.hero:has([data-view="result"]:not([hidden])) .app-early{display:none}
+.app-early .ae-badge{justify-self:start;display:inline-block;margin:0;padding:4px 12px;border-radius:14px;background:var(--signal);color:#fff;font-size:.82rem;font-weight:700;letter-spacing:.02em}
+.app-early .ae-t{margin:0;font-size:1.08rem;font-weight:700;color:var(--ink);line-height:1.5}
+.app-early .ae-price{margin:0;font-size:.95rem;color:var(--ink-2);line-height:1.7}
+.app-early .ae-price b{color:var(--signal-ink);font-size:1.25rem}
+.app-early .ae-price s{color:var(--ink-3)}
+.ae-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.ae-cmp div{background:#fff;border-radius:14px;padding:10px 12px;font-size:.86rem;line-height:1.6;color:var(--ink-2)}
+.ae-cmp dt{font-weight:700;color:var(--ink);margin-bottom:2px}
+.ae-cmp dd{margin:0}
+.app-early .ae-btns{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.app-early .btn{min-height:48px;padding:0 22px;font-size:.98rem;text-decoration:none}
+.app-early .inl{font-size:.88rem;color:var(--signal-ink);text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -468,6 +484,7 @@ p{margin:0}
 
     <p class="lede">Fog season has come. The old keeper left you a telegraph key and a logbook. The first page says just one thing: <q>Don’t look. Listen.</q> Every character you learn lights one more lamp on the coast, 41 in all.</p>
 
+    <div class="play-col">
     <div class="console" id="console">
       <div class="c-bar">
         <p class="c-label" id="cLabel">Watch desk</p>
@@ -593,6 +610,22 @@ p{margin:0}
         </div>
         <div class="cardbox" id="rCard" hidden></div>
       </div>
+    </div>
+
+    <!-- App 早鳥卡（2026-12-02 Alison）：遊戲區正下方，一眼看到網頁版和 App 的差別與早鳥價。2027-01-01 起由下方小程式自動換成原價文字；價格改了要一起改 -->
+    <aside class="app-early kh-app-card" id="appEarly" aria-labelledby="aeT">
+      <p class="ae-badge" id="aeBadge">⏰ Early-bird until Dec 31<span id="aeDays"></span></p>
+      <p class="ae-t" id="aeT">📱 Want a daily watch on your phone? Get the app</p>
+      <dl class="ae-cmp">
+        <div><dt>Web version</dt><dd>Free, all 41 characters<br>Needs internet; progress lives in the browser</dd></div>
+        <div><dt>App (iPhone, iPad)</dt><dd>Offline practice, daily reminder, vibration Morse<br>iCloud backups, no ads</dd></div>
+      </dl>
+      <p class="ae-price" id="aePrice">First 10 lamps free. Full version, one purchase: early-bird <b>US$4.99</b> (regular <s>US$19.99</s>) until December 31. No subscription.</p>
+      <div class="ae-btns">
+        <a class="btn" href="https://apps.apple.com/app/apple-store/id6829480462?pt=129119700&amp;ct=webpage-morse-early&amp;mt=8" target="_blank" rel="noopener" data-cta="app_early_game" data-cta-type="other">Get the app free →</a>
+        <a class="inl" href="#compare" data-cta="app_compare_link" data-cta-type="other">See the full comparison</a>
+      </div>
+    </aside>
     </div>
   </section>
 
@@ -941,6 +974,11 @@ window.MORSE_LINKS = { eluanbi: 'https://klook.tpk.ro/6eB8W3S8', fuguijiao: 'htt
 <script src="../game.js"></script>
 <script src="/lib/hy-fav.js" defer></script>
 <script src="/lib/hy-next.js" defer></script>
+<script>/* App 早鳥卡：倒數天數；2027-01-01（訪客當地時間）起換成原價文字 */
+(function(){var b=document.getElementById('aeBadge'),d=document.getElementById('aeDays'),p=document.getElementById('aePrice');if(!b||!p)return;
+var end=new Date(2027,0,1).getTime(),now=Date.now();
+if(now>=end){b.style.display='none';p.innerHTML='First 10 lamps free. Full version, one purchase: <b>US$19.99</b>. No subscription.';return;}
+var left=Math.ceil((end-now)/864e5);if(d&&left<=31)d.textContent=' · {n} days left'.replace('{n}',left);})();</script>
 <script>/* 結算 App 引導：點亮 5 盞以上，標題換成帶燈數的版本 */
 (function(){var v=document.querySelector('[data-view="result"]'),t=document.getElementById('appNudgeT');if(!v||!t)return;
 function upd(){if(v.hidden)return;var n=parseInt((document.getElementById('litCount')||{}).textContent,10)||0;t.textContent=n>=5?t.getAttribute('data-tn').replace('{n}',n):t.getAttribute('data-t');}

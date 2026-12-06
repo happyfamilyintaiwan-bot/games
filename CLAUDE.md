@@ -11,7 +11,8 @@
    - 桌機：`~/Sites/knittinghiyori/knittinghiyori-specs` 先 `git pull` 再讀。
    - 網頁版：`https://raw.githubusercontent.com/happyfamilyintaiwan-bot/knittinghiyori-specs/main/<檔名>`
    - 第一句回報各檔版本號與 CHANGELOG 最新一筆；讀不到就停下，不用記憶代替。
-3. 分工、不越界、放錯位置、存檔流程（DELIVERY 五項）、收工的規範更新包、spec-version，一律照 `core.md` §0。
+3. **讀進度**：specs 的 `progress/<slug>.md`（網頁版：`gh api repos/happyfamilyintaiwan-bot/knittinghiyori-specs/contents/progress/<slug>.md -H "Accept: application/vnd.github.raw"`），回報上次是誰、做到哪、哪個分支、下一步。收工時分支沒做完也推，並更新進度檔。規則見 specs `progress/README.md`。
+4. 分工、不越界、放錯位置、存檔流程（DELIVERY 五項）、收工的規範更新包、spec-version，一律照 `core.md` §0。
 
 ## Alison
 
