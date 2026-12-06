@@ -67,6 +67,7 @@ gtag('config','G-ZQZHTYTRMQ',window.HY_DEBUG?{debug_mode:true}:{});
 {"@type":"Question","name":"同步率怎麼算？","acceptedAnswer":{"@type":"Answer","text":"每次打卡和目標相差 30 分鐘內得滿分，差 2 小時以上得零分，中間依比例計分。同步率是最近 7 天每天分數的平均。"}},
 {"@type":"Question","name":"常回來會有什麼驚喜？","acceptedAnswer":{"@type":"Answer","text":"每累積一定次數的準時打卡，燈靈會長大一階，港口也會多出一樣新東西，一共 5 樣。前 21 天每天會翻開一頁守燈人手記，之後每 10 天一頁；朋友燈塔越多，還會解鎖燈號、遠方的燈、聯盟旗和煙火。"}},
 {"@type":"Question","name":"為什麼要選城市？","acceptedAnswer":{"@type":"Answer","text":"用來算你所在地今天的日出與日落時間，畫在燈環外圈。城市只存在你這台裝置，不會上傳。"}},
+{"@type":"Question","name":"有手機 App 嗎？","acceptedAnswer":{"@type":"Answer","text":"有。固定作息燈塔 App 2027 年 1 月 1 日在 App Store 上架，支援 iPhone、iPad 和 Apple Watch，多了到點提醒、主畫面小工具和手錶打卡；前 7 天全部功能免費，之後一次買斷。網頁版會一直免費。"}},
 {"@type":"Question","name":"這可以取代醫師建議嗎？","acceptedAnswer":{"@type":"Answer","text":"不行。這是幫你養成習慣的遊戲，不是醫療工具。如果長期失眠、白天嗜睡或打鼾嚴重，請諮詢醫師或睡眠專科。"}}
 ]}
 ]}
@@ -348,7 +349,7 @@ details p{margin:0 0 14px;color:#33465a}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
-/* 網頁版和 App 比較、手記引導（2026-11-26 Zoe）：SLEEP_APP_URL 沒填時整區隱藏（.kh-app-card） */
+/* 網頁版和 App 比較、手記引導（2026-11-26 Zoe；12-06 改：一直顯示，SLEEP_APP_URL 沒填時按鈕先連主站 App 介紹頁） */
 .kh-app-card[hidden]{display:none!important}
 .tablebox{overflow-x:auto}
 .cmp table{border-collapse:collapse;width:100%;font-size:15px}
@@ -359,7 +360,8 @@ details p{margin:0 0 14px;color:#33465a}
 .cmp th:last-child,.cmp td:last-child{background:var(--lamp-soft);padding-left:10px}
 .cmp-go{margin-top:18px;padding:16px 18px;border-radius:16px;background:var(--lamp-soft);display:grid;gap:12px;justify-items:start}
 .cmp-go p{margin:0}
-.cmp-go .btn{text-decoration:none;display:inline-flex;align-items:center}
+.cmp-go .btn{text-decoration:none;display:inline-flex;align-items:center;background:var(--lamp);border-color:var(--lamp);color:var(--ink)}
+.cmp-go .btn[hidden]{display:none}
 .cmp-note{font-size:13px;color:var(--sea)}
 .act .appnudge{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--lamp-soft);font-size:14px}
 .act .appnudge b{display:block;margin-bottom:4px}
@@ -527,8 +529,9 @@ details p{margin:0 0 14px;color:#33465a}
       <a class="readmore" href="https://knittinghiyori.com/sleep-schedule-habit-game/" data-cta="about_article" data-cta-type="article" data-google-vignette="false">看完整研究與玩法說明 →</a>
     </section>
 
-    <!-- 網頁版和 App 比較（2026-11-26 Zoe）：價格改了要一起改；SLEEP_APP_URL 沒填時整區隱藏 -->
-    <section class="sec kh-app-card" id="compare" aria-labelledby="cmpH" hidden>
+    <!-- 網頁版和 App 比較（2026-11-26 Zoe）：價格改了要一起改（2026-12-06：NT$590，首月 NT$199）。
+         SLEEP_APP_URL 沒填：按鈕連主站 App 介紹頁（app_intro）；填了：按鈕連 App Store（app_compare），1/1 前寫「免費預購」 -->
+    <section class="sec" id="compare" aria-labelledby="cmpH">
       <h2 id="cmpH">網頁版和 App 有什麼不同？</h2>
       <p>網頁版一直免費，打卡、手記、燈塔聯盟都能玩。App 多了到點提醒、主畫面小工具和 Apple Watch，紀錄也不會被瀏覽器清掉。</p>
       <div class="tablebox cmp">
@@ -536,7 +539,7 @@ details p{margin:0 0 14px;color:#33465a}
           <thead><tr><th scope="col">功能</th><th scope="col">網頁版</th><th scope="col">App</th></tr></thead>
           <tbody>
             <tr><td>價格</td><td>免費</td><td>免費下載，<b>前 7 天全部功能免費</b>；之後一次買斷，沒有訂閱</td></tr>
-            <tr><td>完整版價格</td><td>—</td><td><span data-until="2027-01-31">上架首月特價 <b>NT$90</b>（到 2027 年 1 月 31 日）<br>2 月 1 日起 NT$290</span><span data-from="2027-02-01" hidden><b>NT$290</b></span></td></tr>
+            <tr><td>完整版價格</td><td>—</td><td><span data-until="2027-01-31">上架首月特價 <b>NT$199</b>（2027 年 1 月 1 日到 31 日）<br>2 月 1 日起 NT$590</span><span data-from="2027-02-01" hidden><b>NT$590</b></span></td></tr>
             <tr><td>每天打卡、補登</td><td>✓</td><td>✓</td></tr>
             <tr><td>港口、燈靈、33 頁守燈人手記</td><td>✓</td><td>✓</td></tr>
             <tr><td>燈塔聯盟（和網頁版朋友互通）</td><td>✓</td><td>✓</td></tr>
@@ -548,8 +551,9 @@ details p{margin:0 0 14px;color:#33465a}
         </table>
       </div>
       <div class="cmp-go">
-        <p><b>怎麼選：</b>想先試試看，網頁版就夠了。想讓燈塔每天到點提醒你、在手錶上一按就打卡，就下載 App：<b>前 7 天全部免費</b>，覺得有幫助再一次買斷。<span data-until="2027-01-31"><b>上架首月特價 NT$90，到 1 月 31 日。</b></span></p>
-        <a class="btn" href="#" data-app-link data-cta="app_compare" data-cta-type="other" target="_blank" rel="noopener">到 App Store 免費下載 →</a>
+        <p><b>怎麼選：</b>想先試試看，網頁版就夠了。想讓燈塔每天到點提醒你、在手錶上一按就打卡，就下載 App：<b>前 7 天全部免費</b>，覺得有幫助再一次買斷。<span data-until="2026-12-31">App <b>2027 年 1 月 1 日上架</b>，</span><span data-until="2027-01-31"><b>上架首月特價 NT$199，到 1 月 31 日。</b></span></p>
+        <a class="btn" href="#" data-app-link data-cta="app_compare" data-cta-type="other" target="_blank" rel="noopener" hidden><span data-until="2026-12-31">免費預購 App（1/1 上架）→</span><span data-from="2027-01-01" hidden>到 App Store 免費下載 →</span></a>
+        <a class="btn" href="https://knittinghiyori.com/apps/sleep-rhythm/" data-app-intro data-cta="app_intro" data-cta-type="article">看 App 介紹（1/1 上架）→</a>
         <p class="cmp-note">價格以 App Store 顯示為準；其他國家依當地貨幣換算。網頁版的紀錄不能搬到 App。Android 版尚未推出。</p>
       </div>
     </section>
@@ -563,7 +567,7 @@ details p{margin:0 0 14px;color:#33465a}
       <details><summary>同步率怎麼算？</summary><p>每次打卡和目標相差 30 分鐘內得滿分，差 2 小時以上得零分，中間依比例計分。同步率是最近 7 天每天分數的平均。</p></details>
       <details><summary>常回來會有什麼驚喜？</summary><p>每累積一定次數的準時打卡，燈靈會長大一階，港口也會多出一樣新東西，一共 5 樣。前 21 天每天會翻開一頁守燈人手記，之後每 10 天一頁；朋友燈塔越多，還會解鎖燈號、遠方的燈、聯盟旗和煙火。</p></details>
       <details><summary>為什麼要選城市？</summary><p>用來算你所在地今天的日出與日落時間，畫在燈環外圈。城市只存在你這台裝置，不會上傳。</p></details>
-      <details class="kh-app-card" hidden><summary>有手機 App 嗎？</summary><p>有。作息燈塔 iPhone App 多了到點提醒、主畫面小工具和 Apple Watch 打卡，前 7 天全部功能免費，之後一次買斷。網頁版會一直免費。 <a href="#compare" data-cta="app_download_faq" data-cta-type="other">看網頁版和 App 的差別 →</a></p></details>
+      <details><summary>有手機 App 嗎？</summary><p>有。固定作息燈塔 App 2027 年 1 月 1 日在 App Store 上架，支援 iPhone、iPad 和 Apple Watch，多了到點提醒、主畫面小工具和手錶打卡；前 7 天全部功能免費，之後一次買斷。網頁版會一直免費。 <a href="#compare" data-cta="app_download_faq" data-cta-type="other">看網頁版和 App 的差別 →</a></p></details>
       <details><summary>這可以取代醫師建議嗎？</summary><p>不行。這是幫你養成習慣的遊戲，不是醫療工具。如果長期失眠、白天嗜睡或打鼾嚴重，請諮詢醫師或睡眠專科。</p></details>
     </section>
 
@@ -981,7 +985,6 @@ var APP_NUDGE={
   d21:['打底完成，接著一路守到第 100 天','作息燈塔 App 的紀錄不怕瀏覽器被清掉，手記和港口會一路陪你。前 7 天全部免費。']
 };
 function appNudge(p,box){
-  if(!window.SLEEP_APP_URL){return;}
   var n=APP_NUDGE[p.id];if(!n){return;}
   var d=document.createElement('div');d.className='appnudge';
   var b=document.createElement('b');b.textContent=n[0];d.appendChild(b);
@@ -991,14 +994,13 @@ function appNudge(p,box){
   a.addEventListener('click',function(){track('cta_click',{cta_id:'app_diary',cta_type:'other',option:p.id});var dlg=document.getElementById('dlgDiary');try{dlg.close();}catch(e){dlg.removeAttribute('open');}});
   d.appendChild(a);box.appendChild(d);
 }
-/* App 連結與價格文字：SLEEP_APP_URL 填了才顯示 App 區；data-until／data-from 依日期切換 */
+/* App 連結與價格文字：SLEEP_APP_URL 填了，按鈕改連 App Store（沒填就連主站 App 介紹頁）；data-until／data-from 依日期切換 */
 function initApp(){
   var url=window.SLEEP_APP_URL,i;
-  var cards=document.querySelectorAll('.kh-app-card');
-  for(i=0;i<cards.length;i++){cards[i].hidden=!url;}
-  if(!url){return;}
   var links=document.querySelectorAll('[data-app-link]');
-  for(i=0;i<links.length;i++){links[i].href=url;}
+  for(i=0;i<links.length;i++){links[i].hidden=!url;if(url){links[i].href=url;}}
+  var intro=document.querySelectorAll('[data-app-intro]');
+  for(i=0;i<intro.length;i++){intro[i].hidden=!!url;}
   var t=today(),el=document.querySelectorAll('[data-until],[data-from]');
   for(i=0;i<el.length;i++){var u=el[i].getAttribute('data-until'),f=el[i].getAttribute('data-from');el[i].hidden=(u&&t>u)||(f&&t<f)?true:false;}
 }
