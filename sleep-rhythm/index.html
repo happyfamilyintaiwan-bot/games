@@ -186,6 +186,7 @@ button,input,select{font:inherit;color:inherit}
 .appcard img{grid-row:span 2;border-radius:12px}
 .appcard b{font-family:var(--serif);font-size:17px;line-height:1.4}
 .appcard p{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink)}
+.appcard p .buy1{font-family:inherit;font-size:inherit;font-weight:700}
 .appcard .row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:8px}
 .appcard .btn{text-decoration:none;display:inline-flex;align-items:center;background:var(--lamp);border-color:var(--lamp);color:var(--ink)}
 .appcard .btn[hidden]{display:none}
@@ -452,7 +453,7 @@ details p{margin:0 0 14px;color:#33465a}
     <div class="appcard" id="appCard">
       <img src="img/app-icon-104.webp" width="52" height="52" alt="固定作息燈塔 App 圖示">
       <b><span data-until="2026-12-31">App 版 1/1 上架，現在可預購</span><span data-from="2027-01-01" hidden>App 版上架了</span></b>
-      <p>到點通知上直接點燈、主畫面小工具、Apple Watch 一按就打卡，忘了打卡也能補登。前 7 天免費試用<span data-until="2027-01-31">，1 月上架首月特價 NT$199</span>。</p>
+      <p>到點通知上直接點燈、主畫面小工具、Apple Watch 一按就打卡，忘了打卡也能補登。前 7 天免費試用，之後<b class="buy1">一次買斷、不是訂閱</b><span data-until="2027-01-31">：1 月上架首月特價只要 NT$199</span>。</p>
       <div class="row">
         <a class="btn" href="#" data-app-link data-cta="app_early_game" data-cta-type="other" target="_blank" rel="noopener" hidden><span data-until="2026-12-31">預購 App →</span><span data-from="2027-01-01" hidden>下載 App →</span></a>
         <a class="btn" href="https://knittinghiyori.com/apps/sleep-rhythm/" data-app-intro data-cta="app_intro" data-cta-type="article">看 App 介紹 →</a>
@@ -562,7 +563,7 @@ details p{margin:0 0 14px;color:#33465a}
           <thead><tr><th scope="col">功能</th><th scope="col">網頁版</th><th scope="col">App</th></tr></thead>
           <tbody>
             <tr><td>價格</td><td>免費</td><td>免費下載，<b>前 7 天全部功能免費</b>；之後一次買斷，沒有訂閱</td></tr>
-            <tr><td>完整版價格</td><td>—</td><td><span data-until="2027-01-31">上架首月特價 <b>NT$199</b>（2027 年 1 月 1 日到 31 日）<br>2 月 1 日起 NT$590</span><span data-from="2027-02-01" hidden><b>NT$590</b></span></td></tr>
+            <tr><td>完整版價格</td><td>—</td><td><span data-until="2027-01-31">上架首月特價 <b>NT$199</b>（2027 年 1 月 1 日到 31 日）<br>2 月 1 日起 NT$590<br><b>都是一次買斷，不是訂閱</b></span><span data-from="2027-02-01" hidden><b>NT$590</b>，一次買斷，不是訂閱</span></td></tr>
             <tr><td>每天打卡</td><td>✓</td><td>✓</td></tr>
             <tr><td>忘了打卡可以補登</td><td>—</td><td>✓</td></tr>
             <tr><td>港口、燈靈、33 頁守燈人手記</td><td>✓</td><td>✓</td></tr>
@@ -575,7 +576,7 @@ details p{margin:0 0 14px;color:#33465a}
         </table>
       </div>
       <div class="cmp-go">
-        <p><b>怎麼選：</b>想先試試看，網頁版就夠了。想讓燈塔每天到點提醒你、在手錶上一按就打卡，就下載 App：<b>前 7 天全部免費</b>，覺得有幫助再一次買斷。<span data-until="2026-12-31">App <b>2027 年 1 月 1 日上架</b>，</span><span data-until="2027-01-31"><b>上架首月特價 NT$199，到 1 月 31 日。</b></span></p>
+        <p><b>怎麼選：</b>想先試試看，網頁版就夠了。想讓燈塔每天到點提醒你、在手錶上一按就打卡，就下載 App：<b>前 7 天全部免費</b>，覺得有幫助再一次買斷。<span data-until="2026-12-31">App <b>2027 年 1 月 1 日上架</b>，</span><span data-until="2027-01-31"><b>上架首月特價 NT$199，到 1 月 31 日，一次買斷、不是訂閱。</b></span></p>
         <a class="btn" href="#" data-app-link data-cta="app_compare" data-cta-type="other" target="_blank" rel="noopener" hidden><span data-until="2026-12-31">預購 App（1/1 上架）→</span><span data-from="2027-01-01" hidden>到 App Store 免費下載 →</span></a>
         <a class="btn" href="https://knittinghiyori.com/apps/sleep-rhythm/" data-app-intro data-cta="app_intro" data-cta-type="article">看 App 介紹（1/1 上架）→</a>
         <p class="cmp-note">價格以 App Store 顯示為準；其他國家依當地貨幣換算。網頁版的紀錄不能搬到 App。Android 版尚未推出。</p>
@@ -631,7 +632,7 @@ details p{margin:0 0 14px;color:#33465a}
   <div class="dlg">
     <h2 id="backH">補登是 App 的功能</h2>
     <p class="note">網頁版要在打卡時段內按下才算數。忘了打卡也沒關係：那一天分數是零，同步率不會歸零，每 7 天燈靈還會替你守一晚。</p>
-    <p class="note">想在忘記時補登，或讓燈塔到點提醒你、在手錶上一按就打卡，可以用固定作息燈塔 App：前 7 天免費試用<span data-until="2027-01-31">，1 月上架首月特價 NT$199</span>。</p>
+    <p class="note">想在忘記時補登，或讓燈塔到點提醒你、在手錶上一按就打卡，可以用固定作息燈塔 App：前 7 天免費試用，之後<b>一次買斷、不是訂閱</b><span data-until="2027-01-31">：1 月上架首月特價只要 NT$199</span>。</p>
     <div class="btn-row">
       <a class="btn" href="#" data-app-link data-cta="app_backfill" data-cta-type="other" target="_blank" rel="noopener" hidden><span data-until="2026-12-31">預購 App →</span><span data-from="2027-01-01" hidden>下載 App →</span></a>
       <a class="btn ghost" href="#compare" id="backCompare" data-cta="app_compare_link" data-cta-type="other">看網頁版和 App 的差別</a>
