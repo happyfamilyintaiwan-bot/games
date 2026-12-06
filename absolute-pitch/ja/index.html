@@ -1479,7 +1479,9 @@ document.querySelectorAll('[data-share]').forEach(function(b){
 });
 
 /* ---------- 成績卡圖片（驗收結束後產生；浮水印＋底部品牌列，規範 games §6） ---------- */
-var CARD={"make": "結果カードを作る", "making": "作成中…", "share": "画像をシェア", "download": "画像を保存", "hint": "画像をシェアしたら「リンクをコピー」を押して投稿やメッセージに貼ると、友だちがそのままタップして遊べます。スマホでは画像を長押しして保存もできます。", "fail": "画像を作れませんでした。再読み込みしてもう一度お試しください。", "title": "12音テストの結果", "unlocked": "解放済み", "unit": "/ 12音", "rt": "反応の中央値", "rtUnit": "秒", "near": "半音以内の誤差", "perNote": "音ごとの正答率", "game": "絶対音感養成所", "brand": "編織日和", "wm": "編織日和", "url": "games.knittinghiyori.com/absolute-pitch/ja", "cta": "無料で遊ぶ →", "alt": "絶対音感養成所のテスト結果カード：12音の正答率{0}%、12音中{1}音を解放、音ごとの正答率とゲームのURL付き。", "tags": ["絶対音感がある可能性が高い", "絶対音感の兆しあり", "一部の音はもうつかめている", "スタート地点：多くの人と同じ"], "copy": "リンクをコピー", "copied": "コピーしました ✓"};
+var CARD={"make": "結果カードを作る", "making": "作成中…", "share": "画像をシェア", "download": "画像を保存", "hint": "画像をシェアしたら「リンクをコピー」を押して投稿やメッセージに貼ると、友だちがタップしてアプリをダウンロードできます。スマホでは画像を長押しして保存もできます。", "fail": "画像を作れませんでした。再読み込みしてもう一度お試しください。", "title": "12音テストの結果", "unlocked": "解放済み", "unit": "/ 12音", "rt": "反応の中央値", "rtUnit": "秒", "near": "半音以内の誤差", "perNote": "音ごとの正答率", "game": "絶対音感養成所", "brand": "編織日和", "wm": "編織日和", "url": "games.knittinghiyori.com/absolute-pitch/ja", "cta": "無料で遊ぶ →", "alt": "絶対音感養成所のテスト結果カード：12音の正答率{0}%、12音中{1}音を解放、音ごとの正答率とゲームのURL付き。", "tags": ["絶対音感がある可能性が高い", "絶対音感の兆しあり", "一部の音はもうつかめている", "スタート地点：多くの人と同じ"], "copy": "リンクをコピー", "copied": "コピーしました ✓"};
+/* 成績卡分享（圖片＋複製連結）連到 App Store，各語言一條追蹤連結（2026-12-07 Zoe）；下方一般分享列照舊連網頁版 */
+var CARD_LINK='https://apps.apple.com/app/apple-store/id6822936709?pt=129119700&ct=in%20game%20score%20sharing%20jp&mt=8';
 var lastRes=null,cardUrl=null;
 function cardTag(r){return r.acc>=0.9?(r.med<=2000?CARD.tags[0]:CARD.tags[1]):r.acc>=0.5?CARD.tags[1]:r.acc>=0.2?CARD.tags[2]:CARD.tags[3]}
 function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
@@ -1558,11 +1560,11 @@ async function makeCard(){
     $('cardDl').addEventListener('click',function(){ev('export',{method:'image',content_type:'result'})});
     $('cardCopy').addEventListener('click',function(){
       var b=$('cardCopy'),h=hg();if(h)h.share('copy_link','result');
-      try{navigator.clipboard.writeText(shareText()+' '+shareUrl()).then(function(){b.textContent=CARD.copied},function(){b.textContent=shareUrl()})}catch(e){b.textContent=shareUrl()}
+      try{navigator.clipboard.writeText(shareText()+' '+CARD_LINK).then(function(){b.textContent=CARD.copied},function(){b.textContent=CARD_LINK})}catch(e){b.textContent=CARD_LINK}
     });
     if(canShare)$('cardShare').addEventListener('click',function(){
       var h=hg();if(h)h.share('native','result');
-      navigator.share({files:[file],text:shareText()+' '+shareUrl()}).catch(function(er){if(er?er.name==='AbortError':false)ev('share_cancel',{method:'native',content_type:'result'})});
+      navigator.share({files:[file],text:shareText()+' '+CARD_LINK}).catch(function(er){if(er?er.name==='AbortError':false)ev('share_cancel',{method:'native',content_type:'result'})});
     });
   }catch(e){out.hidden=false;out.textContent=CARD.fail}
   btn.disabled=false;btn.textContent=CARD.make;
