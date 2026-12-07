@@ -214,6 +214,7 @@ select{font:inherit;font-size:16px;min-height:44px;padding:3px 8px;border:1px so
 .ap-appline a{font-weight:700;color:var(--ink);text-underline-offset:3px}
 .ap-appline .ap-appline__more{display:inline-block;margin-top:6px;font-weight:400;font-size:.88rem;min-height:24px}
 .ap-appline__sep{margin:0 6px;color:var(--ink-3)}
+.ap-early{margin:14px 0 0;border:1.5px solid var(--rule);border-radius:20px;background:var(--well);padding:16px 18px;display:grid;gap:10px;text-align:left}.ap-early .ae-t{margin:0;font-weight:700;font-size:1.05rem;line-height:1.5;color:var(--ink)}.ae-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}.ae-cmp div{background:var(--paper);border-radius:12px;padding:10px 12px;font-size:.86rem;line-height:1.6;color:var(--ink-2)}.ae-cmp dt{font-weight:700;color:var(--ink);margin-bottom:2px}.ae-cmp dd{margin:0}.ap-early .ae-price{margin:0;font-size:.9rem;line-height:1.7;color:var(--ink-2)}.ap-early .ae-btns{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.ap-early .btn{text-decoration:none;display:inline-block;text-align:center;line-height:1.45}.ap-early .inl{font-size:.88rem;color:var(--ink);text-underline-offset:3px;min-height:24px;display:inline-flex;align-items:center}.ap-early [hidden]{display:none}@media (max-width:420px){.ae-cmp{grid-template-columns:1fr}}
 .verdict{font-family:var(--serif);font-weight:700;font-size:1.35rem;line-height:1.45}
 .verdict-k{font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--ink-3)}
 .verdict-yes{font-size:1.6rem}
@@ -595,7 +596,13 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
     </div>
   </section>
 
-  <p class="ap-appline"><a href="https://apps.apple.com/jp/app/apple-store/id6822936709?pt=129119700&amp;ct=webpage-pitch&amp;mt=8" target="_blank" rel="noopener" data-cta="app_download_game" data-cta-type="other" id="apLineLink">iPhone アプリが出ました。毎日のリマインダー、消えない記録。<span style="white-space:nowrap">無料ダウンロード →</span></a><br><a class="ap-appline__more" href="https://knittinghiyori.com/ja/apps/absolute-pitch/" target="_blank" rel="noopener" data-cta="app_intro" data-cta-type="article">アプリの紹介</a><span class="ap-appline__sep" aria-hidden="true">・</span><a class="ap-appline__more" href="#compare">Web版とアプリを比べる</a></p>
+  <!-- App 卡（2026-12-07 Alison）：取代原本那一行連結（app_download_game 一週 0 次點擊），照摩斯 12/02 早鳥卡的做法，網頁版／App 兩格比較＋方案＋下載鈕；cta_id 沿用 app_download_game，ct=webpage-pitch-card -->
+  <aside class="ap-early" id="apEarly" aria-labelledby="apEarlyT">
+    <p class="ae-t" id="apEarlyT">📱 毎日練習して、記録も消えない：iPhone アプリ</p>
+    <dl class="ae-cmp"><div><dt>Web版（ここ）</dt><dd>無料・12音すべて練習できる<br>記録はブラウザに保存され、消えることも。広告あり</dd></div><div><dt>アプリ（iPhone・iPad・Mac）</dt><dd>毎日お知らせ・オフラインでも練習<br>iCloudバックアップ・広告なし</dd></div></dl>
+    <p class="ae-price">最初の3音はずっと無料。Web版の記録も引っ越しできます。フル版は月額プラン（初回7日間無料、解約しないと自動課金、Apple IDごとに1回）か買い切り（トライアルなし）。価格はApp Storeでご確認ください。</p>
+    <div class="ae-btns"><a class="btn" href="https://apps.apple.com/jp/app/apple-store/id6822936709?pt=129119700&amp;ct=webpage-pitch-card&amp;mt=8" target="_blank" rel="noopener" data-cta="app_download_game" data-cta-type="other" id="apLineLink">無料でアプリをダウンロード →</a><a class="inl" href="#compare">詳しく比べる</a><a class="inl" href="https://knittinghiyori.com/ja/apps/absolute-pitch/" target="_blank" rel="noopener" data-cta="app_intro" data-cta-type="article">アプリの紹介</a></div>
+  </aside>
 
   <div class="share" aria-label="シェア">
     <p id="shareLabel">友だちと一緒に練習して、どちらが先に12音を解放できるか競いましょう。</p>
@@ -1389,9 +1396,7 @@ function resAppLine(vi){
 function appLine(){
   var cb=$('apCmpBtn');if(cb&&IS_ANDROID)cb.hidden=true; /* 比較表的下載鈕：Android 不顯示 */
   var a=$('apLineLink');if(!a)return;
-  if(IS_ANDROID){a.innerHTML='🎵 Android版テスト参加者募集中！<b>フル版が無料</b> →';a.href='https://knittinghiyori.com/ja/apps/absolute-pitch/#android';a.setAttribute('data-cta','android_test');a.setAttribute('data-cta-type','article');return}
-  a.innerHTML=earlyBird()?"アプリ配信中！最初の3音は無料、<b>11/23までリリース記念価格</b> <span style=\"white-space:nowrap\">→</span>"
-                         :"アプリ配信中：毎日お知らせ、記録が消えない。<b>月額プランは初回7日間無料</b> <span style=\"white-space:nowrap\">→</span>";
+  if(IS_ANDROID){var ce=$('apEarly');if(ce){ce.querySelectorAll('.ae-t,.ae-cmp,.ae-price,.inl').forEach(function(e){e.hidden=true})}a.innerHTML='🎵 Android版テスト参加者募集中！<b>フル版が無料</b> →';a.href='https://knittinghiyori.com/ja/apps/absolute-pitch/#android';a.setAttribute('data-cta','android_test');a.setAttribute('data-cta-type','article');return}
 }
 function render(){
   var today=S.days[dkey()]||0,st=streak();
