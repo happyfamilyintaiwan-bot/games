@@ -1336,6 +1336,7 @@ var IS_ANDROID=/Android/i.test(navigator.userAgent||'');
 var APP_NODES=[
   {id:"comeback",title:"おかえりなさい！",body:"iPhoneのSafariは、しばらく開いていないサイトのデータを消すことがあり、ここの練習記録が消えるおそれがあります。アプリの記録はiPhoneに保存され、iCloudバックアップにも含まれます。下の引っ越しコードで今のうちに移しましょう（最大6音まで無料で引き継げます）。",move:true},
   {id:"test1",title:"テスト完了！",body:"研究では週1回のテストを8週間続けました。アプリは毎日練習をお知らせし、テスト結果もグラフで残るので、上達が見えます。"},
+  {id:"unlock3",title:"3つの音を解放しました！",body:"この3音はアプリでもずっと無料。下の引っ越しコードでここまでの記録を移して、続きから練習できます。アプリは毎日お知らせしてくれて、記録がブラウザに消されることもありません。",move:true},
   {id:"unlock4",title:"{0}つ目の音を解放！",body:"ここまでの記録は、下の引っ越しコードでアプリに移せます（最大6音まで無料）。アプリはオフラインでも練習でき、iPhoneの消音モードでも音が出ます。",move:true},
   {id:"daily100",title:"今日100問達成！",body:"いちばん難しいのは、毎日戻ってくること。アプリなら決めた時刻にお知らせします。毎日の目標リングや、音を解放したときのお祝いもあります。"},
   {id:"streak3",title:"{1}日連続！",body:"研究では8週間続けて練習しました。アプリは毎日お知らせし、記録がブラウザに消されることもありません。"}
@@ -1349,11 +1350,12 @@ function lastGap(){ /* 今天以前最後一次練習，距今幾天 */
   if(!ks.length)return 0;
   return Math.round((new Date(t)-new Date(ks[ks.length-1]))/864e5);
 }
-var COMEBACK=lastGap()>=4; /* 打開頁面時判斷一次：隔 4 天以上回來 */
+var COMEBACK=lastGap()>=1; /* 打開頁面時判斷一次：隔天以上回來（2026-12-07 Alison：原本隔 4 天，依 GA4 回訪玩家多半隔天就回來，改成隔天） */
 function nodeReady(id,st){
   var last=S.tests[S.tests.length-1];
   if(id==='comeback')return COMEBACK&&S.total>=20;
   if(id==='test1')return last?(last.d===dkey()):false;
+  if(id==='unlock3')return S.level===3; /* 2026-12-07 Alison：第 3 到第 4 個音流失最多，在第 3 個音先提 App */
   if(id==='unlock4')return S.level>=4;
   if(id==='daily100')return (S.days[dkey()]||0)>=GOAL;
   if(id==='streak3')return st>=3;

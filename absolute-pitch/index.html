@@ -1348,6 +1348,7 @@ var IS_ANDROID=/Android/i.test(navigator.userAgent||'');
 var APP_NODES=[
   {id:'comeback',title:'歡迎回來！',body:'iPhone 的 Safari 會清掉一陣子沒打開的網站資料，這裡的練習紀錄可能不見。App 的紀錄存在手機裡、跟著 iCloud 備份；趁現在用下方的搬家代碼帶過去，最多 6 個音可以免費接著練。',move:true},
   {id:'test1',title:'驗收完成！',body:'研究建議每週驗收一次、連續 8 週。App 會每天提醒你回來練，驗收成績一樣畫成曲線，看得到自己的進步。'},
+  {id:'unlock3',title:'前 3 個音都解鎖了！',body:'這 3 個音在 App 裡一直免費。這裡的進度可以用下方的搬家代碼帶進 App 接著練；App 每天提醒你，紀錄也不會被瀏覽器清掉。',move:true},
   {id:'unlock4',title:'解鎖第 {0} 個音了！',body:'這裡的進度可以用下方的搬家代碼帶進 App，最多 6 個音免費接著練。App 沒網路也能練，iPhone 靜音模式也有聲音。',move:true},
   {id:'daily100',title:'今天練滿 100 題了！',body:'每天練到，最難的是記得回來。App 會在你選的時間提醒你，連續紀錄不中斷，還有每日目標圈和解鎖慶祝。'},
   {id:'streak3',title:'連續 {1} 天了！',body:'研究的做法是連續練 8 週。App 每天定時提醒你，紀錄也不會被瀏覽器清掉，陪你走完 8 週。'}
@@ -1361,11 +1362,12 @@ function lastGap(){ /* 今天以前最後一次練習，距今幾天 */
   if(!ks.length)return 0;
   return Math.round((new Date(t)-new Date(ks[ks.length-1]))/864e5);
 }
-var COMEBACK=lastGap()>=4; /* 打開頁面時判斷一次：隔 4 天以上回來 */
+var COMEBACK=lastGap()>=1; /* 打開頁面時判斷一次：隔天以上回來（2026-12-07 Alison：原本隔 4 天，依 GA4 回訪玩家多半隔天就回來，改成隔天） */
 function nodeReady(id,st){
   var last=S.tests[S.tests.length-1];
   if(id==='comeback')return COMEBACK&&S.total>=20;
   if(id==='test1')return last?(last.d===dkey()):false;
+  if(id==='unlock3')return S.level===3; /* 2026-12-07 Alison：第 3 到第 4 個音流失最多，在第 3 個音先提 App */
   if(id==='unlock4')return S.level>=4;
   if(id==='daily100')return (S.days[dkey()]||0)>=GOAL;
   if(id==='streak3')return st>=3;

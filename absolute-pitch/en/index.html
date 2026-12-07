@@ -1326,6 +1326,7 @@ var IS_ANDROID=/Android/i.test(navigator.userAgent||'');
 var APP_NODES=[
   {id:"comeback",title:"Welcome back!",body:"Safari on iPhone can clear data from sites you haven’t opened in a while, so your progress here could disappear. The app keeps your log on your phone and in iCloud backups. Bring it over now with the transfer code below — up to 6 notes carry over free.",move:true},
   {id:"test1",title:"Test complete!",body:"The studies tested once a week for 8 weeks. The app reminds you to practice every day and charts every test, so you can see your progress."},
+  {id:"unlock3",title:"You’ve unlocked 3 notes!",body:"These 3 notes are always free in the app. Bring your progress over with the transfer code below and keep going. The app reminds you every day, and your log won’t be wiped by the browser.",move:true},
   {id:"unlock4",title:"You unlocked note {0}!",body:"Carry this progress into the app with the transfer code below — up to 6 notes free. The app works offline and plays sound even in silent mode.",move:true},
   {id:"daily100",title:"100 questions today!",body:"The hardest part is remembering to come back. The app reminds you at a time you choose, with a daily goal ring and unlock celebrations."},
   {id:"streak3",title:"{1} days in a row!",body:"The studies trained for 8 straight weeks. The app reminds you every day, and the browser can’t wipe your log."}
@@ -1339,11 +1340,12 @@ function lastGap(){ /* 今天以前最後一次練習，距今幾天 */
   if(!ks.length)return 0;
   return Math.round((new Date(t)-new Date(ks[ks.length-1]))/864e5);
 }
-var COMEBACK=lastGap()>=4; /* 打開頁面時判斷一次：隔 4 天以上回來 */
+var COMEBACK=lastGap()>=1; /* 打開頁面時判斷一次：隔天以上回來（2026-12-07 Alison：原本隔 4 天，依 GA4 回訪玩家多半隔天就回來，改成隔天） */
 function nodeReady(id,st){
   var last=S.tests[S.tests.length-1];
   if(id==='comeback')return COMEBACK&&S.total>=20;
   if(id==='test1')return last?(last.d===dkey()):false;
+  if(id==='unlock3')return S.level===3; /* 2026-12-07 Alison：第 3 到第 4 個音流失最多，在第 3 個音先提 App */
   if(id==='unlock4')return S.level>=4;
   if(id==='daily100')return (S.days[dkey()]||0)>=GOAL;
   if(id==='streak3')return st>=3;
