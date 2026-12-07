@@ -1326,6 +1326,7 @@ var IS_ANDROID=/Android/i.test(navigator.userAgent||'');
 var APP_NODES=[
   {id:"comeback",title:"¡Qué bueno verte de nuevo!",body:"Safari en iPhone puede borrar los datos de sitios que no abres desde hace tiempo, así que tu progreso aquí podría desaparecer. La app guarda tu registro en el teléfono y en las copias de iCloud. Pásalo ahora con el código de transferencia de abajo: hasta 6 notas gratis.",move:true},
   {id:"test1",title:"¡Prueba completada!",body:"En los estudios se hacía una prueba por semana durante 8 semanas. La app te recuerda practicar cada día y grafica cada prueba para que veas tu progreso."},
+  {id:"unlock3",title:"¡Ya desbloqueaste 3 notas!",body:"Estas 3 notas son siempre gratis en la app. Pasa tu progreso con el código de transferencia de abajo y sigue practicando. La app te lo recuerda cada día y el navegador no borrará tu registro.",move:true},
   {id:"unlock4",title:"¡Desbloqueaste la nota {0}!",body:"Lleva este progreso a la app con el código de transferencia de abajo: hasta 6 notas gratis. La app funciona sin conexión y suena incluso en modo silencio.",move:true},
   {id:"daily100",title:"¡100 preguntas hoy!",body:"Lo más difícil es acordarse de volver. La app te avisa a la hora que elijas, con anillo de meta diaria y celebraciones al desbloquear notas."},
   {id:"streak3",title:"¡{1} días seguidos!",body:"En los estudios se practicó 8 semanas seguidas. La app te lo recuerda cada día y el navegador no puede borrar tu registro."}
@@ -1339,11 +1340,12 @@ function lastGap(){ /* 今天以前最後一次練習，距今幾天 */
   if(!ks.length)return 0;
   return Math.round((new Date(t)-new Date(ks[ks.length-1]))/864e5);
 }
-var COMEBACK=lastGap()>=4; /* 打開頁面時判斷一次：隔 4 天以上回來 */
+var COMEBACK=lastGap()>=1; /* 打開頁面時判斷一次：隔天以上回來（2026-12-07 Alison：原本隔 4 天，依 GA4 回訪玩家多半隔天就回來，改成隔天） */
 function nodeReady(id,st){
   var last=S.tests[S.tests.length-1];
   if(id==='comeback')return COMEBACK&&S.total>=20;
   if(id==='test1')return last?(last.d===dkey()):false;
+  if(id==='unlock3')return S.level===3; /* 2026-12-07 Alison：第 3 到第 4 個音流失最多，在第 3 個音先提 App */
   if(id==='unlock4')return S.level>=4;
   if(id==='daily100')return (S.days[dkey()]||0)>=GOAL;
   if(id==='streak3')return st>=3;
