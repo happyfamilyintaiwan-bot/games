@@ -18,10 +18,9 @@ CARD_SANS = '"Inter", system-ui, sans-serif'
 DROP = [('    <section class="sec" id="trips">', '    </section>\n')]
 # 允許留下的中文字（品牌、語言切換）
 KEEP = {'編織日和', '中文', '日本語', '＋', '－', '＜', '＞'}  # ＋－：FAQ 展開符號；＜＞：esc() 把角括號換成全形
-# 手記：App 版 d70 寫「平均 66 天」「補登時間」，網頁版以網頁中文為準
+# 手記：App 版 d70 第 3 個回覆寫「補登時間」，網頁版要說補登在 App
 DIARY_FIX = {
-    'd70': {'body': 'In the study, half of people found a new habit automatic after about 66 days, and you’ve passed that. Lighting the lamp now comes as naturally as breathing.',
-            'reply2': 'Your Lamp Spirit keeps watch for you one night every 7 days. To add a missed time, use the App.'},
+    'd70': {'reply2': 'Your Lamp Spirit keeps watch for you one night every 7 days. To add a missed time, use the App.'},
 }
 
 PAIRS = [
