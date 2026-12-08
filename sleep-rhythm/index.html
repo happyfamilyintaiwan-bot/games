@@ -17,6 +17,8 @@
 <meta name="description" content="免費作息打卡小遊戲：每天起床點燈、就寢熄燈，各打一次卡，時間越穩，靠港的船越多；還能邀朋友組成燈塔聯盟，互相看見彼此的進度。免註冊，打卡時間只存在你的手機。">
 <link rel="canonical" href="https://games.knittinghiyori.com/sleep-rhythm/">
 <link rel="alternate" hreflang="zh-Hant" href="https://games.knittinghiyori.com/sleep-rhythm/">
+<link rel="alternate" hreflang="en" href="https://games.knittinghiyori.com/sleep-rhythm/en/">
+<link rel="alternate" hreflang="ja" href="https://games.knittinghiyori.com/sleep-rhythm/ja/">
 <link rel="alternate" hreflang="x-default" href="https://games.knittinghiyori.com/sleep-rhythm/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="編織日和小遊戲">
@@ -103,6 +105,11 @@ button,input,select{font:inherit;color:inherit}
 .kh-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;letter-spacing:.04em;min-height:44px}
 .kh-brand img{width:40px;height:40px;border-radius:8px;display:block}
 .kh-brand-sub{color:var(--sea);font-weight:500}
+/* 語言切換（2026-12-07 加英日版） */
+.langs{display:flex;align-items:center;gap:2px;font-size:14px;flex-shrink:0;white-space:nowrap}
+.langs a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--sea);text-decoration:none;border-radius:999px}
+.langs a:hover{color:var(--ink);background:var(--mist)}
+.langs a[aria-current="page"]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 
 /* 標題 */
 .head{padding:18px 0 4px}
@@ -190,6 +197,7 @@ button,input,select{font:inherit;color:inherit}
 .appcard .btn{text-decoration:none;display:inline-flex;align-items:center;background:var(--lamp);border-color:var(--lamp);color:var(--ink)}
 .appcard .btn[hidden]{display:none}
 .appcard .more{font-size:14px;font-weight:700;color:var(--ink)}
+.appcard .more[hidden],.cmp-go .more[hidden]{display:none}
 #dlgBack a.btn:not(.ghost){text-decoration:none;display:inline-flex;align-items:center;background:var(--lamp);border-color:var(--lamp);color:var(--ink)}
 #dlgBack a.btn[hidden]{display:none}
 .lockapp{font-size:12px;font-weight:700;background:var(--lamp-soft);border-radius:6px;padding:1px 6px;margin-left:4px}
@@ -387,6 +395,7 @@ details p{margin:0 0 14px;color:#33465a}
     <img src="/icons/logo-knitting-120.webp" srcset="/icons/logo-knitting-240.webp 2x" width="40" height="40" alt="">
     <span>編織日和<span class="kh-brand-sub">・小遊戲</span></span>
   </a>
+  <nav class="langs" aria-label="語言"><a href="https://games.knittinghiyori.com/sleep-rhythm/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang-link="zh" aria-current="page">中文</a><a href="https://games.knittinghiyori.com/sleep-rhythm/en/" hreflang="en" lang="en" data-lang-link="en">EN</a><a href="https://games.knittinghiyori.com/sleep-rhythm/ja/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></nav>
 </div>
 
 <main class="wrap">
@@ -456,6 +465,7 @@ details p{margin:0 0 14px;color:#33465a}
       <div class="row">
         <a class="btn" href="#" data-app-link data-cta="app_early_game" data-cta-type="other" target="_blank" rel="noopener" hidden><span data-until="2026-12-31">預購 App →</span><span data-from="2027-01-01" hidden>下載 App →</span></a>
         <a class="btn" href="https://knittinghiyori.com/apps/sleep-rhythm/" data-app-intro data-cta="app_intro" data-cta-type="article">看 App 介紹 →</a>
+        <a class="more" href="https://knittinghiyori.com/apps/sleep-rhythm/" data-app-link-intro data-cta="app_intro" data-cta-type="article">看 App 介紹</a>
         <a class="more" href="#compare" data-cta="app_compare_link" data-cta-type="other">網頁版和 App 差在哪？</a>
       </div>
     </div>
@@ -578,6 +588,7 @@ details p{margin:0 0 14px;color:#33465a}
         <p><b>怎麼選：</b>想先試試看，網頁版就夠了。想讓燈塔每天到點提醒你、在手錶上一按就打卡，就下載 App：<b>前 7 天全部免費</b>，覺得有幫助再一次買斷。<span data-until="2026-12-31">App <b>2027 年 1 月 1 日上架</b>，</span><span data-until="2027-01-31"><b>上架首月特價 NT$199，到 1 月 31 日。</b></span></p>
         <a class="btn" href="#" data-app-link data-cta="app_compare" data-cta-type="other" target="_blank" rel="noopener" hidden><span data-until="2026-12-31">預購 App（1/1 上架）→</span><span data-from="2027-01-01" hidden>到 App Store 免費下載 →</span></a>
         <a class="btn" href="https://knittinghiyori.com/apps/sleep-rhythm/" data-app-intro data-cta="app_intro" data-cta-type="article">看 App 介紹（1/1 上架）→</a>
+        <a class="more" href="https://knittinghiyori.com/apps/sleep-rhythm/" data-app-link-intro data-cta="app_intro" data-cta-type="article" style="font-weight:700;color:var(--ink)">看 App 介紹：畫面、功能與常見問題 →</a>
         <p class="cmp-note">價格以 App Store 顯示為準；其他國家依當地貨幣換算。網頁版的紀錄不能搬到 App。Android 版尚未推出。</p>
       </div>
     </section>
@@ -591,7 +602,7 @@ details p{margin:0 0 14px;color:#33465a}
       <details><summary>同步率怎麼算？</summary><p>每次打卡和目標相差 30 分鐘內得滿分，差 2 小時以上得零分，中間依比例計分。同步率是最近 7 天每天分數的平均。</p></details>
       <details><summary>常回來會有什麼驚喜？</summary><p>每累積一定次數的準時打卡，燈靈會長大一階，港口也會多出一樣新東西，一共 5 樣。前 21 天每天會翻開一頁守燈人手記，之後每 10 天一頁；朋友燈塔越多，還會解鎖燈號、遠方的燈、聯盟旗和煙火。</p></details>
       <details><summary>為什麼要選城市？</summary><p>用來算你所在地今天的日出與日落時間，畫在燈環外圈。城市只存在你這台裝置，不會上傳。</p></details>
-      <details><summary>有手機 App 嗎？</summary><p>有。固定作息燈塔 App 2027 年 1 月 1 日在 App Store 上架，支援 iPhone、iPad 和 Apple Watch，多了到點提醒、主畫面小工具和手錶打卡；前 7 天全部功能免費，之後一次買斷。網頁版會一直免費。 <a href="#compare" data-cta="app_download_faq" data-cta-type="other">看網頁版和 App 的差別 →</a></p></details>
+      <details><summary>有手機 App 嗎？</summary><p>有。固定作息燈塔 App 2027 年 1 月 1 日在 App Store 上架，支援 iPhone、iPad 和 Apple Watch，多了到點提醒、主畫面小工具和手錶打卡；前 7 天全部功能免費，之後一次買斷。網頁版會一直免費。 <a href="#compare" data-cta="app_download_faq" data-cta-type="other">看網頁版和 App 的差別 →</a>　<a href="https://knittinghiyori.com/apps/sleep-rhythm/" data-cta="app_intro" data-cta-type="article">看 App 介紹 →</a></p></details>
       <details><summary>這可以取代醫師建議嗎？</summary><p>不行。這是幫你養成習慣的遊戲，不是醫療工具。如果長期失眠、白天嗜睡或打鼾嚴重，請諮詢醫師或睡眠專科。</p></details>
     </section>
 
@@ -1029,6 +1040,8 @@ function initApp(){
   for(i=0;i<links.length;i++){links[i].hidden=!url;if(url){links[i].href=url;}}
   var intro=document.querySelectorAll('[data-app-intro]');
   for(i=0;i<intro.length;i++){intro[i].hidden=!!url;}
+  var intro2=document.querySelectorAll('[data-app-link-intro]');
+  for(i=0;i<intro2.length;i++){intro2[i].hidden=!url;}
   var t=today(),el=document.querySelectorAll('[data-until],[data-from]');
   for(i=0;i<el.length;i++){var u=el[i].getAttribute('data-until'),f=el[i].getAttribute('data-from');el[i].hidden=(u&&t>u)||(f&&t<f)?true:false;}
 }
@@ -1314,14 +1327,14 @@ function toast(msg,canUndo){
 /* ---------- 燈塔聯盟 ---------- */
 function b64e(s){var b=btoa(unescape(encodeURIComponent(s)));return b.split('+').join('-').split('/').join('_').split('=').join('');}
 function b64d(s){s=s.split('-').join('+').split('_').join('/');while(s.length%4){s+='=';}return decodeURIComponent(escape(atob(s)));}
-function myCard(m){var sy=sync(),c={i:S.id,n:(S.name||'無名燈塔').slice(0,12),s:sy===null?0:sy,d:streakInfo().n,g:stageOf(onTimeTotal()),t:today()};if(m){if(SIG[m]){c.m=m;}}return c;}
+function myCard(m){var sy=sync(),c={i:S.id,n:(S.name||'無名燈塔').slice(0,20),s:sy===null?0:sy,d:streakInfo().n,g:stageOf(onTimeTotal()),t:today()};if(m){if(SIG[m]){c.m=m;}}return c;}
 function inviteUrl(m){return URL_BASE+'?ref=share#f='+b64e(JSON.stringify(myCard(m)));}
 function parseInvite(code){
   try{
     var o=JSON.parse(b64d(code));
     if(!o){return null;}
     if(typeof o.i!=='string'){return null;}
-    return {i:o.i.slice(0,8),n:String(o.n||'無名燈塔').slice(0,12),s:Math.max(0,Math.min(100,+o.s||0)),d:Math.max(0,Math.min(9999,+o.d||0)),g:Math.max(0,Math.min(5,+o.g||0)),t:String(o.t||'').slice(0,10),m:(typeof o.m==='string'?(SIG[o.m]?o.m:''):'')};
+    return {i:o.i.slice(0,8),n:String(o.n||'無名燈塔').slice(0,20),s:Math.max(0,Math.min(100,+o.s||0)),d:Math.max(0,Math.min(9999,+o.d||0)),g:Math.max(0,Math.min(5,+o.g||0)),t:String(o.t||'').slice(0,10),m:(typeof o.m==='string'?(SIG[o.m]?o.m:''):'')};
   }catch(e){return null;}
 }
 function addFriend(f,how){
@@ -1413,15 +1426,15 @@ function makeCard(){
     x.fillStyle='rgba(255,255,255,.94)';x.beginPath();if(x.roundRect){x.roundRect(48,44,580,140,24);}else{x.rect(48,44,580,140);}x.fill();
     x.fillStyle='#14202e';x.textAlign='left';x.font='700 58px '+serif;x.fillText('固定作息燈塔',80,118);
     var sn=sunNow(),sx=sn.polar?'':('　'+cityOf(S.city)[1]+' 日出 '+fmt(sn.rise)+'・日落 '+fmt(sn.set));
-    x.font='400 26px '+sans;x.fillStyle='#4f6b7d';x.fillText(t.split('-').join('.')+sx,82,160);
+    x.font='400 26px '+sans;x.fillStyle='#4f6b7d';x.fillText(t.split('-').join('.')+sx,82,160,524);
     /* 主成績 */
     x.fillStyle='#14202e';x.font='700 170px '+serif;var big=sy===null?'—':String(sy);x.fillText(big,70,872);
     var bw=x.measureText(big).width;x.font='700 64px '+serif;x.fillText('%',80+bw,872);
     x.font='500 30px '+sans;x.fillStyle='#4f6b7d';x.fillText('最近 7 天同步率',78,918);
     var cols=[['連續天數',sk.n+' 天'],['靠港的船',(sy===null?0:Math.min(5,Math.floor(sy/20)))+' 艘'],['燈靈階段',STAGES[st].n]];
-    for(var i=0;i<3;i++){var cy=744+i*72;x.fillStyle='#4f6b7d';x.font='500 28px '+sans;x.fillText(cols[i][0],640,cy);x.fillStyle='#14202e';x.font='700 44px '+serif;x.fillText(cols[i][1],800,cy+2);}
+    for(var i=0;i<3;i++){var cy=744+i*72;x.fillStyle='#4f6b7d';x.font='500 28px '+sans;x.fillText(cols[i][0],640,cy,150);x.fillStyle='#14202e';x.font='700 44px '+serif;x.fillText(cols[i][1],800,cy+2,W-860);}
     var cm=sy===null?'燈剛點亮，一起把時間對齊吧。':(sy>=85?'時間穩得像燈塔，船都平安靠港。':(sy>=65?'大致對齊了，再穩一點就滿港。':(sy>=40?'船還在等，挑一個時間先固定。':'港口有點冷清，從明天的起床開始。')));
-    x.fillStyle='#14202e';x.font='700 40px '+serif;x.fillText(cm,78,994);
+    x.fillStyle='#14202e';x.font='700 40px '+serif;x.fillText(cm,78,994,W-156);
     /* 7 天長條 */
     var bx=80,by=1034,bh=78,gw=(W-160)/7;
     x.strokeStyle='#d9e0e6';x.lineWidth=2;x.beginPath();x.moveTo(bx,by+bh);x.lineTo(W-80,by+bh);x.stroke();
@@ -1436,7 +1449,7 @@ function makeCard(){
     var fy=H-170;x.fillStyle='#e8a33d';x.fillRect(0,fy,W,170);
     var tx=80;if(logo){x.drawImage(logo,80,fy+35,100,100);tx=204;}
     x.fillStyle='#14202e';x.font='700 46px '+serif;x.fillText('編織日和',tx,fy+80);
-    x.font='500 30px '+sans;x.fillText('games.knittinghiyori.com/sleep-rhythm',tx,fy+126);
+    x.font='500 30px '+sans;x.fillText('games.knittinghiyori.com/sleep-rhythm',tx,fy+126,W-tx-360);
     x.textAlign='right';x.font='700 40px '+serif;x.fillText('免費玩 →',W-80,fy+104);x.textAlign='left';
     return new Promise(function(res){cv.toBlob(function(b){res(b);},'image/jpeg',.92);});
   });
@@ -1629,6 +1642,8 @@ bind('btnReset','click',function(){
     if(!any){document.getElementById('trips').style.display='none';}
   }catch(e){}
 })();
+/* 頁首語言切換 */
+document.querySelectorAll('[data-lang-link]').forEach(function(a){a.addEventListener('click',function(){track('lang_switch',{source:'header',from_lang:'zh-Hant'});});});
 /* 所有 data-cta 點擊 */
 document.addEventListener('click',function(e){
   try{

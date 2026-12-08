@@ -1,6 +1,6 @@
 # 固定作息燈塔（sleep-rhythm）
 
-- 網址：games.knittinghiyori.com/sleep-rhythm/（目前只有中文）
+- 網址：games.knittinghiyori.com/sleep-rhythm/（中文）、/sleep-rhythm/en/（英文 Sleep Lighthouse）、/sleep-rhythm/ja/（日文 リズム灯台）。英日版 2026-12-08 Zoe 新增
 - game_id：`sleep_rhythm`｜前綴：`sleep_`｜page_title：`遊戲|固定作息燈塔|固定睡眠時間養成`
 - 規範：core-v1.3／games-v1.6（spec-version meta 同）
 - 製作：Alison，2026-10-09
@@ -13,6 +13,10 @@
 | `og.png` | 分享圖 1200×630（左上品牌列、網址寫到 /sleep-rhythm） |
 | `img/` | 遊戲頁「玩法一覽」用的 4 張圖（800px WebP）：harbor-growth、sky-4-times、diary、alliance |
 | `README.md` | 本檔 |
+| `en/index.html`、`ja/index.html` | 英日版，**由 `_i18n/build.py` 從中文版產生，不要直接改**。改中文版後跑 `python3 sleep-rhythm/_i18n/build.py`；對照表在 `_i18n/en.py`、`_i18n/ja.py`（中文原文一字不差 → 譯文），對不上會停下來說是哪一句 |
+| `_i18n/` | 產生器、對照表、手記英日版（`diary.*.json`，來自 App 專案 `~/Apps/sleep-rhythm/App/Resources/`）。底線開頭，GitHub Pages 不發布 |
+
+英日版和中文版的差別：不放台灣燈塔 Klook 行程；介紹文連結改成主站英／日文 App 介紹頁；英文版拿掉 LINE 分享；價格英文寫美元（US$5.99／US$19.99），日文不寫金額（「1月は配信記念価格」）；燈塔名英文可到 20 字。三語共用 localStorage `hy_sleep_v1`、GA4 page_title 不變，靠 page_lang 區分。
 
 不使用 `/lib/hy-trainer/`（這款是每日打卡，不是訓練關卡）。
 

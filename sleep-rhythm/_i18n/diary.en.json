@@ -1,0 +1,791 @@
+[
+ {
+  "id": "d01",
+  "group": "day",
+  "at": 1,
+  "title": "Handover",
+  "body": "Welcome, new keeper. This lighthouse isn't about being the brightest — it's about being on time. Captains don't watch how big the light is; they watch whether it comes on at the same time every day.",
+  "tip": "Fix your wake-up time first. Waking is the anchor of your day, and it's easier to control than when you fall asleep.",
+  "question": "The old keeper asks: which one do you want to steady first?",
+  "options": [
+   {
+    "label": "My wake-up time",
+    "reply": "Good choice. Once your wake-up time holds, sleepiness at night tends to follow."
+   },
+   {
+    "label": "My bedtime",
+    "reply": "That works. If you can't sleep, don't force it — but keep your wake-up time."
+   },
+   {
+    "label": "Both",
+    "reply": "Ambitious! Get one of them about 70% steady before you take on the other."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d02",
+  "group": "day",
+  "at": 2,
+  "title": "The spirit's name",
+  "body": "The little flame in the lamp room blinked at you for the first time today. Every keeper gives it a name.",
+  "tip": "Set your wake-up alarm for the same time every day, and keep it on at weekends too.",
+  "question": "Name your Lamp Spirit (saved on this device only)",
+  "options": [],
+  "nameField": "spirit",
+  "nameReply": "{spirit} spins once around the wick and looks very pleased.",
+  "signal": false
+ },
+ {
+  "id": "d03",
+  "group": "day",
+  "at": 3,
+  "title": "Thirty minutes",
+  "body": "Half an hour either way — that's the understanding between me and the captains. Any more and someone ends up waiting in the fog.",
+  "tip": "Keep close to the same times at weekends. A big gap between weekdays and weekends is like having jet lag every week.",
+  "question": "How much later do you usually get up at weekends?",
+  "options": [
+   {
+    "label": "About the same",
+    "reply": "Great — you don't have “weekend jet lag.”"
+   },
+   {
+    "label": "1–2 hours",
+    "reply": "Try shrinking the gap to under an hour first."
+   },
+   {
+    "label": "More than 2 hours",
+    "reply": "This weekend, try sleeping in just one hour. Monday will feel much easier."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d04",
+  "group": "day",
+  "at": 4,
+  "title": "Morning light",
+  "body": "Each morning I stand at the door for a moment and let the light off the sea reach my eyes. The old captain says that's how the body sets its clock.",
+  "tip": "In one study, people camped for a week with only natural light, and their body clocks moved toward sunset and sunrise. Morning light does the most.",
+  "question": "Where will you catch some light after you get up tomorrow?",
+  "options": [
+   {
+    "label": "Balcony or window",
+    "reply": "Open the curtains and get close to the window — ten minutes is enough."
+   },
+   {
+    "label": "A short walk outside",
+    "reply": "The best choice, and you get to move a little too."
+   },
+   {
+    "label": "On my commute",
+    "reply": "Remember to look up at the sky so your eyes catch the daylight."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d05",
+  "group": "day",
+  "at": 5,
+  "title": "The hour before lamp out",
+  "body": "Before lamp out, I dim the lights and clear the table. If the lighthouse is to be on time, its keeper has to slow down first.",
+  "tip": "Dimming the lights and looking at screens less in the hour before bed makes it easier to feel sleepy.",
+  "question": "Which one will you try in the hour before lamp out tonight?",
+  "options": [
+   {
+    "label": "Phone out of the bed",
+    "reply": "Put the phone farther away and that's one less reason to stay up."
+   },
+   {
+    "label": "A warm shower",
+    "reply": "Your body cools down slowly afterward, which makes it easier to fall asleep."
+   },
+   {
+    "label": "A few pages of a paper book",
+    "reply": "A paper book is a great “time to clock off” signal."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d06",
+  "group": "day",
+  "at": 6,
+  "title": "Morning coffee",
+  "body": "The owner of the harbor café knows: the keeper only orders coffee before noon.",
+  "tip": "Caffeine can work for many hours. Try to cut back after the early afternoon.",
+  "question": "When did you have your last caffeinated drink today?",
+  "options": [
+   {
+    "label": "Before noon",
+    "reply": "Great — nothing will steal your sleepiness tonight."
+   },
+   {
+    "label": "In the afternoon",
+    "reply": "Try moving it earlier, say before 2 p.m."
+   },
+   {
+    "label": "In the evening",
+    "reply": "If sleep is harder tonight, that may be why. Try it earlier tomorrow."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d07",
+  "group": "day",
+  "at": 7,
+  "title": "Week one",
+  "body": "A whole week. People who study sleep also look at seven days of records to judge whether a schedule is steady.",
+  "tip": "Being late now and then is fine — once every 7 days your Lamp Spirit keeps watch for you. What matters is getting back to your usual time the next day.",
+  "question": "Which check-in was hardest to keep this week?",
+  "options": [
+   {
+    "label": "Getting up",
+    "reply": "Turn on the lights and open the curtains right after you get up — let the light wake you."
+   },
+   {
+    "label": "Lamp out at night",
+    "reply": "Treat the hour before lamp out as your “clocking-off time.”"
+   },
+   {
+    "label": "The weekend",
+    "reply": "Weekends are the real test. Next time, just keep your wake-up time."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d08",
+  "group": "day",
+  "at": 8,
+  "title": "Fog",
+  "body": "Fog rolled in today and the ships moved slowly. Some days are just harder. The lamp still comes on at the usual time.",
+  "tip": "After a bad night, still get up at your usual time and don't sleep in too long.",
+  "question": "What do you usually do the day after a bad night?",
+  "options": [
+   {
+    "label": "Get up as usual",
+    "reply": "That's the steadiest move, and you'll usually sleep better that night."
+   },
+   {
+    "label": "Sleep in a bit",
+    "reply": "Sleeping in makes it harder to feel sleepy at night — try to keep it under 30 minutes."
+   },
+   {
+    "label": "Make it up with a nap",
+    "reply": "Fine, but keep it short and not too close to evening."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d09",
+  "group": "day",
+  "at": 9,
+  "title": "A narrow bed",
+  "body": "The old keeper's bed was narrow — just big enough for sleeping. He said if the bed is only for sleep, you get sleepy as soon as you lie down.",
+  "tip": "If you've been lying awake for a long time, get up and do something quiet elsewhere, then come back when you're sleepy.",
+  "question": "What do you most often do in bed?",
+  "options": [
+   {
+    "label": "Scroll on my phone",
+    "reply": "Try letting your phone spend one night in the living room."
+   },
+   {
+    "label": "Watch shows or work",
+    "reply": "Move those to the sofa or desk, and keep the bed for sleep."
+   },
+   {
+    "label": "Only sleep",
+    "reply": "Great — this bed is already a good lamp-out switch."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d10",
+  "group": "day",
+  "at": 10,
+  "title": "Day ten",
+  "body": "The fishermen on the pier have started waving to you. They say the light has been more reliable than the tide lately.",
+  "tip": "Write your bed and wake times somewhere you'll see them, like on the fridge or your lock screen.",
+  "question": "Leave yourself a note in the log:",
+  "options": [
+   {
+    "label": "Keep it up",
+    "reply": "Right. See you tomorrow."
+   },
+   {
+    "label": "Slow and steady",
+    "reply": "Yes — steady matters more than fast."
+   },
+   {
+    "label": "I can do this",
+    "reply": "Your Lamp Spirit thinks so too."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d11",
+  "group": "day",
+  "at": 11,
+  "title": "Dinner",
+  "body": "The keeper eats dinner early. The old captain says that on nights with a full stomach, even the waves sound loud.",
+  "tip": "Avoid heavy or greasy meals in the two or three hours before bed.",
+  "question": "When do you usually have dinner?",
+  "options": [
+   {
+    "label": "Before 7 p.m.",
+    "reply": "Good timing — your stomach is settled by bedtime."
+   },
+   {
+    "label": "7–9 p.m.",
+    "reply": "That works, as long as you don't overeat."
+   },
+   {
+    "label": "After 9 p.m.",
+    "reply": "Try eating a little earlier, or keep late snacks light."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d12",
+  "group": "day",
+  "at": 12,
+  "title": "Up the slope",
+  "body": "Every afternoon I walk the cape trail up to the lighthouse. Tired legs mean sound sleep.",
+  "tip": "Regular activity helps sleep, but avoid intense exercise in the hour or two before bed.",
+  "question": "How will you move today?",
+  "options": [
+   {
+    "label": "A walk",
+    "reply": "Simple and effective, and going out in daytime gets you some light."
+   },
+   {
+    "label": "Exercise or the gym",
+    "reply": "Great — just don't schedule it right before bed."
+   },
+   {
+    "label": "Rest day",
+    "reply": "That's fine too. Move tomorrow."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d13",
+  "group": "day",
+  "at": 13,
+  "title": "The keeper's room",
+  "body": "My room is on the far side of the lighthouse. At night it's dark and quiet, with only the sound of waves.",
+  "tip": "Keep your bedroom as dark, quiet and cool as you can.",
+  "question": "What does your bedroom need most?",
+  "options": [
+   {
+    "label": "Less light",
+    "reply": "Blackout curtains or an eye mask can help."
+   },
+   {
+    "label": "Less noise",
+    "reply": "Try earplugs or white noise."
+   },
+   {
+    "label": "Better temperature",
+    "reply": "A little cooler usually makes sleep easier."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d14",
+  "group": "day",
+  "at": 14,
+  "title": "Two weeks",
+  "body": "Two weeks now. I know roughly when it's time for lamp out without looking at the clock.",
+  "tip": "Go to bed when you're sleepy. If you're not sleepy yet, do something relaxing out of bed first.",
+  "question": "What have you noticed over these two weeks?",
+  "options": [
+   {
+    "label": "Mornings are easier",
+    "reply": "That's your body clock starting to line up."
+   },
+   {
+    "label": "More energy in the day",
+    "reply": "A steady schedule usually shows up in your daytime first."
+   },
+   {
+    "label": "Nothing much yet",
+    "reply": "Completely normal — everyone needs different amounts of time. Keep going."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d15",
+  "group": "day",
+  "at": 15,
+  "title": "The snooze button",
+  "body": "Lighthouses don't have a snooze button. When it's time, the lamp comes on.",
+  "tip": "Get up when the alarm goes off and try not to snooze — broken, light sleep leaves you more tired.",
+  "question": "Do you hit snooze?",
+  "options": [
+   {
+    "label": "Hardly ever",
+    "reply": "Great — your wake-up time will stay steady."
+   },
+   {
+    "label": "Once or twice",
+    "reply": "Put the alarm farther away so you have to get up to turn it off."
+   },
+   {
+    "label": "Often",
+    "reply": "Set the alarm for when you really need to get up — just once."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d16",
+  "group": "day",
+  "at": 16,
+  "title": "A nightcap",
+  "body": "The harbor tavern is warm and bright, but keepers usually stay only a little while before heading home.",
+  "tip": "Alcohol before bed may help you fall asleep faster, but you're more likely to wake in the second half of the night and sleep lightly.",
+  "question": "How often do you have a drink before bed?",
+  "options": [
+   {
+    "label": "Almost never",
+    "reply": "Good — your sleep is less likely to be interrupted."
+   },
+   {
+    "label": "Sometimes",
+    "reply": "Now and then is fine; just keep it away from bedtime."
+   },
+   {
+    "label": "Often",
+    "reply": "Try a few days without and see if mornings feel different."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d17",
+  "group": "day",
+  "at": 17,
+  "title": "Write it down",
+  "body": "Some nights there's more on my mind than waves on the sea. Before lamp out I write it all down and leave it for tomorrow.",
+  "tip": "Before bed, write down tomorrow's to-dos or worries and hand them to tomorrow's you.",
+  "question": "Will you try it tonight?",
+  "options": [
+   {
+    "label": "Yes, tonight",
+    "reply": "Leave the paper by the door and pick it up again tomorrow."
+   },
+   {
+    "label": "My mind is calm today",
+    "reply": "Then put the lamp out and rest well."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d18",
+  "group": "day",
+  "at": 18,
+  "title": "People who help you keep the light",
+  "body": "One cargo ship always comes in on time. The captain says it's because he knows this light will be on.",
+  "tip": "Tell your family or housemates your schedule. They'll help you keep it.",
+  "question": "Who will you tell first?",
+  "options": [
+   {
+    "label": "My family",
+    "reply": "When someone knows, lamp-out time is less likely to get interrupted."
+   },
+   {
+    "label": "My housemate",
+    "reply": "Once you agree on a time, the evenings get a little quieter."
+   },
+   {
+    "label": "A friend",
+    "reply": "You could also invite them to keep the light with you — tap “Invite friends” in the Lighthouse League."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d19",
+  "group": "day",
+  "at": 19,
+  "title": "Back from a voyage",
+  "body": "Sailors back from a long voyage take a few days to get used to time on land again.",
+  "tip": "After travel or a late night, use morning light and a fixed wake-up time to adjust back, a little each day.",
+  "question": "What's most likely to throw off your schedule lately?",
+  "options": [
+   {
+    "label": "Overtime or get-togethers",
+    "reply": "Afterward, still try to get up at your usual time."
+   },
+   {
+    "label": "Travel",
+    "reply": "When you're back, get extra morning light and you'll adjust faster."
+   },
+   {
+    "label": "Nothing right now",
+    "reply": "Great — use this time to make the habit solid."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d20",
+  "group": "day",
+  "at": 20,
+  "title": "The night before",
+  "body": "Tomorrow is day twenty-one. The old keeper says that the first time he kept the light, he was too nervous to sleep on this very night.",
+  "tip": "The harder you try to fall asleep, the harder it gets. Focus on something relaxing and sleepiness will come on its own.",
+  "question": "What's the biggest change in these twenty days?",
+  "options": [
+   {
+    "label": "I'm more on time",
+    "reply": "You've already written the times into your body."
+   },
+   {
+    "label": "I fall asleep more easily",
+    "reply": "Keep it up — your sleep will keep getting steadier."
+   },
+   {
+    "label": "I look forward to checking in",
+    "reply": "Your Lamp Spirit is waiting for you too."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d21",
+  "group": "day",
+  "at": 21,
+  "title": "Foundation laid",
+  "body": "Twenty-one days. The old keeper sends a letter: “Many people say it takes twenty-one days to form a habit, but everyone is different. The foundation is laid — now just keep going.”",
+  "tip": "A study following 96 people building new habits found it took about 66 days on average to feel automatic, ranging from 18 to 254 days.",
+  "question": "What do you want to take on next?",
+  "options": [
+   {
+    "label": "Keep holding my times",
+    "reply": "That's what matters most. The next page opens on day 30."
+   },
+   {
+    "label": "Move bedtime 15 minutes earlier",
+    "reply": "Shift just 15 minutes at a time so your body can keep up."
+   },
+   {
+    "label": "Invite a friend",
+    "reply": "Send an invite link from the Lighthouse League — two lights are harder to put out."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d30",
+  "group": "voy",
+  "at": 30,
+  "title": "One month",
+  "body": "One month. The old keeper sends a short note with just one line: “The light is steady. I can rest easy now.”",
+  "tip": "Once your schedule is steady, stick with it. If you want to adjust, move about 15 minutes at a time.",
+  "question": "Who would you most like to thank this month?",
+  "options": [
+   {
+    "label": "Myself",
+    "reply": "Yes — you're the one who lit the lamp every day."
+   },
+   {
+    "label": "{spirit}",
+    "reply": "Your Lamp Spirit glows a little brighter with joy."
+   },
+   {
+    "label": "Someone who helped",
+    "reply": "Tell them next time — they'll be glad to hear it."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d40",
+  "group": "voy",
+  "at": 40,
+  "title": "The season turns",
+  "body": "Sunrise is slowly shifting. The lighthouse watches the sun change with the seasons, but the lamp-lighting time doesn't chase it.",
+  "tip": "Sunrise changes with the seasons, but your wake-up time doesn't have to. When it gets light later, turn on the lights or go outside after you get up.",
+  "question": "Is it already light when you get up these days?",
+  "options": [
+   {
+    "label": "Already light",
+    "reply": "Great — look at the daylight a little more after you get up."
+   },
+   {
+    "label": "Still a bit dark",
+    "reply": "Turn on the lights and open the curtains first, then catch the sun when you go out."
+   },
+   {
+    "label": "Depends on the season",
+    "reply": "Adjust your light with the seasons; just keep your wake-up time the same."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d50",
+  "group": "voy",
+  "at": 50,
+  "title": "Day fifty",
+  "body": "The children at the harbor have started setting their clocks by the lighthouse: “When the light comes on, it's time to get up.”",
+  "tip": "An occasional late night won't ruin the habit. Just get back to your usual time the next day.",
+  "question": "If there's a get-together tonight, what will you do?",
+  "options": [
+   {
+    "label": "Head home on time",
+    "reply": "Your Lamp Spirit applauds."
+   },
+   {
+    "label": "Stay a bit later, get up as usual",
+    "reply": "That's exactly the flexibility a steady schedule should have."
+   },
+   {
+    "label": "See how it goes",
+    "reply": "Okay — just remember to return to your usual time the next day."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d60",
+  "group": "voy",
+  "at": 60,
+  "title": "Enough sleep?",
+  "body": "The old captain asks me: “Your light is right on time — but are you getting enough sleep yourself?”",
+  "tip": "Adults are generally advised to sleep 7 hours or more a night. Keep your times fixed, and leave enough length for sleep too.",
+  "question": "About how many hours are there between your bedtime and wake-up time?",
+  "options": [
+   {
+    "label": "7 hours or more",
+    "reply": "Great — you've got both the timing and the length covered."
+   },
+   {
+    "label": "6–7 hours",
+    "reply": "Try moving bedtime 15 minutes earlier."
+   },
+   {
+    "label": "Under 6 hours",
+    "reply": "Start by moving 15 minutes earlier each week and build it back up slowly."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d70",
+  "group": "voy",
+  "at": 70,
+  "title": "Without thinking",
+  "body": "The average in the study was 66 days, and you've passed it. Lighting the lamp now comes as naturally as breathing.",
+  "tip": "Once a habit feels natural, missing a day now and then hardly matters — just don't miss several in a row.",
+  "question": "How does checking in feel now?",
+  "options": [
+   {
+    "label": "Completely natural",
+    "reply": "That's what a habit looks like."
+   },
+   {
+    "label": "I still need reminders",
+    "reply": "That's fine too — the reminder is part of the habit."
+   },
+   {
+    "label": "Sometimes I forget",
+    "reply": "Remember you can always use “Add time.”"
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d80",
+  "group": "voy",
+  "at": 80,
+  "title": "A new apprentice",
+  "body": "A young person who wants to learn keeping came to the harbor. I copied out the first page of my journal for them: “This lighthouse isn't about being the brightest — it's about being on time.”",
+  "tip": "Teaching your approach to someone else helps you keep it more steadily yourself.",
+  "question": "If you were teaching someone one thing, what would you say?",
+  "options": [
+   {
+    "label": "Fix your wake-up time first",
+    "reply": "You've tested that one all the way here."
+   },
+   {
+    "label": "Get morning light",
+    "reply": "Simple and effective."
+   },
+   {
+    "label": "Keep the bed for sleep",
+    "reply": "A very practical trick."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d90",
+  "group": "voy",
+  "at": 90,
+  "title": "A season",
+  "body": "A full season. People at the harbor can no longer remember when the lighthouse started being so reliable.",
+  "tip": "Save your score card from this stretch, and look at it when you feel like slacking off.",
+  "question": "One line for yourself three months ago:",
+  "options": [
+   {
+    "label": "Thank you for starting",
+    "reply": "That first day mattered most."
+   },
+   {
+    "label": "It wasn't that hard",
+    "reply": "A little each day, and here you are."
+   },
+   {
+    "label": "Keep going",
+    "reply": "The light will stay on."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "d100",
+  "group": "voy",
+  "at": 100,
+  "title": "The lighthouse is yours",
+  "body": "Day one hundred. {spirit} has grown up, and the harbor is hung with lanterns. The old keeper says: “This lighthouse is yours now. From here on, every day, the ships will come home by your time.”",
+  "tip": "The journal ends here, but the lamp keeps burning.",
+  "question": "What's next?",
+  "options": [
+   {
+    "label": "Keep the light",
+    "reply": "Good. The lighthouse will always be here."
+   },
+   {
+    "label": "Invite more friends",
+    "reply": "Let more lighthouses light up."
+   },
+   {
+    "label": "Make a score card to remember",
+    "reply": "Tap the score card button in the Logbook."
+   }
+  ],
+  "nameField": null,
+  "nameReply": null,
+  "signal": false
+ },
+ {
+  "id": "f01",
+  "group": "ally",
+  "at": 1,
+  "title": "A distant light",
+  "body": "Today I spotted another lighthouse on the sea chart. On another cape, someone else is lighting their lamp on time every day. From today, you can greet them with signals.",
+  "tip": "Find a friend to keep the light with you. Seeing each other's progress helps you both remember to come back.",
+  "question": "What will your first signal to your friend say?",
+  "options": [],
+  "nameField": null,
+  "nameReply": null,
+  "signal": true
+ },
+ {
+  "id": "f03",
+  "group": "ally",
+  "at": 3,
+  "title": "Lights on the horizon",
+  "body": "Three friend lighthouses now. Looking out from the harbor tonight, a few more lights shine on the distant hills.",
+  "tip": "When friends keep the light together, you can agree on the same lamp-out time.",
+  "question": "Seeing the distant lights, you want to say:",
+  "options": [],
+  "nameField": null,
+  "nameReply": null,
+  "signal": true
+ },
+ {
+  "id": "f05",
+  "group": "ally",
+  "at": 5,
+  "title": "League flag",
+  "body": "Five lighthouses joined together. A league flag has gone up on the pier, and the sailors say these are the safest waters around.",
+  "tip": "League sync is the average of you and your friends' lighthouses — it only gets high when everyone stays steady.",
+  "question": "Name your lighthouse league (saved on this device only)",
+  "options": [],
+  "nameField": "ally",
+  "nameReply": "The flag of “{ally}” is flying on the pier.",
+  "signal": false
+ },
+ {
+  "id": "f10",
+  "group": "ally",
+  "at": 10,
+  "title": "League fireworks",
+  "body": "Ten lighthouses. The harbor has decided to set off fireworks tonight to celebrate: no more lost ships in these waters.",
+  "tip": "The more friends you have, the more you need to keep your own rhythm — don't stay up late just because others do.",
+  "question": "Send everyone in the league a signal:",
+  "options": [],
+  "nameField": null,
+  "nameReply": null,
+  "signal": true
+ }
+]
