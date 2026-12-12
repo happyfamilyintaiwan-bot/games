@@ -1383,7 +1383,10 @@ function resAppLine(vi){
   var a=$('apLineLink');
   if(IS_ANDROID)return '<p class="res-app"><a href="https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&hl=es&referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch%26utm_content%3Des" target="_blank" rel="noopener" data-cta="android_download" data-cta-type="other">🎵 ¡La app ya está en Android! <b>3 primeras notas gratis</b> →</a></p>';
   var h=a&&a.getAttribute('href');if(!h)return '';
-  return '<p class="res-app"><a href="'+h+'" target="_blank" rel="noopener" data-cta="app_download_result" data-cta-type="other">'+RES_APP[Math.min(vi,2)]+(earlyBird()?" (precio de lanzamiento hasta el 23 de noviembre)":" (el plan mensual empieza con 7 días gratis)")+' →</a></p>';
+  var p='<p class="res-app"><a href="'+h+'" target="_blank" rel="noopener" data-cta="app_download_result" data-cta-type="other">'+RES_APP[Math.min(vi,2)]+(earlyBird()?" (precio de lanzamiento hasta el 23 de noviembre)":" (el plan mensual empieza con 7 días gratis)")+' →</a></p>';
+  /* 2026-12-12 Zoe：電腦版也附 Google Play（iPhone、iPad 只放 App Store；Android 在上面直接給 Google Play） */
+  if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform||'')))return p;
+  return p+'<p class="res-app"><a href="https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&hl=es&referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch-desktop%26utm_content%3Des" target="_blank" rel="noopener" data-cta="android_download" data-cta-type="other">¿Usas Android? Descárgala en Google Play →</a></p>';
 }
 function appLine(){
   var cb=$('apCmpBtn');if(cb&&IS_ANDROID){cb.href='https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&hl=es&referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch%26utm_content%3Des';cb.textContent='Descárgala gratis en Google Play →';cb.setAttribute('data-cta','android_download')} /* 比較表的下載鈕：Android 改連 Google Play（2026-12-12） */
