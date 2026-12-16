@@ -213,6 +213,7 @@ select{font:inherit;font-size:16px;min-height:44px;padding:3px 8px;border:1px so
 .ap-appline a{font-weight:700;color:var(--ink);text-underline-offset:3px}
 .ap-appline .ap-appline__more{display:inline-block;margin-top:6px;font-weight:400;font-size:.88rem;min-height:24px}
 .ap-appline__sep{margin:0 6px;color:var(--ink-3)}
+.ap-top{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:.95rem;line-height:1.6;color:var(--ink-2)}.ap-top b{color:var(--ink)}.ap-top__btn{display:inline-block;background:var(--ink);color:var(--paper);border-radius:999px;padding:9px 18px;font-weight:700;text-decoration:none;line-height:26px;white-space:nowrap}
 .ap-early{margin:14px 0 0;border:1.5px solid var(--rule);border-radius:20px;background:var(--well);padding:16px 18px;display:grid;gap:10px;text-align:left}.ap-early .ae-t{margin:0;font-weight:700;font-size:1.05rem;line-height:1.5;color:var(--ink)}.ae-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}.ae-cmp div{background:var(--paper);border-radius:12px;padding:10px 12px;font-size:.86rem;line-height:1.6;color:var(--ink-2)}.ae-cmp dt{font-weight:700;color:var(--ink);margin-bottom:2px}.ae-cmp dd{margin:0}.ap-early .ae-price{margin:0;font-size:.9rem;line-height:1.7;color:var(--ink-2)}.ap-early .ae-btns{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.ap-early .btn{text-decoration:none;display:inline-block;text-align:center;line-height:1.45}.ap-early .inl{font-size:.88rem;color:var(--ink);text-underline-offset:3px;min-height:24px;display:inline-flex;align-items:center}.ap-early [hidden]{display:none}@media (max-width:420px){.ae-cmp{grid-template-columns:1fr}}
 .verdict{font-family:var(--serif);font-weight:700;font-size:1.35rem;line-height:1.45}
 .verdict-k{font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--ink-3)}
@@ -522,6 +523,8 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
       <h1 class="kicker">Absolute pitch training game: learn to name all 12 notes as an adult</h1>
       <p class="display"><span>Hear one note.</span><span>Name it.</span></p>
       <p class="lede">No reference note, just your ear telling C from F♯. Studies have found that <b>some adults, after 20-odd hours of structured training</b>, reach the level of people born with absolute pitch. This game follows the same method: one note at a time.</p>
+      <!-- 2026-12-16 Alison：開頭主力推下載 App（遊戲區照舊）；cta_id app_download_top，ct=webpage-pitch-top；Android 由 appLine() 改連 Google Play -->
+      <p class="ap-top" id="apTop"><span>📱 <b>The app</b>: daily reminders, works offline, and your progress can’t be wiped by the browser. The 12-note test is free there too.</span><a class="ap-top__btn" id="apTopLink" href="https://apps.apple.com/us/app/apple-store/id6822936709?pt=129119700&amp;ct=webpage-pitch-top&amp;mt=8" target="_blank" rel="noopener" data-cta="app_download_top" data-cta-type="other">Download the app free →</a></p>
     </div>
 
     <div class="side">
@@ -591,7 +594,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
   <aside class="ap-early" id="apEarly" aria-labelledby="apEarlyT">
     <p class="ae-t" id="apEarlyT">📱 Practice every day without losing your progress: get the iPhone app</p>
     <dl class="ae-cmp"><div><dt>Web (here)</dt><dd>Free, all 12 notes<br>Progress lives in your browser and may be cleared; ads</dd></div><div><dt>App (iPhone, iPad, Mac)</dt><dd>Daily reminders, works offline<br>iCloud backup, no ads</dd></div></dl>
-    <p class="ae-price">First 3 notes always free, and you can bring your web progress over. Full version: a monthly plan with a 7-day free trial (billing starts unless you cancel; one trial per Apple ID or Google account), or a one-time purchase (no trial). Prices in the App Store.</p>
+    <p class="ae-price">First 3 notes always free, and you can bring your web progress over. <b>Pay once and practice for as long as you like</b> (one-time purchase, no trial). Or choose a monthly plan with a 7-day free trial (billing starts unless you cancel; one trial per Apple ID or Google account). Prices in the App Store.</p>
     <div class="ae-btns"><a class="btn" href="https://apps.apple.com/us/app/apple-store/id6822936709?pt=129119700&amp;ct=webpage-pitch-card&amp;mt=8" target="_blank" rel="noopener" data-cta="app_download_game" data-cta-type="other" id="apLineLink">Download the app free →</a><a class="inl" href="#compare">See the full comparison</a><a class="inl" href="https://knittinghiyori.com/en/apps/absolute-pitch/" target="_blank" rel="noopener" data-cta="app_intro" data-cta-type="article">About the app</a></div>
   </aside>
 
@@ -1387,6 +1390,7 @@ function resAppLine(vi){
 }
 function appLine(){
   var cb=$('apCmpBtn');if(cb&&IS_ANDROID){cb.href='https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&hl=en&referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch%26utm_content%3Den';cb.textContent='Get it free on Google Play →';cb.setAttribute('data-cta','android_download')} /* 比較表的下載鈕：Android 改連 Google Play（2026-12-12） */
+  var tp=$('apTopLink');if(tp&&IS_ANDROID){tp.href='https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&hl=en&referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch%26utm_content%3Den';tp.setAttribute('data-cta','android_download')} /* 開頭下載鈕：Android 改連 Google Play */
   var a=$('apLineLink');if(!a)return;
   if(IS_ANDROID){var ce=$('apEarly');if(ce){ce.querySelectorAll('.ae-t,.ae-cmp,.ae-price,.inl').forEach(function(e){e.hidden=true})}a.innerHTML='🎵 The Android app is here! <b>First 3 notes free</b> →';a.href='https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&hl=en&referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch%26utm_content%3Den';a.setAttribute('data-cta','android_download');a.setAttribute('data-cta-type','other');return}
 }
