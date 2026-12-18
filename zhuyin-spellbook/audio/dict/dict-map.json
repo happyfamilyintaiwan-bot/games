@@ -1,0 +1,584 @@
+{
+ "tone_qi1": {
+  "text": "妻",
+  "zhuyin": "ㄑㄧ",
+  "entry": "3525",
+  "file": "char"
+ },
+ "tone_di1": {
+  "text": "低",
+  "zhuyin": "ㄉㄧ",
+  "entry": "1127",
+  "file": "char"
+ },
+ "tone_di2": {
+  "text": "敵",
+  "zhuyin": "ㄉㄧˊ",
+  "entry": "1137",
+  "file": "char"
+ },
+ "tone_di3": {
+  "text": "底",
+  "zhuyin": "ㄉㄧˇ",
+  "entry": "1140",
+  "file": "char"
+ },
+ "tone_di4": {
+  "text": "地",
+  "zhuyin": "ㄉㄧˋ",
+  "entry": "1147",
+  "file": "char"
+ },
+ "word_b": {
+  "text": "包子",
+  "zhuyin": "ㄅㄠ　˙ㄗ",
+  "entry": "008900024",
+  "file": "entry"
+ },
+ "word_p": {
+  "text": "泡泡",
+  "zhuyin": "ㄆㄠ　ㄆㄠ",
+  "entry": "034400001",
+  "file": "entry"
+ },
+ "word_m": {
+  "text": "帽子",
+  "zhuyin": "ㄇㄠˋ　˙ㄗ",
+  "entry": "062700001",
+  "file": "entry"
+ },
+ "word_t": {
+  "text": "太陽",
+  "zhuyin": "ㄊㄞˋ　ㄧㄤˊ",
+  "entry": "135000041",
+  "file": "entry"
+ },
+ "word_g": {
+  "text": "鴿子",
+  "zhuyin": "ㄍㄜ　˙ㄗ",
+  "entry": "220300002",
+  "file": "entry"
+ },
+ "word_k": {
+  "text": "筷子",
+  "zhuyin": "ㄎㄨㄞˋ　˙ㄗ",
+  "entry": "259900001",
+  "file": "entry"
+ },
+ "word_h": {
+  "text": "猴子",
+  "zhuyin": "ㄏㄡˊ　˙ㄗ",
+  "entry": "274000002",
+  "file": "entry"
+ },
+ "word_q": {
+  "text": "氣球",
+  "zhuyin": "ㄑㄧˋ　ㄑㄧㄡˊ",
+  "entry": "357600028",
+  "file": "entry"
+ },
+ "word_ch": {
+  "text": "船",
+  "zhuyin": "ㄔㄨㄢˊ",
+  "entry": "4848",
+  "file": "char"
+ },
+ "word_c": {
+  "text": "菜",
+  "zhuyin": "ㄘㄞˋ",
+  "entry": "5457",
+  "file": "char"
+ },
+ "word_u": {
+  "text": "襪子",
+  "zhuyin": "ㄨㄚˋ　˙ㄗ",
+  "entry": "628100001",
+  "file": "entry"
+ },
+ "word_v": {
+  "text": "魚",
+  "zhuyin": "ㄩˊ",
+  "entry": "6463",
+  "file": "char"
+ },
+ "word_o": {
+  "text": "火",
+  "zhuyin": "ㄏㄨㄛˇ",
+  "entry": "2861",
+  "file": "char"
+ },
+ "word_ao": {
+  "text": "貓",
+  "zhuyin": "ㄇㄠ",
+  "entry": "0611",
+  "file": "char"
+ },
+ "word_ou": {
+  "text": "狗",
+  "zhuyin": "ㄍㄡˇ",
+  "entry": "2259",
+  "file": "char"
+ },
+ "word_en": {
+  "text": "門",
+  "zhuyin": "ㄇㄣˊ",
+  "entry": "0660",
+  "file": "char"
+ },
+ "word_ang": {
+  "text": "糖",
+  "zhuyin": "ㄊㄤˊ",
+  "entry": "1410",
+  "file": "char"
+ },
+ "word_j": {
+  "text": "雞",
+  "zhuyin": "ㄐㄧ",
+  "entry": "3030",
+  "file": "char"
+ },
+ "word_er": {
+  "text": "耳",
+  "zhuyin": "ㄦˇ",
+  "entry": "5829",
+  "file": "char"
+ },
+ "tone_ma1": {
+  "text": "媽",
+  "zhuyin": "ㄇㄚ",
+  "entry": "0527",
+  "file": "char"
+ },
+ "tone_ma2": {
+  "text": "麻",
+  "zhuyin": "ㄇㄚˊ",
+  "entry": "0529",
+  "file": "char"
+ },
+ "tone_ma3": {
+  "text": "馬",
+  "zhuyin": "ㄇㄚˇ",
+  "entry": "0534",
+  "file": "char"
+ },
+ "tone_ma4": {
+  "text": "罵",
+  "zhuyin": "ㄇㄚˋ",
+  "entry": "0539",
+  "file": "char"
+ },
+ "tone_ba1": {
+  "text": "八",
+  "zhuyin": "ㄅㄚ",
+  "entry": "0001",
+  "file": "char"
+ },
+ "tone_ba2": {
+  "text": "拔",
+  "zhuyin": "ㄅㄚˊ",
+  "entry": "0012",
+  "file": "char"
+ },
+ "tone_ba3": {
+  "text": "把",
+  "zhuyin": "ㄅㄚˇ",
+  "entry": "0015",
+  "file": "char"
+ },
+ "tone_ba4": {
+  "text": "爸",
+  "zhuyin": "ㄅㄚˋ",
+  "entry": "0018",
+  "file": "char"
+ },
+ "tone_da1": {
+  "text": "搭",
+  "zhuyin": "ㄉㄚ",
+  "entry": "1005",
+  "file": "char"
+ },
+ "tone_da2": {
+  "text": "答",
+  "zhuyin": "ㄉㄚˊ",
+  "entry": "1009",
+  "file": "char"
+ },
+ "tone_da3": {
+  "text": "打",
+  "zhuyin": "ㄉㄚˇ",
+  "entry": "1014",
+  "file": "char"
+ },
+ "tone_da4": {
+  "text": "大",
+  "zhuyin": "ㄉㄚˋ",
+  "entry": "1015",
+  "file": "char"
+ },
+ "tone_yi1": {
+  "text": "衣",
+  "zhuyin": "ㄧ",
+  "entry": "5838",
+  "file": "char"
+ },
+ "tone_yi2": {
+  "text": "姨",
+  "zhuyin": "ㄧˊ",
+  "entry": "5854",
+  "file": "char"
+ },
+ "tone_yi3": {
+  "text": "椅",
+  "zhuyin": "ㄧˇ",
+  "entry": "5876",
+  "file": "char"
+ },
+ "tone_yi4": {
+  "text": "意",
+  "zhuyin": "ㄧˋ",
+  "entry": "5922",
+  "file": "char"
+ },
+ "tone_wu1": {
+  "text": "屋",
+  "zhuyin": "ㄨ",
+  "entry": "6226",
+  "file": "char"
+ },
+ "tone_wu2": {
+  "text": "無",
+  "zhuyin": "ㄨˊ",
+  "entry": "6241",
+  "file": "char"
+ },
+ "tone_wu3": {
+  "text": "五",
+  "zhuyin": "ㄨˇ",
+  "entry": "6243",
+  "file": "char"
+ },
+ "tone_wu4": {
+  "text": "霧",
+  "zhuyin": "ㄨˋ",
+  "entry": "6268",
+  "file": "char"
+ },
+ "tone_tang1": {
+  "text": "湯",
+  "zhuyin": "ㄊㄤ",
+  "entry": "1404",
+  "file": "char"
+ },
+ "tone_tang2": {
+  "text": "糖",
+  "zhuyin": "ㄊㄤˊ",
+  "entry": "1410",
+  "file": "char"
+ },
+ "tone_tang3": {
+  "text": "躺",
+  "zhuyin": "ㄊㄤˇ",
+  "entry": "1421",
+  "file": "char"
+ },
+ "tone_tang4": {
+  "text": "燙",
+  "zhuyin": "ㄊㄤˋ",
+  "entry": "1424",
+  "file": "char"
+ },
+ "tone_shi1": {
+  "text": "詩",
+  "zhuyin": "ㄕ",
+  "entry": "4895",
+  "file": "char"
+ },
+ "tone_shi2": {
+  "text": "十",
+  "zhuyin": "ㄕˊ",
+  "entry": "4898",
+  "file": "char"
+ },
+ "tone_shi3": {
+  "text": "史",
+  "zhuyin": "ㄕˇ",
+  "entry": "4909",
+  "file": "char"
+ },
+ "tone_shi4": {
+  "text": "是",
+  "zhuyin": "ㄕˋ",
+  "entry": "4934",
+  "file": "char"
+ },
+ "tone_mi1": {
+  "text": "瞇",
+  "zhuyin": "ㄇㄧ",
+  "entry": "0693",
+  "file": "char"
+ },
+ "tone_mi2": {
+  "text": "迷",
+  "zhuyin": "ㄇㄧˊ",
+  "entry": "0694",
+  "file": "char"
+ },
+ "tone_mi3": {
+  "text": "米",
+  "zhuyin": "ㄇㄧˇ",
+  "entry": "0703",
+  "file": "char"
+ },
+ "tone_mi4": {
+  "text": "蜜",
+  "zhuyin": "ㄇㄧˋ",
+  "entry": "0713",
+  "file": "char"
+ },
+ "tone_tu1": {
+  "text": "禿",
+  "zhuyin": "ㄊㄨ",
+  "entry": "1502",
+  "file": "char"
+ },
+ "tone_tu2": {
+  "text": "圖",
+  "zhuyin": "ㄊㄨˊ",
+  "entry": "1512",
+  "file": "char"
+ },
+ "tone_tu3": {
+  "text": "土",
+  "zhuyin": "ㄊㄨˇ",
+  "entry": "1513",
+  "file": "char"
+ },
+ "tone_tu4": {
+  "text": "兔",
+  "zhuyin": "ㄊㄨˋ",
+  "entry": "1516",
+  "file": "char"
+ },
+ "tone_fei1": {
+  "text": "飛",
+  "zhuyin": "ㄈㄟ",
+  "entry": "0824",
+  "file": "char"
+ },
+ "tone_fei2": {
+  "text": "肥",
+  "zhuyin": "ㄈㄟˊ",
+  "entry": "0825",
+  "file": "char"
+ },
+ "tone_fei3": {
+  "text": "匪",
+  "zhuyin": "ㄈㄟˇ",
+  "entry": "0828",
+  "file": "char"
+ },
+ "tone_fei4": {
+  "text": "費",
+  "zhuyin": "ㄈㄟˋ",
+  "entry": "0839",
+  "file": "char"
+ },
+ "tone_bi1": {
+  "text": "逼",
+  "zhuyin": "ㄅㄧ",
+  "entry": "0161",
+  "file": "char"
+ },
+ "tone_bi2": {
+  "text": "鼻",
+  "zhuyin": "ㄅㄧˊ",
+  "entry": "0163",
+  "file": "char"
+ },
+ "tone_bi3": {
+  "text": "筆",
+  "zhuyin": "ㄅㄧˇ",
+  "entry": "0168",
+  "file": "char"
+ },
+ "tone_bi4": {
+  "text": "必",
+  "zhuyin": "ㄅㄧˋ",
+  "entry": "0175",
+  "file": "char"
+ },
+ "tone_qi2": {
+  "text": "騎",
+  "zhuyin": "ㄑㄧˊ",
+  "entry": "3557",
+  "file": "char"
+ },
+ "tone_qi3": {
+  "text": "起",
+  "zhuyin": "ㄑㄧˇ",
+  "entry": "3569",
+  "file": "char"
+ },
+ "tone_qi4": {
+  "text": "氣",
+  "zhuyin": "ㄑㄧˋ",
+  "entry": "3576",
+  "file": "char"
+ },
+ "tone_ji1": {
+  "text": "雞",
+  "zhuyin": "ㄐㄧ",
+  "entry": "3030",
+  "file": "char"
+ },
+ "tone_ji2": {
+  "text": "急",
+  "zhuyin": "ㄐㄧˊ",
+  "entry": "3050",
+  "file": "char"
+ },
+ "tone_ji3": {
+  "text": "擠",
+  "zhuyin": "ㄐㄧˇ",
+  "entry": "3074",
+  "file": "char"
+ },
+ "tone_ji4": {
+  "text": "記",
+  "zhuyin": "ㄐㄧˋ",
+  "entry": "3081",
+  "file": "char"
+ },
+ "tone_xiang1": {
+  "text": "香",
+  "zhuyin": "ㄒㄧㄤ",
+  "entry": "4061",
+  "file": "char"
+ },
+ "tone_xiang2": {
+  "text": "詳",
+  "zhuyin": "ㄒㄧㄤˊ",
+  "entry": "4071",
+  "file": "char"
+ },
+ "tone_xiang3": {
+  "text": "想",
+  "zhuyin": "ㄒㄧㄤˇ",
+  "entry": "4074",
+  "file": "char"
+ },
+ "tone_xiang4": {
+  "text": "象",
+  "zhuyin": "ㄒㄧㄤˋ",
+  "entry": "4083",
+  "file": "char"
+ },
+ "word_f": {
+  "text": "飛機",
+  "zhuyin": "ㄈㄟ　ㄐㄧ",
+  "entry": "082400014",
+  "file": "entry"
+ },
+ "word_d": {
+  "text": "大象",
+  "zhuyin": "ㄉㄚˋ　ㄒㄧㄤˋ",
+  "entry": "101500324",
+  "file": "entry"
+ },
+ "word_n": {
+  "text": "牛奶",
+  "zhuyin": "ㄋㄧㄡˊ　ㄋㄞˇ",
+  "entry": "167300016",
+  "file": "entry"
+ },
+ "word_l": {
+  "text": "老虎",
+  "zhuyin": "ㄌㄠˇ　ㄏㄨˇ",
+  "entry": "179200074",
+  "file": "entry"
+ },
+ "word_x": {
+  "text": "西瓜",
+  "zhuyin": "ㄒㄧ　ㄍㄨㄚ",
+  "entry": "381900008",
+  "file": "entry"
+ },
+ "word_zh": {
+  "text": "蜘蛛",
+  "zhuyin": "ㄓ　ㄓㄨ",
+  "entry": "422700001",
+  "file": "entry"
+ },
+ "word_sh": {
+  "text": "書",
+  "zhuyin": "ㄕㄨ",
+  "entry": "5112",
+  "file": "entry"
+ },
+ "word_r": {
+  "text": "日出",
+  "zhuyin": "ㄖˋ　ㄔㄨ",
+  "entry": "5181000321",
+  "file": "entry"
+ },
+ "word_z": {
+  "text": "早安",
+  "zhuyin": "ㄗㄠˇ　ㄢ",
+  "entry": "533200023",
+  "file": "entry"
+ },
+ "word_s": {
+  "text": "雨傘",
+  "zhuyin": "ㄩˇ　ㄙㄢˇ",
+  "entry": "646800014",
+  "file": "entry"
+ },
+ "word_i": {
+  "text": "椅子",
+  "zhuyin": "ㄧˇ　˙ㄗ",
+  "entry": "587600002",
+  "file": "entry"
+ },
+ "word_a": {
+  "text": "阿姨",
+  "zhuyin": "ㄚ　ㄧˊ",
+  "entry": "571000009",
+  "file": "entry"
+ },
+ "word_e": {
+  "text": "鵝",
+  "zhuyin": "ㄜˊ",
+  "entry": "5726",
+  "file": "entry"
+ },
+ "word_eh": {
+  "text": "葉子",
+  "zhuyin": "ㄧㄝˋ　˙ㄗ",
+  "entry": "598500004",
+  "file": "entry"
+ },
+ "word_ai": {
+  "text": "愛",
+  "zhuyin": "ㄞˋ",
+  "entry": "5762",
+  "file": "entry"
+ },
+ "word_ei": {
+  "text": "杯子",
+  "zhuyin": "ㄅㄟ　˙ㄗ",
+  "entry": "006900008",
+  "file": "entry"
+ },
+ "word_an": {
+  "text": "山",
+  "zhuyin": "ㄕㄢ",
+  "entry": "5015",
+  "file": "entry"
+ },
+ "word_eng": {
+  "text": "風",
+  "zhuyin": "ㄈㄥ",
+  "entry": "0913",
+  "file": "entry"
+ }
+}
