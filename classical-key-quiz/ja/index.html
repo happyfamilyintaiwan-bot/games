@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="spec-version" content="core-v1.5/games-v1.11.3">
+<!-- Travelpayouts Drive（games；head 第一個 script） -->
+<script data-cfasync="false">(function(){var s=document.createElement("script");s.async=1;s.setAttribute("data-cmp-ab","2");s.src="https://emrld.ltd/NTc4NjIz.js?t=578623";document.head.appendChild(s);})();</script>
+<title>名曲の調当てチャレンジ｜クラシック名曲の冒頭を聴いて原調を当てる・毎日1問</title>
+<meta name="description" content="「エリーゼのために」「カノン」「月の光」などクラシック名曲の冒頭を聴いて、何調かを当てるゲーム。毎日1問・3回まで回答でき、初級・中級・上級の練習モードも。無料でブラウザから遊べて、音はすべてその場で合成しています。">
+<link rel="canonical" href="https://games.knittinghiyori.com/classical-key-quiz/ja/">
+<link rel="alternate" hreflang="zh-Hant" href="https://games.knittinghiyori.com/classical-key-quiz/">
+<link rel="alternate" hreflang="en" href="https://games.knittinghiyori.com/classical-key-quiz/en/">
+<link rel="alternate" hreflang="ja" href="https://games.knittinghiyori.com/classical-key-quiz/ja/">
+<link rel="alternate" hreflang="x-default" href="https://games.knittinghiyori.com/classical-key-quiz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="編織日和ミニゲーム">
+<meta property="og:title" content="名曲の調当てチャレンジ｜クラシック名曲の原調を当てよう">
+<meta property="og:description" content="毎日1曲、クラシック名曲の冒頭。何調か聴き分けられる？3回まで、外すたびに少し長く流れます。">
+<meta property="og:url" content="https://games.knittinghiyori.com/classical-key-quiz/ja/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://games.knittinghiyori.com/assets/og-classical-key-quiz-ja.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="編織日和・ミニゲーム｜名曲の調当てチャレンジ：鍵盤とゲームのURL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://games.knittinghiyori.com/assets/og-classical-key-quiz-ja.jpg">
+<meta name="author" content="編織日和">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#6E2338">
+<!-- 網站 logo icon（檔案在 /icons/） -->
+<link rel="icon" href="/icons/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700">
+<!-- Google AdSense（只有手動廣告，不跑 Auto ads） -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
+<script>/* 所有連結（含之後由程式產生的）加 vignette 標記，避免點連結跳插頁廣告 */(function(){function tag(r){r.querySelectorAll('a[href]').forEach(function(a){a.setAttribute('data-google-vignette','false')})}document.addEventListener('DOMContentLoaded',function(){tag(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches('a[href]'))n.setAttribute('data-google-vignette','false');tag(n)}})})}).observe(document.body,{childList:true,subtree:true})})})();</script>
+<!-- GA4（與部落格、工具共用資源 G-ZQZHTYTRMQ） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQZHTYTRMQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('set', { content_group: 'game', game_id: 'classical_key', page_lang: 'ja', page_title: '遊戲|名曲聽音挑戰|聽古典名曲猜原調' });
+  gtag('config', 'G-ZQZHTYTRMQ');
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "名曲の調当てチャレンジ", "url": "https://games.knittinghiyori.com/classical-key-quiz/ja/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "クラシック名曲の冒頭を聴いて原調を当てる。毎日1問・3回まで、初級・中級・上級の練習モード付き。", "publisher": {"@type": "Organization", "name": "編織日和 Knitting Hiyori", "url": "https://knittinghiyori.com/"}}
+</script>
+<style>
+:root{--ink:#1d1a1c;--ink-2:#4a4448;--ink-3:#6f686c;--wine:#6E2338;--wine-2:#8f3550;--gold:#C9A25C;--gold-soft:#f4ead3;--paper:#fbf8f3;--rule:#e8e1d8;--ok:#2f7d4f;--near:#c59213;--bad:#b23b3b;--sans:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,system-ui,sans-serif;--serif:"Noto Serif JP","Hiragino Mincho ProN",serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink)}
+body{padding:8px 12px 32px;font-family:var(--sans);line-height:1.7;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--wine)}
+.wrap{max-width:640px;margin:0 auto}
+.kh-brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 8px;border-bottom:1px solid var(--rule);max-width:640px;margin:0 auto}
+.kh-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#16161a;text-decoration:none;font-size:14.4px;font-weight:700;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
+.kh-brand img{width:40px;height:40px;border-radius:8px;flex:none}
+.kh-brand:hover{text-decoration:underline;text-underline-offset:4px}
+.top-app{font-size:13px;font-weight:700;text-decoration:none;color:#fff;background:var(--wine);border-radius:999px;padding:7px 12px;white-space:nowrap}
+@media (max-width:400px){.kh-brand-sub{display:none}}
+h1{font-family:var(--serif);font-size:24px;line-height:1.35;margin:14px 0 2px}
+.lead{margin:0;color:var(--ink-3);font-size:14.5px}
+/* 遊戲本體 */
+#mk{margin-top:14px;background:var(--paper);border:1px solid var(--rule);border-radius:22px;padding:16px 14px 20px}
+.tabs{display:flex;gap:6px;background:#efe8de;border-radius:999px;padding:4px}
+.tabs button{flex:1;border:0;background:transparent;border-radius:999px;padding:9px 6px;font-weight:700;font-size:15px;color:var(--ink-2);min-height:44px}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--wine);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.levels{display:flex;gap:6px;margin-top:10px}
+.levels button{flex:1;border:1.5px solid var(--rule);background:#fff;border-radius:14px;padding:8px 4px;font-size:14px;line-height:1.35;min-height:44px}
+.levels button small{display:block;font-size:11.5px;color:var(--ink-3);font-weight:400}
+.levels button[aria-pressed="true"]{border-color:var(--wine);color:var(--wine);font-weight:700}
+.meta{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 4px;font-size:13.5px;color:var(--ink-3)}
+.meta b{color:var(--ink)}
+.q{font-size:17px;font-weight:700;text-align:center;margin:6px 0 2px;min-height:1.7em}
+.hint{font-size:13.5px;color:var(--ink-3);text-align:center;margin:0}
+.player{display:flex;flex-direction:column;align-items:center;gap:8px;margin:14px 0 6px}
+.play{position:relative;width:96px;height:96px;border-radius:50%;border:0;background:conic-gradient(var(--gold) calc(var(--p,0)*1turn),var(--wine) 0);display:grid;place-items:center;box-shadow:0 8px 20px rgba(110,35,56,.25);transition:transform .12s}
+.play::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--wine)}
+.play svg{position:relative;width:38px;height:38px;fill:#fff}
+.play:active{transform:scale(.96)}
+.play[disabled]{opacity:.45;cursor:not-allowed}
+.tries{display:flex;gap:8px}
+.tries span{width:34px;height:8px;border-radius:99px;background:#e3dbd0}
+.tries span.on{background:var(--gold)}
+.tries span.bad{background:var(--bad)}
+.tries span.near{background:var(--near)}
+.tries span.ok{background:var(--ok)}
+.stage-note{font-size:12.5px;color:var(--ink-3);margin:0}
+.mode-pick{display:flex;justify-content:center;gap:6px;margin:10px 0 4px}
+.mode-pick button{border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:6px 16px;font-weight:700;min-height:40px}
+.mode-pick button[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#fff}
+.mode-fixed{text-align:center;font-size:14px;margin:8px 0 2px;color:var(--ink-2)}
+.mode-fixed b{color:var(--wine)}
+/* 鍵盤：白鍵 7、黑鍵 5 */
+.kb{position:relative;height:150px;margin:12px auto 4px;max-width:440px;user-select:none;-webkit-user-select:none}
+.kb .w{position:absolute;top:0;bottom:0;width:calc(100%/7 - 4px);border:1.5px solid #cfc6ba;border-radius:0 0 12px 12px;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-weight:700;font-size:15px}
+.kb .b{position:absolute;top:0;height:60%;width:calc(100%/7*0.62);background:#2b2427;color:#fff;border:0;border-radius:0 0 9px 9px;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:11px;line-height:1.15;text-align:center}
+.kb button:disabled{cursor:default}
+.kb button.pick{background:var(--gold-soft)!important;color:var(--ink)!important;border-color:var(--gold)!important}
+.kb button.ok{background:#d9eedf!important;color:var(--ok)!important;border-color:var(--ok)!important}
+.kb button.no{background:#f6dcdc!important;color:var(--bad)!important;border-color:var(--bad)!important}
+.kb .b.pick,.kb .b.ok,.kb .b.no{border:2px solid}
+.yn{display:flex;gap:10px;justify-content:center;margin:14px 0 4px}
+.yn button{flex:1;max-width:180px;border:2px solid var(--wine);background:#fff;color:var(--wine);border-radius:16px;padding:12px 8px;font-weight:700;font-size:16px;min-height:52px}
+.yn button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.yn button.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.reveal{margin-top:14px;background:#fff;border:1.5px solid var(--rule);border-radius:18px;padding:14px 16px}
+.reveal h3{font-family:var(--serif);font-size:20px;margin:0}
+.reveal .by{margin:0;color:var(--ink-3);font-size:14px}
+.reveal .key{font-size:16px;margin:8px 0 0}
+.reveal .key b{color:var(--wine);font-size:20px}
+.reveal .verdict{margin:6px 0 0;font-weight:700}
+.reveal .verdict.ok{color:var(--ok)}.reveal .verdict.near{color:var(--near)}.reveal .verdict.bad{color:var(--bad)}
+.reveal .cmp{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--wine);color:var(--wine);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14.5px;text-decoration:none;min-height:44px}
+.btn.solid{background:var(--wine);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.reveal .src{font-size:12.5px;color:var(--ink-3);margin:10px 0 0}
+.reveal .src a{color:inherit}
+.next-row{display:flex;justify-content:center;margin-top:14px}
+.done{margin-top:14px;text-align:center}
+.grid{font-size:28px;letter-spacing:4px;margin:6px 0}
+.done .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.countdown{font-size:13.5px;color:var(--ink-3);margin-top:8px}
+.appbox{margin-top:16px;border:1.5px solid var(--gold);background:var(--gold-soft);border-radius:18px;padding:14px 16px;text-align:left}
+.appbox p{margin:0 0 8px;font-size:14.5px}
+.appbox .t{font-weight:700;font-size:16px}
+.appbox .row{display:flex;gap:8px;flex-wrap:wrap}
+.appbox small{display:block;margin-top:8px;color:var(--ink-3);font-size:12px}
+.score{font-family:var(--serif);font-size:44px;margin:4px 0 0;color:var(--wine)}
+.qlist{list-style:none;padding:0;margin:8px auto 0;max-width:380px;text-align:left;font-size:14.5px}
+.qlist li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--rule);padding:6px 2px}
+.card-out{margin-top:12px}
+.card-out img{width:100%;max-width:360px;border-radius:14px;border:1px solid var(--rule);display:block;margin:10px auto}
+.headphone{font-size:12.5px;color:var(--ink-3);text-align:center;margin:10px 0 0}
+[hidden]{display:none!important}
+html[data-os="ios"] .os-noios,html[data-os="android"] .os-noandroid{display:none!important}
+/* 頁面其他區塊 */
+.share{margin-top:22px;text-align:center}
+.share p{margin:0 0 8px;font-size:14px;color:var(--ink-2)}
+.share-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.share-row button{border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;min-height:40px}
+.about{margin-top:28px;font-size:15px}
+.about h2{font-family:var(--serif);font-size:19px;margin:24px 0 6px;border-left:4px solid var(--wine);padding-left:10px}
+.about ul{padding-left:1.2em;margin:6px 0}
+.about details{border-bottom:1px solid var(--rule);padding:8px 0}
+.about summary{font-weight:700;cursor:pointer}
+.credits{font-size:13px;color:var(--ink-3)}
+.credits table{width:100%;border-collapse:collapse;font-size:12.5px}
+.credits td,.credits th{border-bottom:1px solid var(--rule);padding:4px 4px;text-align:left;vertical-align:top}
+.kh-hub{display:block;max-width:560px;margin:56px auto 0;padding:0 4px}
+.kh-hub a{display:flex;align-items:center;gap:16px;text-decoration:none;color:#fff;background:var(--wine);border-radius:24px;padding:18px 22px;transition:transform .15s}
+.kh-hub a:hover{transform:translateY(-2px)}
+.kh-hub a:active{transform:translateY(1px)}
+.kh-hub a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.kh-hub__icon{flex:none;width:52px;height:52px;border-radius:14px;background:var(--gold);display:grid;place-items:center;font-size:26px}
+.kh-hub__txt{display:grid;gap:2px;flex:1;min-width:0}
+.kh-hub__kicker{font-size:13px;font-weight:700;color:#f0d9df}
+.kh-hub__title{font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.35}
+.kh-hub__sub{font-size:14px;color:#f7e9ed}
+.kh-hub__arrow{flex:none;font-size:26px;font-weight:900}
+.kh-ad{display:block;width:100%;max-width:728px;margin:48px auto;padding:0 16px;text-align:center;clear:both;box-sizing:border-box}
+.kh-ad--game{margin-top:150px}
+.kh-ad__label{display:block;font-size:12px;letter-spacing:.08em;color:var(--ink-3);margin-bottom:6px;line-height:1.4}
+.kh-ad ins[data-ad-status="unfilled"]{display:none!important}
+.kh-ad:has(ins[data-ad-status="unfilled"]){display:none}
+.kh-legal{display:block;max-width:640px;font-size:12px;line-height:1.8;color:var(--ink-3);text-align:center;margin:16px auto 24px;padding:0 16px}
+.kh-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.page-foot{max-width:640px;margin:20px auto 0;font-size:13px;color:var(--ink-3);border-top:1px solid var(--rule);padding-top:12px;text-align:center}
+.page-foot a{color:inherit}
+.langs{display:flex;align-items:center;gap:0;font-size:13px;white-space:nowrap}
+.langs a{display:inline-flex;align-items:center;min-height:44px;padding:0 7px;color:var(--ink-3);text-decoration:none;border-radius:999px}
+.langs a[aria-current="page"]{color:var(--wine);font-weight:700}
+.brand-right{display:flex;align-items:center;gap:4px}
+.kb .w{flex-direction:column;align-items:center;justify-content:flex-end;line-height:1.2}
+.kb .w small{display:block;font-size:11px;color:var(--ink-3);font-weight:500}
+.solfa{border-collapse:collapse;font-size:14px;margin:8px 0}
+.solfa td,.solfa th{border:1px solid var(--rule);padding:4px 8px;text-align:center}
+</style>
+</head>
+<body>
+<!-- 編織日和品牌列（cta_click：brand_hub／game）；右邊語言切換與一顆小的 App 下載（app_download_top） -->
+<div class="kh-brand-row">
+  <a class="kh-brand" href="https://games.knittinghiyori.com/" data-cta="brand_hub" data-cta-type="game"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt="">編織日和<span class="kh-brand-sub">・ミニゲーム</span></a>
+  <div class="brand-right"><nav class="langs" aria-label="言語"><a href="https://games.knittinghiyori.com/classical-key-quiz/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang-link="zh">中文</a><a href="https://games.knittinghiyori.com/classical-key-quiz/en/" hreflang="en" lang="en" data-lang-link="en">EN</a><a href="https://games.knittinghiyori.com/classical-key-quiz/ja/" hreflang="ja" lang="ja" data-lang-link="ja" aria-current="page">日本語</a></nav><a class="top-app" id="topApp" href="https://apps.apple.com/jp/app/apple-store/id6822936709?pt=129119700&amp;ct=webpage-pitch-classic-top-ja&amp;mt=8" target="_blank" rel="noopener" data-cta="app_download_top" data-cta-type="other">音感アプリ</a></div>
+</div>
+
+<div class="wrap">
+  <h1>名曲の調当てチャレンジ：クラシック名曲の冒頭は何調？</h1>
+  <p class="lead">再生して名曲の冒頭を聴き、何調かを選んでください。毎日1問、3回まで回答できます。</p>
+
+  <div id="mk">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabDaily" aria-selected="true">毎日の1問</button>
+      <button type="button" role="tab" id="tabPractice" aria-selected="false">練習</button>
+    </div>
+    <div class="levels" id="levels" hidden>
+      <button type="button" data-lv="easy" aria-pressed="false">初級<small>原調かどうか</small></button>
+      <button type="button" data-lv="standard" aria-pressed="true">中級<small>主音を選ぶ</small></button>
+      <button type="button" data-lv="hard" aria-pressed="false">上級<small>主音＋長調／短調、1回だけ</small></button>
+    </div>
+
+    <div class="meta"><span id="metaL"></span><span id="metaR"></span></div>
+    <p class="q" id="q"></p>
+    <p class="hint" id="hint"></p>
+
+    <div class="player">
+      <button type="button" class="play" id="playBtn" aria-label="再生"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M8 5v14l11-7z"/></svg></button>
+      <div class="tries" id="tries" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="stage-note" id="stageNote"></p>
+    </div>
+
+    <div id="answerArea">
+      <div class="mode-pick" id="modePick" hidden>
+        <button type="button" data-mo="M" aria-pressed="true">長調</button>
+        <button type="button" data-mo="m" aria-pressed="false">短調</button>
+      </div>
+      <p class="mode-fixed" id="modeFixed" hidden></p>
+      <div class="kb" id="kb" aria-label="主音を選ぶ"></div>
+      <div class="yn" id="yn" hidden>
+        <button type="button" data-yn="1">原調</button>
+        <button type="button" data-yn="0">原調じゃない</button>
+      </div>
+    </div>
+
+    <div class="reveal" id="reveal" hidden></div>
+    <div class="next-row" id="nextRow" hidden><button type="button" class="btn solid" id="nextBtn">次の問題 →</button></div>
+    <div class="done" id="done" hidden></div>
+    <p class="headphone">イヤホンでの再生がおすすめです。スマホのスピーカーは低音がほとんど出ないため、調が分かりにくくなります。</p>
+  </div>
+
+  <!-- 下一款玩什麼（/lib/hy-next.js 依主頁卡片自動產生；cta_id next_game） -->
+  <section data-hy-next hidden></section>
+
+  <div class="share" aria-label="シェア">
+    <p>友だちと一緒に、今日の調を当ててみよう。</p>
+    <div class="share-row">
+      <button type="button" data-share="line">LINE</button><button type="button" data-share="x">X</button><button type="button" data-share="threads">Threads</button><button type="button" data-share="facebook">Facebook</button><button type="button" data-share="copy_link" id="copyBtn">リンクをコピー</button>
+    </div>
+  </div>
+
+  <section class="about">
+    <h2>遊び方</h2>
+    <ul>
+      <li><b>毎日の1問：</b>1日1曲、全員同じ問題で、日本時間の0時に切り替わります。長調か短調かは画面に出るので、主音（その曲の「ド」にあたる音）を選んでください。1回目は2小節ほど、外すたびに少し長く流れ、3回目は最後に主和音も鳴ります。</li>
+      <li><b>初級：</b>曲名が出ます。聴こえているのが原調かどうかを答えます。半分の問題は半音1〜2個ぶん上下にずらしてあります。</li>
+      <li><b>中級：</b>曲名は伏せたまま主音を選びます（長調・短調は表示）。何度でも聴き直せます。</li>
+      <li><b>上級：</b>主音も長調・短調も自分で判断。聴けるのは1回だけです。</li>
+    </ul>
+    <h2>鍵盤はドレミ、答えはハニホで</h2>
+    <p>日本のピアノ教室では、ドを C に固定する「固定ド」で習った人が多いと思います。そこで鍵盤はドレミで表示し、答えは学校で習う日本式の調名（ハ長調・イ短調など）で出しています。対応はこの表のとおりです。</p>
+    <table class="solfa"><tr><th>ドレミ</th><td>ド</td><td>レ</td><td>ミ</td><td>ファ</td><td>ソ</td><td>ラ</td><td>シ</td></tr><tr><th>日本音名</th><td>ハ</td><td>ニ</td><td>ホ</td><td>ヘ</td><td>ト</td><td>イ</td><td>ロ</td></tr><tr><th>英語音名</th><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>A</td><td>B</td></tr></table>
+    <p>♯は「嬰」、♭は「変」をつけて呼びます。たとえば「子犬のワルツ」は変ニ長調（D♭メジャー）です。</p>
+    <h2>音楽の授業やピアノの発表会で聴いた曲ばかり</h2>
+    <p>「エリーゼのために」「メヌエット ト長調」のようなピアノ教室の定番から、「運命」「アイネ・クライネ・ナハトムジーク」のように音楽の授業で聴いたことがありそうな曲まで、17曲を選びました。弾いたことがある曲なら、指が覚えている調がヒントになるかもしれません。</p>
+    <h2>原調が分かれば絶対音感？</h2>
+    <p>そうとは限りません。なじみのある曲には、ピアノで弾きやすい調、メロディの最高音など、手がかりがたくさんあります。絶対音感は、基準の音なしで単音の名前を言い当てる力です。単音でどこまで聞き分けられるか知りたい方は、<a href="https://games.knittinghiyori.com/absolute-pitch/ja/" data-cta="next_game" data-cta-type="game">絶対音感養成所</a>の12音テストを無料で試せます。絶対音感を持つ人の割合や、大人が練習でどこまで伸びるかは<a href="https://knittinghiyori.com/absolute-pitch-training-game-ja/" data-cta="about_article" data-cta-type="article">こちらの記事</a>にまとめました。研究で今言えるのは、数週間の練習で単音の聞き分けテストで研究の基準に届いた大人が少数いる、ということです。</p>
+    <h2>よくある質問</h2>
+    <details><summary>音は録音ですか？</summary><p>いいえ。各曲の冒頭数小節のメロディと低音だけを、パブリックドメインの楽譜から1音ずつ入力し、ブラウザでピアノの音をその場で合成しています。基準音は A＝440 Hz です。日本のオーケストラは 442 Hz で合わせることが多いので、生演奏よりわずかに低く聴こえるかもしれません。調の答えには影響しません。</p></details>
+    <details><summary>原曲とオクターブが違う気がします</summary><p>スマホのスピーカーでほとんど聴こえない低音の曲（「山の魔王の宮殿にて」など）は、1オクターブ上げています。オクターブを変えても調は変わりません。</p></details>
+    <details><summary>移動ドで習いました。それでも遊べますか？</summary><p>遊べます。移動ドでは主音がいつも「ド」なので、中級・上級の答えは「その曲のドが、鍵盤のどこにあるか」と考えると分かりやすいです。</p></details>
+    <details><summary>記録はどこに保存されますか？</summary><p>この端末のブラウザの中だけです。アップロードはしません。ブラウザのデータを消すと記録も消えます。</p></details>
+    <details><summary>曲は増えますか？</summary><p>最初は17曲で、これから少しずつ増やします。楽譜のライセンスを1曲ずつ確認し、商用利用できるパブリックドメインか CC BY の楽譜だけを収録しています。</p></details>
+
+    <h2>曲目と楽譜の出典</h2>
+    <div class="credits">
+      <p>メロディは以下の Mutopia Project の楽譜（パブリックドメインまたは CC BY）から入力しました。音はこのページでその場で合成しています。</p>
+      <table id="credits"><thead><tr><th>曲</th><th>原調</th><th>楽譜</th></tr></thead><tbody></tbody></table>
+      <p>「カノン」の楽譜は Creative Commons 表示（CC BY）ライセンスで、Mutopia Project の浄書者によるものです。そのほかの楽譜は浄書者によってパブリックドメインとして公開されています。</p>
+    </div>
+  </section>
+</div>
+
+<!-- 回遊戲主頁（GA4 cta_click：about_hub／game） -->
+<nav class="kh-hub" aria-label="ほかのゲーム">
+  <a href="https://games.knittinghiyori.com/" data-cta="about_hub" data-cta-type="game">
+    <span class="kh-hub__icon" aria-hidden="true">🎹</span>
+    <span class="kh-hub__txt">
+      <span class="kh-hub__kicker">ほかにも遊んでみる？</span>
+      <span class="kh-hub__title">ほかのインタラクティブゲームを見る →</span>
+      <span class="kh-hub__sub">日本語・プログラミング・音感のミニゲーム（サイトは中国語）</span>
+    </span>
+  </a>
+</nav>
+<!-- Google AdSense 手動廣告單元（games slot，每頁 1 個） -->
+<div class="kh-ad kh-ad--game" aria-label="広告">
+  <span class="kh-ad__label">広告</span>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2022028565680247" data-ad-slot="5316670118" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<p class="kh-legal">当サイトはアクセス解析（Google Analytics）と広告配信（Google AdSense）のためにCookieを使用しています。<a href="https://knittinghiyori.com/privacy-policy/">プライバシーポリシー</a></p>
+<footer class="page-foot"><a href="/" data-cta="footer_hub" data-cta-type="game">← ほかのゲーム</a>｜© 編織日和 Knitting Hiyori｜<a href="https://knittinghiyori.com/" data-cta="footer_main" data-cta-type="article">ブログ（中国語）</a></footer>
+
+<script>
+/* ===== 編織日和遊戲｜GA4 統一追蹤 v1.0 =====
+   各遊戲完全相同，只改最上面三行。規範：games-ga4-guideline
+   注意：整段不含「和號」字元與雙斜線註解，新增程式時請維持 */
+var HY_GAME_ID = 'classical_key';  /* 遊戲登記表的 game_id */
+var HY_GAME_ROOT = '#mk';  /* 遊戲本體的容器 */
+var HY_GAME_LANG = function(){ return 'ja'; };  /* 多語遊戲改成回傳目前語言變數 */
+
+(function(){
+  var LANG_MAP = { zh:'zh-Hant', 'zh-Hant':'zh-Hant', en:'en', ja:'ja' };
+  var DEBUG = /[?\x26]hy_debug=1/.test(location.search);
+  var sent = {};
+  var playMs = 0, visibleAt = 0;        /* 實際遊玩時間：只算分頁在前景的時間 */
+  var rounds = 0, roundAt = 0, roundOpen = null;
+
+  function lang(){ try { return LANG_MAP[HY_GAME_LANG()] || 'zh-Hant'; } catch(e){ return 'zh-Hant'; } }
+  function now(){ return Date.now(); }
+  function secs(ms){ return Math.round(ms / 1000); }
+
+  function send(name, params, beacon){
+    try {
+      var p = {}, k, v;
+      params = params || {};
+      for (k in params) {
+        v = params[k];
+        if (v === undefined || v === null || v === '') continue;
+        if (typeof v === 'boolean') v = v ? 'yes' : 'no';
+        if (typeof v === 'string') v = v.slice(0, 100);   /* GA4 參數值上限 100 字元 */
+        p[k] = v;
+      }
+      p.game_id = HY_GAME_ID;
+      p.page_lang = lang();
+      p.content_group = 'game';
+      if (beacon) p.transport_type = 'beacon';
+      if (DEBUG) { p.debug_mode = true; if (window.console) console.log('[hy-game]', name, p); }
+      if (typeof window.gtag === 'function') { window.gtag('event', name, p); return; }
+      window.dataLayer = window.dataLayer || [];
+      (function(){ window.dataLayer.push(arguments); })('event', name, p);
+    } catch(e) {}
+  }
+
+  function playedMs(){ return playMs + (visibleAt ? now() - visibleAt : 0); }
+
+  var api = window.hyGame = {
+    /* 任何事件 */
+    event: send,
+    /* 每次載入頁面只送一次 */
+    once: function(name, params){ if (sent[name]) return; sent[name] = 1; send(name, params); },
+    /* 開始玩：entry = direct／shared／saved */
+    start: function(entry){
+      if (sent.game_start) return;
+      if (!document.hidden) visibleAt = now();
+      api.once('game_start', { entry_point: entry || 'direct' });
+    },
+    /* 一局開始：option＝模式、level＝難度 */
+    roundStart: function(params){
+      api.start('direct');
+      if (roundOpen) api.roundEnd({ result: 'quit' });   /* 上一局沒結束就開新局 → 記為放棄 */
+      params = params || {};
+      roundAt = playedMs();   /* 局的秒數同樣只算前景 */
+      roundOpen = { option: params.option, level: params.level };
+      send('round_start', params);
+    },
+    /* 一局結束：result＝complete／fail／quit／timeout，另帶 score、item_count、correct_count */
+    roundEnd: function(params, beacon){
+      if (!roundOpen) return;
+      var p = {}, k;
+      params = params || {};
+      for (k in roundOpen) p[k] = roundOpen[k];
+      for (k in params) p[k] = params[k];
+      p.duration_sec = secs(playedMs() - roundAt);
+      p.result = p.result || 'complete';
+      if (p.result !== 'quit') rounds = rounds + 1;
+      p.round_count = rounds;
+      roundOpen = null;
+      send('round_end', p, beacon);
+    },
+    /* 分享：method 見值域表，type = result／game */
+    share: function(method, type, extra){
+      var p = {}, k; extra = extra || {};
+      for (k in extra) p[k] = extra[k];
+      p.method = method; p.content_type = type;
+      send('share', p);
+    },
+    /* 選填：遊戲可覆寫，替 cta_click 補參數 */
+    ctaExtra: null
+  };
+
+  function inRoot(t){ if (!t || !t.closest) return null; return t.closest(HY_GAME_ROOT); }
+
+  /* 第一次在遊戲區點擊、輸入或按鍵 → 自動 game_start（點 CTA 不算；只捲動不算） */
+  function autoStart(e){
+    if (sent.game_start) return;
+    var t = e.target;
+    if (!inRoot(t)) return;
+    if (t.closest('[data-cta]')) return;
+    api.start('direct');
+  }
+  document.addEventListener('click', autoStart, true);
+  document.addEventListener('input', autoStart, true);
+  document.addEventListener('keydown', autoStart, true);
+
+  /* 點任何 [data-cta] → cta_click（與故事、工具同一個事件） */
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('[data-cta]');
+    if (!a) return;
+    var p = {}, ex = {}, k;
+    try { if (typeof api.ctaExtra === 'function') ex = api.ctaExtra(a) || {}; } catch(err) {}
+    for (k in ex) p[k] = ex[k];
+    p.cta_id = a.getAttribute('data-cta');
+    p.cta_type = a.getAttribute('data-cta-type') || 'other';
+    p.link_url = a.href || '';
+    send('cta_click', p);
+  }, true);
+
+  /* 遊玩計時：切到背景暫停，回來繼續 */
+  document.addEventListener('visibilitychange', function(){
+    if (!sent.game_start) return;
+    if (document.hidden) {
+      if (visibleAt) { playMs = playMs + now() - visibleAt; visibleAt = 0; }
+    } else if (!sent.game_exit) {
+      visibleAt = now();
+    }
+  });
+
+  /* 離開頁面 → game_exit（每次載入只送一次；沒開始玩就不送） */
+  function exit(){
+    if (!sent.game_start || sent.game_exit) return;
+    if (roundOpen) api.roundEnd({ result: 'quit' }, true);
+    sent.game_exit = 1;
+    send('game_exit', { duration_sec: secs(playedMs()), round_count: rounds }, true);
+  }
+  window.addEventListener('pagehide', exit);
+})();
+/* ===== /GA4 統一追蹤 ===== */
+</script>
+
+<script>
+/* ===== 名曲聽音挑戰（classical_key）=====
+   中英日三頁共用同一段程式，只有最上面一行設定（語言、時區、文字）不同。
+   旋律寫法：音名＋八度:拍數（四分音符＝1），r＝休止，+ 連成和弦，| 只是小節線方便對照。
+   每首只收開頭幾小節，依 Mutopia 曲譜輸入；mut＝Mutopia 曲譜編號（授權逐首確認：2026-12-18）。
+   st＝三段播放長度（拍）：每日挑戰第 1、2、3 次；練習用第 2 段。 */
+var LANG="ja",TZ='Asia/Tokyo',J={"q_open": "「", "q_close": "」", "po": "（", "pc": "）", "dot": "・", "maj": "長調", "minr": "短調", "keyFmt": "ja", "daily_meta": "第<b>{n}</b>問・{md}", "md_sep": "/", "mode_fixed": "<b>{mo}</b>の曲です。主音を選んでください", "q_ok": "正解！", "q_reveal": "今日の答え", "replay_note": "再生ボタンで全体をもう一度聴けます", "q_daily": "この名曲は何調？", "hint_first": "まず再生して聴いてみましょう。", "hint_more": "あと{n}回。今度は少し長く流れます。", "stage": ["1回目：冒頭だけ", "2回目：少し長く", "3回目：さらに長く、最後に主和音"], "streak": "<b>{c}</b>日連続", "play_first": "再生して聴いてから答えてください。", "grid_aria": "今日の回答", "share_today": "今日の結果をシェア", "to_practice": "練習モードへ", "share_daily": "名曲の調当てチャレンジ 第{n}問 {s}\n", "countdown": "次の問題まであと{h}時間{m}分（日本時間0時に更新）", "p_meta": "第<b>{i}</b>問／5問", "p_right": "正解 <b>{c}</b>", "easy_hint": "これは原調？", "can_replay": "何度でも聴けます", "q_std": "何調でしょう？", "hard_hint": "長調か短調を選んでから、主音をタップ。", "once": "1回だけ聴けます", "next": "次の問題 →", "see_score": "結果を見る →", "round_over": "このラウンドは終了です", "lvnames": ["初級", "中級", "上級"], "lv_mode": "{lv}・{p}", "praise": ["全問正解。名曲の音の高さをよく覚えています。", "ほとんど聴き分けられました。", "いくつか聴き分けられました。何度か聴くともっと分かるはず。", "今回は難しめでした。別のレベルも試してみて。"], "again": "もう一度", "make_card": "成績カードを作る", "r_ok": "正解！", "r_bad": "残念。", "r_orig": "流れたのは原調でした。", "r_shift": "流れたのは半音{n}個ぶん{dir}ものでした。", "up": "上げた", "down": "下げた", "r_tonic_ok": "主音は合っていますが、この曲は{mo}です。", "r_you": "あなたの答えは{k}、半音{n}個ずれています。", "b_orig": "▶ 原調で聴く", "b_shifted": "▶ さっきの音で聴く", "b_mine": "▶ あなたの調で聴く", "orig_key": "原調：", "score_src": "楽譜：", "app_t_good": "名曲の音の高さを覚えている耳。単音にも挑戦してみる？", "app_t": "音感をもっと安定させたい方へ", "app_p": "絶対音感養成所アプリは、研究と同じ方法で1音ずつ、1日数分の練習を記録します。研究で今言えるのは、数週間の練習で単音の聞き分けテストで研究の基準に届いた大人が少数いる、ということです。", "app_ios": "App Storeで無料ダウンロード", "app_play": "Google Playで無料ダウンロード", "app_intro": "アプリの紹介", "app_small": "iPhone・iPad・Mac・Androidに対応。", "copied_share": "コピーしました。友だちに送ってみて", "copied": "コピーしました", "share_game": "クラシック名曲の冒頭を聴いて調を当てる、毎日1問。「名曲の調当てチャレンジ」で遊んでいます：", "card_game": "名曲の調当てチャレンジ", "card_mode": "練習・{lv}", "card_brand": "編織日和・ミニゲーム", "card_wm": "編織日和", "card_cta": "無料で遊ぶ →", "making": "作成中…", "share_img": "画像をシェア", "dl_img": "画像を保存", "copy_link": "リンクをコピー", "card_hint": "画像をシェアしたあと「リンクをコピー」で投稿に貼ると、友だちもすぐ遊べます。スマホでは画像を長押しして保存もできます。", "card_fail": "画像を作れませんでした。再読み込みしてもう一度お試しください。", "card_alt": "名曲の調当てチャレンジ 成績カード", "card_share_text": "名曲の調当てチャレンジで{c}/5問正解 ", "sep_title": "、", "order": ["fur_elise", "canon", "minuet_g", "turca", "minute_waltz", "air", "nachtmusik", "prelude_c", "traumerei", "hall_mountain_king", "entertainer", "wiegenlied", "clair_de_lune", "ave_maria", "toccata", "hallelujah", "beethoven5"], "kb": ["ド<small>C</small>", "ド♯<br>レ♭", "レ<small>D</small>", "レ♯<br>ミ♭", "ミ<small>E</small>", "ファ<small>F</small>", "ファ♯<br>ソ♭", "ソ<small>G</small>", "ソ♯<br>ラ♭", "ラ<small>A</small>", "ラ♯<br>シ♭", "シ<small>B</small>"]},LOC_T={"fur_elise": ["エリーゼのために", "ベートーヴェン"], "prelude_c": ["平均律クラヴィーア曲集第1巻 前奏曲第1番", "バッハ"], "minuet_g": ["メヌエット ト長調", "バッハ（現在はペツォールト作とされる）"], "toccata": ["トッカータとフーガ ニ短調", "バッハ"], "air": ["G線上のアリア（管弦楽組曲第3番）", "バッハ"], "canon": ["カノン", "パッヘルベル"], "nachtmusik": ["アイネ・クライネ・ナハトムジーク 第1楽章", "モーツァルト"], "turca": ["トルコ行進曲", "モーツァルト"], "beethoven5": ["交響曲第5番「運命」第1楽章", "ベートーヴェン"], "hallelujah": ["ハレルヤ・コーラス（メサイア）", "ヘンデル"], "ave_maria": ["アヴェ・マリア", "シューベルト"], "minute_waltz": ["子犬のワルツ", "ショパン"], "wiegenlied": ["子守歌", "ブラームス"], "hall_mountain_king": ["山の魔王の宮殿にて", "グリーグ"], "traumerei": ["トロイメライ", "シューマン"], "clair_de_lune": ["月の光（ベルガマスク組曲）", "ドビュッシー"], "entertainer": ["ジ・エンターテイナー", "ジョプリン"]},IOS_CC="jp",HL="ja",UTM_LANG="ja",CT_SFX="-ja",APP_INTRO="https://knittinghiyori.com/ja/apps/absolute-pitch/",PAGE_URL="https://games.knittinghiyori.com/classical-key-quiz/ja/";
+var SONGS=[
+ {id:'fur_elise',t:'給愛麗絲',c:'貝多芬',w:'WoO 59',k:9,mo:'m',mut:931,lic:'公版',bpm:66,st:[3.5,6.5,12],
+  mel:'E5:.25 D#5:.25 | E5:.25 D#5:.25 E5:.25 B4:.25 D5:.25 C5:.25 | A4:.5 r:.25 C4:.25 E4:.25 A4:.25 | B4:.5 r:.25 E4:.25 G#4:.25 B4:.25 | C5:.5 r:.25 E4:.25 E5:.25 D#5:.25 | E5:.25 D#5:.25 E5:.25 B4:.25 D5:.25 C5:.25 | A4:.5 r:.25 C4:.25 E4:.25 A4:.25 | B4:.5 r:.25 E4:.25 C5:.25 B4:.25 | A4:1',
+  bas:'r:.5 | r:1.5 | A2:.25 E3:.25 A3:.25 r:.75 | E2:.25 E3:.25 G#3:.25 r:.75 | A2:.25 E3:.25 A3:.25 r:.75 | r:1.5 | A2:.25 E3:.25 A3:.25 r:.75 | E2:.25 E3:.25 G#3:.25 r:.75 | A2:.25 E3:.25 A3:.5'},
+ {id:'prelude_c',t:'平均律第一冊 前奏曲第 1 號',c:'巴哈',w:'BWV 846',k:0,mo:'M',mut:5,lic:'公版',bpm:66,ring:1,st:[4,8,16],
+  mel:'C4:.25 E4:.25 G4:.25 C5:.25 E5:.25 G4:.25 C5:.25 E5:.25 C4:.25 E4:.25 G4:.25 C5:.25 E5:.25 G4:.25 C5:.25 E5:.25 | C4:.25 D4:.25 A4:.25 D5:.25 F5:.25 A4:.25 D5:.25 F5:.25 C4:.25 D4:.25 A4:.25 D5:.25 F5:.25 A4:.25 D5:.25 F5:.25 | B3:.25 D4:.25 G4:.25 D5:.25 F5:.25 G4:.25 D5:.25 F5:.25 B3:.25 D4:.25 G4:.25 D5:.25 F5:.25 G4:.25 D5:.25 F5:.25 | C4:.25 E4:.25 G4:.25 C5:.25 E5:.25 G4:.25 C5:.25 E5:.25 C4:.25 E4:.25 G4:.25 C5:.25 E5:.25 G4:.25 C5:.25 E5:.25',
+  bas:''},
+ {id:'minuet_g',t:'G 大調小步舞曲',c:'巴哈（一般認為是 Petzold 所作）',w:'BWV Anh. 114',k:7,mo:'M',mut:75,lic:'公版',bpm:104,st:[6,12,24],
+  mel:'D5:1 G4:.5 A4:.5 B4:.5 C5:.5 | D5:1 G4:1 G4:1 | E5:1 C5:.5 D5:.5 E5:.5 F#5:.5 | G5:1 G4:1 G4:1 | C5:1 D5:.5 C5:.5 B4:.5 A4:.5 | B4:1 C5:.5 B4:.5 A4:.5 G4:.5 | F#4:1 G4:.5 A4:.5 B4:.5 G4:.5 | A4:3',
+  bas:'G3+B3+D4:2 A3:1 | B3:3 | C4:3 | B3:3 | A3:3 | G3:3 | D4:1 B3:1 G3:1 | D4:1 D3:.5 C4:.5 B3:.5 A3:.5'},
+ {id:'toccata',t:'D 小調觸技曲與賦格',c:'巴哈',w:'BWV 565',k:2,mo:'m',mut:1780,lic:'公版',bpm:44,ring:.6,st:[2,4,9],
+  mel:'A5:.0625 G5:.0625 A5:.375 r:.125 G5:.0625 F5:.0625 E5:.0625 D5:.0625 C#5:.125 D5:.25 r:.75 | A4+A3:.0625 G4+G3:.0625 A4+A3:.375 r:.125 E4+E3:.125 F4+F3:.125 C#4+C#3:.125 D4+D3:.25 r:.75 | A3:.0625 G3:.0625 A3:.375 r:.125 G3:.0625 F3:.0625 E3:.0625 D3:.0625 C#3:.125 D3:.25 r:.75 | r:1 C#4+E4+G4+Bb4:2',
+  bas:'r:6 D2:3'},
+ {id:'air',t:'G 弦之歌（第三號管弦組曲 Air）',c:'巴哈',w:'BWV 1068',k:2,mo:'M',mut:1534,lic:'公版',bpm:50,st:[4,8,16],
+  mel:'F#5:4.5 B5:.25 G5:.25 E5:.25 D5:.25 C#5:.25 D5:.25 C#5:1 A4:1 | A5:2.25 F#5:.25 C5:.25 B4:.25 E5:.25 D#5:.25 A5:.25 G5:.25 | G5:2.25 E5:.25 B4:.25 A4:.25 D5:.25 C#5:.25 G5:.25 F#5:.25',
+  bas:'D3:.5 D3:.5 C#3:.5 C#3:.5 B2:.5 B2:.5 A2:.5 A2:.5 | G2:.5 G2:.5 G#2:.5 G#2:.5 A2:.5 A2:.5 G2:.5 G2:.5 | F#2:.5 F#2:.5 E2:.5 E3:.5 D#3:.5 D#3:.5 B2:.5 B2:.5 | E3:.5 E3:.5 D3:.5 D3:.5 C#3:.5 C#3:.5 A2:.5 A2:.5'},
+ {id:'canon',t:'D 大調卡農',c:'帕海貝爾',w:'',k:2,mo:'M',mut:1700,lic:'CC BY',bpm:60,st:[8,16,32],
+  mel:'F#5:2 E5:2 D5:2 C#5:2 | B4:2 A4:2 B4:2 C#5:2 | D5:1 C#5:1 B4:1 A4:1 G4:1 F#4:1 G4:1 E4:1 | D4:.5 F#4:.5 A4:.5 G4:.5 F#4:.5 D4:.5 F#4:.5 E4:.5 D4:.5 B3:.5 D4:.5 A4:.5 G4:.5 B4:.5 A4:.5 G4:.5',
+  bas:'D3:1 A2:1 B2:1 F#2:1 G2:1 D2:1 G2:1 A2:1 | D3:1 A2:1 B2:1 F#2:1 G2:1 D2:1 G2:1 A2:1 | D3:1 A2:1 B2:1 F#2:1 G2:1 D2:1 G2:1 A2:1 | D3:1 A2:1 B2:1 F#2:1 G2:1 D2:1 G2:1 A2:1'},
+ {id:'nachtmusik',t:'弦樂小夜曲 第一樂章',c:'莫札特',w:'K. 525',k:7,mo:'M',mut:900,lic:'公版',bpm:132,dbl:-12,st:[4,8,16],
+  mel:'G4:1 r:.5 D4:.5 G4:1 r:.5 D4:.5 | G4:.5 D4:.5 G4:.5 B4:.5 D5:1 r:1 | C5:1 r:.5 A4:.5 C5:1 r:.5 A4:.5 | C5:.5 A4:.5 F#4:.5 A4:.5 D4:1 r:1',
+  bas:''},
+ {id:'turca',t:'土耳其進行曲',c:'莫札特',w:'K. 331',k:9,mo:'m',mut:108,lic:'公版',bpm:120,st:[3,5,9],
+  mel:'B4:.25 A4:.25 G#4:.25 A4:.25 | C5:.5 r:.5 D5:.25 C5:.25 B4:.25 C5:.25 | E5:.5 r:.5 F5:.25 E5:.25 D#5:.25 E5:.25 | B5:.25 A5:.25 G#5:.25 A5:.25 B5:.25 A5:.25 G#5:.25 A5:.25 | C6:1 A5:.5 C6:.5',
+  bas:'r:1 | A3:.5 C4+E4:.5 C4+E4:.5 C4+E4:.5 | A3:.5 C4+E4:.5 C4+E4:.5 C4+E4:.5 | A3:.5 C4+E4:.5 C4+E4:.5 C4+E4:.5 | A3:.5 C4+E4:.5 C4+E4:.5 C4+E4:.5'},
+ {id:'beethoven5',t:'第五號交響曲「命運」第一樂章',c:'貝多芬',w:'Op. 67',k:0,mo:'m',mut:941,lic:'公版',bpm:200,dbl:-12,st:[4,10,10],
+  mel:'r:.5 G4:.5 G4:.5 G4:.5 | Eb4:3 | r:.5 F4:.5 F4:.5 F4:.5 | D4:3',
+  bas:''},
+ {id:'hallelujah',t:'哈利路亞大合唱（彌賽亞）',c:'韓德爾',w:'HWV 56',k:2,mo:'M',mut:459,lic:'公版',bpm:76,st:[4,8,8],
+  mel:'D5:1 A4:.75 B4:.25 A4:1 r:1 | D5:1 A4:.75 B4:.25 A4:1 r:1',
+  bas:'D3:4 | D3:4'},
+ {id:'ave_maria',t:'聖母頌',c:'舒伯特',w:'D 839',k:10,mo:'M',mut:1054,lic:'公版',bpm:54,st:[4,8,16],
+  mel:'Bb4:1.5 A4:.25 Bb4:.25 D5:1.75 C5:.25 | Bb4:1 r:1 C5:1 Bb4:.25 A4:.25 G4:.25 A4:.25 | Bb4:1 r:.5 D5:.5 D5:.75 C5:.125 Bb4:.125 A4:.25 G4:.25 D5:.25 E5:.25 | D5:1 C#5:.75 A4:.25 C5:.75 Bb4:.25 A4:.1667 C5:.1667 D5:.1666 Eb5:.1667 C5:.1667 A4:.1666',
+  bas:'Bb2:4 | Bb2:2 r:2 | Bb2:4'},
+ {id:'minute_waltz',t:'小狗圓舞曲',c:'蕭邦',w:'Op. 64 No. 1',k:1,mo:'M',mut:483,lic:'公版',bpm:200,st:[12,24,30],
+  mel:'Ab4:1 G4:.5 Ab4:.5 C5:.5 Bb4:.5 | G4:.5 Ab4:.5 Bb4:.5 Ab4:.5 C5:.5 Bb4:.5 | G4:.5 Ab4:.5 C5:.5 Bb4:.5 G4:.5 Ab4:.5 | C5:.5 Bb4:.5 G4:.5 Ab4:.5 C5:.5 Bb4:.5 | G4:.5 Ab4:.5 C5:.5 Bb4:.5 G4:.5 Ab4:.5 | C5:.5 Bb4:.5 G4:.5 Ab4:.5 C5:.5 Bb4:.5 | G4:.5 Ab4:.5 C5:.5 Bb4:.5 G4:.5 Ab4:.5 | Bb4:.5 C5:.5 Db5:.5 Eb5:.5 F5:.5 Gb5:.5 | Bb5:1.5 Ab5:.5 Gb5:.5 F5:.5 | F5:.5 Eb5:.5 Eb5:.5 D5:.5 Eb5:1',
+  bas:'r:12 | Db3:1 Ab3+Db4+F4:1 Ab3+Db4+F4:1 | F3:1 Ab3+Db4+F4:1 Ab3+Db4+F4:1 | Db3:1 Ab3+Db4+F4:1 Ab3+Db4+F4:1 | F3:1 Ab3+Db4+F4:1 Ab3+Db4+F4:1 | Ab2:1 Ab3+C4+Gb4:1 Ab3+C4+Gb4:1 | Ab2:1 Ab3+C4+Gb4:1 Ab3+C4+Gb4:1'},
+ {id:'wiegenlied',t:'搖籃曲',c:'布拉姆斯',w:'Op. 49 No. 4',k:3,mo:'M',mut:1037,lic:'公版',bpm:84,st:[7,13,25],
+  mel:'G4:.5 G4:.5 | Bb4:2 G4:.5 G4:.5 | Bb4:2 G4:.5 Bb4:.5 | Eb5:1 D5:1.5 C5:.5 | C5:1 Bb4:1 F4:.5 G4:.5 | Ab4:1 F4:1 F4:.5 G4:.5 | Ab4:2 F4:.5 Ab4:.5 | D5:.5 C5:.5 Bb4:1 D5:1 | Eb5:3',
+  bas:'r:1 | Eb3:3 | Eb3:3 | Eb3:3 | Bb2:3 | Bb2:3 | Bb2:3 | Bb2:3 | Eb3:3'},
+ {id:'hall_mountain_king',t:'山魔王的大廳',c:'葛利格',w:'Op. 46 No. 4',k:11,mo:'m',mut:1888,lic:'公版',bpm:120,st:[7,11,19],
+  mel:'F#3+F#4:3 | B2:.5 C#3:.5 D3:.5 E3:.5 F#3:.5 D3:.5 F#3:1 | E#3:.5 C#3:.5 E#3:1 E3:.5 C3:.5 E3:1 | B2:.5 C#3:.5 D3:.5 E3:.5 F#3:.5 D3:.5 F#3:.5 B3:.5 | A3:.5 F#3:.5 D3:.5 F#3:.5 A3:2',
+  bas:''},
+ {id:'traumerei',t:'夢幻曲',c:'舒曼',w:'Op. 15 No. 7',k:5,mo:'M',mut:504,lic:'公版',bpm:72,st:[5,9,17],
+  mel:'C4:1 | F4:2.5 E4:.5 F4:.5 A4:.5 | C5:.5 F5:.5 F5:2 E5:.5 D5:.5 | C5:.5 F5:.5 G4:.5 A4:.5 Bb4:.5 D5:.5 F4:.5 G4:.5 | A4:.5 C5:.5 G4:2 C4:1',
+  bas:'r:1 | F2:4 | F2:4 | r:4 | C3:3'},
+ {id:'clair_de_lune',t:'月光（貝加馬斯克組曲）',c:'德布西',w:'L. 75',k:1,mo:'M',mut:1778,lic:'公版',bpm:50,ring:.5,st:[9,18,22.5],
+  mel:'r:.5 F4+Ab4:4 | Db4+F4:.5 C4+Eb4:.5 Db4+F4:.5 C4+Eb4:3 | Gb4+A4:4.5 | C4+Eb4:.5 Bb3+Db4:.5 C4+Eb4:.5 Db4:.75 F4:1.5 Db4:.75 | Db4:.5 Ab3+C4:.5 Bb3+Db4:.5 Ab3+C4:3',
+  bas:''},
+ {id:'entertainer',t:'娛樂者 The Entertainer',c:'喬普林',w:'',k:0,mo:'M',mut:263,lic:'公版',bpm:76,st:[2.5,4.5,8],
+  mel:'D4:.25 D#4:.25 | E4:.25 C5:.5 E4:.25 C5:.5 E4:.25 C5:.25 | C5:1 C5:.25 D5:.25 D#5:.25 E5:.25 | C5:.25 D5:.25 E5:.5 B4:.25 D5:.5 C5:.25 | C5:1.5',
+  bas:'r:.5 | C3:.5 E3+G3+C4:.5 G2:.5 E3+G3+C4:.5 | C3:.5 E3+G3+C4:.5 G2:.5 E3+G3+C4:.5 | C3:.5 E3+G3+C4:.5 G2:.5 F3+G3+B3:.5 | C3:.5 E3+G3+C4:.5 G2:.5'}
+];
+/* 每日挑戰出題順序（先易後難；17 首輪完再從頭）。英日版依當地熟悉度另排，放在最上面的設定 J.order */
+var ORDER=J.order||['fur_elise','canon','prelude_c','turca','minuet_g','entertainer','air','wiegenlied','hall_mountain_king','nachtmusik','traumerei','toccata','ave_maria','minute_waltz','hallelujah','clair_de_lune','beethoven5'];
+var DAY0=Date.UTC(2026,11,19); /* 第 1 題的日期：2026-12-19 上線（各語言用當地日期算） */
+
+var NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+var PC=['C','C♯／D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+var KEYN=['C','D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+var JAK=['ハ','変ニ','ニ','変ホ','ホ','ヘ','嬰ヘ','ト','変イ','イ','変ロ','ロ'];
+function moWord(mo){return mo==='m'?J.minr:J.maj}
+function keyName(k,mo){if(J.keyFmt==='ja')return JAK[k]+moWord(mo);return KEYN[k]+' '+moWord(mo)}
+function F(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k]!==undefined?o[k]:''})}
+function qt(t){return J.q_open+t+J.q_close}
+function midi(s){var m=/^([A-G])(#|b)?(-?\d)$/.exec(s);if(!m)return 60;return NOTE[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)+12*(+m[3]+1)}
+function parse(str,dbl){var t=0,ev=[];(str||'').split(/\s+/).forEach(function(tok){if(!tok||tok==='|')return;var p=tok.split(':'),d=parseFloat(p[1]);if(p[0]!=='r'){var ms=p[0].split('+').map(midi);if(dbl)ms=ms.concat(ms.map(function(x){return x+dbl}));ev.push({m:ms,t:t,d:d})}t+=d});return{ev:ev,len:t}}
+var BYID={};SONGS.forEach(function(s){if(LOC_T&&LOC_T[s.id]){s.t=LOC_T[s.id][0];s.c=LOC_T[s.id][1]}s.M=parse(s.mel,s.dbl);s.B=parse(s.bas,0);BYID[s.id]=s});
+
+/* ---------- 工具 ---------- */
+function $(id){return document.getElementById(id)}
+function hg(){return window.hyGame}
+function ev(n,p){var h=hg();if(h)h.event(n,p)}
+var IS_ANDROID=/Android/i.test(navigator.userAgent||'');var IS_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent||'')||(/Macintosh/.test(navigator.userAgent||'')&&navigator.maxTouchPoints>1);document.documentElement.setAttribute('data-os',IS_ANDROID?'android':IS_IOS?'ios':'desktop');
+function fmtOpt(o){if(TZ)o.timeZone=TZ;return o}
+function twDate(d){return new Intl.DateTimeFormat('en-CA',fmtOpt({year:'numeric',month:'2-digit',day:'2-digit'})).format(d||new Date())} /* YYYY-MM-DD，依該語言的時區（英文版用玩家當地時間） */
+function dayNo(){var s=twDate().split('-');return Math.max(1,Math.floor((Date.UTC(+s[0],+s[1]-1,+s[2])-DAY0)/864e5)+1)}
+function dailySong(){var n=dayNo(),i=((n-1)%ORDER.length+ORDER.length)%ORDER.length;return BYID[ORDER[i]]}
+function secsToMidnight(){var p={};new Intl.DateTimeFormat('en-GB',fmtOpt({hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})).formatToParts(new Date()).forEach(function(x){p[x.type]=+x.value});return 86400-((p.hour%24)*3600+p.minute*60+p.second)}
+function off(a,b){var d=Math.abs(a-b)%12;return Math.min(d,12-d)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+var KEY='hy_classical_key_v1'+(LANG==='zh'?'':'_'+LANG);
+var S=(function(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)return o}catch(e){}return null})();
+var hadSave=!!S;
+if(!S)S={d:{},p:{n:0,c:0}};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* 進站來源：分享連結 → shared；有存檔 → saved（第一次點遊戲區時） */
+try{if(/[?\x26]ref=share/.test(location.search)){var h0=hg();if(h0)h0.start('shared')}}catch(e){}
+window.addEventListener('click',function(e){if(hadSave&&e.target.closest&&e.target.closest('#mk')){var h=hg();if(h)h.start('saved')}},true);
+document.querySelectorAll('[data-lang-link]').forEach(function(a){a.addEventListener('click',function(){ev('lang_switch',{source:'header',from_lang:LANG})})});
+
+/* ---------- 音訊（Web Audio 即時合成鋼琴音色） ---------- */
+var ctx=null,master=null,cur=null,playT0=0,playLen=0,raf=0;
+function audio(){
+  if(!ctx){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){} /* iOS 16.4+：靜音鍵打開也照樣出聲 */
+    var A=window.AudioContext||window.webkitAudioContext;ctx=new A();
+    var comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;
+    master=ctx.createGain();master.gain.value=0.9;master.connect(comp);comp.connect(ctx.destination)}
+  if(ctx.state==='suspended')ctx.resume();return ctx;
+}
+function pnote(out,m,t,dur,vel){
+  var c=ctx,f=440*Math.pow(2,(m-69)/12),g=c.createGain();g.connect(out);
+  var v=vel*(m<48?1.15:1),rel=Math.min(dur+0.6,4);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+0.008);g.gain.exponentialRampToValueAtTime(v*0.45,t+0.25);g.gain.exponentialRampToValueAtTime(0.0006,t+rel);
+  var N=f<350?7:5;
+  for(var n=1;n<=N;n++){if(f*n>9000)break;var o=c.createOscillator(),gg=c.createGain();o.type='sine';o.frequency.value=f*n*(1+0.0004*n*n);gg.gain.value=1/Math.pow(n,f<350?1.1:1.6);o.connect(gg);gg.connect(g);o.start(t);o.stop(t+rel+0.05)} /* 350 Hz 以下多留泛音：手機喇叭放不出基頻時，耳朵仍能從泛音聽出音高 */
+}
+var playing=false,onEnd=null;
+function stopPlay(){if(cur){var g=cur;try{g.gain.setTargetAtTime(0.0001,ctx.currentTime,0.03)}catch(e){}setTimeout(function(){try{g.disconnect()}catch(e){}},300);cur=null}cancelAnimationFrame(raf);setProg(0);playing=false;$('playIcon').setAttribute('d','M8 5v14l11-7z')}
+/* 播放：cut＝播到第幾拍；shift＝移調半音；chord＝最後加主和弦 */
+function play(s,cut,shift,chord,cb){
+  audio();stopPlay();
+  var spb=60/s.bpm,t0=ctx.currentTime+0.08,out=ctx.createGain();out.gain.value=1;out.connect(master);cur=out;
+  var ring=s.ring||0;
+  function sched(list,vel){list.forEach(function(e){if(e.t>=cut-1e-6)return;var d=Math.min(e.d,cut-e.t);var sd=Math.max(d,ring)*spb;var vv=vel/Math.sqrt(e.m.length);e.m.forEach(function(m){pnote(out,m+shift,t0+e.t*spb,sd,vv)})})}
+  sched(s.M.ev,0.30);sched(s.B.ev,0.20);
+  var len=cut*spb;
+  if(chord){var r=s.k+shift,root=((r%12)+12)%12+48,third=s.mo==='m'?3:4,ct=t0+len+spb*0.5;[root-12,root,root+third,root+7,root+12].forEach(function(m){pnote(out,m,ct,2.2,0.16)});len+=spb*0.5+2.2}
+  playT0=t0;playLen=len;playing=true;onEnd=cb||null;$('playIcon').setAttribute('d','M7 5h4v14H7zM13 5h4v14h-4z');
+  (function tick(){var p=(ctx.currentTime-playT0)/playLen;if(p>=1){setProg(0);playing=false;$('playIcon').setAttribute('d','M8 5v14l11-7z');if(onEnd){var f=onEnd;onEnd=null;f()}return}setProg(Math.max(0,p));raf=requestAnimationFrame(tick)})();
+}
+function setProg(p){$('playBtn').style.setProperty('--p',p)}
+
+/* ---------- 畫面 ---------- */
+var mode='daily',lv='standard',pickMo='M';
+var D=null; /* 今日挑戰狀態 */
+var P=null; /* 練習狀態 */
+function buildKb(){
+  var kb=$('kb');kb.innerHTML='';
+  var whites=[0,2,4,5,7,9,11],blacks=[[1,1],[3,2],[6,4],[8,5],[10,6]];
+  whites.forEach(function(pc,i){var b=document.createElement('button');b.type='button';b.className='w';b.dataset.pc=pc;b.style.left='calc('+i+'*100%/7 + 2px)';if(J.kb)b.innerHTML=J.kb[pc];else b.textContent=KEYN[pc];b.setAttribute('aria-label',PC[pc]);kb.appendChild(b)});
+  blacks.forEach(function(x){var pc=x[0],b=document.createElement('button');b.type='button';b.className='b';b.dataset.pc=pc;b.style.left='calc('+x[1]+'*100%/7 - 100%/7*0.31)';b.innerHTML=J.kb?J.kb[pc]:PC[pc].replace('／','<br>');b.setAttribute('aria-label',PC[pc]);kb.appendChild(b)});
+  kb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;answer(+b.dataset.pc)});
+}
+function kbReset(){[].forEach.call($('kb').querySelectorAll('button'),function(b){b.className=b.className.replace(/ ?(pick|ok|no)/g,'');b.disabled=false})}
+function kbMark(pc,cls){var b=$('kb').querySelector('[data-pc="'+pc+'"]');if(b)b.classList.add(cls)}
+function kbLock(){[].forEach.call($('kb').querySelectorAll('button'),function(b){b.disabled=true})}
+function setTries(arr,used){var sp=$('tries').children;for(var i=0;i<3;i++){sp[i].className=arr[i]===undefined?(i<used?'on':''):(arr[i]===0?'ok':arr[i]===1?'near':'bad')}}
+
+/* ===== 每日挑戰 ===== */
+function dailyState(){var k=twDate();if(!S.d[k])S.d[k]={g:[],ok:false,fin:false};return S.d[k]}
+function startDaily(){
+  mode='daily';stopPlay();$('levels').hidden=true;$('done').hidden=true;$('nextRow').hidden=true;
+  var s=dailySong(),st=dailyState();D={s:s,st:st,started:false};
+  $('metaL').innerHTML=F(J.daily_meta,{n:dayNo(),md:twDate().slice(5).replace('-',J.md_sep)});
+  $('metaR').innerHTML=streakText();
+  $('modePick').hidden=true;$('yn').hidden=true;$('kb').hidden=false;
+  $('modeFixed').hidden=false;$('modeFixed').innerHTML=F(J.mode_fixed,{mo:moWord(s.mo)});
+  kbReset();renderDaily();
+}
+function renderDaily(){
+  var s=D.s,st=D.st,n=st.g.length;
+  st.g.forEach(function(x){kbMark(x.pc,x.o===0?'ok':'no')});
+  setTries(st.g.map(function(x){return x.o===0?0:x.o===1?1:2}),n);
+  if(st.fin){kbLock();$('q').textContent=st.ok?J.q_ok:J.q_reveal;$('hint').textContent='';$('stageNote').textContent=J.replay_note;showReveal(s,st.g.length?st.g[st.g.length-1].pc:null,true);showDailyDone();return}
+  $('reveal').hidden=true;
+  $('q').textContent=J.q_daily;
+  $('hint').textContent=n===0?J.hint_first:F(J.hint_more,{n:3-n});
+  $('stageNote').textContent=J.stage[n];
+}
+function streakText(){var c=0,d=new Date();for(var i=0;i<400;i++){var key=twDate(d);if(S.d[key]&&S.d[key].fin){c++}else if(!(c===0&&i===0))break;d=new Date(d.getTime()-864e5)}return c>1?F(J.streak,{c:c}):''}
+function dailyPlay(){
+  var s=D.s,st=D.st;
+  if(!st.fin&&!D.started){D.started=true;var h=hg();if(h)h.roundStart({option:'daily',level:'l00'})}
+  var n=st.fin?2:Math.min(st.g.length,2);
+  play(s,s.st[n],0,n===2);
+}
+function dailyAnswer(pc){
+  var s=D.s,st=D.st;if(st.fin)return;
+  if(!D.started){$('hint').textContent=J.play_first;return}
+  if(st.g.some(function(x){return x.pc===pc}))return;
+  var o=off(pc,s.k);st.g.push({pc:pc,o:o});
+  ev('mk_guess',{option:'daily',attempt:st.g.length,semitone_off:o,song_id:s.id});
+  if(o===0||st.g.length>=3){st.fin=true;st.ok=o===0;save();
+    var h=hg();if(h)h.roundEnd({result:st.ok?'complete':'fail',item_count:st.g.length,correct_count:st.ok?1:0,score:st.ok?4-st.g.length:0});
+    ev('mk_reveal',{option:'daily',song_id:s.id,solved:st.ok});
+    stopPlay();kbReset();renderDaily();$('metaR').innerHTML=streakText();
+    play(s,s.st[2],0,true);return}
+  save();kbReset();renderDaily();
+  play(s,s.st[st.g.length],0,st.g.length===2);
+}
+function gridText(st){return st.g.map(function(x){return x.o===0?'🟩':x.o===1?'🟨':'🟥'}).join('')}
+function showDailyDone(){
+  var st=D.st,box=$('done');box.hidden=false;
+  box.innerHTML='<div class="grid" aria-label="'+J.grid_aria+'">'+gridText(st)+'</div>'+
+   '<div class="row"><button type="button" class="btn solid" id="dShare">'+J.share_today+'</button><button type="button" class="btn" id="dPractice">'+J.to_practice+'</button></div>'+
+   '<p class="countdown" id="cd"></p>'+appBox('daily',st.ok);
+  $('dShare').addEventListener('click',function(){shareResult(dailyShareText())});
+  $('dPractice').addEventListener('click',function(){switchTab('practice')});
+  tickCd();
+}
+function dailyShareText(){var st=D.st;return F(J.share_daily,{n:dayNo(),s:st.ok?st.g.length+'/3':'X/3'})+gridText(st)+'\n'}
+var cdT=0;function tickCd(){clearTimeout(cdT);var el=$('cd');if(!el)return;var left=secsToMidnight(),h=Math.floor(left/3600),m=Math.floor(left%3600/60);el.textContent=F(J.countdown,{h:h,m:m});cdT=setTimeout(tickCd,30000)}
+
+/* ===== 練習 ===== */
+var LVL={easy:'l01',standard:'l02',hard:'l03'},LVI={easy:0,standard:1,hard:2};
+function startPractice(){
+  mode='practice';stopPlay();$('levels').hidden=false;$('done').hidden=true;
+  [].forEach.call($('levels').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.lv===lv?'true':'false')});
+  var qs=shuffle(SONGS).slice(0,5).map(function(s){var sh=0;if(lv==='easy'){sh=Math.random()<0.5?0:[-2,-1,1,2][Math.floor(Math.random()*4)]}return{s:s,sh:sh,heard:false,ans:null}});
+  P={qs:qs,i:0,c:0,started:false};nextQ();
+}
+function nextQ(){
+  var q=P.qs[P.i],s=q.s;$('reveal').hidden=true;$('nextRow').hidden=true;kbReset();
+  $('metaL').innerHTML=F(J.p_meta,{i:P.i+1});$('metaR').innerHTML=F(J.p_right,{c:P.c});
+  setTries([],0);$('tries').hidden=true;
+  $('modePick').hidden=lv!=='hard';$('modeFixed').hidden=lv!=='standard';$('yn').hidden=lv!=='easy';$('kb').hidden=lv==='easy';
+  [].forEach.call($('yn').querySelectorAll('button'),function(b){b.className='';b.disabled=false});
+  if(lv==='easy'){$('q').textContent=qt(s.t)+J.po+s.c+J.pc;$('hint').textContent=J.easy_hint;$('stageNote').textContent=J.can_replay}
+  if(lv==='standard'){$('q').textContent=J.q_std;$('modeFixed').innerHTML=F(J.mode_fixed,{mo:moWord(s.mo)});$('hint').textContent='';$('stageNote').textContent=J.can_replay}
+  if(lv==='hard'){$('q').textContent=J.q_std;$('hint').textContent=J.hard_hint;$('stageNote').textContent=J.once;setMo('M')}
+  $('playBtn').disabled=false;
+}
+function practicePlay(){
+  var q=P.qs[P.i];
+  if(!P.started){P.started=true;var h=hg();if(h)h.roundStart({option:lv,level:LVL[lv]})}
+  if(lv==='hard'&&q.heard&&q.ans===null){return}
+  q.heard=true;play(q.s,q.s.st[1],q.sh,false,function(){if(lv==='hard'&&q.ans===null)$('playBtn').disabled=true});
+}
+function setMo(m){pickMo=m;[].forEach.call($('modePick').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.mo===m?'true':'false')})}
+function practiceAnswer(v){
+  var q=P.qs[P.i],s=q.s;if(q.ans!==null)return;
+  if(!q.heard){$('hint').textContent=J.play_first;return}
+  var ok,o;
+  if(lv==='easy'){ok=(q.sh===0)===(v===1);o=ok?0:Math.abs(q.sh)||0;q.ans=v;[].forEach.call($('yn').querySelectorAll('button'),function(b){b.disabled=true;if(+b.dataset.yn===v)b.className=ok?'ok':'no'})}
+  else{o=off(v,s.k);ok=o===0&&(lv!=='hard'||pickMo===s.mo);q.ans=v;q.mo=pickMo;kbLock();kbMark(v,ok?'ok':'no');if(!ok)kbMark(s.k,'ok')}
+  q.ok=ok;if(ok)P.c++;
+  ev('mk_guess',{option:lv,attempt:1,semitone_off:lv==='easy'?Math.abs(q.sh):o,song_id:s.id});
+  ev('mk_reveal',{option:lv,song_id:s.id,solved:ok});
+  $('metaR').innerHTML=F(J.p_right,{c:P.c});$('playBtn').disabled=false;
+  showReveal(s,lv==='easy'?null:v,false,q);
+  $('nextRow').hidden=false;$('nextBtn').textContent=P.i<4?J.next:J.see_score;
+}
+function practiceNext(){stopPlay();if(P.i<4){P.i++;nextQ();return}finishPractice()}
+function praiseLine(c){return c===5?J.praise[0]:c>=3?J.praise[1]:c>=1?J.praise[2]:J.praise[3]}
+function finishPractice(){
+  var h=hg();if(h)h.roundEnd({result:'complete',item_count:5,correct_count:P.c,score:P.c});
+  S.p.n+=5;S.p.c+=P.c;save();P.started=false;
+  $('reveal').hidden=true;$('nextRow').hidden=true;$('kb').hidden=true;$('yn').hidden=true;$('modePick').hidden=true;$('modeFixed').hidden=true;
+  $('q').textContent=J.round_over;$('hint').textContent='';$('stageNote').textContent='';$('playBtn').disabled=true;
+  var box=$('done');box.hidden=false;
+  var li=P.qs.map(function(q){return '<li><span>'+(q.ok?'✅':'❌')+' '+q.s.t+'</span><span>'+keyName(q.s.k,q.s.mo)+'</span></li>'}).join('');
+  box.innerHTML='<p class="score">'+P.c+' / 5</p><p>'+F(J.lv_mode,{lv:J.lvnames[LVI[lv]],p:praiseLine(P.c)})+'</p><ul class="qlist">'+li+'</ul>'+
+   '<div class="row"><button type="button" class="btn solid" id="again">'+J.again+'</button><button type="button" class="btn" id="mkCard">'+J.make_card+'</button></div><div class="card-out" id="cardOut" hidden></div>'+appBox('result',P.c>=3);
+  $('again').addEventListener('click',function(){startPractice()});
+  $('mkCard').addEventListener('click',makeCard);
+}
+
+/* ---------- 揭曉 ---------- */
+function showReveal(s,mine,daily,q){
+  var r=$('reveal');r.hidden=false;
+  var v='',cls='',pl=function(n){return n===1?'':'s'};
+  if(lv==='easy'&&!daily){v=q.ok?J.r_ok:J.r_bad;cls=q.ok?'ok':'bad';v+=' '+(q.sh===0?J.r_orig:F(J.r_shift,{dir:q.sh>0?J.up:J.down,n:Math.abs(q.sh),s:pl(Math.abs(q.sh))}))}
+  else if(mine!==null&&mine!==undefined){var hardQ=!daily&&lv==='hard',o=off(mine,s.k),mOk=!hardQ||q.mo===s.mo;if(o===0&&mOk){v=J.r_ok;cls='ok'}else if(o===0){v=F(J.r_tonic_ok,{mo:moWord(s.mo)});cls='near'}else{v=F(J.r_you,{k:keyName(mine,hardQ?q.mo:s.mo),n:o,s:pl(o)});cls=o===1?'near':'bad'}}
+  var cmp='<button type="button" class="btn" id="rOrig">'+J.b_orig+'</button>';
+  if(lv==='easy'&&!daily&&q&&q.sh!==0)cmp+='<button type="button" class="btn" id="rMine">'+J.b_shifted+'</button>';
+  else if(mine!==null&&mine!==undefined&&off(mine,s.k)!==0)cmp+='<button type="button" class="btn" id="rMine">'+J.b_mine+'</button>';
+  r.innerHTML='<h3>'+qt(s.t)+'</h3><p class="by">'+s.c+(s.w?J.dot+s.w:'')+'</p><p class="key">'+J.orig_key+'<b>'+keyName(s.k,s.mo)+'</b></p>'+(v?'<p class="verdict '+cls+'">'+v+'</p>':'')+'<div class="cmp">'+cmp+'</div><p class="src">'+J.score_src+'<a href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id='+s.mut+'" target="_blank" rel="noopener" data-cta="source_link" data-cta-type="other">Mutopia #'+s.mut+'</a>'+J.po+licName(s.lic)+J.pc+'</p>';
+  $('rOrig').addEventListener('click',function(){ev('mk_replay',{option:'original',song_id:s.id});play(s,s.st[daily?2:1],0,daily)});
+  var rm=$('rMine');if(rm)rm.addEventListener('click',function(){ev('mk_replay',{option:'mine',song_id:s.id});var sh=(lv==='easy'&&!daily)?q.sh:(function(){var d=((mine-s.k)%12+12)%12;return d>6?d-12:d})();play(s,s.st[daily?2:1],sh,daily)});
+}
+function licName(l){if(l==='公版')return LANG==='en'?'public domain':LANG==='ja'?'パブリックドメイン':'公版';return l}
+
+/* ---------- 下載 App 區塊（依手機只顯示對的商店） ---------- */
+function storeLinks(place){
+  var ios='https://apps.apple.com/'+IOS_CC+'/app/apple-store/id6822936709?pt=129119700&ct=webpage-pitch-classic-'+place+CT_SFX+'&mt=8';
+  var gp='https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&hl='+HL+'&referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch-classic%26utm_content%3D'+UTM_LANG+'%26utm_campaign%3D'+place;
+  return{ios:ios,play:gp}
+}
+function appBox(place,good){
+  var Lk=storeLinks(place);
+  return '<div class="appbox"><p class="t">'+(good?J.app_t_good:J.app_t)+'</p><p>'+J.app_p+'</p>'+
+   '<div class="row"><a class="btn solid os-noandroid" href="'+Lk.ios+'" target="_blank" rel="noopener" data-cta="app_download_result" data-cta-type="other">'+J.app_ios+'</a>'+
+   '<a class="btn solid os-noios" href="'+Lk.play+'" target="_blank" rel="noopener" data-cta="android_download" data-cta-type="other">'+J.app_play+'</a>'+
+   '<a class="btn" href="'+APP_INTRO+'" target="_blank" rel="noopener" data-cta="app_intro" data-cta-type="article">'+J.app_intro+'</a></div><small>'+J.app_small+'</small></div>';
+}
+(function(){var a=$('topApp');if(IS_ANDROID){a.href=storeLinks('top').play;a.setAttribute('data-cta','android_download')}})();
+
+/* ---------- 分享 ---------- */
+function shareUrl(){return PAGE_URL+'?ref=share'}
+function shareResult(text){
+  var full=text+shareUrl();
+  if(navigator.share){navigator.share({text:full}).then(function(){var h=hg();if(h)h.share('native','result')}).catch(function(er){if(er&&er.name==='AbortError')ev('share_cancel',{method:'native',content_type:'result'})});return}
+  try{navigator.clipboard.writeText(full).then(function(){var h=hg();if(h)h.share('copy_link','result');$('dShare').textContent=J.copied_share})}catch(e){}
+}
+document.querySelectorAll('.share-row [data-share]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var m=b.getAttribute('data-share'),u=encodeURIComponent(shareUrl()),txt=J.share_game,tx=encodeURIComponent(txt+' '+shareUrl()),link='';
+    var h=hg();if(h)h.share(m,'game');
+    if(m==='line')link='https://social-plugins.line.me/lineit/share?url='+u;
+    else if(m==='facebook')link='https://www.facebook.com/sharer/sharer.php?u='+u;
+    else if(m==='threads')link='https://www.threads.net/intent/post?text='+tx;
+    else if(m==='x')link='https://twitter.com/intent/tweet?text='+tx;
+    if(link){window.open(link,'_blank','noopener');return}
+    try{navigator.clipboard.writeText(txt+' '+shareUrl()).then(function(){$('copyBtn').textContent=J.copied},function(){$('copyBtn').textContent=shareUrl()})}catch(e){$('copyBtn').textContent=shareUrl()}
+  });
+});
+
+/* ---------- 成績卡圖片（練習一輪結束；規範 games §6-1） ---------- */
+function loadImg(src){return new Promise(function(ok,ng){var i=new Image();i.onload=function(){ok(i)};i.onerror=ng;i.src=src})}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+async function drawCard(){
+  var SANS=cssVar('--sans')||'sans-serif',SERIF=cssVar('--serif')||'serif';
+  var txt=[J.card_game,J.card_mode,J.card_brand,J.card_wm,J.card_cta].concat(J.lvnames).join('')+P.qs.map(function(q){return q.s.t+keyName(q.s.k,q.s.mo)}).join('')+praiseLine(P.c)+'0123456789/';
+  try{await Promise.race([new Promise(function(ok){setTimeout(ok,1500)}),Promise.all([['400 30px '+SANS,txt],['700 40px '+SANS,txt],['700 44px '+SERIF,txt]].map(function(f){return document.fonts.load(f[0],f[1])}))])}catch(e){}
+  var logo=null;try{logo=await loadImg('/icons/logo-knitting-240.webp')}catch(e){}
+  var W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var c=cv.getContext('2d'),INK='#1d1a1c',WINE='#6E2338',GOLD='#C9A25C',MUTE='#6f686c';
+  function fit(t,w,wt,fs,fam){c.font=wt+' '+fs+'px '+fam;while(c.measureText(t).width>w&&fs>20){fs-=2;c.font=wt+' '+fs+'px '+fam}}
+  c.fillStyle='#FBF8F3';c.fillRect(0,0,W,H);
+  c.fillStyle=WINE;fit(J.card_game,720,'700',52,SERIF);c.fillText(J.card_game,72,120);
+  c.fillStyle=MUTE;c.font='500 32px '+SANS;c.textAlign='right';c.fillText(twDate(),W-72,116);c.textAlign='left';
+  c.font='500 34px '+SANS;c.fillText(F(J.card_mode,{lv:J.lvnames[LVI[lv]]}),72,180);
+  c.fillStyle=INK;c.font='700 220px '+SERIF;c.fillText(String(P.c),64,420);var w=c.measureText(String(P.c)).width;c.font='700 90px '+SERIF;c.fillStyle=MUTE;c.fillText('/ 5',64+w+20,420);
+  c.fillStyle=WINE;fit(praiseLine(P.c),W-144,'700',40,SANS);c.fillText(praiseLine(P.c),72,500);
+  var bx=56,by=560,bw=W-112,bh=560;c.fillStyle='#fff';rr(c,bx,by,bw,bh,28);c.fill();
+  P.qs.forEach(function(q,i){var y=by+80+i*100;c.fillStyle=q.ok?'#2f7d4f':'#b23b3b';c.beginPath();c.arc(bx+60,y-14,20,0,Math.PI*2);c.fill();c.fillStyle='#fff';c.font='700 26px '+SANS;c.textAlign='center';c.fillText(q.ok?'✓':'✗',bx+60,y-4);c.textAlign='left';
+    c.fillStyle=INK;fit(q.s.t,560,'700',36,SANS);c.fillText(q.s.t,bx+104,y);
+    c.fillStyle=MUTE;c.font='500 30px '+SANS;c.textAlign='right';c.fillText(keyName(q.s.k,q.s.mo),bx+bw-40,y);c.textAlign='left';
+    if(i<4){c.fillStyle='#eee6dc';c.fillRect(bx+40,y+38,bw-80,2)}});
+  c.save();c.translate(W/2,by+bh/2);c.rotate(-28*Math.PI/180);c.globalAlpha=0.08;c.fillStyle=INK;c.textAlign='center';var wf=150;c.font='700 '+wf+'px '+SANS;var ww=c.measureText(J.card_wm).width;if(ww>760){wf=Math.floor(wf*760/ww);c.font='700 '+wf+'px '+SANS}c.fillText(J.card_wm,0,0);c.font='500 44px '+SANS;c.fillText('games.knittinghiyori.com',0,74);c.restore();
+  var barH=124;c.fillStyle=GOLD;c.fillRect(0,H-barH,W,barH);
+  var lx=56,ls=84,ly=H-barH+(barH-ls)/2;
+  if(logo){c.save();rr(c,lx,ly,ls,ls,16);c.clip();c.drawImage(logo,lx,ly,ls,ls);c.restore();c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=3;rr(c,lx,ly,ls,ls,16);c.stroke()}
+  c.fillStyle='#fff';c.textBaseline='middle';var tx=lx+ls+22;c.font='700 38px '+SANS;c.fillText(J.card_brand,tx,H-barH/2-18);c.font='500 22px '+SANS;c.fillText(PAGE_URL.replace('https://',''),tx,H-barH/2+24);
+  c.font='700 30px '+SANS;c.textAlign='right';c.fillText(J.card_cta,W-56,H-barH/2);c.textAlign='left';c.textBaseline='alphabetic';
+  return cv;
+}
+async function makeCard(){
+  var b=$('mkCard');b.disabled=true;b.textContent=J.making;
+  try{
+    var cv=await drawCard(),blob=await new Promise(function(ok){cv.toBlob(ok,'image/jpeg',0.92)});
+    var name='classical-key-quiz-'+twDate()+'.jpg',url=URL.createObjectURL(blob),out=$('cardOut');out.hidden=false;
+    var file=null;try{file=new File([blob],name,{type:'image/jpeg'})}catch(e){}
+    var canShare=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}));
+    out.innerHTML='<img src="'+url+'" alt="'+J.card_alt+'">'+'<div class="row">'+(canShare?'<button type="button" class="btn solid" id="cardShare">'+J.share_img+'</button>':'')+'<a class="btn" id="cardDl" href="'+url+'" download="'+name+'">'+J.dl_img+'</a><button type="button" class="btn" id="cardCopy">'+J.copy_link+'</button></div><p class="countdown">'+J.card_hint+'</p>';
+    $('cardDl').addEventListener('click',function(){ev('export',{method:'image',content_type:'result'})});
+    $('cardCopy').addEventListener('click',function(){try{navigator.clipboard.writeText(shareUrl()).then(function(){$('cardCopy').textContent=J.copied;var h=hg();if(h)h.share('copy_link','result')})}catch(e){}});
+    if(canShare)$('cardShare').addEventListener('click',function(){navigator.share({files:[file],text:F(J.card_share_text,{c:P.c})+shareUrl()}).then(function(){var h=hg();if(h)h.share('native','result')}).catch(function(er){if(er&&er.name==='AbortError')ev('share_cancel',{method:'native',content_type:'result'})})});
+    b.textContent=J.make_card;b.disabled=false;
+  }catch(e){b.textContent=J.card_fail;}
+}
+
+/* ---------- 事件綁定 ---------- */
+function answer(pc){if(mode==='daily')dailyAnswer(pc);else practiceAnswer(pc)}
+$('playBtn').addEventListener('click',function(){if(playing){stopPlay();return}if(mode==='daily')dailyPlay();else practicePlay()});
+$('yn').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&!b.disabled)practiceAnswer(+b.dataset.yn)});
+$('modePick').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setMo(b.dataset.mo)});
+$('nextBtn').addEventListener('click',practiceNext);
+$('levels').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.dataset.lv===lv&&P)return;if(P&&P.started){var h=hg();if(h)h.roundEnd({result:'quit'});}lv=b.dataset.lv;ev('game_settings',{option:lv});startPractice()});
+function switchTab(t){
+  if(t===mode)return;
+  if(mode==='practice'&&P&&P.started){var h=hg();if(h)h.roundEnd({result:'quit'});P.started=false}
+  if(mode==='daily'&&D&&D.started&&!D.st.fin){var h2=hg();if(h2)h2.roundEnd({result:'quit'});D.started=false}
+  $('tabDaily').setAttribute('aria-selected',t==='daily'?'true':'false');$('tabPractice').setAttribute('aria-selected',t==='practice'?'true':'false');
+  $('tries').hidden=t!=='daily';$('playBtn').disabled=false;
+  if(t==='daily')startDaily();else startPractice();
+}
+$('tabDaily').addEventListener('click',function(){switchTab('daily')});
+$('tabPractice').addEventListener('click',function(){switchTab('practice')});
+
+/* 曲目表 */
+(function(){var tb=$('credits').querySelector('tbody');SONGS.slice().sort(function(a,b){return a.c.localeCompare(b.c,LANG==='zh'?'zh-Hant':LANG)}).forEach(function(s){var tr=document.createElement('tr');tr.innerHTML='<td>'+s.c+' '+qt(s.t)+(s.w?' '+s.w:'')+'</td><td>'+keyName(s.k,s.mo)+'</td><td><a href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id='+s.mut+'" target="_blank" rel="noopener" data-cta="source_link" data-cta-type="other">#'+s.mut+'</a>'+J.po+licName(s.lic)+J.pc+'</td>';tb.appendChild(tr)})})();
+
+buildKb();startDaily();
+
+</script>
+<script src="/lib/hy-fav.js" defer></script>
+<script src="/lib/hy-next.js" defer></script>
+</body>
+</html>
