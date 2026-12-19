@@ -181,6 +181,10 @@ html[data-os="ios"] .os-noios,html[data-os="android"] .os-noandroid{display:none
 .langs a{display:inline-flex;align-items:center;min-height:44px;padding:0 7px;color:var(--ink-3);text-decoration:none;border-radius:999px}
 .langs a[aria-current="page"]{color:var(--wine);font-weight:700}
 .brand-right{display:flex;align-items:center;gap:4px}
+.kb .w{flex-direction:column;align-items:center;justify-content:flex-end;line-height:1.2}
+.kb .w small{display:block;font-size:11px;color:var(--ink-3);font-weight:500}
+.solfa{border-collapse:collapse;font-size:14px;margin:8px 0}
+.solfa td,.solfa th{border:1px solid var(--rule);padding:4px 8px;text-align:center}
 </style>
 </head>
 <body>
@@ -490,8 +494,8 @@ var SONGS=[
   mel:'D4:.25 D#4:.25 | E4:.25 C5:.5 E4:.25 C5:.5 E4:.25 C5:.25 | C5:1 C5:.25 D5:.25 D#5:.25 E5:.25 | C5:.25 D5:.25 E5:.5 B4:.25 D5:.5 C5:.25 | C5:1.5',
   bas:'r:.5 | C3:.5 E3+G3+C4:.5 G2:.5 E3+G3+C4:.5 | C3:.5 E3+G3+C4:.5 G2:.5 E3+G3+C4:.5 | C3:.5 E3+G3+C4:.5 G2:.5 F3+G3+B3:.5 | C3:.5 E3+G3+C4:.5 G2:.5'}
 ];
-/* 每日挑戰出題順序（先易後難；17 首輪完再從頭） */
-var ORDER=['fur_elise','canon','prelude_c','turca','minuet_g','entertainer','air','wiegenlied','hall_mountain_king','nachtmusik','traumerei','toccata','ave_maria','minute_waltz','hallelujah','clair_de_lune','beethoven5'];
+/* 每日挑戰出題順序（先易後難；17 首輪完再從頭）。英日版依當地熟悉度另排，放在最上面的設定 J.order */
+var ORDER=J.order||['fur_elise','canon','prelude_c','turca','minuet_g','entertainer','air','wiegenlied','hall_mountain_king','nachtmusik','traumerei','toccata','ave_maria','minute_waltz','hallelujah','clair_de_lune','beethoven5'];
 var DAY0=Date.UTC(2026,11,19); /* 第 1 題的日期：2026-12-19 上線（各語言用當地日期算） */
 
 var NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
@@ -568,8 +572,8 @@ var P=null; /* 練習狀態 */
 function buildKb(){
   var kb=$('kb');kb.innerHTML='';
   var whites=[0,2,4,5,7,9,11],blacks=[[1,1],[3,2],[6,4],[8,5],[10,6]];
-  whites.forEach(function(pc,i){var b=document.createElement('button');b.type='button';b.className='w';b.dataset.pc=pc;b.style.left='calc('+i+'*100%/7 + 2px)';b.textContent=KEYN[pc];b.setAttribute('aria-label',PC[pc]);kb.appendChild(b)});
-  blacks.forEach(function(x){var pc=x[0],b=document.createElement('button');b.type='button';b.className='b';b.dataset.pc=pc;b.style.left='calc('+x[1]+'*100%/7 - 100%/7*0.31)';b.innerHTML=PC[pc].replace('／','<br>');b.setAttribute('aria-label',PC[pc]);kb.appendChild(b)});
+  whites.forEach(function(pc,i){var b=document.createElement('button');b.type='button';b.className='w';b.dataset.pc=pc;b.style.left='calc('+i+'*100%/7 + 2px)';if(J.kb)b.innerHTML=J.kb[pc];else b.textContent=KEYN[pc];b.setAttribute('aria-label',PC[pc]);kb.appendChild(b)});
+  blacks.forEach(function(x){var pc=x[0],b=document.createElement('button');b.type='button';b.className='b';b.dataset.pc=pc;b.style.left='calc('+x[1]+'*100%/7 - 100%/7*0.31)';b.innerHTML=J.kb?J.kb[pc]:PC[pc].replace('／','<br>');b.setAttribute('aria-label',PC[pc]);kb.appendChild(b)});
   kb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;answer(+b.dataset.pc)});
 }
 function kbReset(){[].forEach.call($('kb').querySelectorAll('button'),function(b){b.className=b.className.replace(/ ?(pick|ok|no)/g,'');b.disabled=false})}

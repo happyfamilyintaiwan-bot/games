@@ -181,6 +181,10 @@ html[data-os="ios"] .os-noios,html[data-os="android"] .os-noandroid{display:none
 .langs a{display:inline-flex;align-items:center;min-height:44px;padding:0 7px;color:var(--ink-3);text-decoration:none;border-radius:999px}
 .langs a[aria-current="page"]{color:var(--wine);font-weight:700}
 .brand-right{display:flex;align-items:center;gap:4px}
+.kb .w{flex-direction:column;align-items:center;justify-content:flex-end;line-height:1.2}
+.kb .w small{display:block;font-size:11px;color:var(--ink-3);font-weight:500}
+.solfa{border-collapse:collapse;font-size:14px;margin:8px 0}
+.solfa td,.solfa th{border:1px solid var(--rule);padding:4px 8px;text-align:center}
 </style>
 </head>
 <body>
@@ -247,18 +251,23 @@ html[data-os="ios"] .os-noios,html[data-os="android"] .os-noandroid{display:none
   <section class="about">
     <h2>遊び方</h2>
     <ul>
-      <li><b>毎日の1問：</b>1日1曲、全員同じ問題で、日本時間の0時に切り替わります。長調か短調かは画面に表示されるので、主音を選んでください。1回目は2小節ほど、外すたびに少し長く流れ、3回目は最後に主和音も鳴ります。</li>
-      <li><b>練習・初級：</b>曲名が表示されます。聴こえているのが原調かどうかを判断します。半分の問題は半音1〜2個ぶん上下にずらしてあります。</li>
-      <li><b>練習・中級：</b>曲名は伏せたまま、主音を選びます（長調か短調かは表示）。何度でも聴き直せます。</li>
-      <li><b>練習・上級：</b>主音も長調・短調も自分で判断し、聴けるのは1回だけです。</li>
+      <li><b>毎日の1問：</b>1日1曲、全員同じ問題で、日本時間の0時に切り替わります。長調か短調かは画面に出るので、主音（その曲の「ド」にあたる音）を選んでください。1回目は2小節ほど、外すたびに少し長く流れ、3回目は最後に主和音も鳴ります。</li>
+      <li><b>初級：</b>曲名が出ます。聴こえているのが原調かどうかを答えます。半分の問題は半音1〜2個ぶん上下にずらしてあります。</li>
+      <li><b>中級：</b>曲名は伏せたまま主音を選びます（長調・短調は表示）。何度でも聴き直せます。</li>
+      <li><b>上級：</b>主音も長調・短調も自分で判断。聴けるのは1回だけです。</li>
     </ul>
-    <h2>「原調」とは？</h2>
-    <p>同じ曲でも、どの調でも演奏できます。メロディは同じでも、全体が高くなったり低くなったりします。作曲家が書いた調が原調で、「エリーゼのために」はイ短調、パッヘルベルの「カノン」はニ長調です。よく聴く曲や弾き慣れた曲だと「調が違う」とすぐ気づく人がいます。この、なじみのある曲の音の高さの記憶は研究で「潜在的な絶対音高の記憶」と呼ばれ、絶対音感のない人にもある程度あるとされています。</p>
-    <h2>原調が分かれば絶対音感がある？</h2>
-    <p>そうとは限りません。なじみのある曲には、ピアノ曲によく使われる調やメロディの最高音など、手がかりがたくさんあります。絶対音感は、基準の音なしで単音の名前を言い当てる力です。単音をどこまで聞き分けられるか試したい方は、<a href="https://games.knittinghiyori.com/absolute-pitch/ja/" data-cta="next_game" data-cta-type="game">絶対音感養成所</a>の12音テストをどうぞ。研究で今言えるのは、数週間の練習で単音の聞き分けテストで研究の基準に届いた大人が少数いる、ということです。</p>
+    <h2>鍵盤はドレミ、答えはハニホで</h2>
+    <p>日本のピアノ教室では、ドを C に固定する「固定ド」で習った人が多いと思います。そこで鍵盤はドレミで表示し、答えは学校で習う日本式の調名（ハ長調・イ短調など）で出しています。対応はこの表のとおりです。</p>
+    <table class="solfa"><tr><th>ドレミ</th><td>ド</td><td>レ</td><td>ミ</td><td>ファ</td><td>ソ</td><td>ラ</td><td>シ</td></tr><tr><th>日本音名</th><td>ハ</td><td>ニ</td><td>ホ</td><td>ヘ</td><td>ト</td><td>イ</td><td>ロ</td></tr><tr><th>英語音名</th><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>A</td><td>B</td></tr></table>
+    <p>♯は「嬰」、♭は「変」をつけて呼びます。たとえば「子犬のワルツ」は変ニ長調（D♭メジャー）です。</p>
+    <h2>音楽の授業やピアノの発表会で聴いた曲ばかり</h2>
+    <p>「エリーゼのために」「メヌエット ト長調」のようなピアノ教室の定番から、「運命」「アイネ・クライネ・ナハトムジーク」のように音楽の授業で聴いたことがありそうな曲まで、17曲を選びました。弾いたことがある曲なら、指が覚えている調がヒントになるかもしれません。</p>
+    <h2>原調が分かれば絶対音感？</h2>
+    <p>そうとは限りません。なじみのある曲には、ピアノで弾きやすい調、メロディの最高音など、手がかりがたくさんあります。絶対音感は、基準の音なしで単音の名前を言い当てる力です。単音でどこまで聞き分けられるか知りたい方は、<a href="https://games.knittinghiyori.com/absolute-pitch/ja/" data-cta="next_game" data-cta-type="game">絶対音感養成所</a>の12音テストを無料で試せます。絶対音感を持つ人の割合や、大人が練習でどこまで伸びるかは<a href="https://knittinghiyori.com/absolute-pitch-training-game-ja/" data-cta="about_article" data-cta-type="article">こちらの記事</a>にまとめました。研究で今言えるのは、数週間の練習で単音の聞き分けテストで研究の基準に届いた大人が少数いる、ということです。</p>
     <h2>よくある質問</h2>
-    <details><summary>音は録音ですか？</summary><p>いいえ。各曲の冒頭数小節のメロディと低音だけを、パブリックドメインの楽譜から1音ずつ入力し、ブラウザでピアノの音をその場で合成しています。音の高さは A＝440 Hz です。バロック時代の実際の演奏はもっと低い音高でしたが、ここでは現代の標準音高にそろえています。</p></details>
-    <details><summary>原曲とオクターブが違う気がします</summary><p>スマホのスピーカーでほとんど聴こえない低音の曲（「山の魔王の宮殿にて」など）は、1オクターブ上げています。オクターブを変えても調は変わらないので、答えは同じです。</p></details>
+    <details><summary>音は録音ですか？</summary><p>いいえ。各曲の冒頭数小節のメロディと低音だけを、パブリックドメインの楽譜から1音ずつ入力し、ブラウザでピアノの音をその場で合成しています。基準音は A＝440 Hz です。日本のオーケストラは 442 Hz で合わせることが多いので、生演奏よりわずかに低く聴こえるかもしれません。調の答えには影響しません。</p></details>
+    <details><summary>原曲とオクターブが違う気がします</summary><p>スマホのスピーカーでほとんど聴こえない低音の曲（「山の魔王の宮殿にて」など）は、1オクターブ上げています。オクターブを変えても調は変わりません。</p></details>
+    <details><summary>移動ドで習いました。それでも遊べますか？</summary><p>遊べます。移動ドでは主音がいつも「ド」なので、中級・上級の答えは「その曲のドが、鍵盤のどこにあるか」と考えると分かりやすいです。</p></details>
     <details><summary>記録はどこに保存されますか？</summary><p>この端末のブラウザの中だけです。アップロードはしません。ブラウザのデータを消すと記録も消えます。</p></details>
     <details><summary>曲は増えますか？</summary><p>最初は17曲で、これから少しずつ増やします。楽譜のライセンスを1曲ずつ確認し、商用利用できるパブリックドメインか CC BY の楽譜だけを収録しています。</p></details>
 
@@ -436,7 +445,7 @@ var HY_GAME_LANG = function(){ return 'ja'; };  /* 多語遊戲改成回傳目�
    旋律寫法：音名＋八度:拍數（四分音符＝1），r＝休止，+ 連成和弦，| 只是小節線方便對照。
    每首只收開頭幾小節，依 Mutopia 曲譜輸入；mut＝Mutopia 曲譜編號（授權逐首確認：2026-12-18）。
    st＝三段播放長度（拍）：每日挑戰第 1、2、3 次；練習用第 2 段。 */
-var LANG="ja",TZ='Asia/Tokyo',J={"q_open": "「", "q_close": "」", "po": "（", "pc": "）", "dot": "・", "maj": "長調", "minr": "短調", "keyFmt": "ja", "daily_meta": "第<b>{n}</b>問・{md}", "md_sep": "/", "mode_fixed": "<b>{mo}</b>の曲です。主音を選んでください", "q_ok": "正解！", "q_reveal": "今日の答え", "replay_note": "再生ボタンで全体をもう一度聴けます", "q_daily": "この名曲は何調？", "hint_first": "まず再生して聴いてみましょう。", "hint_more": "あと{n}回。今度は少し長く流れます。", "stage": ["1回目：冒頭だけ", "2回目：少し長く", "3回目：さらに長く、最後に主和音"], "streak": "<b>{c}</b>日連続", "play_first": "再生して聴いてから答えてください。", "grid_aria": "今日の回答", "share_today": "今日の結果をシェア", "to_practice": "練習モードへ", "share_daily": "名曲の調当てチャレンジ 第{n}問 {s}\n", "countdown": "次の問題まであと{h}時間{m}分（日本時間0時に更新）", "p_meta": "第<b>{i}</b>問／5問", "p_right": "正解 <b>{c}</b>", "easy_hint": "これは原調？", "can_replay": "何度でも聴けます", "q_std": "何調でしょう？", "hard_hint": "長調か短調を選んでから、主音をタップ。", "once": "1回だけ聴けます", "next": "次の問題 →", "see_score": "結果を見る →", "round_over": "このラウンドは終了です", "lvnames": ["初級", "中級", "上級"], "lv_mode": "{lv}・{p}", "praise": ["全問正解。名曲の音の高さをよく覚えています。", "ほとんど聴き分けられました。", "いくつか聴き分けられました。何度か聴くともっと分かるはず。", "今回は難しめでした。別のレベルも試してみて。"], "again": "もう一度", "make_card": "成績カードを作る", "r_ok": "正解！", "r_bad": "残念。", "r_orig": "流れたのは原調でした。", "r_shift": "流れたのは半音{n}個ぶん{dir}ものでした。", "up": "上げた", "down": "下げた", "r_tonic_ok": "主音は合っていますが、この曲は{mo}です。", "r_you": "あなたの答えは{k}、半音{n}個ずれています。", "b_orig": "▶ 原調で聴く", "b_shifted": "▶ さっきの音で聴く", "b_mine": "▶ あなたの調で聴く", "orig_key": "原調：", "score_src": "楽譜：", "app_t_good": "名曲の音の高さを覚えている耳。単音にも挑戦してみる？", "app_t": "音感をもっと安定させたい方へ", "app_p": "絶対音感養成所アプリは、研究と同じ方法で1音ずつ、1日数分の練習を記録します。研究で今言えるのは、数週間の練習で単音の聞き分けテストで研究の基準に届いた大人が少数いる、ということです。", "app_ios": "App Storeで無料ダウンロード", "app_play": "Google Playで無料ダウンロード", "app_intro": "アプリの紹介", "app_small": "iPhone・iPad・Mac・Androidに対応。", "copied_share": "コピーしました。友だちに送ってみて", "copied": "コピーしました", "share_game": "クラシック名曲の冒頭を聴いて調を当てる、毎日1問。「名曲の調当てチャレンジ」で遊んでいます：", "card_game": "名曲の調当てチャレンジ", "card_mode": "練習・{lv}", "card_brand": "編織日和・ミニゲーム", "card_wm": "編織日和", "card_cta": "無料で遊ぶ →", "making": "作成中…", "share_img": "画像をシェア", "dl_img": "画像を保存", "copy_link": "リンクをコピー", "card_hint": "画像をシェアしたあと「リンクをコピー」で投稿に貼ると、友だちもすぐ遊べます。スマホでは画像を長押しして保存もできます。", "card_fail": "画像を作れませんでした。再読み込みしてもう一度お試しください。", "card_alt": "名曲の調当てチャレンジ 成績カード", "card_share_text": "名曲の調当てチャレンジで{c}/5問正解 ", "sep_title": "、"},LOC_T={"fur_elise": ["エリーゼのために", "ベートーヴェン"], "prelude_c": ["平均律クラヴィーア曲集第1巻 前奏曲第1番", "バッハ"], "minuet_g": ["メヌエット ト長調", "バッハ（現在はペツォールト作とされる）"], "toccata": ["トッカータとフーガ ニ短調", "バッハ"], "air": ["G線上のアリア（管弦楽組曲第3番）", "バッハ"], "canon": ["カノン", "パッヘルベル"], "nachtmusik": ["アイネ・クライネ・ナハトムジーク 第1楽章", "モーツァルト"], "turca": ["トルコ行進曲", "モーツァルト"], "beethoven5": ["交響曲第5番「運命」第1楽章", "ベートーヴェン"], "hallelujah": ["ハレルヤ・コーラス（メサイア）", "ヘンデル"], "ave_maria": ["アヴェ・マリア", "シューベルト"], "minute_waltz": ["子犬のワルツ", "ショパン"], "wiegenlied": ["子守歌", "ブラームス"], "hall_mountain_king": ["山の魔王の宮殿にて", "グリーグ"], "traumerei": ["トロイメライ", "シューマン"], "clair_de_lune": ["月の光（ベルガマスク組曲）", "ドビュッシー"], "entertainer": ["ジ・エンターテイナー", "ジョプリン"]},IOS_CC="jp",HL="ja",UTM_LANG="ja",CT_SFX="-ja",APP_INTRO="https://knittinghiyori.com/ja/apps/absolute-pitch/",PAGE_URL="https://games.knittinghiyori.com/classical-key-quiz/ja/";
+var LANG="ja",TZ='Asia/Tokyo',J={"q_open": "「", "q_close": "」", "po": "（", "pc": "）", "dot": "・", "maj": "長調", "minr": "短調", "keyFmt": "ja", "daily_meta": "第<b>{n}</b>問・{md}", "md_sep": "/", "mode_fixed": "<b>{mo}</b>の曲です。主音を選んでください", "q_ok": "正解！", "q_reveal": "今日の答え", "replay_note": "再生ボタンで全体をもう一度聴けます", "q_daily": "この名曲は何調？", "hint_first": "まず再生して聴いてみましょう。", "hint_more": "あと{n}回。今度は少し長く流れます。", "stage": ["1回目：冒頭だけ", "2回目：少し長く", "3回目：さらに長く、最後に主和音"], "streak": "<b>{c}</b>日連続", "play_first": "再生して聴いてから答えてください。", "grid_aria": "今日の回答", "share_today": "今日の結果をシェア", "to_practice": "練習モードへ", "share_daily": "名曲の調当てチャレンジ 第{n}問 {s}\n", "countdown": "次の問題まであと{h}時間{m}分（日本時間0時に更新）", "p_meta": "第<b>{i}</b>問／5問", "p_right": "正解 <b>{c}</b>", "easy_hint": "これは原調？", "can_replay": "何度でも聴けます", "q_std": "何調でしょう？", "hard_hint": "長調か短調を選んでから、主音をタップ。", "once": "1回だけ聴けます", "next": "次の問題 →", "see_score": "結果を見る →", "round_over": "このラウンドは終了です", "lvnames": ["初級", "中級", "上級"], "lv_mode": "{lv}・{p}", "praise": ["全問正解。名曲の音の高さをよく覚えています。", "ほとんど聴き分けられました。", "いくつか聴き分けられました。何度か聴くともっと分かるはず。", "今回は難しめでした。別のレベルも試してみて。"], "again": "もう一度", "make_card": "成績カードを作る", "r_ok": "正解！", "r_bad": "残念。", "r_orig": "流れたのは原調でした。", "r_shift": "流れたのは半音{n}個ぶん{dir}ものでした。", "up": "上げた", "down": "下げた", "r_tonic_ok": "主音は合っていますが、この曲は{mo}です。", "r_you": "あなたの答えは{k}、半音{n}個ずれています。", "b_orig": "▶ 原調で聴く", "b_shifted": "▶ さっきの音で聴く", "b_mine": "▶ あなたの調で聴く", "orig_key": "原調：", "score_src": "楽譜：", "app_t_good": "名曲の音の高さを覚えている耳。単音にも挑戦してみる？", "app_t": "音感をもっと安定させたい方へ", "app_p": "絶対音感養成所アプリは、研究と同じ方法で1音ずつ、1日数分の練習を記録します。研究で今言えるのは、数週間の練習で単音の聞き分けテストで研究の基準に届いた大人が少数いる、ということです。", "app_ios": "App Storeで無料ダウンロード", "app_play": "Google Playで無料ダウンロード", "app_intro": "アプリの紹介", "app_small": "iPhone・iPad・Mac・Androidに対応。", "copied_share": "コピーしました。友だちに送ってみて", "copied": "コピーしました", "share_game": "クラシック名曲の冒頭を聴いて調を当てる、毎日1問。「名曲の調当てチャレンジ」で遊んでいます：", "card_game": "名曲の調当てチャレンジ", "card_mode": "練習・{lv}", "card_brand": "編織日和・ミニゲーム", "card_wm": "編織日和", "card_cta": "無料で遊ぶ →", "making": "作成中…", "share_img": "画像をシェア", "dl_img": "画像を保存", "copy_link": "リンクをコピー", "card_hint": "画像をシェアしたあと「リンクをコピー」で投稿に貼ると、友だちもすぐ遊べます。スマホでは画像を長押しして保存もできます。", "card_fail": "画像を作れませんでした。再読み込みしてもう一度お試しください。", "card_alt": "名曲の調当てチャレンジ 成績カード", "card_share_text": "名曲の調当てチャレンジで{c}/5問正解 ", "sep_title": "、", "order": ["fur_elise", "canon", "minuet_g", "turca", "minute_waltz", "air", "nachtmusik", "prelude_c", "traumerei", "hall_mountain_king", "entertainer", "wiegenlied", "clair_de_lune", "ave_maria", "toccata", "hallelujah", "beethoven5"], "kb": ["ド<small>C</small>", "ド♯<br>レ♭", "レ<small>D</small>", "レ♯<br>ミ♭", "ミ<small>E</small>", "ファ<small>F</small>", "ファ♯<br>ソ♭", "ソ<small>G</small>", "ソ♯<br>ラ♭", "ラ<small>A</small>", "ラ♯<br>シ♭", "シ<small>B</small>"]},LOC_T={"fur_elise": ["エリーゼのために", "ベートーヴェン"], "prelude_c": ["平均律クラヴィーア曲集第1巻 前奏曲第1番", "バッハ"], "minuet_g": ["メヌエット ト長調", "バッハ（現在はペツォールト作とされる）"], "toccata": ["トッカータとフーガ ニ短調", "バッハ"], "air": ["G線上のアリア（管弦楽組曲第3番）", "バッハ"], "canon": ["カノン", "パッヘルベル"], "nachtmusik": ["アイネ・クライネ・ナハトムジーク 第1楽章", "モーツァルト"], "turca": ["トルコ行進曲", "モーツァルト"], "beethoven5": ["交響曲第5番「運命」第1楽章", "ベートーヴェン"], "hallelujah": ["ハレルヤ・コーラス（メサイア）", "ヘンデル"], "ave_maria": ["アヴェ・マリア", "シューベルト"], "minute_waltz": ["子犬のワルツ", "ショパン"], "wiegenlied": ["子守歌", "ブラームス"], "hall_mountain_king": ["山の魔王の宮殿にて", "グリーグ"], "traumerei": ["トロイメライ", "シューマン"], "clair_de_lune": ["月の光（ベルガマスク組曲）", "ドビュッシー"], "entertainer": ["ジ・エンターテイナー", "ジョプリン"]},IOS_CC="jp",HL="ja",UTM_LANG="ja",CT_SFX="-ja",APP_INTRO="https://knittinghiyori.com/ja/apps/absolute-pitch/",PAGE_URL="https://games.knittinghiyori.com/classical-key-quiz/ja/";
 var SONGS=[
  {id:'fur_elise',t:'給愛麗絲',c:'貝多芬',w:'WoO 59',k:9,mo:'m',mut:931,lic:'公版',bpm:66,st:[3.5,6.5,12],
   mel:'E5:.25 D#5:.25 | E5:.25 D#5:.25 E5:.25 B4:.25 D5:.25 C5:.25 | A4:.5 r:.25 C4:.25 E4:.25 A4:.25 | B4:.5 r:.25 E4:.25 G#4:.25 B4:.25 | C5:.5 r:.25 E4:.25 E5:.25 D#5:.25 | E5:.25 D#5:.25 E5:.25 B4:.25 D5:.25 C5:.25 | A4:.5 r:.25 C4:.25 E4:.25 A4:.25 | B4:.5 r:.25 E4:.25 C5:.25 B4:.25 | A4:1',
@@ -490,8 +499,8 @@ var SONGS=[
   mel:'D4:.25 D#4:.25 | E4:.25 C5:.5 E4:.25 C5:.5 E4:.25 C5:.25 | C5:1 C5:.25 D5:.25 D#5:.25 E5:.25 | C5:.25 D5:.25 E5:.5 B4:.25 D5:.5 C5:.25 | C5:1.5',
   bas:'r:.5 | C3:.5 E3+G3+C4:.5 G2:.5 E3+G3+C4:.5 | C3:.5 E3+G3+C4:.5 G2:.5 E3+G3+C4:.5 | C3:.5 E3+G3+C4:.5 G2:.5 F3+G3+B3:.5 | C3:.5 E3+G3+C4:.5 G2:.5'}
 ];
-/* 每日挑戰出題順序（先易後難；17 首輪完再從頭） */
-var ORDER=['fur_elise','canon','prelude_c','turca','minuet_g','entertainer','air','wiegenlied','hall_mountain_king','nachtmusik','traumerei','toccata','ave_maria','minute_waltz','hallelujah','clair_de_lune','beethoven5'];
+/* 每日挑戰出題順序（先易後難；17 首輪完再從頭）。英日版依當地熟悉度另排，放在最上面的設定 J.order */
+var ORDER=J.order||['fur_elise','canon','prelude_c','turca','minuet_g','entertainer','air','wiegenlied','hall_mountain_king','nachtmusik','traumerei','toccata','ave_maria','minute_waltz','hallelujah','clair_de_lune','beethoven5'];
 var DAY0=Date.UTC(2026,11,19); /* 第 1 題的日期：2026-12-19 上線（各語言用當地日期算） */
 
 var NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
@@ -568,8 +577,8 @@ var P=null; /* 練習狀態 */
 function buildKb(){
   var kb=$('kb');kb.innerHTML='';
   var whites=[0,2,4,5,7,9,11],blacks=[[1,1],[3,2],[6,4],[8,5],[10,6]];
-  whites.forEach(function(pc,i){var b=document.createElement('button');b.type='button';b.className='w';b.dataset.pc=pc;b.style.left='calc('+i+'*100%/7 + 2px)';b.textContent=KEYN[pc];b.setAttribute('aria-label',PC[pc]);kb.appendChild(b)});
-  blacks.forEach(function(x){var pc=x[0],b=document.createElement('button');b.type='button';b.className='b';b.dataset.pc=pc;b.style.left='calc('+x[1]+'*100%/7 - 100%/7*0.31)';b.innerHTML=PC[pc].replace('／','<br>');b.setAttribute('aria-label',PC[pc]);kb.appendChild(b)});
+  whites.forEach(function(pc,i){var b=document.createElement('button');b.type='button';b.className='w';b.dataset.pc=pc;b.style.left='calc('+i+'*100%/7 + 2px)';if(J.kb)b.innerHTML=J.kb[pc];else b.textContent=KEYN[pc];b.setAttribute('aria-label',PC[pc]);kb.appendChild(b)});
+  blacks.forEach(function(x){var pc=x[0],b=document.createElement('button');b.type='button';b.className='b';b.dataset.pc=pc;b.style.left='calc('+x[1]+'*100%/7 - 100%/7*0.31)';b.innerHTML=J.kb?J.kb[pc]:PC[pc].replace('／','<br>');b.setAttribute('aria-label',PC[pc]);kb.appendChild(b)});
   kb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;answer(+b.dataset.pc)});
 }
 function kbReset(){[].forEach.call($('kb').querySelectorAll('button'),function(b){b.className=b.className.replace(/ ?(pick|ok|no)/g,'');b.disabled=false})}
