@@ -1,6 +1,6 @@
 # 編織日和小遊戲 games.knittinghiyori.com
 
-> 編織日和（knittinghiyori.com）製作的免費線上學習小遊戲，目前 11 款：日文、中文注音、程式入門、音感、摩斯密碼、作息養成與電子寵物。全部免註冊、打開瀏覽器就能玩，手機也能玩。每款遊戲在主站都有一篇介紹文，說明設計依據與玩法。
+> 編織日和（knittinghiyori.com）製作的免費線上學習小遊戲，目前 12 款：日文、中文注音、程式入門、音感、摩斯密碼、作息養成與電子寵物。全部免註冊、打開瀏覽器就能玩，手機也能玩。每款遊戲在主站都有一篇介紹文，說明設計依據與玩法。
 
 - 語言：繁體中文（絕對音感、摩斯另有英文、日文、西文版；注音魔法書中英雙語）
 - 費用：全部免費，不用下載、不用登入
@@ -25,6 +25,7 @@
 ## 聽力與習慣
 
 - [No.07 絕對音感養成所｜絕對音感測試](https://games.knittinghiyori.com/absolute-pitch/): 12 音測試與每日 10 分鐘練習，依 2019 到 2025 年的成人訓練研究設計（[English](https://games.knittinghiyori.com/absolute-pitch/en/)、[日本語](https://games.knittinghiyori.com/absolute-pitch/ja/)、[Español](https://games.knittinghiyori.com/absolute-pitch/es/)）。介紹文：https://knittinghiyori.com/absolute-pitch-training-game/
+- [No.12 名曲聽音挑戰｜聽古典名曲猜原調](https://games.knittinghiyori.com/classical-key-quiz/): 聽 17 首古典名曲的開頭猜原調，每日一題最多猜 3 次，另有入門（是不是原調）、標準（選主音）、挑戰（主音加大小調）三種練習；聲音由瀏覽器即時合成，旋律依 Mutopia Project 的公版或 CC BY 曲譜輸入
 - [No.08 守燈人摩斯日誌｜摩斯密碼練習網站](https://games.knittinghiyori.com/morse-code/): 照 Koch 法只用耳朵聽聲音認字，41 個字元逐一解鎖（[English](https://games.knittinghiyori.com/morse-code/en/)、[日本語](https://games.knittinghiyori.com/morse-code/ja/)、[Español](https://games.knittinghiyori.com/morse-code/es/)）。介紹文：https://knittinghiyori.com/morse-code-training-game/
 - [No.09 固定作息燈塔｜作息打卡小遊戲](https://games.knittinghiyori.com/sleep-rhythm/): 記錄起床與就寢時間，打卡資料只存在自己的手機。介紹文：https://knittinghiyori.com/sleep-schedule-habit-game/
 
