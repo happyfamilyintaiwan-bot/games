@@ -9,6 +9,10 @@
 <title>名曲聽音挑戰｜聽古典名曲開頭猜原調・每日一題線上音感測驗</title>
 <meta name="description" content="聽〈給愛麗絲〉、〈卡農〉、〈月光〉等古典名曲的開頭，猜它是什麼調。每天一題、最多猜 3 次，還有入門、標準、挑戰三種練習，免費線上玩、不用下載，聲音全部即時合成。">
 <link rel="canonical" href="https://games.knittinghiyori.com/classical-key-quiz/">
+<link rel="alternate" hreflang="zh-Hant" href="https://games.knittinghiyori.com/classical-key-quiz/">
+<link rel="alternate" hreflang="en" href="https://games.knittinghiyori.com/classical-key-quiz/en/">
+<link rel="alternate" hreflang="ja" href="https://games.knittinghiyori.com/classical-key-quiz/ja/">
+<link rel="alternate" hreflang="x-default" href="https://games.knittinghiyori.com/classical-key-quiz/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="編織日和小遊戲">
 <meta property="og:title" content="名曲聽音挑戰｜聽古典名曲猜原調">
@@ -47,7 +51,7 @@
   gtag('config', 'G-ZQZHTYTRMQ');
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"名曲聽音挑戰","url":"https://games.knittinghiyori.com/classical-key-quiz/","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":"zh-Hant","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"description":"聽古典名曲的開頭猜它的原調：每日一題最多猜 3 次，另有入門、標準、挑戰三種練習。","publisher":{"@type":"Organization","name":"編織日和 Knitting Hiyori","url":"https://knittinghiyori.com/"}}
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "名曲聽音挑戰", "url": "https://games.knittinghiyori.com/classical-key-quiz/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "inLanguage": "zh-Hant", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": "聽古典名曲的開頭猜它的原調：每日一題最多猜 3 次，另有入門、標準、挑戰三種練習。", "publisher": {"@type": "Organization", "name": "編織日和 Knitting Hiyori", "url": "https://knittinghiyori.com/"}}
 </script>
 <style>
 :root{--ink:#1d1a1c;--ink-2:#4a4448;--ink-3:#6f686c;--wine:#6E2338;--wine-2:#8f3550;--gold:#C9A25C;--gold-soft:#f4ead3;--paper:#fbf8f3;--rule:#e8e1d8;--ok:#2f7d4f;--near:#c59213;--bad:#b23b3b;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--serif:"Noto Serif TC","Songti TC",serif}
@@ -173,13 +177,17 @@ html[data-os="ios"] .os-noios,html[data-os="android"] .os-noandroid{display:none
 .kh-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .page-foot{max-width:640px;margin:20px auto 0;font-size:13px;color:var(--ink-3);border-top:1px solid var(--rule);padding-top:12px;text-align:center}
 .page-foot a{color:inherit}
+.langs{display:flex;align-items:center;gap:0;font-size:13px;white-space:nowrap}
+.langs a{display:inline-flex;align-items:center;min-height:44px;padding:0 7px;color:var(--ink-3);text-decoration:none;border-radius:999px}
+.langs a[aria-current="page"]{color:var(--wine);font-weight:700}
+.brand-right{display:flex;align-items:center;gap:4px}
 </style>
 </head>
 <body>
-<!-- 編織日和品牌列（cta_click：brand_hub／game）；右邊一顆小的 App 下載（app_download_top） -->
+<!-- 編織日和品牌列（cta_click：brand_hub／game）；右邊語言切換與一顆小的 App 下載（app_download_top） -->
 <div class="kh-brand-row">
   <a class="kh-brand" href="https://games.knittinghiyori.com/" data-cta="brand_hub" data-cta-type="game"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt="">編織日和<span class="kh-brand-sub">・小遊戲</span></a>
-  <a class="top-app" id="topApp" href="https://apps.apple.com/tw/app/apple-store/id6822936709?pt=129119700&amp;ct=webpage-pitch-classic-top&amp;mt=8" target="_blank" rel="noopener" data-cta="app_download_top" data-cta-type="other">練音感 App</a>
+  <div class="brand-right"><nav class="langs" aria-label="語言"><a href="https://games.knittinghiyori.com/classical-key-quiz/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang-link="zh" aria-current="page">中文</a><a href="https://games.knittinghiyori.com/classical-key-quiz/en/" hreflang="en" lang="en" data-lang-link="en">EN</a><a href="https://games.knittinghiyori.com/classical-key-quiz/ja/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></nav><a class="top-app" id="topApp" href="https://apps.apple.com/tw/app/apple-store/id6822936709?pt=129119700&amp;ct=webpage-pitch-classic-top&amp;mt=8" target="_blank" rel="noopener" data-cta="app_download_top" data-cta-type="other">練音感 App</a></div>
 </div>
 
 <div class="wrap">
@@ -232,11 +240,7 @@ html[data-os="ios"] .os-noios,html[data-os="android"] .os-noandroid{display:none
   <div class="share" aria-label="分享">
     <p>找朋友一起猜，看誰先聽出今天的調。</p>
     <div class="share-row">
-      <button type="button" data-share="line">LINE</button>
-      <button type="button" data-share="facebook">Facebook</button>
-      <button type="button" data-share="threads">Threads</button>
-      <button type="button" data-share="x">X</button>
-      <button type="button" data-share="copy_link" id="copyBtn">複製連結</button>
+      <button type="button" data-share="line">LINE</button><button type="button" data-share="facebook">Facebook</button><button type="button" data-share="threads">Threads</button><button type="button" data-share="x">X</button><button type="button" data-share="copy_link" id="copyBtn">複製連結</button>
     </div>
   </div>
 
@@ -428,9 +432,11 @@ var HY_GAME_LANG = function(){ return 'zh'; };  /* 多語遊戲改成回傳目�
 
 <script>
 /* ===== 名曲聽音挑戰（classical_key）=====
+   中英日三頁共用同一段程式，只有最上面一行設定（語言、時區、文字）不同。
    旋律寫法：音名＋八度:拍數（四分音符＝1），r＝休止，+ 連成和弦，| 只是小節線方便對照。
    每首只收開頭幾小節，依 Mutopia 曲譜輸入；mut＝Mutopia 曲譜編號（授權逐首確認：2026-12-18）。
    st＝三段播放長度（拍）：每日挑戰第 1、2、3 次；練習用第 2 段。 */
+var LANG="zh",TZ='Asia/Taipei',J={"q_open": "〈", "q_close": "〉", "po": "（", "pc": "）", "dot": "・", "maj": "大調", "minr": "小調", "keyFmt": "zh", "daily_meta": "第 <b>{n}</b> 題・{md}", "md_sep": "／", "mode_fixed": "這首是 <b>{mo}</b>，選出它的主音", "q_ok": "猜中了！", "q_reveal": "今天的答案揭曉", "replay_note": "可以按播放重聽完整的一段", "q_daily": "這首名曲是什麼調？", "hint_first": "先按播放聽聽看。", "hint_more": "還有 {n} 次機會，這次會多放一段。", "stage": ["第 1 次：只放開頭", "第 2 次：多放一段", "第 3 次：再多一段，最後加上主和弦"], "streak": "連續 <b>{c}</b> 天", "play_first": "先按播放聽聽看，再選答案。", "grid_aria": "今天的猜測結果", "share_today": "分享今天的結果", "to_practice": "去練習模式", "share_daily": "名曲聽音挑戰 第 {n} 題 {s}\n", "countdown": "下一題還有 {h} 小時 {m} 分（台灣時間 0 點換題）", "p_meta": "第 <b>{i}</b>／5 題", "p_right": "答對 <b>{c}</b>", "easy_hint": "聽聽看，這段是原本的調嗎？", "can_replay": "可以重聽", "q_std": "這首是什麼調？", "hard_hint": "先選大調或小調，再點主音。", "once": "只能聽一次", "next": "下一題 →", "see_score": "看成績 →", "round_over": "這一輪結束了", "lvnames": ["入門", "標準", "挑戰"], "lv_mode": "{lv}模式・{p}", "praise": ["全對，你對這些名曲的音高很熟。", "大部分都聽出來了。", "有幾首聽出來了，多聽幾次會更熟。", "這一輪比較難，換個模式再試試。"], "again": "再練一輪", "make_card": "做成績卡圖片", "r_ok": "答對了！", "r_bad": "答錯了。", "r_orig": "剛剛放的就是原調。", "r_shift": "剛剛放的{dir}了 {n} 個半音。", "up": "升高", "down": "降低", "r_tonic_ok": "主音對了，但這首是{mo}。", "r_you": "你選的是 {k}，差 {n} 個半音。", "b_orig": "▶ 原調再聽一次", "b_shifted": "▶ 剛剛的版本", "b_mine": "▶ 用你選的調聽", "orig_key": "原調：", "score_src": "曲譜：", "app_t_good": "耳朵記得住名曲的音高，要不要試試單音？", "app_t": "想把音感練得更穩？", "app_p": "絕對音感養成所 App 照研究裡的方法，一次練一個音、每天幾分鐘，記錄你的進步。研究目前能說的是：有少數成人經過幾週練習，在單音辨識測驗上達到研究用的標準。", "app_ios": "App Store 免費下載", "app_play": "Google Play 免費下載", "app_intro": "看 App 介紹", "app_small": "iPhone、iPad、Mac 與 Android 都有。", "copied_share": "已複製，貼給朋友吧", "copied": "已複製", "share_game": "聽古典名曲開頭猜原調，每天一題。我在玩「名曲聽音挑戰」：", "card_game": "名曲聽音挑戰", "card_mode": "練習・{lv}模式", "card_brand": "編織日和・小遊戲", "card_wm": "編織日和", "card_cta": "免費玩 →", "making": "產生中…", "share_img": "分享圖片", "dl_img": "下載圖片", "copy_link": "複製連結", "card_hint": "分享圖片後，按「複製連結」貼進貼文，朋友點連結就能一起玩。手機也可以長按圖片存到相簿。", "card_fail": "圖片產生失敗，請重新整理再試", "card_alt": "名曲聽音挑戰成績卡", "card_share_text": "我在名曲聽音挑戰答對 {c}/5 ", "sep_title": "、"},LOC_T=null,IOS_CC="tw",HL="zh-TW",UTM_LANG="zh",CT_SFX="",APP_INTRO="https://knittinghiyori.com/apps/absolute-pitch/",PAGE_URL="https://games.knittinghiyori.com/classical-key-quiz/";
 var SONGS=[
  {id:'fur_elise',t:'給愛麗絲',c:'貝多芬',w:'WoO 59',k:9,mo:'m',mut:931,lic:'公版',bpm:66,st:[3.5,6.5,12],
   mel:'E5:.25 D#5:.25 | E5:.25 D#5:.25 E5:.25 B4:.25 D5:.25 C5:.25 | A4:.5 r:.25 C4:.25 E4:.25 A4:.25 | B4:.5 r:.25 E4:.25 G#4:.25 B4:.25 | C5:.5 r:.25 E4:.25 E5:.25 D#5:.25 | E5:.25 D#5:.25 E5:.25 B4:.25 D5:.25 C5:.25 | A4:.5 r:.25 C4:.25 E4:.25 A4:.25 | B4:.5 r:.25 E4:.25 C5:.25 B4:.25 | A4:1',
@@ -486,27 +492,33 @@ var SONGS=[
 ];
 /* 每日挑戰出題順序（先易後難；17 首輪完再從頭） */
 var ORDER=['fur_elise','canon','prelude_c','turca','minuet_g','entertainer','air','wiegenlied','hall_mountain_king','nachtmusik','traumerei','toccata','ave_maria','minute_waltz','hallelujah','clair_de_lune','beethoven5'];
-var DAY0=Date.UTC(2026,11,19); /* 第 1 題的台灣日期：2026-12-19 上線 */
+var DAY0=Date.UTC(2026,11,19); /* 第 1 題的日期：2026-12-19 上線（各語言用當地日期算） */
 
 var NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 var PC=['C','C♯／D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
 var KEYN=['C','D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
-function keyName(k,mo){return KEYN[k]+(mo==='m'?' 小調':' 大調')}
+var JAK=['ハ','変ニ','ニ','変ホ','ホ','ヘ','嬰ヘ','ト','変イ','イ','変ロ','ロ'];
+function moWord(mo){return mo==='m'?J.minr:J.maj}
+function keyName(k,mo){if(J.keyFmt==='ja')return JAK[k]+moWord(mo);return KEYN[k]+' '+moWord(mo)}
+function F(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k]!==undefined?o[k]:''})}
+function qt(t){return J.q_open+t+J.q_close}
 function midi(s){var m=/^([A-G])(#|b)?(-?\d)$/.exec(s);if(!m)return 60;return NOTE[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)+12*(+m[3]+1)}
 function parse(str,dbl){var t=0,ev=[];(str||'').split(/\s+/).forEach(function(tok){if(!tok||tok==='|')return;var p=tok.split(':'),d=parseFloat(p[1]);if(p[0]!=='r'){var ms=p[0].split('+').map(midi);if(dbl)ms=ms.concat(ms.map(function(x){return x+dbl}));ev.push({m:ms,t:t,d:d})}t+=d});return{ev:ev,len:t}}
-var BYID={};SONGS.forEach(function(s){s.M=parse(s.mel,s.dbl);s.B=parse(s.bas,0);BYID[s.id]=s});
+var BYID={};SONGS.forEach(function(s){if(LOC_T&&LOC_T[s.id]){s.t=LOC_T[s.id][0];s.c=LOC_T[s.id][1]}s.M=parse(s.mel,s.dbl);s.B=parse(s.bas,0);BYID[s.id]=s});
 
 /* ---------- 工具 ---------- */
 function $(id){return document.getElementById(id)}
 function hg(){return window.hyGame}
 function ev(n,p){var h=hg();if(h)h.event(n,p)}
 var IS_ANDROID=/Android/i.test(navigator.userAgent||'');var IS_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent||'')||(/Macintosh/.test(navigator.userAgent||'')&&navigator.maxTouchPoints>1);document.documentElement.setAttribute('data-os',IS_ANDROID?'android':IS_IOS?'ios':'desktop');
-function twDate(d){var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(d||new Date());return p} /* YYYY-MM-DD */
+function fmtOpt(o){if(TZ)o.timeZone=TZ;return o}
+function twDate(d){return new Intl.DateTimeFormat('en-CA',fmtOpt({year:'numeric',month:'2-digit',day:'2-digit'})).format(d||new Date())} /* YYYY-MM-DD，依該語言的時區（英文版用玩家當地時間） */
 function dayNo(){var s=twDate().split('-');return Math.max(1,Math.floor((Date.UTC(+s[0],+s[1]-1,+s[2])-DAY0)/864e5)+1)}
 function dailySong(){var n=dayNo(),i=((n-1)%ORDER.length+ORDER.length)%ORDER.length;return BYID[ORDER[i]]}
+function secsToMidnight(){var p={};new Intl.DateTimeFormat('en-GB',fmtOpt({hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})).formatToParts(new Date()).forEach(function(x){p[x.type]=+x.value});return 86400-((p.hour%24)*3600+p.minute*60+p.second)}
 function off(a,b){var d=Math.abs(a-b)%12;return Math.min(d,12-d)}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
-var KEY='hy_classical_key_v1';
+var KEY='hy_classical_key_v1'+(LANG==='zh'?'':'_'+LANG);
 var S=(function(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)return o}catch(e){}return null})();
 var hadSave=!!S;
 if(!S)S={d:{},p:{n:0,c:0}};
@@ -515,6 +527,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 /* 進站來源：分享連結 → shared；有存檔 → saved（第一次點遊戲區時） */
 try{if(/[?\x26]ref=share/.test(location.search)){var h0=hg();if(h0)h0.start('shared')}}catch(e){}
 window.addEventListener('click',function(e){if(hadSave&&e.target.closest&&e.target.closest('#mk')){var h=hg();if(h)h.start('saved')}},true);
+document.querySelectorAll('[data-lang-link]').forEach(function(a){a.addEventListener('click',function(){ev('lang_switch',{source:'header',from_lang:LANG})})});
 
 /* ---------- 音訊（Web Audio 即時合成鋼琴音色） ---------- */
 var ctx=null,master=null,cur=null,playT0=0,playLen=0,raf=0;
@@ -532,8 +545,8 @@ function pnote(out,m,t,dur,vel){
   var N=f<350?7:5;
   for(var n=1;n<=N;n++){if(f*n>9000)break;var o=c.createOscillator(),gg=c.createGain();o.type='sine';o.frequency.value=f*n*(1+0.0004*n*n);gg.gain.value=1/Math.pow(n,f<350?1.1:1.6);o.connect(gg);gg.connect(g);o.start(t);o.stop(t+rel+0.05)} /* 350 Hz 以下多留泛音：手機喇叭放不出基頻時，耳朵仍能從泛音聽出音高 */
 }
-function stopPlay(){if(cur){var g=cur;try{g.gain.setTargetAtTime(0.0001,ctx.currentTime,0.03)}catch(e){}setTimeout(function(){try{g.disconnect()}catch(e){}},300);cur=null}cancelAnimationFrame(raf);setProg(0);playing=false;$('playIcon').setAttribute('d','M8 5v14l11-7z')}
 var playing=false,onEnd=null;
+function stopPlay(){if(cur){var g=cur;try{g.gain.setTargetAtTime(0.0001,ctx.currentTime,0.03)}catch(e){}setTimeout(function(){try{g.disconnect()}catch(e){}},300);cur=null}cancelAnimationFrame(raf);setProg(0);playing=false;$('playIcon').setAttribute('d','M8 5v14l11-7z')}
 /* 播放：cut＝播到第幾拍；shift＝移調半音；chord＝最後加主和弦 */
 function play(s,cut,shift,chord,cb){
   audio();stopPlay();
@@ -569,34 +582,32 @@ function dailyState(){var k=twDate();if(!S.d[k])S.d[k]={g:[],ok:false,fin:false}
 function startDaily(){
   mode='daily';stopPlay();$('levels').hidden=true;$('done').hidden=true;$('nextRow').hidden=true;
   var s=dailySong(),st=dailyState();D={s:s,st:st,started:false};
-  $('metaL').innerHTML='第 <b>'+dayNo()+'</b> 題・'+twDate().slice(5).replace('-','／');
+  $('metaL').innerHTML=F(J.daily_meta,{n:dayNo(),md:twDate().slice(5).replace('-',J.md_sep)});
   $('metaR').innerHTML=streakText();
   $('modePick').hidden=true;$('yn').hidden=true;$('kb').hidden=false;
-  $('modeFixed').hidden=false;$('modeFixed').innerHTML='這首是 <b>'+(s.mo==='m'?'小調':'大調')+'</b>，選出它的主音';
-  kbReset();st.g.forEach(function(o,i){});
-  renderDaily();
+  $('modeFixed').hidden=false;$('modeFixed').innerHTML=F(J.mode_fixed,{mo:moWord(s.mo)});
+  kbReset();renderDaily();
 }
 function renderDaily(){
   var s=D.s,st=D.st,n=st.g.length;
   st.g.forEach(function(x){kbMark(x.pc,x.o===0?'ok':'no')});
   setTries(st.g.map(function(x){return x.o===0?0:x.o===1?1:2}),n);
-  if(st.fin){kbLock();$('q').textContent=st.ok?'猜中了！':'今天的答案揭曉';$('hint').textContent='';$('stageNote').textContent='可以按播放重聽完整的一段';showReveal(s,st.g.length?st.g[st.g.length-1].pc:null,true);showDailyDone();return}
+  if(st.fin){kbLock();$('q').textContent=st.ok?J.q_ok:J.q_reveal;$('hint').textContent='';$('stageNote').textContent=J.replay_note;showReveal(s,st.g.length?st.g[st.g.length-1].pc:null,true);showDailyDone();return}
   $('reveal').hidden=true;
-  $('q').textContent='這首名曲是什麼調？';
-  $('hint').textContent=n===0?'先按播放聽聽看。':'還有 '+(3-n)+' 次機會，這次會多放一段。';
-  $('stageNote').textContent=['第 1 次：只放開頭','第 2 次：多放一段','第 3 次：再多一段，最後加上主和弦'][n];
+  $('q').textContent=J.q_daily;
+  $('hint').textContent=n===0?J.hint_first:F(J.hint_more,{n:3-n});
+  $('stageNote').textContent=J.stage[n];
 }
-function streakText(){var k=Object.keys(S.d).filter(function(x){return S.d[x].fin}).sort();if(!k.length)return '';var c=0,d=new Date(twDate()+'T12:00:00+08:00');for(;;){var key=twDate(d);if(S.d[key]&&S.d[key].fin){c++;d=new Date(d.getTime()-864e5)}else if(c===0&&key===twDate()){d=new Date(d.getTime()-864e5)}else break}return c>1?'連續 <b>'+c+'</b> 天':''}
+function streakText(){var c=0,d=new Date();for(var i=0;i<400;i++){var key=twDate(d);if(S.d[key]&&S.d[key].fin){c++}else if(!(c===0&&i===0))break;d=new Date(d.getTime()-864e5)}return c>1?F(J.streak,{c:c}):''}
 function dailyPlay(){
   var s=D.s,st=D.st;
-  if(!st.fin&&!D.started&&st.g.length===0){D.started=true;var h=hg();if(h)h.roundStart({option:'daily',level:'l00'})}
-  else if(!st.fin&&!D.started){D.started=true;var h2=hg();if(h2)h2.roundStart({option:'daily',level:'l00'})}
+  if(!st.fin&&!D.started){D.started=true;var h=hg();if(h)h.roundStart({option:'daily',level:'l00'})}
   var n=st.fin?2:Math.min(st.g.length,2);
   play(s,s.st[n],0,n===2);
 }
 function dailyAnswer(pc){
   var s=D.s,st=D.st;if(st.fin)return;
-  if(!D.started){$('hint').textContent='先按播放聽聽看，再選答案。';return}
+  if(!D.started){$('hint').textContent=J.play_first;return}
   if(st.g.some(function(x){return x.pc===pc}))return;
   var o=off(pc,s.k);st.g.push({pc:pc,o:o});
   ev('mk_guess',{option:'daily',attempt:st.g.length,semitone_off:o,song_id:s.id});
@@ -611,34 +622,33 @@ function dailyAnswer(pc){
 function gridText(st){return st.g.map(function(x){return x.o===0?'🟩':x.o===1?'🟨':'🟥'}).join('')}
 function showDailyDone(){
   var st=D.st,box=$('done');box.hidden=false;
-  var g=gridText(st);
-  box.innerHTML='<div class="grid" aria-label="今天的猜測結果">'+g+'</div>'+
-   '<div class="row"><button type="button" class="btn solid" id="dShare">分享今天的結果</button><button type="button" class="btn" id="dPractice">去練習模式</button></div>'+
+  box.innerHTML='<div class="grid" aria-label="'+J.grid_aria+'">'+gridText(st)+'</div>'+
+   '<div class="row"><button type="button" class="btn solid" id="dShare">'+J.share_today+'</button><button type="button" class="btn" id="dPractice">'+J.to_practice+'</button></div>'+
    '<p class="countdown" id="cd"></p>'+appBox('daily',st.ok);
   $('dShare').addEventListener('click',function(){shareResult(dailyShareText())});
   $('dPractice').addEventListener('click',function(){switchTab('practice')});
   tickCd();
 }
-function dailyShareText(){var st=D.st;return '名曲聽音挑戰 第 '+dayNo()+' 題 '+(st.ok?st.g.length+'/3':'X/3')+'\n'+gridText(st)+'\n'}
-var cdT=0;function tickCd(){clearTimeout(cdT);var el=$('cd');if(!el)return;var now=Date.now(),s=twDate().split('-'),next=Date.UTC(+s[0],+s[1]-1,+s[2])+864e5-8*36e5,left=Math.max(0,next-now),h=Math.floor(left/36e5),m=Math.floor(left%36e5/6e4);el.textContent='下一題還有 '+h+' 小時 '+m+' 分（台灣時間 0 點換題）';cdT=setTimeout(tickCd,30000)}
+function dailyShareText(){var st=D.st;return F(J.share_daily,{n:dayNo(),s:st.ok?st.g.length+'/3':'X/3'})+gridText(st)+'\n'}
+var cdT=0;function tickCd(){clearTimeout(cdT);var el=$('cd');if(!el)return;var left=secsToMidnight(),h=Math.floor(left/3600),m=Math.floor(left%3600/60);el.textContent=F(J.countdown,{h:h,m:m});cdT=setTimeout(tickCd,30000)}
 
 /* ===== 練習 ===== */
-var LVL={easy:'l01',standard:'l02',hard:'l03'};
+var LVL={easy:'l01',standard:'l02',hard:'l03'},LVI={easy:0,standard:1,hard:2};
 function startPractice(){
   mode='practice';stopPlay();$('levels').hidden=false;$('done').hidden=true;
   [].forEach.call($('levels').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.lv===lv?'true':'false')});
   var qs=shuffle(SONGS).slice(0,5).map(function(s){var sh=0;if(lv==='easy'){sh=Math.random()<0.5?0:[-2,-1,1,2][Math.floor(Math.random()*4)]}return{s:s,sh:sh,heard:false,ans:null}});
-  P={qs:qs,i:0,c:0,started:false};nextQ(true);
+  P={qs:qs,i:0,c:0,started:false};nextQ();
 }
-function nextQ(first){
+function nextQ(){
   var q=P.qs[P.i],s=q.s;$('reveal').hidden=true;$('nextRow').hidden=true;kbReset();
-  $('metaL').innerHTML='第 <b>'+(P.i+1)+'</b>／5 題';$('metaR').innerHTML='答對 <b>'+P.c+'</b>';
+  $('metaL').innerHTML=F(J.p_meta,{i:P.i+1});$('metaR').innerHTML=F(J.p_right,{c:P.c});
   setTries([],0);$('tries').hidden=true;
   $('modePick').hidden=lv!=='hard';$('modeFixed').hidden=lv!=='standard';$('yn').hidden=lv!=='easy';$('kb').hidden=lv==='easy';
   [].forEach.call($('yn').querySelectorAll('button'),function(b){b.className='';b.disabled=false});
-  if(lv==='easy'){$('q').textContent='〈'+s.t+'〉（'+s.c+'）';$('hint').textContent='聽聽看，這段是原本的調嗎？';$('stageNote').textContent='可以重聽'}
-  if(lv==='standard'){$('q').textContent='這首是什麼調？';$('modeFixed').innerHTML='這首是 <b>'+(s.mo==='m'?'小調':'大調')+'</b>，選出它的主音';$('hint').textContent='';$('stageNote').textContent='可以重聽'}
-  if(lv==='hard'){$('q').textContent='這首是什麼調？';$('hint').textContent='先選大調或小調，再點主音。';$('stageNote').textContent='只能聽一次';setMo('M')}
+  if(lv==='easy'){$('q').textContent=qt(s.t)+J.po+s.c+J.pc;$('hint').textContent=J.easy_hint;$('stageNote').textContent=J.can_replay}
+  if(lv==='standard'){$('q').textContent=J.q_std;$('modeFixed').innerHTML=F(J.mode_fixed,{mo:moWord(s.mo)});$('hint').textContent='';$('stageNote').textContent=J.can_replay}
+  if(lv==='hard'){$('q').textContent=J.q_std;$('hint').textContent=J.hard_hint;$('stageNote').textContent=J.once;setMo('M')}
   $('playBtn').disabled=false;
 }
 function practicePlay(){
@@ -650,125 +660,126 @@ function practicePlay(){
 function setMo(m){pickMo=m;[].forEach.call($('modePick').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.mo===m?'true':'false')})}
 function practiceAnswer(v){
   var q=P.qs[P.i],s=q.s;if(q.ans!==null)return;
-  if(!q.heard){$('hint').textContent='先按播放聽聽看，再選答案。';return}
+  if(!q.heard){$('hint').textContent=J.play_first;return}
   var ok,o;
   if(lv==='easy'){ok=(q.sh===0)===(v===1);o=ok?0:Math.abs(q.sh)||0;q.ans=v;[].forEach.call($('yn').querySelectorAll('button'),function(b){b.disabled=true;if(+b.dataset.yn===v)b.className=ok?'ok':'no'})}
   else{o=off(v,s.k);ok=o===0&&(lv!=='hard'||pickMo===s.mo);q.ans=v;q.mo=pickMo;kbLock();kbMark(v,ok?'ok':'no');if(!ok)kbMark(s.k,'ok')}
   q.ok=ok;if(ok)P.c++;
   ev('mk_guess',{option:lv,attempt:1,semitone_off:lv==='easy'?Math.abs(q.sh):o,song_id:s.id});
   ev('mk_reveal',{option:lv,song_id:s.id,solved:ok});
-  $('metaR').innerHTML='答對 <b>'+P.c+'</b>';$('playBtn').disabled=false;
+  $('metaR').innerHTML=F(J.p_right,{c:P.c});$('playBtn').disabled=false;
   showReveal(s,lv==='easy'?null:v,false,q);
-  $('nextRow').hidden=false;$('nextBtn').textContent=P.i<4?'下一題 →':'看成績 →';
+  $('nextRow').hidden=false;$('nextBtn').textContent=P.i<4?J.next:J.see_score;
 }
 function practiceNext(){stopPlay();if(P.i<4){P.i++;nextQ();return}finishPractice()}
+function praiseLine(c){return c===5?J.praise[0]:c>=3?J.praise[1]:c>=1?J.praise[2]:J.praise[3]}
 function finishPractice(){
   var h=hg();if(h)h.roundEnd({result:'complete',item_count:5,correct_count:P.c,score:P.c});
   S.p.n+=5;S.p.c+=P.c;save();P.started=false;
   $('reveal').hidden=true;$('nextRow').hidden=true;$('kb').hidden=true;$('yn').hidden=true;$('modePick').hidden=true;$('modeFixed').hidden=true;
-  $('q').textContent='這一輪結束了';$('hint').textContent='';$('stageNote').textContent='';$('playBtn').disabled=true;
+  $('q').textContent=J.round_over;$('hint').textContent='';$('stageNote').textContent='';$('playBtn').disabled=true;
   var box=$('done');box.hidden=false;
   var li=P.qs.map(function(q){return '<li><span>'+(q.ok?'✅':'❌')+' '+q.s.t+'</span><span>'+keyName(q.s.k,q.s.mo)+'</span></li>'}).join('');
-  box.innerHTML='<p class="score">'+P.c+' / 5</p><p>'+['入門','標準','挑戰'][['easy','standard','hard'].indexOf(lv)]+'模式・'+praiseLine(P.c)+'</p><ul class="qlist">'+li+'</ul>'+
-   '<div class="row"><button type="button" class="btn solid" id="again">再練一輪</button><button type="button" class="btn" id="mkCard">做成績卡圖片</button></div><div class="card-out" id="cardOut" hidden></div>'+appBox('result',P.c>=3);
+  box.innerHTML='<p class="score">'+P.c+' / 5</p><p>'+F(J.lv_mode,{lv:J.lvnames[LVI[lv]],p:praiseLine(P.c)})+'</p><ul class="qlist">'+li+'</ul>'+
+   '<div class="row"><button type="button" class="btn solid" id="again">'+J.again+'</button><button type="button" class="btn" id="mkCard">'+J.make_card+'</button></div><div class="card-out" id="cardOut" hidden></div>'+appBox('result',P.c>=3);
   $('again').addEventListener('click',function(){startPractice()});
   $('mkCard').addEventListener('click',makeCard);
 }
-function praiseLine(c){return c===5?'全對，你對這些名曲的音高很熟。':c>=3?'大部分都聽出來了。':c>=1?'有幾首聽出來了，多聽幾次會更熟。':'這一輪比較難，換個模式再試試。'}
 
 /* ---------- 揭曉 ---------- */
 function showReveal(s,mine,daily,q){
   var r=$('reveal');r.hidden=false;
-  var v='',cls='';
-  if(lv==='easy'&&!daily){v=q.ok?'答對了！':'答錯了。';cls=q.ok?'ok':'bad';v+=q.sh===0?'剛剛放的就是原調。':'剛剛放的'+(q.sh>0?'升高':'降低')+'了 '+Math.abs(q.sh)+' 個半音。'}
-  else if(mine!==null&&mine!==undefined){var o=off(mine,s.k),mOk=!q||lv!=='hard'||q.mo===s.mo;if(o===0&&mOk){v='答對了！';cls='ok'}else if(o===0){v='主音對了，但這首是'+(s.mo==='m'?'小調':'大調')+'。';cls='near'}else{v='你選的是 '+KEYN[mine]+(q&&lv==='hard'?(q.mo==='m'?' 小調':' 大調'):'')+'，差 '+o+' 個半音。';cls=o===1?'near':'bad'}}
-  var cmp='<button type="button" class="btn" id="rOrig">▶ 原調再聽一次</button>';
-  if(lv==='easy'&&!daily&&q&&q.sh!==0)cmp+='<button type="button" class="btn" id="rMine">▶ 剛剛的版本</button>';
-  else if(mine!==null&&mine!==undefined&&off(mine,s.k)!==0)cmp+='<button type="button" class="btn" id="rMine">▶ 用你選的調聽</button>';
-  r.innerHTML='<h3>〈'+s.t+'〉</h3><p class="by">'+s.c+(s.w?'・'+s.w:'')+'</p><p class="key">原調：<b>'+keyName(s.k,s.mo)+'</b></p>'+(v?'<p class="verdict '+cls+'">'+v+'</p>':'')+'<div class="cmp">'+cmp+'</div><p class="src">曲譜：<a href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id='+s.mut+'" target="_blank" rel="noopener" data-cta="source_link" data-cta-type="other">Mutopia #'+s.mut+'</a>（'+s.lic+'）</p>';
+  var v='',cls='',pl=function(n){return n===1?'':'s'};
+  if(lv==='easy'&&!daily){v=q.ok?J.r_ok:J.r_bad;cls=q.ok?'ok':'bad';v+=' '+(q.sh===0?J.r_orig:F(J.r_shift,{dir:q.sh>0?J.up:J.down,n:Math.abs(q.sh),s:pl(Math.abs(q.sh))}))}
+  else if(mine!==null&&mine!==undefined){var hardQ=!daily&&lv==='hard',o=off(mine,s.k),mOk=!hardQ||q.mo===s.mo;if(o===0&&mOk){v=J.r_ok;cls='ok'}else if(o===0){v=F(J.r_tonic_ok,{mo:moWord(s.mo)});cls='near'}else{v=F(J.r_you,{k:keyName(mine,hardQ?q.mo:s.mo),n:o,s:pl(o)});cls=o===1?'near':'bad'}}
+  var cmp='<button type="button" class="btn" id="rOrig">'+J.b_orig+'</button>';
+  if(lv==='easy'&&!daily&&q&&q.sh!==0)cmp+='<button type="button" class="btn" id="rMine">'+J.b_shifted+'</button>';
+  else if(mine!==null&&mine!==undefined&&off(mine,s.k)!==0)cmp+='<button type="button" class="btn" id="rMine">'+J.b_mine+'</button>';
+  r.innerHTML='<h3>'+qt(s.t)+'</h3><p class="by">'+s.c+(s.w?J.dot+s.w:'')+'</p><p class="key">'+J.orig_key+'<b>'+keyName(s.k,s.mo)+'</b></p>'+(v?'<p class="verdict '+cls+'">'+v+'</p>':'')+'<div class="cmp">'+cmp+'</div><p class="src">'+J.score_src+'<a href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id='+s.mut+'" target="_blank" rel="noopener" data-cta="source_link" data-cta-type="other">Mutopia #'+s.mut+'</a>'+J.po+licName(s.lic)+J.pc+'</p>';
   $('rOrig').addEventListener('click',function(){ev('mk_replay',{option:'original',song_id:s.id});play(s,s.st[daily?2:1],0,daily)});
   var rm=$('rMine');if(rm)rm.addEventListener('click',function(){ev('mk_replay',{option:'mine',song_id:s.id});var sh=(lv==='easy'&&!daily)?q.sh:(function(){var d=((mine-s.k)%12+12)%12;return d>6?d-12:d})();play(s,s.st[daily?2:1],sh,daily)});
 }
+function licName(l){if(l==='公版')return LANG==='en'?'public domain':LANG==='ja'?'パブリックドメイン':'公版';return l}
 
 /* ---------- 下載 App 區塊（依手機只顯示對的商店） ---------- */
 function storeLinks(place){
-  var ios='https://apps.apple.com/tw/app/apple-store/id6822936709?pt=129119700&ct=webpage-pitch-classic-'+place+'&mt=8';
-  var play='https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&hl=zh-TW&referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch-classic%26utm_content%3Dzh%26utm_campaign%3D'+place;
-  return{ios:ios,play:play}
+  var ios='https://apps.apple.com/'+IOS_CC+'/app/apple-store/id6822936709?pt=129119700&ct=webpage-pitch-classic-'+place+CT_SFX+'&mt=8';
+  var gp='https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&hl='+HL+'&referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch-classic%26utm_content%3D'+UTM_LANG+'%26utm_campaign%3D'+place;
+  return{ios:ios,play:gp}
 }
 function appBox(place,good){
-  var L=storeLinks(place);
-  var t=good?'耳朵記得住名曲的音高，要不要試試單音？':'想把音感練得更穩？';
-  return '<div class="appbox"><p class="t">'+t+'</p><p>絕對音感養成所 App 照研究裡的方法，一次練一個音、每天幾分鐘，記錄你的進步。研究目前能說的是：有少數成人經過幾週練習，在單音辨識測驗上達到研究用的標準。</p>'+
-   '<div class="row"><a class="btn solid os-noandroid" href="'+L.ios+'" target="_blank" rel="noopener" data-cta="app_download_result" data-cta-type="other">App Store 免費下載</a>'+
-   '<a class="btn solid os-noios" href="'+L.play+'" target="_blank" rel="noopener" data-cta="android_download" data-cta-type="other">Google Play 免費下載</a>'+
-   '<a class="btn" href="https://knittinghiyori.com/apps/absolute-pitch/" target="_blank" rel="noopener" data-cta="app_intro" data-cta-type="article">看 App 介紹</a></div><small>iPhone、iPad、Mac 與 Android 都有。</small></div>';
+  var Lk=storeLinks(place);
+  return '<div class="appbox"><p class="t">'+(good?J.app_t_good:J.app_t)+'</p><p>'+J.app_p+'</p>'+
+   '<div class="row"><a class="btn solid os-noandroid" href="'+Lk.ios+'" target="_blank" rel="noopener" data-cta="app_download_result" data-cta-type="other">'+J.app_ios+'</a>'+
+   '<a class="btn solid os-noios" href="'+Lk.play+'" target="_blank" rel="noopener" data-cta="android_download" data-cta-type="other">'+J.app_play+'</a>'+
+   '<a class="btn" href="'+APP_INTRO+'" target="_blank" rel="noopener" data-cta="app_intro" data-cta-type="article">'+J.app_intro+'</a></div><small>'+J.app_small+'</small></div>';
 }
-(function(){var a=$('topApp');if(IS_ANDROID){var L=storeLinks('top');a.href=L.play;a.setAttribute('data-cta','android_download')}})();
+(function(){var a=$('topApp');if(IS_ANDROID){a.href=storeLinks('top').play;a.setAttribute('data-cta','android_download')}})();
 
 /* ---------- 分享 ---------- */
-var PAGE_URL='https://games.knittinghiyori.com/classical-key-quiz/';
 function shareUrl(){return PAGE_URL+'?ref=share'}
 function shareResult(text){
   var full=text+shareUrl();
   if(navigator.share){navigator.share({text:full}).then(function(){var h=hg();if(h)h.share('native','result')}).catch(function(er){if(er&&er.name==='AbortError')ev('share_cancel',{method:'native',content_type:'result'})});return}
-  try{navigator.clipboard.writeText(full).then(function(){var h=hg();if(h)h.share('copy_link','result');$('dShare').textContent='已複製，貼給朋友吧'})}catch(e){}
+  try{navigator.clipboard.writeText(full).then(function(){var h=hg();if(h)h.share('copy_link','result');$('dShare').textContent=J.copied_share})}catch(e){}
 }
 document.querySelectorAll('.share-row [data-share]').forEach(function(b){
   b.addEventListener('click',function(){
-    var m=b.getAttribute('data-share'),u=encodeURIComponent(shareUrl()),txt='聽古典名曲開頭猜原調，每天一題。我在玩「名曲聽音挑戰」：',tx=encodeURIComponent(txt+' '+shareUrl()),link='';
+    var m=b.getAttribute('data-share'),u=encodeURIComponent(shareUrl()),txt=J.share_game,tx=encodeURIComponent(txt+' '+shareUrl()),link='';
     var h=hg();if(h)h.share(m,'game');
     if(m==='line')link='https://social-plugins.line.me/lineit/share?url='+u;
     else if(m==='facebook')link='https://www.facebook.com/sharer/sharer.php?u='+u;
     else if(m==='threads')link='https://www.threads.net/intent/post?text='+tx;
     else if(m==='x')link='https://twitter.com/intent/tweet?text='+tx;
     if(link){window.open(link,'_blank','noopener');return}
-    try{navigator.clipboard.writeText(txt+' '+shareUrl()).then(function(){$('copyBtn').textContent='已複製'},function(){$('copyBtn').textContent=shareUrl()})}catch(e){$('copyBtn').textContent=shareUrl()}
+    try{navigator.clipboard.writeText(txt+' '+shareUrl()).then(function(){$('copyBtn').textContent=J.copied},function(){$('copyBtn').textContent=shareUrl()})}catch(e){$('copyBtn').textContent=shareUrl()}
   });
 });
 
 /* ---------- 成績卡圖片（練習一輪結束；規範 games §6-1） ---------- */
 function loadImg(src){return new Promise(function(ok,ng){var i=new Image();i.onload=function(){ok(i)};i.onerror=ng;i.src=src})}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
 async function drawCard(){
-  var SANS='"Noto Sans TC",sans-serif',SERIF='"Noto Serif TC",serif';
-  var txt='名曲聽音挑戰練習模式入門標準挑戰答對題編織日和免費玩→games.knittinghiyori.com/classical-key-quiz大調小調'+P.qs.map(function(q){return q.s.t+keyName(q.s.k,q.s.mo)}).join('')+praiseLine(P.c);
+  var SANS=cssVar('--sans')||'sans-serif',SERIF=cssVar('--serif')||'serif';
+  var txt=[J.card_game,J.card_mode,J.card_brand,J.card_wm,J.card_cta].concat(J.lvnames).join('')+P.qs.map(function(q){return q.s.t+keyName(q.s.k,q.s.mo)}).join('')+praiseLine(P.c)+'0123456789/';
   try{await Promise.race([new Promise(function(ok){setTimeout(ok,1500)}),Promise.all([['400 30px '+SANS,txt],['700 40px '+SANS,txt],['700 44px '+SERIF,txt]].map(function(f){return document.fonts.load(f[0],f[1])}))])}catch(e){}
   var logo=null;try{logo=await loadImg('/icons/logo-knitting-240.webp')}catch(e){}
   var W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;
   var c=cv.getContext('2d'),INK='#1d1a1c',WINE='#6E2338',GOLD='#C9A25C',MUTE='#6f686c';
+  function fit(t,w,wt,fs,fam){c.font=wt+' '+fs+'px '+fam;while(c.measureText(t).width>w&&fs>20){fs-=2;c.font=wt+' '+fs+'px '+fam}}
   c.fillStyle='#FBF8F3';c.fillRect(0,0,W,H);
-  c.fillStyle=WINE;c.font='700 52px '+SERIF;c.fillText('名曲聽音挑戰',72,120);
+  c.fillStyle=WINE;fit(J.card_game,720,'700',52,SERIF);c.fillText(J.card_game,72,120);
   c.fillStyle=MUTE;c.font='500 32px '+SANS;c.textAlign='right';c.fillText(twDate(),W-72,116);c.textAlign='left';
-  c.font='500 34px '+SANS;c.fillText('練習・'+['入門','標準','挑戰'][['easy','standard','hard'].indexOf(lv)]+'模式',72,180);
+  c.font='500 34px '+SANS;c.fillText(F(J.card_mode,{lv:J.lvnames[LVI[lv]]}),72,180);
   c.fillStyle=INK;c.font='700 220px '+SERIF;c.fillText(String(P.c),64,420);var w=c.measureText(String(P.c)).width;c.font='700 90px '+SERIF;c.fillStyle=MUTE;c.fillText('/ 5',64+w+20,420);
-  c.fillStyle=WINE;c.font='700 40px '+SANS;c.fillText(praiseLine(P.c),72,500);
+  c.fillStyle=WINE;fit(praiseLine(P.c),W-144,'700',40,SANS);c.fillText(praiseLine(P.c),72,500);
   var bx=56,by=560,bw=W-112,bh=560;c.fillStyle='#fff';rr(c,bx,by,bw,bh,28);c.fill();
   P.qs.forEach(function(q,i){var y=by+80+i*100;c.fillStyle=q.ok?'#2f7d4f':'#b23b3b';c.beginPath();c.arc(bx+60,y-14,20,0,Math.PI*2);c.fill();c.fillStyle='#fff';c.font='700 26px '+SANS;c.textAlign='center';c.fillText(q.ok?'✓':'✗',bx+60,y-4);c.textAlign='left';
-    c.fillStyle=INK;var t=q.s.t,fs=36;c.font='700 '+fs+'px '+SANS;while(c.measureText(t).width>560&&fs>24){fs-=2;c.font='700 '+fs+'px '+SANS}c.fillText(t,bx+104,y);
+    c.fillStyle=INK;fit(q.s.t,560,'700',36,SANS);c.fillText(q.s.t,bx+104,y);
     c.fillStyle=MUTE;c.font='500 30px '+SANS;c.textAlign='right';c.fillText(keyName(q.s.k,q.s.mo),bx+bw-40,y);c.textAlign='left';
     if(i<4){c.fillStyle='#eee6dc';c.fillRect(bx+40,y+38,bw-80,2)}});
-  c.save();c.translate(W/2,by+bh/2);c.rotate(-28*Math.PI/180);c.globalAlpha=0.08;c.fillStyle=INK;c.textAlign='center';c.font='700 150px '+SANS;c.fillText('編織日和',0,0);c.font='500 44px '+SANS;c.fillText('games.knittinghiyori.com',0,74);c.restore();
+  c.save();c.translate(W/2,by+bh/2);c.rotate(-28*Math.PI/180);c.globalAlpha=0.08;c.fillStyle=INK;c.textAlign='center';var wf=150;c.font='700 '+wf+'px '+SANS;var ww=c.measureText(J.card_wm).width;if(ww>760){wf=Math.floor(wf*760/ww);c.font='700 '+wf+'px '+SANS}c.fillText(J.card_wm,0,0);c.font='500 44px '+SANS;c.fillText('games.knittinghiyori.com',0,74);c.restore();
   var barH=124;c.fillStyle=GOLD;c.fillRect(0,H-barH,W,barH);
   var lx=56,ls=84,ly=H-barH+(barH-ls)/2;
   if(logo){c.save();rr(c,lx,ly,ls,ls,16);c.clip();c.drawImage(logo,lx,ly,ls,ls);c.restore();c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=3;rr(c,lx,ly,ls,ls,16);c.stroke()}
-  c.fillStyle='#fff';c.textBaseline='middle';var tx=lx+ls+22;c.font='700 38px '+SANS;c.fillText('編織日和・小遊戲',tx,H-barH/2-18);c.font='500 24px '+SANS;c.fillText('games.knittinghiyori.com/classical-key-quiz/',tx,H-barH/2+24);
-  c.font='700 30px '+SANS;c.textAlign='right';c.fillText('免費玩 →',W-56,H-barH/2);c.textAlign='left';c.textBaseline='alphabetic';
+  c.fillStyle='#fff';c.textBaseline='middle';var tx=lx+ls+22;c.font='700 38px '+SANS;c.fillText(J.card_brand,tx,H-barH/2-18);c.font='500 22px '+SANS;c.fillText(PAGE_URL.replace('https://',''),tx,H-barH/2+24);
+  c.font='700 30px '+SANS;c.textAlign='right';c.fillText(J.card_cta,W-56,H-barH/2);c.textAlign='left';c.textBaseline='alphabetic';
   return cv;
 }
 async function makeCard(){
-  var b=$('mkCard');b.disabled=true;b.textContent='產生中…';
+  var b=$('mkCard');b.disabled=true;b.textContent=J.making;
   try{
     var cv=await drawCard(),blob=await new Promise(function(ok){cv.toBlob(ok,'image/jpeg',0.92)});
     var name='classical-key-quiz-'+twDate()+'.jpg',url=URL.createObjectURL(blob),out=$('cardOut');out.hidden=false;
     var file=null;try{file=new File([blob],name,{type:'image/jpeg'})}catch(e){}
     var canShare=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}));
-    out.innerHTML='<img src="'+url+'" alt="名曲聽音挑戰成績卡">'+'<div class="row">'+(canShare?'<button type="button" class="btn solid" id="cardShare">分享圖片</button>':'')+'<a class="btn" id="cardDl" href="'+url+'" download="'+name+'">下載圖片</a><button type="button" class="btn" id="cardCopy">複製連結</button></div><p class="countdown">分享圖片後，按「複製連結」貼進貼文，朋友點連結就能一起玩。手機也可以長按圖片存到相簿。</p>';
+    out.innerHTML='<img src="'+url+'" alt="'+J.card_alt+'">'+'<div class="row">'+(canShare?'<button type="button" class="btn solid" id="cardShare">'+J.share_img+'</button>':'')+'<a class="btn" id="cardDl" href="'+url+'" download="'+name+'">'+J.dl_img+'</a><button type="button" class="btn" id="cardCopy">'+J.copy_link+'</button></div><p class="countdown">'+J.card_hint+'</p>';
     $('cardDl').addEventListener('click',function(){ev('export',{method:'image',content_type:'result'})});
-    $('cardCopy').addEventListener('click',function(){try{navigator.clipboard.writeText(shareUrl()).then(function(){$('cardCopy').textContent='已複製';var h=hg();if(h)h.share('copy_link','result')})}catch(e){}});
-    if(canShare)$('cardShare').addEventListener('click',function(){navigator.share({files:[file],text:'我在名曲聽音挑戰答對 '+P.c+'/5 '+shareUrl()}).then(function(){var h=hg();if(h)h.share('native','result')}).catch(function(er){if(er&&er.name==='AbortError')ev('share_cancel',{method:'native',content_type:'result'})})});
-    b.textContent='做成績卡圖片';b.disabled=false;
-  }catch(e){b.textContent='圖片產生失敗，請重新整理再試';}
+    $('cardCopy').addEventListener('click',function(){try{navigator.clipboard.writeText(shareUrl()).then(function(){$('cardCopy').textContent=J.copied;var h=hg();if(h)h.share('copy_link','result')})}catch(e){}});
+    if(canShare)$('cardShare').addEventListener('click',function(){navigator.share({files:[file],text:F(J.card_share_text,{c:P.c})+shareUrl()}).then(function(){var h=hg();if(h)h.share('native','result')}).catch(function(er){if(er&&er.name==='AbortError')ev('share_cancel',{method:'native',content_type:'result'})})});
+    b.textContent=J.make_card;b.disabled=false;
+  }catch(e){b.textContent=J.card_fail;}
 }
 
 /* ---------- 事件綁定 ---------- */
@@ -790,9 +801,10 @@ $('tabDaily').addEventListener('click',function(){switchTab('daily')});
 $('tabPractice').addEventListener('click',function(){switchTab('practice')});
 
 /* 曲目表 */
-(function(){var tb=$('credits').querySelector('tbody');SONGS.slice().sort(function(a,b){return a.c.localeCompare(b.c,'zh-Hant')}).forEach(function(s){var tr=document.createElement('tr');tr.innerHTML='<td>'+s.c+'〈'+s.t+'〉'+(s.w?' '+s.w:'')+'</td><td>'+keyName(s.k,s.mo)+'</td><td><a href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id='+s.mut+'" target="_blank" rel="noopener" data-cta="source_link" data-cta-type="other">#'+s.mut+'</a>（'+s.lic+'）</td>';tb.appendChild(tr)})})();
+(function(){var tb=$('credits').querySelector('tbody');SONGS.slice().sort(function(a,b){return a.c.localeCompare(b.c,LANG==='zh'?'zh-Hant':LANG)}).forEach(function(s){var tr=document.createElement('tr');tr.innerHTML='<td>'+s.c+' '+qt(s.t)+(s.w?' '+s.w:'')+'</td><td>'+keyName(s.k,s.mo)+'</td><td><a href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id='+s.mut+'" target="_blank" rel="noopener" data-cta="source_link" data-cta-type="other">#'+s.mut+'</a>'+J.po+licName(s.lic)+J.pc+'</td>';tb.appendChild(tr)})})();
 
 buildKb();startDaily();
+
 </script>
 <script src="/lib/hy-fav.js" defer></script>
 <script src="/lib/hy-next.js" defer></script>
