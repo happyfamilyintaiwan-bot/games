@@ -150,6 +150,7 @@ p{margin:0}
 .key[data-fb]::before,.other[data-fb]::before{content:attr(data-fb);position:absolute;top:-10px;right:-10px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--ink);color:#fff;font:700 12px/22px var(--sans);text-align:center;white-space:nowrap;z-index:2}
 .key.hit[data-fb]::before,.other.hit[data-fb]::before,.key.answer[data-fb]::before,.other.answer[data-fb]::before{background:var(--ok)}
 .key.miss[data-fb]::before,.other.miss[data-fb]::before{background:var(--ng)}
+.key.sounding{transform:translate(-50%,-50%) scale(1.18)}.key.miss.sounding{box-shadow:0 0 0 4px var(--paper),0 0 0 8px var(--ng),0 0 24px 8px rgba(255,190,70,.6)}.key.answer.sounding{box-shadow:0 0 0 4px var(--paper),0 0 0 8px var(--ok),0 0 24px 8px rgba(255,190,70,.6)}.key.hush{animation:none}@media (prefers-reduced-motion:reduce){.key.sounding{transform:translate(-50%,-50%)}}
 .other[data-fb]::before{top:-12px;right:-6px}
 .fb{position:absolute;left:50%;top:29%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;display:grid;justify-items:center;font:800 2.6rem/1 var(--sans);transition:opacity .15s,transform .2s var(--ease);z-index:3}
 .fb small{font-size:.95rem;font-weight:700;margin-top:4px;white-space:nowrap}
@@ -1259,8 +1260,10 @@ async function answer(ans){
     var contrast=(mode==='review'||mode==='train')?(ans!=='other'?(truth!=='other'):false):false;
     if(contrast){
       status(F(T.contrast,sw(ans),NAMES[ans],sw(c0.pc),NAMES[c0.pc]));
-      setTimeout(function(){scopeColor=COLORS[ans];tone(freq(ans,c0.oct),S.timbre,0.9)},350);
-      setTimeout(function(){scopeColor=COLORS[c0.pc];tone(freq(c0.pc,c0.oct),S.timbre,0.9)},1650);
+      var bA=btnOf(ans),bT=btnOf(truth);bT.classList.add('hush'); /* 對照播放：正解先不閃，輪到它出聲才亮 */
+      var glow=function(b){b.classList.add('sounding');setTimeout(function(){b.classList.remove('sounding')},1000)};
+      setTimeout(function(){scopeColor=COLORS[ans];glow(bA);tone(freq(ans,c0.oct),S.timbre,0.9)},350);
+      setTimeout(function(){scopeColor=COLORS[c0.pc];glow(bT);tone(freq(c0.pc,c0.oct),S.timbre,0.9)},1650);
     }else{
       status(sw(c0.pc)+F(T.miss,NAMES[c0.pc]+c0.oct,truth==='other'?T.missOther:''));
       setTimeout(function(){tone(freq(c0.pc,c0.oct),S.timbre,1)},350);
