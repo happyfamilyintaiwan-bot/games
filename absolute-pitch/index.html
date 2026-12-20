@@ -177,6 +177,7 @@ p{margin:0}
 .meters .next i{width:10px;height:10px;border-radius:50%}
 
 .controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px}
+.newbie{margin:12px 0 16px;padding:14px 16px;border:1.5px solid var(--ink);border-radius:18px;background:var(--paper);text-align:left}.newbie .nb-t{margin:0 0 6px;font-weight:700}.newbie ol{margin:0 0 12px;padding-left:1.3em;font-size:.93rem;line-height:1.6}.newbie li{margin:2px 0}.newbie .nb-btns{display:flex;flex-wrap:wrap;gap:8px}.newbie .nb-btns .btn{flex:1 1 140px;padding:10px 16px}
 .btn{min-height:44px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:12px 26px;font-weight:700;font-size:1rem;transition:transform .15s var(--ease),background .15s,color .15s}
 .btn:hover:not([disabled]){transform:translateY(-1px)}
 .btn:active:not([disabled]){transform:translateY(1px)}
@@ -602,6 +603,12 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
       <div class="room-head">
         <span class="mode" id="modeLabel">訓練模式</span>
         <span class="room-sub" id="roomSub">聽到音之後點它的名字。還沒解鎖的音，一律按「其他」。</span>
+      </div>
+
+      <div class="newbie" id="newbie" hidden>
+        <p class="nb-t">第一次來？這樣開始</p>
+        <ol><li>戴上耳機，音量開到一半左右</li><li>先做「絕對音感測試」：36 題、約 3 分鐘，看看自己的起點</li><li>再按「開始訓練」：先認識第一個音 C，聽到不是 C 的音就按「其他」</li></ol>
+        <div class="nb-btns"><button class="btn" type="button" data-nb="test">絕對音感測試</button><button class="btn line" type="button" data-nb="train">開始訓練</button></div>
       </div>
 
       <div class="wheel" id="wheel">
@@ -1312,6 +1319,7 @@ function showBanner(pc,title,text){
 }
 
 function start(m){
+  $('newbie').hidden=true;
   endListen();audio();clearTimeout(timer);hush(maskOut);maskOut=null;mode=m;$('listenBtn').hidden=true;$('result').hidden=true;$('banner').hidden=true;
   $('trainBtn').hidden=true;$('testBtn').hidden=true;$('reviewBtn').hidden=true;$('stopBtn').hidden=false;$('stopBtn').disabled=false;
   $('noiseOpt').disabled=m==='test';
@@ -1337,12 +1345,14 @@ function start(m){
 }
 function stop(msg){if(mode)roundClose('quit');idle(msg)}
 /* 第一次來（還沒練過、也沒測過）：「絕對音感測試」放第一個、當主按鈕並發光；之後「繼續訓練」當主按鈕 */
+document.querySelectorAll('[data-nb]').forEach(function(b){b.addEventListener('click',function(){ev('ap_newbie_card',{choice:b.getAttribute('data-nb')});$(b.getAttribute('data-nb')==='test'?'testBtn':'trainBtn').click()})});
 function paintMainBtn(){
   var fresh=!S.total&&!S.tests.length,tb=$('testBtn'),rb=$('trainBtn');
   tb.classList.toggle('line',!fresh);tb.classList.toggle('first',fresh);
   rb.classList.toggle('line',fresh);rb.classList.toggle('first',false);
   $('testSub').textContent=fresh?T.testFirstSub:T.testSub;
   if(fresh?tb.nextElementSibling!==rb:rb.nextElementSibling!==tb)rb.parentNode.insertBefore(fresh?tb:rb,fresh?rb:tb);
+  $('newbie').hidden=!fresh||!!mode; /* 第一次來：音盤上方放三步驟小卡，按鈕不用往下滑就看得到 */
 }
 function idle(msg){focus=null;
   mode=null;waiting=false;clearTimeout(timer);endListen();hush(maskOut);maskOut=null;paintWheel();paintListen();
