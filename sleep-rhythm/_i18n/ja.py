@@ -348,7 +348,7 @@ PAIRS = [
 ("navigator.share({title:'一起守燈',text:text,url:url})", "navigator.share({title:'一緒に灯台守',text:text,url:url})"),
 ("toast('讀不到燈塔資料，請貼上完整的邀請連結。',false);", "toast('灯台のデータを読み取れません。招待リンクをすべて貼り付けてください。',false);"),
 ("toast('「'+f.n+'」的燈塔出現在海圖上了。',false);", "toast('「'+f.n+'」の灯台が海図に現れました。',false);"),
-("toast('「'+pending.n+'」的燈塔出現在海圖上了。也把你的燈塔傳回給他吧。',false);", "toast('「'+pending.n+'」の灯台が海図に現れました。あなたの灯台も送り返しましょう。',false);"),
+("toast('「'+name+'」的燈塔出現在海圖上了。也把你的燈塔傳回給他吧。',false);", "toast('「'+name+'」の灯台が海図に現れました。あなたの灯台も送り返しましょう。',false);"),
 ("toast(changed.length?'已儲存。':'沒有變更。',false);", "toast(changed.length?'保存しました。':'変更はありません。',false);"),
 ("if(!window.confirm('清除全部打卡紀錄、燈靈與海圖？這個動作不能復原。')){return;}", "if(!window.confirm('すべての記録、灯の精、海図を消去しますか？この操作は元に戻せません。')){return;}"),
 ("toast('已清除，從今天重新開始。',false);", "toast('消去しました。今日からまた始めましょう。',false);"),
