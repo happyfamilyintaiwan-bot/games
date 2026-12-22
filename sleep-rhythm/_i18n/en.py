@@ -359,7 +359,7 @@ PAIRS = [
 ("navigator.share({title:'一起守燈',text:text,url:url})", "navigator.share({title:'Keep the light with me',text:text,url:url})"),
 ("toast('讀不到燈塔資料，請貼上完整的邀請連結。',false);", "toast('Couldn’t read that lighthouse. Please paste the full invite link.',false);"),
 ("toast('「'+f.n+'」的燈塔出現在海圖上了。',false);", "toast('“'+f.n+'” is now on your sea chart.',false);"),
-("toast('「'+pending.n+'」的燈塔出現在海圖上了。也把你的燈塔傳回給他吧。',false);", "toast('“'+pending.n+'” is now on your sea chart. Send them your lighthouse too.',false);"),
+("toast('「'+name+'」的燈塔出現在海圖上了。也把你的燈塔傳回給他吧。',false);", "toast('“'+name+'” is now on your sea chart. Send them your lighthouse too.',false);"),
 ("toast(changed.length?'已儲存。':'沒有變更。',false);", "toast(changed.length?'Saved.':'No changes.',false);"),
 ("if(!window.confirm('清除全部打卡紀錄、燈靈與海圖？這個動作不能復原。')){return;}", "if(!window.confirm('Clear all check-ins, your Lamp Spirit and your sea chart? This can’t be undone.')){return;}"),
 ("toast('已清除，從今天重新開始。',false);", "toast('Cleared. Starting fresh today.',false);"),
