@@ -224,7 +224,7 @@ select{font:inherit;font-size:16px;min-height:44px;padding:3px 8px;border:1px so
 .res-next{display:flex;flex-wrap:wrap;gap:10px}
 .res-app{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--well);font-size:.92rem;text-align:center}
 #listenApp{margin:0 auto;max-width:460px;background:var(--paper);border:1.5px solid var(--rule)}
-.res-app a{font-weight:700;color:var(--ink);text-underline-offset:3px}
+.res-app a{display:block;margin:-10px -14px;padding:10px 14px;border-radius:12px;font-weight:700;color:var(--ink);text-underline-offset:3px}
 #test{scroll-margin-top:90px}
 .result .meters{border-top:0;padding-top:0}
 .bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:124px;gap:14px 6px;padding-top:8px}
@@ -1463,8 +1463,8 @@ function maybeAppCard(st){
 var RES_APP=["アプリなら毎週のテスト結果をグラフで記録。この精度が続くか確かめられます", "いくつかの音はもう安定しています。アプリが毎日リマインドして、残りの音を一つずつ", "絶対音感は1音から練習できます。アプリが毎日10分のリマインド、最初の3音は無料"];
 function resAppLine(vi){
   var a=$('apLineLink');
-  if(IS_ANDROID)return '<p class="res-app"><a href="https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&hl=ja&referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch%26utm_content%3Dja" target="_blank" rel="noopener" data-cta="android_download" data-cta-type="other">🎵 Android版を公開しました！<b>最初の3音は無料</b> →</a></p>';
-  var h=a&&a.getAttribute('href');if(!h)return '';
+  if(IS_ANDROID)return '<p class="res-app"><a href="https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&hl=ja&referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch%26utm_content%3Dja%26utm_campaign%3Dresult" target="_blank" rel="noopener" data-cta="android_download" data-cta-type="other">🎵 Android版を公開しました！<b>最初の3音は無料</b> →</a></p>';
+  var h=a&&a.getAttribute('href');if(!h)return '';h=h.replace('ct=webpage-pitch-card','ct=webpage-pitch-result');
   return '<p class="res-app"><a href="'+h+'" target="_blank" rel="noopener" data-cta="app_download_result" data-cta-type="other">'+RES_APP[Math.min(vi,2)]+(earlyBird()?"（11/23までリリース記念価格）":"（月額プランは初回7日間無料）")+' →</a></p>';
 }
 function appLine(){
