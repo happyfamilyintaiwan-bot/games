@@ -65,7 +65,7 @@
     ["w443", "44", "現在", "现在", "xiànzài", "now"],
     ["w444", "44", "飯店", "饭店", "fàndiàn", "hotel"]
   ];
-  var SYL = { ma: 'āáǎà', ba: 'āáǎà', shu: 'ūúǔù', tang: 'āáǎà', yi: 'īíǐì', qi: 'īíǐì', fei: 'ēéěè', hua: 'āáǎà', tong: 'ōóǒò', jie: 'ēéěè' };
+  var SYL = { ba: 'āáǎà', shu: 'ūúǔù', tang: 'āáǎà', yi: 'īíǐì', qi: 'īíǐì', fei: 'ēéěè', hua: 'āáǎà', tong: 'ōóǒò', jie: 'ēéěè' };
   var TEST_SYL = { wu: 'ūúǔù', shi: 'īíǐì' };
   var TEST_ONE = ['wu2', 'wu3', 'shi1', 'shi2', 'shi4'];
   var byId = {}, practiceW = [], testW = [], practiceS = [];
@@ -135,7 +135,7 @@
   }
 
   window.HY_EAR = {
-    key: 'hy_tones_v1', prefix: 'mt_', guess: 25, sessions: 8, audio: '/mandarin-tones/audio/',
+    key: 'hy_tones_v2', prefix: 'mt_', guess: 25, sessions: 8, audio: '/mandarin-tones/audio/',
     url: 'https://games.knittinghiyori.com/mandarin-tones/' + (EN ? 'en/' : ''),
     order: practiceS.concat(practiceW), option: function (it, o) { return curve(o) + name(o); }, feedback: feedback,
     introArt: '<div style="display:flex;justify-content:space-between;margin:28px 0 16px" aria-hidden="true">' + ['1', '2', '3', '4'].map(function (t) { return '<span style="text-align:center;font-size:15px"><svg style="display:block;width:72px" viewBox="26 0 58 52"><path class="ln" d="' + (t === '3' ? 'M36 26Q48 56 74 22' : P[t](36)) + '"/></svg>' + t + '</span>'; }).join('') + '</div>',

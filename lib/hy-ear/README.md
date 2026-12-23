@@ -22,5 +22,5 @@
 
 ## 音檔
 
-- `/mandarin-tones/audio/`：Audio-CMN（Chen Wang、Yue Tan、Nicolas Vion、Hugo Pierre Lopez，2015），CC BY-SA 4.0。只改了檔名。詞的檔名是 `w` + 兩個聲調 + 編號，編號 4 只放測驗；單字的 `wu`、`shi` 也只放測驗。
+- `/mandarin-tones/audio/`：Audio-CMN（Chen Wang、Yue Tan、Nicolas Vion、Hugo Pierre Lopez，2015），CC BY-SA 4.0。只改了檔名。詞的檔名是 `w` + 兩個聲調 + 編號，編號 4 只放測驗；單字的 `wu`、`shi` 也只放測驗。`ma` 沒有收：二聲的錄音前段是平的、最後才突然跳高，不適合拿來教。
 - `/sokuon/audio/`：VOICEVOX Nemo（AI 語音）。檔名是 `編號-s或g-w或c-聲音`：s 沒有促音、g 有促音；w 單字、c 句子。`t1` 到 `t8` 和聲音 `m3` 不放進練習。
