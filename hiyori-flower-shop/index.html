@@ -394,7 +394,7 @@ function romaNice(w){return tokenize(w).map(function(u){return u.isN?'n':u.c[0]}
 /* ---------- 分享 ---------- */
 var DEFAULT_SHARE='我在「ひより花店」邊顧花店邊學日文五十音、花卉日文和日文打字，一起來玩 👉';
 function shareURL(){
-  try{var q=new URLSearchParams(location.search).get('share');if(q)return q}catch(e){}
+  try{var q=new URLSearchParams(location.search).get('share');if(q)if(/^https:\/\/([a-z0-9-]+\.)*knittinghiyori\.com([\/?#]|$)/i.test(q))return q}catch(e){}
   if(location.hostname==='games.knittinghiyori.com')return 'https://games.knittinghiyori.com/hiyori-flower-shop/?ref=share';
   var a=root.getAttribute('data-share-url');if(a)return a;
   return location.href.split('#')[0];
