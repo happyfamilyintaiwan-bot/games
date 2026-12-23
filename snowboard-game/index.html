@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="spec-version" content="core-v1.14/games-v1.11.5">
+<!-- 網站 logo icon（檔案在 /icons/） -->
+<link rel="icon" href="/icons/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
+<!-- Travelpayouts Drive（放在 head 最前面） -->
+<script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+  (function () {
+      var script = document.createElement("script");
+      script.async = 1;
+      script.setAttribute("data-cmp-ab","2");
+      script.src = 'https://emrld.ltd/NTc4NjIz.js?t=578623';
+      document.head.appendChild(script);
+  })();
+</script>
+<!-- Google AdSense（只有手動廣告，不跑 Auto ads，不會有插頁式廣告） -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
+<script>/* 所有連結（含之後由程式產生的）加 vignette 標記，避免點連結跳插頁廣告 */(function(){function tag(r){r.querySelectorAll('a[href]').forEach(function(a){a.setAttribute('data-google-vignette','false')})}document.addEventListener('DOMContentLoaded',function(){tag(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches('a[href]'))n.setAttribute('data-google-vignette','false');tag(n)}})})}).observe(document.body,{childList:true,subtree:true})})})();</script>
+<style>
+.kh-ad{display:block;width:100%;max-width:728px;margin:48px auto;padding:0 16px;text-align:center;clear:both;box-sizing:border-box}
+.kh-ad--game{margin-top:150px}
+.kh-lift{position:relative;z-index:6}
+.kh-ad__label{display:block;font-size:12px;letter-spacing:.08em;opacity:.6;margin-bottom:6px;line-height:1.4}
+.kh-legal{display:block;max-width:640px;font-size:12px;line-height:1.8;opacity:.7;text-align:center;margin:16px auto 24px;padding:0 16px;box-sizing:border-box}
+.kh-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* 遊戲底下：回遊戲主頁 CTA */
+.kh-hub{display:block;max-width:560px;margin:36px auto 0;padding:0 16px;box-sizing:border-box}
+.kh-hub a{display:flex;align-items:center;gap:14px;text-decoration:none;color:#111111;background:#FFC62B;border:3px solid #111111;border-radius:20px;padding:16px 20px;box-shadow:0 6px 0 #111111;transition:transform .12s,box-shadow .12s}
+.kh-hub a:hover{transform:translateY(-2px);box-shadow:0 8px 0 #111111}
+.kh-hub a:active{transform:translateY(4px);box-shadow:0 2px 0 #111111}
+.kh-hub a:focus-visible{outline:3px solid #4CB8FF;outline-offset:3px}
+.kh-hub__icon{flex:none;width:52px;height:52px;border-radius:14px;background:#111111;display:grid;place-items:center}
+.kh-hub__txt{display:grid;gap:2px;flex:1;min-width:0}
+.kh-hub__kicker{font-size:13px;font-weight:700;letter-spacing:.06em}
+.kh-hub__title{font-size:20px;font-weight:900;line-height:1.35}
+.kh-hub__sub{font-size:14px;font-weight:500}
+.kh-hub__arrow{flex:none;font-size:26px;font-weight:900}
+</style>
+<title>滑雪小遊戲線上玩｜單板平花連段，免下載｜眼睛看前方</title>
+<meta name="description" content="免費的單板滑雪小遊戲，手機和電腦打開就能玩。45 秒內閃過樹、石頭和雪人，用平花、翹板、跳台接連段，也能開鏡頭用臉控制。附滑雪平花的意思與中英日名詞對照。">
+<link rel="canonical" href="https://games.knittinghiyori.com/snowboard-game/">
+<meta property="og:url" content="https://games.knittinghiyori.com/snowboard-game/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="編織日和 Knitting Hiyori">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="眼睛看前方｜45 秒單板平花小遊戲">
+<meta property="og:description" content="閃過樹和雪人，用平花、翹板、跳台接連段。手指能玩，也能開鏡頭用臉滑。">
+<meta property="og:image" content="https://games.knittinghiyori.com/assets/og-snowboard-game.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="編織日和小遊戲《眼睛看前方》：穿橘色外套的單板小人在戶外雪道做平花">
+<meta name="twitter:image" content="https://games.knittinghiyori.com/assets/og-snowboard-game.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d6c93">
+<!-- GA4（與部落格、工具共用資源 G-ZQZHTYTRMQ）｜規範：遊戲 GA4 統一追蹤 v1.0 -->
+<!-- 這頁會開鏡頭，刻意不放 Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQZHTYTRMQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('set', { content_group: 'game', game_id: 'snowboard_game', page_lang: 'zh-Hant', page_title: 'games|遊戲|眼睛看前方|單板滑雪平花小遊戲' });
+  gtag('config', 'G-ZQZHTYTRMQ');
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"眼睛看前方","alternateName":"單板滑雪平花小遊戲","url":"https://games.knittinghiyori.com/snowboard-game/","image":"https://games.knittinghiyori.com/assets/og-snowboard-game.jpg","applicationCategory":"GameApplication","gamePlatform":"Web Browser","genre":"滑雪","playMode":"SinglePlayer","operatingSystem":"Any","inLanguage":"zh-Hant","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"description":"免費的單板滑雪小遊戲，手機和電腦打開就能玩。45 秒內閃過樹、石頭和雪人，用平花、翹板、跳台接連段，也能開鏡頭用臉控制。附滑雪平花的意思與中英日名詞對照。","publisher":{"@type":"Organization","name":"編織日和 Knitting Hiyori","url":"https://knittinghiyori.com/"}}
+</script>
+<style>
+html,body{background:#fff;margin:0;color:#1c1c1e}
+body{padding:8px 12px 32px;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7}
+.page-h1{max-width:760px;margin:12px auto 0;font-size:20px;line-height:1.4}
+.page-lead{max-width:760px;margin:6px auto 0;color:#6b6b70;font-size:15px}
+.page-about{max-width:760px;margin:28px auto 0;font-size:15px}
+.page-about h2{font-size:18px;margin:22px 0 6px;border-left:4px solid #1d6c93;padding-left:10px}
+.page-about a{color:#1d6c93}
+.page-foot{max-width:760px;margin:28px auto 0;font-size:13px;color:#6b6b70;border-top:1px solid #e7e7ea;padding-top:12px}
+</style>
+<style>
+/* 編織日和品牌列（所有遊戲頁共用寫法，同 absolute-pitch）；max-width 對齊遊戲本體寬度 */
+.kh-brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;padding:4px 0 8px;border-bottom:1px solid #e7e8ed;max-width:760px;margin:0 auto}
+.kh-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#16161a;text-decoration:none;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:14.4px;font-weight:700;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
+.kh-brand img{width:40px;height:40px;border-radius:8px;flex:none}
+.kh-brand:hover{text-decoration:underline;text-underline-offset:4px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;900">
+<style>
+#g *{box-sizing:border-box;min-width:0}
+#g{position:relative;height:clamp(600px,calc(100svh - 76px),860px);max-width:620px;margin:auto;overflow:hidden;border-radius:18px;background:#1d6c93;--ink:#10303f;--or:#f4581c;color:var(--ink);font:500 16px/1.5 'Noto Sans TC','PingFang TC',sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#g canvas{position:absolute;inset:0;width:100%;height:100%}
+#g [hidden]{display:none!important}
+#g #hud{position:absolute;inset:10px 16px auto;display:flex;justify-content:space-between;pointer-events:none}
+#g #hud span{background:var(--ink);color:#fff;font-weight:900;font-size:17px;padding:4px 12px;border-radius:10px}
+#g .say{position:absolute;left:50%;transform:translateX(-50%);padding:7px 15px;border-radius:14px;font-weight:900;font-size:17px;white-space:nowrap;pointer-events:none;visibility:hidden}
+#g #coach{top:56px;background:#fff;box-shadow:0 0 0 2px var(--ink)}
+#g #pop{top:104px;color:#fff;background:var(--or);color:#10212a;font-size:20px}
+#g #cmb{bottom:172px;background:#ffc62b;color:var(--ink);padding:6px 14px 9px;text-align:center;font-size:18px;box-shadow:0 0 0 2px var(--ink)}
+#g #cmb i{position:absolute;left:10px;right:10px;bottom:4px;height:3px;background:var(--ink);transform-origin:left}
+#g #foot{bottom:124px;background:var(--ink);color:#fff}
+#g .on{visibility:visible}
+#g #pad{position:absolute;inset:auto 14px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#g #pad button{min-height:88px;border-radius:20px;background:#fff;border:3px solid var(--ink);font-size:20px;touch-action:none}
+#g #pad button:active,#g #pad .hit{background:#ffc62b}
+#g #pad small{display:block;margin:2px 0 0;font-weight:500;font-size:13px}
+#g .p{position:absolute;inset:auto 0 0;background:#fff;padding:18px 18px 20px;border-radius:22px 22px 0 0;max-height:92%;overflow:auto}
+#g h1,#g h2{margin:0;font-weight:900;font-size:34px;line-height:1.1}
+#g h2{color:#c93f0b}
+#g p{margin:6px 0 10px}
+#g small{font-size:13px;display:block;margin-top:10px}
+#g fieldset{border:0;padding:0;margin:0 0 10px;display:grid;gap:7px}
+#g #fm{grid-template-columns:repeat(2,minmax(0,1fr))}
+#g #fw{grid-template-columns:repeat(5,minmax(0,1fr))}
+#g legend{padding:0 0 4px;font-weight:900}
+#g label{position:relative;display:grid;place-items:center;min-height:44px;border:2px solid var(--ink);border-radius:12px;font-weight:900;font-size:15px;cursor:pointer;text-align:center}
+#g label:has(:checked){background:var(--ink);color:#fff}
+#g label:has(:focus-visible),#g button:focus-visible,#g summary:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+#g label input{position:absolute;opacity:0}
+#g button{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--or);color:#10212a;font-family:inherit;font-weight:900;font-size:19px;cursor:pointer}
+#g button.b2{background:#fff;border:2px solid var(--ink);min-height:46px;font-size:16px;margin-top:8px}
+#g summary{min-height:36px;font-weight:900;cursor:pointer}
+#g table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}
+#g td,#g th{text-align:left;padding:4px 6px 4px 0;border-bottom:1px solid #c9d8df;vertical-align:top}
+#g dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 8px}
+#g dt{font-size:14px}
+#g dd{margin:0;font-weight:900;font-size:27px;line-height:1.15}
+#g dl div{display:flex;flex-direction:column-reverse}
+#g svg{display:block;width:100%;height:64px;background:#dcebf2;border-radius:10px}
+#g #cam{position:absolute;right:16px;top:150px;width:104px;border-radius:12px;overflow:hidden;background:var(--ink);color:#fff;font-size:13px;text-align:center}
+#g #cam video{display:block;width:104px;height:78px;object-fit:cover;transform:scaleX(-1)}
+#g #cam button{min-height:44px;font-size:14px;border-radius:0;background:var(--ink);color:#fff}
+#g #say2{font-size:22px;font-weight:900;margin:0}
+#g #msg{color:#b8330a;font-weight:900}
+#g #msg:empty{display:none}
+#g #log{font-size:13px}
+#g #snd{background:#fff3cc;border-radius:12px;padding:10px 12px;margin:0 0 10px}
+#g #snd p{margin:0 0 8px}
+#g #snd div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#g #snd button{margin:0;min-height:44px}
+#g.playing canvas{touch-action:none}
+#g .p{max-height:96%}
+#g h1 span{display:block;font-size:16px;margin-top:6px}
+#g .card3{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:8px}
+#g .card3 button{margin:0;padding:4px}
+
+.page-about{font-size:16px}
+.page-about table{width:100%;border-collapse:collapse;font-size:15px}
+.page-about th,.page-about td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid #d6e2e8}
+.page-about .tw{overflow-x:auto}
+.page-about details{border-bottom:1px solid #d6e2e8;padding:10px 0}
+.page-about summary{font-weight:700;cursor:pointer;min-height:28px}
+.page-about details p{margin:8px 0 0}
+.sg-share{max-width:760px;margin:20px auto 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.sg-share button{min-height:46px;padding:0 18px;border:2px solid #10303f;border-radius:12px;background:#fff;color:#10303f;font:700 15px "Noto Sans TC","PingFang TC",sans-serif;cursor:pointer}
+.sg-share button:hover{background:#eaf4f8}
+.sg-share button:focus-visible{outline:3px solid #f4581c;outline-offset:2px}
+</style>
+</head>
+<body>
+<!-- 編織日和品牌列（每款遊戲必有，點了回遊戲主頁；cta_click：brand_hub／game） -->
+<div class="kh-brand-row"><a class="kh-brand" href="https://games.knittinghiyori.com/" data-cta="brand_hub" data-cta-type="game"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt="">編織日和・小遊戲</a></div>
+<!-- 遊戲本體 -->
+<div id="g">
+<canvas id="c" aria-label="戶外滑雪道遊戲畫面"></canvas>
+<div id="hud"><span id="time">45 秒</span><span id="wx">晴天</span><span id="pts">0 分</span></div>
+<div class="say" id="coach" role="status"></div><div class="say" id="pop"></div><div class="say" id="foot"></div><div class="say" id="cmb"><span id="cmT"></span><i id="cmB"></i></div>
+<div id="cam" hidden><video id="v" playsinline muted></video><span id="deg">偵測中</span><button id="off">關閉鏡頭</button></div>
+<div id="pad" hidden><button id="bJ">跳<small>張嘴</small></button><button id="bS">平花<small>微笑</small></button><button id="bH">翹板<small>挑眉</small></button></div>
+<section class="p" id="start">
+<h1>眼睛看前方<span>單板滑雪平花小遊戲</span></h1>
+<p>閃過障礙物，做招式拿分。小人有時會忍不住低頭，一低頭就看不到遠方。</p>
+<fieldset id="fm"><legend>怎麼控制</legend>
+<label><input type="radio" name="md" id="md0" value="0" checked>手指滑動</label><label><input type="radio" name="md" id="md1" value="1">鏡頭追蹤</label></fieldset>
+<p id="how"></p>
+<fieldset id="fw"><legend>天氣</legend>
+<label><input type="radio" name="wt" id="wt4" value="4" checked>隨機</label><label><input type="radio" name="wt" id="wt0" value="0">晴天</label><label><input type="radio" name="wt" id="wt1" value="1">下雪</label><label><input type="radio" name="wt" id="wt2" value="2">風雪</label><label><input type="radio" name="wt" id="wt3" value="3">夜滑</label></fieldset>
+<div id="snd"><p id="sndT"></p><div><button class="b2" id="hear">試聽</button><button class="b2" id="mute"></button></div></div>
+<details><summary>看全部招式</summary>
+<table><tr><th>招式</th><th>怎麼做</th></tr>
+<tr><td>C 轉彎、連續 S 轉彎</td><td>左右大幅度換方向，越連越高分</td></tr>
+<tr><td>平花 180 到 720</td><td>在雪面連按「平花」</td></tr>
+<tr><td>板尾翹、板頭翹</td><td>在雪面按住「翹板」，別超過 2 秒。平花之後馬上翹，會變成板頭翹</td></tr>
+<tr><td>翹轉</td><td>按住「翹板」時，再按「平花」</td></tr>
+<tr><td>翹跳</td><td>按住「翹板」時，再按「跳」，跳得更高</td></tr>
+<tr><td>連段加倍</td><td>做完一招，2 秒內接沒用過的招式。最高 4 倍，滿 8 招自動結算，摔倒就全部沒了</td></tr>
+<tr><td>跳躍</td><td>按「跳」，可飛越石頭和倒木</td></tr>
+<tr><td>跳台轉體、抓板</td><td>滑上橘邊跳台，空中按「轉體」或按住「抓板」，落地前要轉完</td></tr></table></details>
+<p id="msg" role="alert"></p>
+<button id="go">出發</button>
+<small>電腦可以用方向鍵，空白鍵跳、Z 平花、X 翹板。這是搞笑模擬，不是滑雪教學，技術請交給教練。</small>
+</section>
+<section class="p" id="cal" hidden><p id="say2" role="status"></p></section>
+<section class="p" id="end" hidden>
+<h2 id="name"></h2><p id="line"></p>
+<dl><div><dt>分數</dt><dd id="r1"></dd></div><div><dt>摔倒</dt><dd id="r2"></dd></div><div><dt>最高分</dt><dd id="r3"></dd></div></dl>
+<p id="best"></p><div id="tr"></div>
+<p id="log"></p>
+<button id="again">再滑一趟</button>
+<div class="card3"><button class="b2" id="imgS" hidden>分享圖片</button><button class="b2" id="imgD">下載圖片</button><button class="b2" id="cpy">複製連結</button></div><button class="b2" id="menu">換控制方式或天氣</button>
+</section>
+</div>
+<div class="sg-share" aria-label="分享這款遊戲"><button type="button" data-share="threads">分享到 Threads</button><button type="button" data-share="line">傳到 LINE</button><button type="button" data-share="copy_link">複製連結</button></div>
+<section data-hy-next hidden></section>
+<section class="page-about">
+  <h2>怎麼玩這款滑雪小遊戲</h2>
+  <p>一趟 45 秒，在戶外雪道上閃過樹、石頭、倒木和雪人，途中做招式拿分。免費、免下載，也不用註冊。</p>
+  <ul>
+    <li><b>手指版</b>：左右滑控制方向。小人忍不住低頭時，往上滑讓他抬頭。招式按下方三個按鈕。</li>
+    <li><b>鏡頭版</b>：看左右控制方向，張嘴是跳，微笑是平花，挑眉是翹板。</li>
+    <li><b>連段</b>：做完一招，2 秒內接沒用過的招式，分數最高變 4 倍。中途摔倒，這一串就沒了。</li>
+    <li><b>天氣</b>：晴天、下雪、大風雪和夜滑。大風雪會把人吹偏。</li>
+  </ul>
+  <h2>滑雪的平花是什麼？</h2>
+  <p>平花是「平地花式」的簡稱：在平緩的雪面上邊滑邊做旋轉、翹板和小跳躍，不需要跳台。英文常叫 ground trick，日文是グラトリ（グランドトリック的簡稱）。</p>
+  <h2>平花招式的英文、日文對照</h2>
+  <div class="tw"><table>
+    <thead><tr><th>遊戲裡的招式</th><th>英文</th><th>日文</th><th>動作</th></tr></thead>
+    <tbody>
+    <tr><td>平花 180、360</td><td>flat spin 180 / 360</td><td>180、360</td><td>板子貼著雪面轉半圈、一圈</td></tr>
+    <tr><td>板頭翹</td><td>tail press</td><td>テールプレス</td><td>重心放板尾，板頭離開雪面</td></tr>
+    <tr><td>板尾翹</td><td>nose press</td><td>ノーズプレス</td><td>重心放板頭，板尾離開雪面</td></tr>
+    <tr><td>翹轉</td><td>butter</td><td>バター</td><td>翹著板子轉圈</td></tr>
+    <tr><td>翹跳</td><td>ollie</td><td>オーリー</td><td>用板尾的彈性跳起來</td></tr>
+    <tr><td>抓板</td><td>grab</td><td>グラブ</td><td>在空中用手抓住板子</td></tr>
+    </tbody></table></div>
+  <p>「翹轉」「翹跳」是這款遊戲為了好記取的名字，真實動作的分類更細。</p>
+  <h2>常見問題</h2>
+  <details data-q="camera_privacy"><summary>鏡頭版會錄影或上傳我的臉嗎？</summary><p>不會。畫面只在你的手機或電腦上即時辨識，不上傳，也不儲存。按「關閉鏡頭」或離開頁面，鏡頭就會關掉。辨識工具（Google MediaPipe）第一次使用時要從網路下載。</p></details>
+  <details data-q="camera_fail"><summary>鏡頭打不開怎麼辦？</summary><p>從 Threads、IG 或 LINE 點進來時，App 內建的瀏覽器可能不讓網頁用鏡頭。請改用 Safari 或 Chrome 打開，再按「允許」。手指版不需要鏡頭。</p></details>
+  <details data-q="learn_ski"><summary>玩這個可以學會滑雪嗎？</summary><p>不行，這是搞笑模擬，不是滑雪教學。招式和真實動作有落差，想學請找合格的教練。</p></details>
+  <details data-q="name"><summary>為什麼叫「眼睛看前方」？</summary><p>我上第一堂單板課時，最難的不是不跌倒，是把視線抬起來。所以遊戲裡的小人也會一直忍不住低頭看腳。</p></details>
+  <h2>想從零開始學單板？</h2>
+  <ul>
+    <li><a href="https://knittinghiyori.com/ski-prep-snowboard-skiyama-first-lesson/" data-cta="about_article" data-cta-type="article">單板滑雪體驗課心得：日山滑雪新手課學什麼、多少錢</a></li>
+    <li><a href="https://knittinghiyori.com/snowboard-beginner-guide/" data-cta="about_article" data-cta-type="article">單板滑雪新手全紀錄：從選板、室內課到日本雪場</a></li>
+  </ul>
+</section>
+<!-- 遊戲底下：引導回遊戲主頁（GA4 cta_click：about_hub／game） -->
+<p style="text-align:center;margin:32px 16px"><a style="display:inline-block;background:#1d6c93;color:#fff;font-weight:700;text-decoration:none;border-radius:14px;padding:14px 26px" href="https://games.knittinghiyori.com/" data-cta="about_hub" data-cta-type="game">探索更多互動遊戲 →</a></p>
+<!-- Google AdSense 手動廣告單元 -->
+<div class="kh-ad kh-ad--game" aria-label="贊助內容">
+  <span class="kh-ad__label">贊助內容</span>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2022028565680247" data-ad-slot="5316670118" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<p class="kh-legal">本站使用 Cookie 進行流量分析（Google Analytics）與顯示廣告（Google AdSense）。鏡頭畫面不會上傳。<a href="https://knittinghiyori.com/privacy-policy/">隱私權政策</a></p>
+<footer class="page-foot"><a href="/" style="color:inherit" data-cta="footer_hub" data-cta-type="game">← 更多小遊戲</a>｜© 編織日和 Knitting Hiyori｜<a href="https://knittinghiyori.com/" style="color:inherit" data-cta="footer_main" data-cta-type="article">回到部落格</a></footer>
+<script>
+/* ===== 編織日和遊戲｜GA4 統一追蹤 v1.0 =====
+   各遊戲完全相同，只改最上面三行。規範：games-ga4-guideline
+   注意：整段不含「和號」字元與雙斜線註解，新增程式時請維持 */
+var HY_GAME_ID = 'snowboard_game';  /* 遊戲登記表的 game_id */
+var HY_GAME_ROOT = '#g';  /* 遊戲本體的容器 */
+var HY_GAME_LANG = function(){ return 'zh'; };  /* 多語遊戲改成回傳目前語言變數 */
+
+(function(){
+  var LANG_MAP = { zh:'zh-Hant', 'zh-Hant':'zh-Hant', en:'en', ja:'ja' };
+  var DEBUG = /[?\x26]hy_debug=1/.test(location.search);
+  var sent = {};
+  var playMs = 0, visibleAt = 0;        /* 實際遊玩時間：只算分頁在前景的時間 */
+  var rounds = 0, roundAt = 0, roundOpen = null;
+
+  function lang(){ try { return LANG_MAP[HY_GAME_LANG()] || 'zh-Hant'; } catch(e){ return 'zh-Hant'; } }
+  function now(){ return Date.now(); }
+  function secs(ms){ return Math.round(ms / 1000); }
+
+  function send(name, params, beacon){
+    try {
+      var p = {}, k, v;
+      params = params || {};
+      for (k in params) {
+        v = params[k];
+        if (v === undefined || v === null || v === '') continue;
+        if (typeof v === 'boolean') v = v ? 'yes' : 'no';
+        if (typeof v === 'string') v = v.slice(0, 100);   /* GA4 參數值上限 100 字元 */
+        p[k] = v;
+      }
+      p.game_id = HY_GAME_ID;
+      p.page_lang = lang();
+      p.content_group = 'game';
+      if (beacon) p.transport_type = 'beacon';
+      if (DEBUG) { p.debug_mode = true; if (window.console) console.log('[hy-game]', name, p); }
+      if (typeof window.gtag === 'function') { window.gtag('event', name, p); return; }
+      window.dataLayer = window.dataLayer || [];
+      (function(){ window.dataLayer.push(arguments); })('event', name, p);
+    } catch(e) {}
+  }
+
+  function playedMs(){ return playMs + (visibleAt ? now() - visibleAt : 0); }
+
+  var api = window.hyGame = {
+    /* 任何事件 */
+    event: send,
+    /* 每次載入頁面只送一次 */
+    once: function(name, params){ if (sent[name]) return; sent[name] = 1; send(name, params); },
+    /* 開始玩：entry = direct／shared／saved */
+    start: function(entry){
+      if (sent.game_start) return;
+      if (!document.hidden) visibleAt = now();
+      api.once('game_start', { entry_point: entry || 'direct' });
+    },
+    /* 一局開始：option＝模式、level＝難度 */
+    roundStart: function(params){
+      api.start('direct');
+      if (roundOpen) api.roundEnd({ result: 'quit' });   /* 上一局沒結束就開新局 → 記為放棄 */
+      params = params || {};
+      roundAt = playedMs();   /* 局的秒數同樣只算前景 */
+      roundOpen = { option: params.option, level: params.level };
+      send('round_start', params);
+    },
+    /* 一局結束：result＝complete／fail／quit／timeout，另帶 score、item_count、correct_count */
+    roundEnd: function(params, beacon){
+      if (!roundOpen) return;
+      var p = {}, k;
+      params = params || {};
+      for (k in roundOpen) p[k] = roundOpen[k];
+      for (k in params) p[k] = params[k];
+      p.duration_sec = secs(playedMs() - roundAt);
+      p.result = p.result || 'complete';
+      if (p.result !== 'quit') rounds = rounds + 1;
+      p.round_count = rounds;
+      roundOpen = null;
+      send('round_end', p, beacon);
+    },
+    /* 分享：method 見值域表，type = result／game */
+    share: function(method, type, extra){
+      var p = {}, k; extra = extra || {};
+      for (k in extra) p[k] = extra[k];
+      p.method = method; p.content_type = type;
+      send('share', p);
+    },
+    /* 選填：遊戲可覆寫，替 cta_click 補參數 */
+    ctaExtra: null
+  };
+
+  function inRoot(t){ if (!t || !t.closest) return null; return t.closest(HY_GAME_ROOT); }
+
+  /* 第一次在遊戲區點擊、輸入或按鍵 → 自動 game_start（點 CTA 不算；只捲動不算） */
+  function autoStart(e){
+    if (sent.game_start) return;
+    var t = e.target;
+    if (!inRoot(t)) return;
+    if (t.closest('[data-cta]')) return;
+    api.start('direct');
+  }
+  document.addEventListener('click', autoStart, true);
+  document.addEventListener('input', autoStart, true);
+  document.addEventListener('keydown', autoStart, true);
+
+  /* 點任何 [data-cta] → cta_click（與故事、工具同一個事件） */
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('[data-cta]');
+    if (!a) return;
+    var p = {}, ex = {}, k;
+    try { if (typeof api.ctaExtra === 'function') ex = api.ctaExtra(a) || {}; } catch(err) {}
+    for (k in ex) p[k] = ex[k];
+    p.cta_id = a.getAttribute('data-cta');
+    p.cta_type = a.getAttribute('data-cta-type') || 'other';
+    p.link_url = a.href || '';
+    send('cta_click', p);
+  }, true);
+
+  /* 遊玩計時：切到背景暫停，回來繼續 */
+  document.addEventListener('visibilitychange', function(){
+    if (!sent.game_start) return;
+    if (document.hidden) {
+      if (visibleAt) { playMs = playMs + now() - visibleAt; visibleAt = 0; }
+    } else if (!sent.game_exit) {
+      visibleAt = now();
+    }
+  });
+
+  /* 離開頁面 → game_exit（每次載入只送一次；沒開始玩就不送） */
+  function exit(){
+    if (!sent.game_start || sent.game_exit) return;
+    if (roundOpen) api.roundEnd({ result: 'quit' }, true);
+    sent.game_exit = 1;
+    send('game_exit', { duration_sec: secs(playedMs()), round_count: rounds }, true);
+  }
+  window.addEventListener('pagehide', exit);
+})();
+/* ===== /GA4 統一追蹤 ===== */
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),DUR=45,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+// ---- 追蹤（只送模式、分數、鏡頭有沒有開成功；不送任何臉部資料）----
+const hy=(f,p)=>{try{window.hyGame&&hyGame[f](p)}catch(e){}},ev=(n,p)=>{try{window.hyGame&&hyGame.event(n,p)}catch(e){}};
+let done=null;
+const ENTRY=/[?&]ref=share/.test(location.search)?'shared':(()=>{try{return localStorage.getItem('hy_snow_v1')?'saved':'direct'}catch(e){return'direct'}})();
+addEventListener('click',e=>{if(e.target.closest?.('#g'))hy('start',ENTRY)},true);
+// ---- 規則（和畫面分開，方便測試）----
+const WX=[{n:'晴天',vis:90,v:1,wind:0},{n:'下雪',vis:58,v:.94,wind:0},{n:'大風雪',vis:44,v:.88,wind:.42},{n:'夜滑',vis:48,v:.95,wind:0}];
+const OB={tree:{w:.17,h:9,s:'抱到樹了'},rock:{w:.15,h:.45,s:'撞到石頭'},log:{w:.4,h:.4,s:'絆到倒木'},man:{w:.16,h:1.2,s:'雪人：我招誰惹誰'},down:{w:.2,h:.55,s:'撞到坐著休息的人'},kick:{w:.27,h:99}};
+const FOOT=['固定器有扣好嗎？','板子是不是歪了？','手機在震動','雪跑進鞋子了嗎？','我的腳還在嗎？','剛剛壓到什麼？'];
+function fresh(w=4,R=Math.random){const a=w<4?w:Math.floor(R()*4),b=w<4?w:(a+1+Math.floor(R()*3))%4,pool=[...FOOT].sort(()=>R()-.5);
+ return{R,w:a,w2:b,t:0,D:0,v:10,x:0,tx:0,vx:0,gy:1,lowT:0,low:false,looks:0,h:0,vh:0,air:false,big:false,rot:0,goal:0,rest:0,face:0,hold:0,grab:0,down:0,fd:1,inv:0,falls:0,pts:0,ob:[],next:118,row:0,
+ peak:0,px:0,chain:0,cT:0,maxC:0,nB:0,nA:0,best:['還沒有招式',0],cb:{l:[],p:0,k:0,t:0},maxK:0,banks:0,pr:false,nose:false,ol:false,say:'',sT:0,pop:'',pT:0,foot:'',tr:[],fx:[],ev:[9,18.5,28,37].map((q,i)=>({a:q+R()*2,s:pool[i]}))}}
+const talk=(s,m,d=1.4)=>{s.say=m;s.sT=d};
+function gain(s,m,p,trick=true){p=Math.round(p);s.pts+=p;s.pop=`${m} +${p}`;s.pT=1.3;if(trick&&p>s.best[1])s.best=[m,p]}
+// 連段：不同招式接著做就加倍，同一串裡用過的招式只算一半，滿 8 招自動結算
+const mult=k=>Math.min(4,1+Math.max(0,k-1)*.5);
+function trick(s,n,p){const c=s.cb,same=c.l.includes(n);p=Math.round(same?p/2:p);c.l.push(n);c.p+=p;if(!same)c.k++;c.t=2;s.maxK=Math.max(s.maxK,c.k);s.pop=same?`${n} 用過了，減半 +${p}`:`${n} +${p}`;s.pT=1.3;if(c.l.length>=8)bank(s)}
+function bank(s){const c=s.cb;if(!c.k)return;const x=mult(c.k),p=Math.round(c.p*x);s.pts+=p;if(c.k>1){s.pop=`連段完成 +${p}`;s.pT=1.5}if(c.k>2){s.banks++;talk(s,c.l.length>=8?'滿 8 招，太會了吧！':c.k>4?'太會了吧！':'漂亮！')}
+ if(p>s.best[1])s.best=[c.l.slice(0,6).join('＋')+(c.l.length>6?`…共 ${c.l.length} 招`:'')+(x>1?`，×${x}`:''),p];s.cb={l:[],p:0,k:0,t:0}}
+function fall(s,m){if(s.cb.k>1){s.pop=`連段沒了，少拿 ${Math.round(s.cb.p*mult(s.cb.k))} 分`;s.pT=1.6}s.cb={l:[],p:0,k:0,t:0};s.pr=s.ol=false;s.pts=Math.max(0,s.pts-60);s.down=1.4;s.fd=s.x>0?-1:1;s.falls++;s.fx.push([s.t,s.x]);s.h=s.vh=0;s.air=s.big=false;s.rot=s.goal=s.hold=s.grab=s.chain=0;s.vx=0;s.tx=s.x;talk(s,m,1.6);for(const o of s.ob)if(o.d<s.D+24&&o.k!=='kick')o.done=o.gone=true}
+function spawn(s){const R=s.R,x=()=>R()*1.8-.9;while(s.next<s.D+115){const d=s.next;s.row++;
+  if(s.row%5===3){s.ob.push({k:'kick',x:x()*.7,d});s.next+=56;continue}
+  const k=['tree','rock','tree','log','man','down','rock'][Math.floor(R()*7)],a=k==='log'?x()*.6:x();s.ob.push({k,x:a,d});
+  if(k!=='log'&&R()<.25+s.t/90){const b=a>0?a-.75-R()*.5:a+.75+R()*.5;if(Math.abs(b)<1)s.ob.push({k:R()<.5?'tree':'rock',x:b,d:d+R()*3})}
+  s.next+=Math.max(17,25-s.t*.18)+R()*7}
+ while(s.ob.length&&s.ob[0].d<s.D-6)s.ob.shift()}
+function step(s,dt,i){s.t+=dt;s.sT-=dt;s.pT-=dt;s.inv-=dt;s.cT-=dt;if(s.t>DUR/2&&s.w!==s.w2){s.w=s.w2;talk(s,`天氣變了：${WX[s.w].n}`,1.8)}
+ const W=WX[s.w];s.wind=W.wind*Math.sin(s.t*.8);
+ const e=s.ev.find(e=>s.t>=e.a&&s.t<e.a+1.5);s.foot=e&&!s.down?e.s:'';
+ if(s.down>0){s.down-=dt;s.v=0;if(s.down<=0){s.down=0;s.v=9;s.inv=1.3;s.gy=1;s.lowT=0}}
+ else{
+  // 視線
+  if(i.gy!=null)s.gy=i.gy;else s.gy=clamp(s.gy+(i.up||0)-(e&&!s.air?.7:0)*dt,0,1);
+  if(s.gy<.45){s.lowT+=dt;if(!s.low){s.low=true;s.looks++;talk(s,s.looks<2?'眼睛看前面！':`眼睛看前面！第 ${s.looks} 次`)}}else s.lowT=0;if(s.gy>.8)s.low=false;
+  // 方向
+  const busy=s.goal>s.rot||s.hold>0,c=s.air?.4:busy?.65:1;
+  s.tx=clamp(s.tx+((i.dx||0)+(i.steer||0)*1.9*dt)*c+s.wind*dt*(s.air?.4:1),-1.08,1.08);
+  const ox=s.x;s.x+=(s.tx-s.x)*Math.min(1,8*dt);s.vx+=((s.x-ox)/dt-s.vx)*Math.min(1,9*dt);
+  s.v+=(Math.min(25,15+s.t*.22)*W.v*(Math.abs(s.x)>1.02?.6:1)-s.v)*1.3*dt;const od=s.D;s.D+=s.v*dt;s.pts+=Math.floor(s.D/3)-Math.floor(od/3);
+  // 轉彎
+  if(!s.air){if(Math.abs(s.vx)>.35){const q=Math.sign(s.vx);if(q!==s.peak){if(s.peak&&Math.abs(s.x-s.px)>.28){s.chain=s.cT>0?s.chain+1:1;s.cT=1.9;s.maxC=Math.max(s.maxC,s.chain);gain(s,s.chain>1?`S 轉彎 ×${s.chain}`:'C 轉彎',Math.min(50,10*s.chain))}s.peak=q;s.px=s.x}}}
+  // 招式
+  if(i.jump&&!s.air&&!s.goal){s.ol=s.hold>.25;endPress(s);s.air=true;s.big=false;s.vh=s.ol?5.2:4.3;s.rot=s.goal=s.grab=0}
+  if(i.spin){const m=s.air?(s.big?6:2):4;if(s.goal<m*180){if(!s.air){if(!s.goal)s.pr=s.hold>.15;endPress(s)}s.goal+=180;s.rest=0}}
+  if(s.rot<s.goal)s.rot=Math.min(s.goal,s.rot+(s.air?500:380)*dt);
+  if(s.air){if(i.hold)s.grab+=dt;s.vh-=10*dt;s.h+=s.vh*dt;if(s.h<=0){s.h=0;s.air=false;
+    if(s.goal-s.rot>45)fall(s,'還沒轉完就落地');else{const n=s.goal,g=s.grab>.2;s.face=(s.face+n)%360;if(s.big||n||g||s.ol){s.nA+=s.big?1:0;trick(s,(s.big?'跳台':s.ol?'翹跳':'跳躍')+(n?' '+n:'')+(g?' 抓板':''),(s.big?50:s.ol?25:10)+n/180*40+Math.min(2,s.grab)*60)}s.rot=s.goal=s.grab=0;s.big=s.ol=false}}}
+  else if(s.goal){if(s.rot>=s.goal){s.rest+=dt;if(s.rest>.3){s.nB++;s.face=(s.face+s.goal)%360;trick(s,`${s.pr?'翹轉':'平花'} ${s.goal}`,(s.goal/180*30+(s.goal>360?30:0))*(s.pr?1.4:1));s.rot=s.goal=0;s.pr=false}}}
+  else if(i.hold){if(!s.hold)s.nose=/^(平花|翹轉)/.test(s.cb.l[s.cb.l.length-1]||'');s.hold+=dt;if(s.hold>2.2)fall(s,'翹太久，翻過去了')}else endPress(s);
+  // 碰撞
+  for(const o of s.ob){if(o.done||o.d>s.D)continue;o.done=true;const q=OB[o.k],a=Math.abs(s.x-o.x);
+   if(o.k==='kick'){if(a<q.w&&!s.air){endPress(s);s.ol=s.pr=false;s.air=s.big=true;s.vh=8.6;s.rot=s.goal=s.grab=0;talk(s,'飛起來了！',1)}}
+   else if(a<q.w){if(s.h>q.h)gain(s,'飛越障礙',20,false);else if(s.inv<=0){fall(s,q.s);break}}
+   else if(a<q.w+.1&&s.inv<=0&&!s.air)gain(s,'驚險閃過',10,false)}
+  if(!s.down&&s.lowT>2.4)fall(s,'一直看腳，就摔了')}
+ if(s.cb.k&&!s.air&&!s.goal&&!s.hold){s.cb.t-=dt;if(s.cb.t<=0)bank(s)}if(s.t>=DUR)bank(s);
+ spawn(s);if(s.tr.length<s.t*6)s.tr.push(s.x);return s.t>=DUR}
+function endPress(s){if(s.hold>.35){s.nB++;trick(s,s.nose?'板頭翹':'板尾翹',s.hold*35)}s.hold=0}
+function verdict(s){
+ if(s.falls>=5)return['雪面測量員','整條雪道，你用身體量過了。'];
+ if(s.pts>=2600&&s.falls<=1)return['教練想跟你學','教練默默拿出手機錄影。'];
+ if(s.maxK>=5)return['平花停不下來','別人在滑雪，你在雪上跳舞。'];
+ if(s.nB>=6&&s.nB>s.nA*3)return['雪道陀螺','轉了這麼多圈，本人表示沒有頭暈。'];
+ if(s.nA>=5&&s.falls<=3)return['跳台常客','下次落地前，麻煩先通知膝蓋。'];
+ if(s.maxC>=6)return['S 型人生','能繞路，就絕不直走。'];
+ if(s.looks>=5)return['雪地考古學家','全程都在看地上，有挖到什麼嗎？'];
+ return['平安下山的人','纜車還在等你，再一趟？']}
+// ---- 畫面 ----
+let g=$('c').getContext('2d');const cv=$('c'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W=1,H=1,s=fresh(0),play=false,last=0,mode=0,cx=0,inp={dx:0,up:0,jump:0,spin:0,hold:0},first=true;
+const ro=new ResizeObserver(()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)});ro.observe(cv);
+const F=9,HZ=.27,RY=.64,hw=()=>Math.min(W*.44,H*.34),Q=()=>Math.min(W,H*.62)/520;
+const P=(x,rel)=>{const k=F/(F+Math.max(-5.5,rel));return[W/2+(x-cx)*hw()*k,H*HZ+H*(RY-HZ)*k,k]};
+const poly=(c,...a)=>{g.fillStyle=c;g.beginPath();a.forEach(p=>g.lineTo(p[0],p[1]));g.fill()};
+const line=(c,w,...a)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();a.forEach(p=>g.lineTo(p[0],p[1]));g.stroke()};
+const oval=(c,x,y,a,b,r=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,r,0,7);g.fill()};
+const box=(c,x,y,w,h,r)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+const TH=[{sky:'#2f9bd6',m1:'#8fcbe8',m2:'#fff',sn:'#f7fbfc',ln:'#d3e3ea',tr:'#1f6b4f',t2:'#2f8a66'},{sky:'#7fa9bf',m1:'#a9c6d4',m2:'#e6eff3',sn:'#dfeaef',ln:'#c5d6de',tr:'#2d6455',t2:'#e9f2f5'},{sky:'#8b9eaa',m1:'#9cb0bb',m2:'#b9c8d0',sn:'#cfdce3',ln:'#b8c9d2',tr:'#40645c',t2:'#dde8ed'},{sky:'#0e2140',m1:'#1d3a63',m2:'#5e7fa8',sn:'#a9c0d8',ln:'#8fa9c6',tr:'#123b3d',t2:'#1f5553'}];
+const flakes=Array.from({length:130},()=>[Math.random(),Math.random(),.5+Math.random()]);
+function thing(k,col){ // 以 1 公尺約 100 單位畫，原點在雪面
+ if(k==='tree'){oval('rgba(16,48,63,.18)',14,2,62,12);box('#6b4630',-8,-34,16,36,3);for(const[y,w,h]of[[-24,64,86],[-76,50,78],[-124,35,70]]){poly(col.tr,[-w,y],[0,y-h],[w,y]);poly(col.t2,[-w*.34,y-h*.66],[0,y-h],[w*.34,y-h*.66],[w*.1,y-h*.56],[-w*.12,y-h*.52])}}
+ if(k==='rock'){oval('rgba(16,48,63,.18)',8,2,58,11);poly('#66757e',[-50,2],[-38,-32],[-8,-48],[30,-38],[50,2]);poly('#eef5f8',[-38,-32],[-8,-48],[30,-38],[12,-30],[-14,-34])}
+ if(k==='log'){oval('rgba(16,48,63,.18)',0,4,140,12);box('#7d5236',-136,-34,272,36,17);oval('#d9a873',-122,-16,14,17);oval('#7d5236',-122,-16,6,8);box('#f3f9fb',-90,-38,190,10,5)}
+ if(k==='man'){oval('rgba(16,48,63,.18)',8,2,48,11);oval('#fff',0,-32,42,38);oval('#c8dbe4',12,-24,26,26);oval('#fff',-4,-34,38,36);oval('#fff',0,-88,29,28);oval('#10303f',-10,-92,3.5,4);oval('#10303f',9,-92,3.5,4);poly('#f4581c',[-3,-86],[22,-80],[-2,-79]);line('#e03a4e',9,[-24,-66],[0,-60],[24,-66]);line('#6b4630',5,[-36,-46],[-66,-70]);line('#6b4630',5,[36,-46],[64,-74])}
+ if(k==='down'){oval('rgba(16,48,63,.18)',0,3,66,12);box('#2b7a4b',-58,-10,116,12,6);line('#33505e',20,[-24,-12],[-14,-32],[8,-16]);box('#8a4fbf',-22,-66,44,48,14);line('#8a4fbf',12,[18,-52],[42,-78]);oval('#ffc62b',0,-80,21,20);box('#10303f',-20,-82,40,8,3)}}
+function scene(){const T=TH[s.w],y=H*HZ,hw1=hw();
+ g.fillStyle=T.sky;g.fillRect(0,0,W,y+2);
+ if(s.w===0){oval('#ffe27a',W*.82,y*.42,30,30)}if(s.w===3){oval('#f4efd2',W*.82,y*.42,20,20);oval(T.sky,W*.82-9,y*.42-5,18,18);for(let i=0;i<26;i++)oval('#fff',(i*97%100)/100*W,(i*53%90)/100*y,1.3,1.3)}
+ const o=-cx*14;poly(T.m1,[0,y],[0,y*.66],[W*.18+o,y*.3],[W*.4+o,y*.72],[W*.62+o,y*.24],[W*.85+o,y*.66],[W,y*.5],[W,y]);
+ poly(T.m2,[W*.105+o,y*.427],[W*.18+o,y*.3],[W*.262+o,y*.457],[W*.21+o,y*.42],[W*.16+o,y*.48]);poly(T.m2,[W*.52+o,y*.462],[W*.62+o,y*.24],[W*.735+o,y*.45],[W*.67+o,y*.4],[W*.6+o,y*.48]);
+ g.fillStyle=T.sn;g.fillRect(0,y,W,H);
+ for(let i=0;i<26;i++){const d=i*5-(s.D%5)-4,a=P(-1.12,d),b=P(1.12,d);if(a[2]>.075)line(T.ln,Math.max(.6,2.6*a[2]),a,b)}
+ for(const q of[-1.16,1.16]){for(let i=0;i<9;i++){const d=i*12-(s.D%12)-4,a=P(q,d);line('#f4581c',Math.max(1,6*a[2]),a,[a[0],a[1]-70*Q()*a[2]])}}
+ // 雪道外的樹
+ const sp=11,n0=Math.floor(s.D/sp);for(let i=9;i>=0;i--)for(const q of[-1,1]){const n=n0+i,r=Math.abs(Math.sin(n*12.9+q*4.1)),d=n*sp-s.D,a=P(q*(1.5+r*.9),d);if(d<-3)continue;put(a,.95+r*.4,()=>thing('tree',T),clamp((120-d)/30,0,1))}}
+const put=(a,m,f,al=1)=>{if(al<=0)return;g.save();g.globalAlpha=al;g.translate(a[0],a[1]);const k=a[2]*Q()*m*1.15;g.scale(k,k);f();g.restore()};
+const sight=()=>WX[s.w].vis*(s.gy<.6?.32+.68*s.gy/.6:1);
+function objects(front){const T=TH[s.w],vis=sight();for(let i=s.ob.length-1;i>=0;i--){const o=s.ob[i],d=o.d-s.D;if(o.gone||(front?d>=0:d<0)||d<-5)continue;const al=clamp((vis-d)/12,0,1);if(al<=0)continue;
+  if(o.k==='kick'){const a=P(o.x-.27,d),b=P(o.x+.27,d),c=P(o.x+.23,d+4.5),e=P(o.x-.23,d+4.5),u=95*Q()*c[2];g.globalAlpha=al;poly('#7fa6ba',b,[c[0],c[1]-u],c);poly('#7fa6ba',a,[e[0],e[1]-u],e);poly('#fff',a,b,[c[0],c[1]-u],[e[0],e[1]-u]);line('#f4581c',Math.max(1.5,7*c[2]),a,[e[0],e[1]-u],[c[0],c[1]-u],b);const m=(a[0]+b[0])/2,n=a[1]-(a[1]-e[1]+u)*.35,z=26*Q()*a[2];line('#f4581c',Math.max(1.5,7*a[2]),[m-z,n],[m,n-z*.8],[m+z,n]);g.globalAlpha=1}
+  else{const a=P(o.x,d);if(o.k==='log'){const w=OB.log.w*hw()/136/(Q()*1.15);put(a,1,()=>{g.scale(w,1);thing('log',T)},al)}else put(a,1,()=>thing(o.k,T),al)}}}
+let trail=[];
+function rider(){const q=Q(),[px,py]=P(s.x,0),up=Math.min(s.h,5)*62*q,vx=clamp(s.vx,-2,2);
+ if(play&&!s.air&&!s.down)trail.push([s.x,s.D]);trail=trail.filter(p=>p[1]>s.D-5.4&&p[1]<=s.D+.1);if(trail.length>2)line(TH[s.w].ln,11*q,...trail.map(p=>P(p[0],p[1]-s.D)));
+ oval('rgba(16,48,63,.2)',px,py+4*q,(62-Math.min(30,s.h*8))*q,11*q);
+ g.save();g.translate(px,py-up);g.scale(q,q);
+ if(s.down){const a=Math.min(1,(1.4-s.down)*5);g.translate(0,-10*a);g.rotate(s.fd*1.4*a)}
+ const th=.42+vx*.75+(s.rot+s.face)*Math.PI/180,ax=Math.sin(th),ay=-Math.cos(th)*.38,pr=s.hold>0||s.pr&&s.goal>0,L1=pr&&s.nose?20:0,lift=pr&&!s.nose?20:0,tuck=s.grab>0&&s.air?26:0;
+ const e1=[ax*82,ay*82-lift*.1-L1*1.6],e2=[-ax*82,-ay*82-lift*1.6-L1*.1];
+ line('#10303f',21,[e1[0],e1[1]+5],[e2[0],e2[1]+5]);line('#f4581c',18,e1,e2);line('#ffc62b',6,[e1[0]*.86,e1[1]*.86],[e1[0]*.7,e1[1]*.7]);
+ g.rotate(clamp(vx*.2,-.36,.36)+(pr?.1*Math.sign(ax||1)*(s.nose?-1:1):0));
+ const f1=[ax*38,ay*38-7-L1*.7],f2=[-ax*38,-ay*38-7-lift*.7],hx=pr?ax*(s.nose?-20:20):0,hy=-72+tuck,sy=-128+tuck*1.5,d=1-s.gy;
+ const legs=[f1,f2].sort((a,b)=>a[1]-b[1]);
+ for(const f of legs){line('#274b5c',24,f,[(f[0]+hx)*.62+vx*3,(f[1]+hy)/2-2],[hx,hy]);oval('#26333a',f[0],f[1]+1,17,13)}
+ const arm=(k,o)=>{const lx=ax*66*k+Math.cos(th)*10*k,ly=sy+34+ay*46*k;if(s.grab>0&&s.air&&k<0){line('#d94810',17,[hx,sy+8],[hx-ax*30,sy+44],[f2[0]*.6,f2[1]-4]);oval('#10303f',f2[0]*.6,f2[1]-4,10,10)}else{line('#d94810',17,[hx+ax*14*k,sy+8],[hx+lx*.6+8*k,sy+(ly-sy)*.55-4],[hx+lx+12*k,ly-(s.air?26:8)]);oval('#10303f',hx+lx+12*k,ly-(s.air?26:8),10,10)}};
+ const fr=ay>0?1:-1;arm(-fr);
+ const bw=23+Math.abs(ax)*7;g.fillStyle='#f4581c';g.beginPath();g.moveTo(hx-bw,sy);g.quadraticCurveTo(hx,sy-14,hx+bw,sy);g.lineTo(hx+bw-4,hy+8);g.quadraticCurveTo(hx,hy+17,hx-bw+4,hy+8);g.fill();
+ g.fillStyle='#ff8a4c';g.beginPath();g.moveTo(hx-bw,sy);g.quadraticCurveTo(hx-bw*.6,sy-8,hx-bw*.2,sy-7);g.lineTo(hx-bw*.3,hy+11);g.lineTo(hx-bw+4,hy+8);g.fill();
+ arm(fr);
+ const X=hx+vx*4,Y=sy-28+d*20,look=Math.cos((s.rot)*Math.PI/180);oval('#f2c29c',X,Y+11,15,13);oval('#10303f',X,Y,26.5,25.5);oval('#fff',X,Y,24,23);
+ if(look>-.2)box('#10303f',X-24,Y-1,48,8,3);else{box('#10303f',X-19,Y-8,38,16,7);box('#ffc62b',X-15,Y-5,30,8,4)}
+ g.restore();
+ if(!s.air&&!s.down&&(Math.abs(s.vx)>.6||s.goal)){for(let i=0;i<7;i++){const a=(s.t*9+i*1.7)%1;oval(s.w===0?'#bcd8e5':'#fff',px-Math.sign(s.vx||1)*(20+a*60+i*4)*q,py-(a*(1-a)*90+i%3*5)*q,(7-a*4)*q,(7-a*4)*q)}}
+ if(s.down){for(let i=0;i<3;i++){const a=s.t*4+i*2.1;oval('#ffc62b',px+s.fd*135*q+Math.cos(a)*28*q,py-60*q+Math.sin(a)*10*q,6*q,6*q)}}
+ else if(s.gy<.85&&!s.air){const hy2=py+(sy-28+d*20)*q,ty=hy2+(py-hy2)*clamp(1.2-s.gy,0,1);g.setLineDash([2,10]);line('#e03a4e',5,[px,hy2],[px,ty]);g.setLineDash([]);oval('#10303f',px,ty,22,15);oval('#fff',px,ty,18,11);oval('#e03a4e',px,ty,8,8);oval('#10303f',px,ty,4,4)}}
+function weather(n){const t=TH[s.w];
+ if(s.gy<.6){const a=(.6-s.gy)/.6;g.globalAlpha=a*.9;g.fillStyle='#10303f';g.fillRect(0,0,W,H*.44);g.globalAlpha=1}
+ if(s.w===1||s.w===2){const c=s.w===2?130:70,sp=calm?.15:1,wd=s.w===2?(s.wind||0)*1.4:.05;g.fillStyle='#fff';for(let i=0;i<c;i++){const f=flakes[i],y=((f[1]+n/1000*(s.w===2?.55:.22)*f[2]*sp)%1)*H,x=(((f[0]+n/1000*wd*f[2]*sp*.5+f[1]*.3)%1)+1)%1*W;g.beginPath();g.arc(x,y,1.6+f[2]*2,0,7);g.fill()}}}
+// ---- 介面 ----
+function show(id,on,m){const e=$(id);if(on&&m&&e.textContent!==m)e.textContent=m;e.classList.toggle('on',!!on)}
+const lab=(b,m)=>{if(b.firstChild.data!==m)b.firstChild.data=m};
+function hint(){if(!first)return'';const c=mode===1;if(s.t<3.2)return c?'頭轉左右，控制方向':'左右滑動，控制方向';if(s.t<6.2)return c?'張嘴就會跳，微笑是平花':'按「跳」試一次，也可以按「平花」';if(s.t<9)return'接不同的招式，分數加倍';if(s.foot)return c?'他低頭了！你要看前面':'他低頭了！往上滑，讓他抬頭';return''}
+function hud(){$('time').textContent=Math.ceil(Math.max(0,DUR-s.t))+' 秒';$('pts').textContent=s.pts+' 分';$('wx').textContent=WX[s.w].n+(s.w===2&&play?(s.wind>.12?' 風往右':s.wind<-.12?' 風往左':''):'');
+ const h=play?hint():'';show('coach',play&&(h||s.sT>0),h||s.say);show('pop',play&&s.pT>0,s.pop);show('foot',play&&s.foot,s.foot);
+ const c=s.cb,cn=play&&c.k>0;$('cmb').classList.toggle('on',cn);if(cn){const m=`${c.k} 連段　${Math.round(c.p)} 分 ×${mult(c.k)}`;if($('cmT').textContent!==m)$('cmT').textContent=m;$('cmB').style.transform=`scaleX(${clamp(c.t/2,0,1)})`}
+ lab($('bJ'),s.hold>.25?'翹跳':'跳');lab($('bS'),s.air?'轉體':s.hold>.15||s.pr?'翹轉':'平花');lab($('bH'),s.air?'抓板':'翹板')}
+let store={};try{store=JSON.parse(localStorage.getItem('hy_snow_v1')||'{}')}catch(e){}
+function finish(){play=false;first=false;$('g').classList.remove('playing');hy('roundEnd',{result:'complete',score:s.pts,item_count:s.nB+s.nA,correct_count:s.maxK});done={pts:s.pts,w:s.w,D:s.D,best:s.best,v:verdict(s)};$('pad').hidden=true;hud();const v=verdict(s);$('name').textContent=v[0];$('line').textContent=v[1];const k='m'+mode;store[k]=Math.max(store[k]||0,s.pts);try{localStorage.setItem('hy_snow_v1',JSON.stringify(store))}catch(e){}
+ $('r1').textContent=s.pts;$('r2').textContent=s.falls+' 次';$('r3').textContent=store[k];$('best').textContent=`最佳連段：${s.best[0]}${s.best[1]?`（${s.best[1]} 分）`:''}。下面是你的滑行路線，橘點是摔倒。`;
+ const n=s.tr.length-1;$('tr').innerHTML=`<svg viewBox="0 0 300 64" preserveAspectRatio="none" role="img" aria-label="滑行路線"><polyline points="${s.tr.map((x,i)=>`${(i/n*300).toFixed(1)},${(32+x*26).toFixed(1)}`).join(' ')}" fill="none" stroke="#10303f" stroke-width="3" vector-effect="non-scaling-stroke"/>${s.fx.map(f=>`<ellipse cx="${(f[0]/DUR*300).toFixed(1)}" cy="${(32+f[1]*26).toFixed(1)}" rx="4" ry="5" fill="#f4581c"/>`).join('')}</svg>`;
+ $('log').textContent=mode?`鏡頭數據：每秒辨識 ${(hits/((performance.now()-t0)/1000)).toFixed(0)} 次，每次 ${ms.length?med(ms).toFixed(0):'－'} 毫秒；低頭相差 ${Math.abs(rng.p).toFixed(0)} 度，轉頭相差 ${Math.abs(rng.y).toFixed(0)} 度。`:'';
+ $('end').hidden=false;$('end').scrollTop=0;$('again').focus({preventScroll:true})}
+function ride(){const w=+document.querySelector('[name=wt]:checked').value;s=fresh(w);trail=[];inp={dx:0,up:0,jump:0,spin:0,hold:0};held.clear();for(const i of['start','end','cal'])$(i).hidden=true;$('pad').hidden=false;$('pad').classList.toggle('c',mode===1);for(const e of document.querySelectorAll('#pad small'))e.hidden=mode!==1;last=0;spoke=0;told='';if(!first)voice('出發');play=true;$('g').classList.add('playing');$('g').scrollIntoView({block:'start'});hy('roundStart',{option:mode?'camera':'finger',level:'l0'+w})}
+let told='';
+const HOW=['在畫面上左右滑，控制方向。他低頭時，往上滑讓他抬頭。招式按下面三個按鈕。','頭或眼睛看左右，控制方向。張嘴是跳、微笑是平花、挑眉是翹板。影像只在你的裝置上處理，不上傳、不儲存。'];
+function pick(){mode=+document.querySelector('[name=md]:checked').value;$('how').textContent=HOW[mode];$('msg').textContent='';$('go').textContent=mode?'開啟鏡頭':'出發'}
+function home(m=''){if(play)hy('roundEnd',{result:'quit'});play=false;$('g').classList.remove('playing');$('pad').hidden=true;$('go').disabled=false;for(const i of['end','cal'])$(i).hidden=true;$('start').hidden=false;s=fresh(0);pick();$('msg').textContent=m;hud()}
+document.querySelectorAll('[name=md]').forEach(e=>e.onchange=pick);
+const go=()=>{if(mode)return beginCam();wake();ride()};
+$('go').onclick=go;$('again').onclick=go;$('menu').onclick=()=>{off();home()};
+let pt=null;cv.onpointerdown=e=>{pt=[e.pointerId,e.clientX,e.clientY];try{cv.setPointerCapture(e.pointerId)}catch(_){}};
+cv.onpointermove=e=>{if(!pt||pt[0]!==e.pointerId)return;if(mode===0)inp.dx+=(e.clientX-pt[1])/(hw()*.8);inp.up+=Math.max(0,pt[2]-e.clientY)/(H*.16);pt=[e.pointerId,e.clientX,e.clientY]};
+cv.onpointerup=cv.onpointercancel=e=>{if(pt&&pt[0]===e.pointerId)pt=null};
+const held=new Set();
+$('bJ').onpointerdown=()=>{inp.jump=1};$('bS').onpointerdown=()=>{inp.spin=1};$('bH').onpointerdown=()=>held.add('b');for(const n of['pointerup','pointercancel','pointerleave'])$('bH').addEventListener(n,()=>held.delete('b'));
+$('pad').oncontextmenu=e=>e.preventDefault();
+const keys={};onkeydown=e=>{if(!play)return;if(/^Arrow|^ $|^[zxZX]$/.test(e.key)){e.preventDefault();if(!e.repeat){if(e.key===' ')inp.jump=1;if(/z/i.test(e.key))inp.spin=1;if(/x/i.test(e.key))held.add('k')}keys[e.key]=1}};
+onkeyup=e=>{delete keys[e.key];if(/x/i.test(e.key))held.delete('k')};onblur=()=>{for(const k in keys)delete keys[k];held.clear()};
+// ---- 鏡頭 ----
+const LIB='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',MODEL='https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+const v=$('v'),wait=q=>new Promise(r=>setTimeout(r,q)),med=a=>[...a].sort((x,y)=>x-y)[a.length>>1],AX=['p','y','jaw','smile','brow'];
+let lm=null,stream=null,ac=null,ang=null,seen=0,base={},rng={p:-15,y:15},vt=-1,ms=[],hits=0,t0=0,mock=null,runId=0,spoke=0,was={};
+async function load(){if(lm)return;const m=await import(LIB+'/vision_bundle.mjs'),f=await m.FilesetResolver.forVisionTasks(LIB+'/wasm');
+ const mk=d=>m.FaceLandmarker.createFromOptions(f,{baseOptions:{modelAssetPath:MODEL,delegate:d},runningMode:'VIDEO',numFaces:1,outputFacialTransformationMatrixes:true,outputFaceBlendshapes:true});
+ try{lm=await mk('GPU')}catch(e){lm=await mk('CPU')}}
+// 角度與表情。正負號由校正決定，所以不怕鏡頭左右相反
+function read(r){const m=r.facialTransformationMatrixes[0]?.data;if(!m)return null;const L=Math.hypot(m[8],m[9],m[10]),A=q=>Math.asin(clamp(q/L,-1,1))*180/Math.PI,b={};for(const c of r.faceBlendshapes[0]?.categories||[])b[c.categoryName]=c.score;const B=n=>b[n]||0;
+ return{p:A(m[9]),y:A(m[8])+14*(B('eyeLookOutLeft')+B('eyeLookInRight')-B('eyeLookInLeft')-B('eyeLookOutRight'))/2,jaw:B('jawOpen'),smile:(B('mouthSmileLeft')+B('mouthSmileRight'))/2,brow:B('browInnerUp')}}
+function look(){let p=null;if(mock)p=mock();else{if(!lm||!stream||v.readyState<2||v.currentTime===vt)return;vt=v.currentTime;const a=performance.now();p=read(lm.detectForVideo(v,a));ms.push(performance.now()-a);if(ms.length>400)ms.shift()}
+ hits++;if(!p)return;if(!ang)ang={...p};else for(const k of AX)ang[k]+=(p[k]-ang[k])*.5;seen=performance.now()}
+const lowness=()=>clamp((ang.p-base.p)/rng.p,0,1);
+const turn=()=>{const q=clamp((ang.y-base.y)/rng.y,-1.2,1.2),a=Math.abs(q);return a<.18?0:-Math.sign(q)*(a-.18)/.82};
+const edge=(k,on)=>{const q=ang[k]-base[k],now=was[k]?q>on*.6:q>on,up=now&&!was[k];was[k]=now;return up};
+function beep(f=880,d=.18){if(!ac||!snd)return;const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=f;a.gain.setValueAtTime(.18,ac.currentTime);a.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(a).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
+function voice(m){if(!snd)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m);u.lang='zh-TW';u.rate=1.15;speechSynthesis.speak(u)}catch(e){}}
+let snd=store.snd!==0;
+function wake(){try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume?.()}catch(e){}}
+function sndUI(){$('sndT').innerHTML=snd?'<b>請打開聲音。</b>教練會用說的提醒你。聽不到的話，請調大音量，並關掉手機靜音。':'<b>聲音已關閉。</b>你會聽不到教練的引導，只能看畫面上的字。';$('mute').textContent=snd?'關閉聲音':'打開聲音';$('hear').disabled=!snd;$('hear').style.opacity=snd?1:.4}
+$('hear').onclick=()=>{wake();beep();voice('聽得到嗎？眼睛看前面！')};
+$('mute').onclick=()=>{snd=!snd;store.snd=snd?1:0;try{localStorage.setItem('hy_snow_v1',JSON.stringify(store));}catch(e){}if(!snd)try{speechSynthesis.cancel()}catch(e){}ev('game_settings',{option:snd?'sound_on':'sound_off'});sndUI()};sndUI();
+function off(){runId++;stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;ang=null;play=false;try{speechSynthesis.cancel()}catch(e){}$('cam').hidden=true}
+async function sample(id,skip,len){await wait(skip);const a=[],end=performance.now()+len;while(performance.now()<end){if(id!==runId)return null;if(ang&&performance.now()-seen<300)a.push({...ang});await wait(30)}if(a.length<8)return undefined;const o={};for(const k of AX)o[k]=med(a.map(q=>q[k]));return o}
+async function beginCam(){const id=++runId;$('msg').textContent='';$('go').disabled=true;$('end').hidden=true;$('start').hidden=false;
+ wake();voice('準備開始');
+ try{if(!mock){$('go').textContent='請按「允許」使用鏡頭';if(!stream){if(!navigator.mediaDevices?.getUserMedia)throw{name:'NoApi'};const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480},audio:false});if(id!==runId){st.getTracks().forEach(t=>t.stop());return}stream=st;v.srcObject=st;await v.play()}
+  $('go').textContent='正在載入辨識工具…';await load();if(id!==runId)return;$('go').textContent='快好了，第一次約 10 秒…';ms=[];const lim=performance.now()+40000;while(ms.length<6){if(id!==runId)return;if(performance.now()>lim)throw{name:'Slow'};await wait(60)}}}
+ catch(e){off();ev('snow_camera',{result:({NotAllowedError:'denied',NotFoundError:'no_camera',NotReadableError:'busy',NoApi:'unsupported',Slow:'slow'})[e?.name]||'load_fail'});home(({NotAllowedError:'鏡頭沒有開啟。如果你是從 Threads、IG 或 LINE 點進來，請改用 Safari 或 Chrome 打開，再按「允許」。也可以先用手指玩。',NotFoundError:'找不到鏡頭，請確認有接上鏡頭。',NotReadableError:'鏡頭可能正被別的程式使用，請先關掉視訊軟體。',Slow:'這台裝置啟動辨識太慢，請關掉其他分頁再試一次。',NoApi:'這個瀏覽器不能使用鏡頭，請改用 Safari 或 Chrome，或先用手指玩。'})[e?.name]||'辨識工具載入失敗，請檢查網路，或先用手指玩。');return}
+ $('start').hidden=true;$('cam').hidden=!!mock;$('cal').hidden=false;s=fresh(0);hud();
+ const C=m=>{$('say2').textContent=m;voice(m)},lost='看不到你的臉。請讓臉在鏡頭正中間，燈光亮一點。';
+ C('坐好，看著小人，嘴巴放輕鬆');const up=await sample(id,1600,1300);if(up===null)return;if(!up)return home(lost);
+ C('看向左邊');const le=await sample(id,1500,1100);if(le===null)return;if(!le)return home(lost);beep();
+ C('低頭看鍵盤或手，聽到兩聲嗶再抬頭');const dn=await sample(id,2300,1100);if(dn===null)return;beep();setTimeout(beep,220);if(!dn)return home('低頭時看不到你的臉。頭不要低那麼多，再試一次。');
+ base=up;rng={p:dn.p-up.p,y:le.y-up.y};if(Math.abs(rng.p)<5)return home(`低頭和抬頭只差 ${Math.abs(rng.p).toFixed(0)} 度，分不清楚。請低頭多一點再試。`);if(Math.abs(rng.y)<5)return home(`看左邊和看前面只差 ${Math.abs(rng.y).toFixed(0)} 度，分不清楚。請轉頭多一點再試。`);
+ C('好，抬頭看前面');const lim=performance.now()+8000;while(lowness()>.35||Math.abs(turn())>.3){if(id!==runId)return;if(performance.now()>lim)return home('偵測不到你看前面，請重新校正一次。');await wait(40)}
+ await wait(700);if(id!==runId)return;ev('snow_camera',{result:'ok'});ms=[];hits=0;spoke=0;was={};t0=performance.now();ride()}
+$('off').onclick=()=>{if(play)hy('roundEnd',{result:'quit'});off();home('鏡頭已關閉。')};addEventListener('pagehide',off);
+// ---- 成績圖片（在瀏覽器裡畫，不經過伺服器）----
+const URL0='https://games.knittinghiyori.com/snowboard-game/?ref=share',words=()=>done?`我在雪道上拿了 ${done.pts} 分，被封為「${done.v[0]}」。換你滑：`:'45 秒單板平花小遊戲，看你能接幾招：';
+const logo=new Image();logo.src='/icons/logo-knitting-240.webp';
+async function drawCard(){const d=done||{pts:0,w:0,D:40,best:['還沒有招式',0],v:['平安下山的人','纜車還在等你，再一趟？']};
+ try{await Promise.race([Promise.all([document.fonts.load('900 60px "Noto Sans TC"',d.v[0]+d.best[0]),document.fonts.load('500 30px "Noto Sans TC"',d.v[1]),logo.decode()]),wait(1500)])}catch(e){}
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;const k=c.getContext('2d'),keep=[g,W,H,s,cx,trail];
+ try{g=k;W=1080;H=1350;cx=0;trail=[];s=Object.assign(fresh(d.w),{air:true,h:1.7,grab:.6,vx:.9,x:-.05,D:d.D,t:1});scene();rider()}finally{[g,W,H,s,cx,trail]=keep}
+ const T=(m,x,y,z,w=900,col='#10303f',al='left')=>{k.font=`${w} ${z}px "Noto Sans TC","PingFang TC",sans-serif`;k.fillStyle=col;k.textAlign=al;k.fillText(m,x,y)};
+ k.fillStyle='#fff';k.beginPath();k.roundRect(0,850,1080,520,[48,48,0,0]);k.fill();
+ k.save();k.globalAlpha=.07;k.translate(540,1080);k.rotate(-.2);T('編織日和',0,40,230,900,'#10303f','center');k.restore();
+ k.fillStyle='#10303f';k.beginPath();k.roundRect(48,44,430,72,18);k.fill();T('眼睛看前方・單板平花',68,92,36,900,'#fff');
+ T(d.v[0],56,952,76,900,'#c93f0b');T(d.v[1],56,1008,34,500);
+ T(String(d.pts),56,1130,112);const nw=k.measureText(String(d.pts)).width;T('分',72+nw,1130,44);
+ let m='最佳連段：'+d.best[0],y=1186;k.font='500 32px "Noto Sans TC","PingFang TC",sans-serif';let ln='';const rows=[];for(const ch of m){if(k.measureText(ln+ch).width>960){rows.push(ln);ln=''}ln+=ch}rows.push(ln);rows.slice(0,2).forEach((r,i)=>T(i===1&&rows.length>2?r.slice(0,-1)+'…':r,56,y+i*42,32,500));
+ k.fillStyle='#ffc62b';k.fillRect(0,1256,1080,94);if(logo.complete&&logo.naturalWidth)k.drawImage(logo,48,1271,64,64);T('編織日和・小遊戲',130,1315,32);T('games.knittinghiyori.com/snowboard-game',1036,1314,27,500,'#10303f','right');
+ return c}
+const blob=async()=>{const c=await drawCard();return new Promise(r=>c.toBlob(r,'image/jpeg',.92))},fname=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return`snowboard-game-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.jpg`};
+try{if(navigator.canShare?.({files:[new File(['x'],'a.jpg',{type:'image/jpeg'})]}))$('imgS').hidden=false}catch(e){}
+$('imgS').onclick=async()=>{try{await navigator.share({files:[new File([await blob()],fname(),{type:'image/jpeg'})],text:words()+' '+URL0});ev('share',{method:'native',content_type:'result'})}catch(e){if(e?.name==='AbortError')ev('share_cancel',{method:'native',content_type:'result'})}};
+$('imgD').onclick=async()=>{const a=document.createElement('a'),u=URL.createObjectURL(await blob());a.href=u;a.download=fname();a.click();setTimeout(()=>URL.revokeObjectURL(u),9000);ev('export',{method:'image',content_type:'result'})};
+const copy=async(b,type)=>{const o=b.textContent;try{await navigator.clipboard.writeText(words()+' '+URL0);b.textContent='已複製';ev('share',{method:'copy_link',content_type:type})}catch(e){b.textContent='複製失敗'}setTimeout(()=>{b.textContent=o},1600)};
+$('cpy').onclick=()=>copy($('cpy'),'result');
+document.querySelectorAll('.sg-share [data-share]').forEach(b=>b.onclick=()=>{const m=b.dataset.share,q=encodeURIComponent;if(m==='copy_link')return copy(b,done?'result':'game');open(m==='line'?'https://social-plugins.line.me/lineit/share?url='+q(URL0)+'&text='+q(words()):'https://www.threads.net/intent/post?text='+q(words()+' '+URL0),'_blank','noopener');ev('share',{method:m,content_type:done?'result':'game'})});
+let seenG=true;new IntersectionObserver(e=>{seenG=e[0].isIntersecting}).observe($('g'));
+document.querySelectorAll('.page-about details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)ev('faq_open',{option:d.dataset.q})}));
+// ---- 主迴圈 ----
+function frame(n){const dt=last?Math.min(.05,(n-last)/1000):0;last=n;if(mode===1)look();const lost=mode===1&&performance.now()-seen>700;
+ if(mode===1&&ang&&!$('cam').hidden){const q=play?turn():0;$('deg').textContent=lost?'看不到臉':!play?'偵測中':lowness()>.5?'低頭':q<-.15?'往左':q>.15?'往右':'看前方'}
+ if(play&&dt){if(lost)show('coach',true,'看不到你的臉，先暫停');else{
+   const i={dx:inp.dx,up:inp.up+(keys.ArrowUp?2.2*dt:0),steer:(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),jump:inp.jump,spin:inp.spin,hold:held.size>0};
+   if(mode===1){i.steer+=turn();i.gy=1-lowness();if(edge('jaw',.3))i.jump=1;if(edge('smile',.35))i.spin=1;edge('brow',.3);if(was.brow)i.hold=true}
+   inp.dx=inp.up=inp.jump=inp.spin=0;const f=s.falls,bk=s.banks,done=step(s,dt,i);
+   const tip=s.t<9?hint():'';if(s.falls>f){spoke=s.looks;voice(s.say)}else if(s.banks>bk)voice(s.say);else if(s.looks>spoke){spoke=s.looks;beep(300,.25);voice('眼睛看前面')}else if(tip&&tip!==told){told=tip;voice(tip)}
+   $('bJ').classList.toggle('hit',s.air);$('bS').classList.toggle('hit',s.goal>0);$('bH').classList.toggle('hit',s.hold>0||s.grab>0&&s.air);hud();if(done)finish()}}
+ else if(!play&&!calm)s.D+=dt*5;
+ if(!play&&!seenG){requestAnimationFrame(frame);return}cx+=(s.x*.45-cx)*.12;scene();objects(false);rider();objects(true);weather(n);requestAnimationFrame(frame)}
+pick();
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__t={card:()=>drawCard(),fresh,step,verdict,OB,WX,get s(){return s},set s(q){s=q},set mock(f){mock=f},load,read,get lm(){return lm}};
+requestAnimationFrame(frame);
+}
+</script>
+<script src="/lib/hy-fav.js" defer></script>
+<script src="/lib/hy-next.js" defer></script>
+</body>
+</html>
