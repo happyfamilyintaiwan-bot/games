@@ -1348,7 +1348,7 @@ function parseInvite(code){
     var o=JSON.parse(b64d(code));
     if(!o){return null;}
     if(typeof o.i!=='string'){return null;}
-    return {i:o.i.slice(0,8),n:String(o.n||'名もなき灯台').slice(0,20),s:Math.max(0,Math.min(100,+o.s||0)),d:Math.max(0,Math.min(9999,+o.d||0)),g:Math.max(0,Math.min(5,+o.g||0)),t:String(o.t||'').slice(0,10),m:(typeof o.m==='string'?(SIG[o.m]?o.m:''):'')};
+    return {i:o.i.slice(0,8),n:String(o.n||'名もなき灯台').slice(0,20),s:Math.max(0,Math.min(100,+o.s||0)),d:Math.max(0,Math.min(9999,+o.d||0)),g:Math.floor(Math.max(0,Math.min(5,+o.g||0))),t:String(o.t||'').slice(0,10),m:(typeof o.m==='string'?(SIG[o.m]?o.m:''):'')};
   }catch(e){return null;}
 }
 function addFriend(f,how){
@@ -1361,7 +1361,7 @@ function addFriend(f,how){
   track('sleep_friend_add',{result:found?'update':'new',source:how});
   return true;
 }
-function esc(s){return String(s).split('<').join('＜').split('>').join('＞');}
+function esc(s){return String(s).split('<').join('＜').split('>').join('＞').split('"').join('\x26quot;').split("'").join('\x26#39;');}
 function renderAlly(sy){
   var fc=S.friends.length,h='';
   for(var i=0;i<TIERS.length;i++){var got=fc>=TIERS[i][0];h+='<li class="'+(got?'got':'')+'"><b>'+TIERS[i][0]+'つ・'+TIERS[i][1]+'</b><span>'+TIERS[i][2]+'</span><i>'+(got?'解放ずみ':'あと'+(TIERS[i][0]-fc)+'つ')+'</i></li>';}
