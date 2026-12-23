@@ -78,6 +78,11 @@ def build(lang):
         j = s.index(end, i) + len(end)
         s = s[:i] + s[j:]
 
+    # 英日版才有的「下一款玩什麼」位置（中文版沒有這一段）
+    s = must(s, '    </section>\n  </div>\n\n  <div class="kh-ad kh-ad--game">',
+             '    </section>\n\n    <!-- 下一款玩什麼（2026-12-19 zoe）：/lib/hy-next.js 依頁面語言，只推有同語言版本的遊戲；cta_id next_game -->\n'
+             '    <section data-hy-next hidden></section>\n  </div>\n\n  <div class="kh-ad kh-ad--game">', 1)
+
     # 語言、網址、字體
     s = must(s, '<html lang="zh-Hant-TW">', f'<html lang="{m.HTML_LANG}">', 1)
     s = must(s, f'<link rel="canonical" href="{BASE}">', f'<link rel="canonical" href="{url}">', 1)

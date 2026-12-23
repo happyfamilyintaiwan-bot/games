@@ -150,6 +150,7 @@ p{margin:0}
 .key[data-fb]::before,.other[data-fb]::before{content:attr(data-fb);position:absolute;top:-10px;right:-10px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--ink);color:#fff;font:700 12px/22px var(--sans);text-align:center;white-space:nowrap;z-index:2}
 .key.hit[data-fb]::before,.other.hit[data-fb]::before,.key.answer[data-fb]::before,.other.answer[data-fb]::before{background:var(--ok)}
 .key.miss[data-fb]::before,.other.miss[data-fb]::before{background:var(--ng)}
+.key.sounding{transform:translate(-50%,-50%) scale(1.18)}.key.miss.sounding{box-shadow:0 0 0 4px var(--paper),0 0 0 8px var(--ng),0 0 24px 8px rgba(255,190,70,.6)}.key.answer.sounding{box-shadow:0 0 0 4px var(--paper),0 0 0 8px var(--ok),0 0 24px 8px rgba(255,190,70,.6)}.key.hush{animation:none}@media (prefers-reduced-motion:reduce){.key.sounding{transform:translate(-50%,-50%)}}
 .other[data-fb]::before{top:-12px;right:-6px}
 .fb{position:absolute;left:50%;top:29%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;display:grid;justify-items:center;font:800 2.6rem/1 var(--sans);transition:opacity .15s,transform .2s var(--ease);z-index:3}
 .fb small{font-size:.95rem;font-weight:700;margin-top:4px;white-space:nowrap}
@@ -176,6 +177,7 @@ p{margin:0}
 .meters .next i{width:10px;height:10px;border-radius:50%}
 
 .controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px}
+.newbie{margin:12px 0 16px;padding:14px 16px;border:1.5px solid var(--ink);border-radius:18px;background:var(--paper);text-align:left}.newbie .nb-t{margin:0 0 6px;font-weight:700}.newbie ol{margin:0 0 12px;padding-left:1.3em;font-size:.93rem;line-height:1.6}.newbie li{margin:2px 0}.newbie .nb-btns{display:flex;flex-wrap:wrap;gap:8px}.newbie .nb-btns .btn{flex:1 1 140px;padding:10px 16px}
 .btn{min-height:44px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:12px 26px;font-weight:700;font-size:1rem;transition:transform .15s var(--ease),background .15s,color .15s}
 .btn:hover:not([disabled]){transform:translateY(-1px)}
 .btn:active:not([disabled]){transform:translateY(1px)}
@@ -214,14 +216,15 @@ select{font:inherit;font-size:16px;min-height:44px;padding:3px 8px;border:1px so
 .ap-appline a{font-weight:700;color:var(--ink);text-underline-offset:3px}
 .ap-appline .ap-appline__more{display:inline-block;margin-top:6px;font-weight:400;font-size:.88rem;min-height:24px}
 .ap-appline__sep{margin:0 6px;color:var(--ink-3)}
-.ap-early{margin:14px 0 0;border:1.5px solid var(--rule);border-radius:20px;background:var(--well);padding:16px 18px;display:grid;gap:10px;text-align:left}.ap-early .ae-t{margin:0;font-weight:700;font-size:1.05rem;line-height:1.5;color:var(--ink)}.ae-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}.ae-cmp div{background:var(--paper);border-radius:12px;padding:10px 12px;font-size:.86rem;line-height:1.6;color:var(--ink-2)}.ae-cmp dt{font-weight:700;color:var(--ink);margin-bottom:2px}.ae-cmp dd{margin:0}.ap-early .ae-price{margin:0;font-size:.9rem;line-height:1.7;color:var(--ink-2)}.ap-early .ae-btns{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.ap-early .btn{text-decoration:none;display:inline-block;text-align:center;line-height:1.45}.ap-early .inl{font-size:.88rem;color:var(--ink);text-underline-offset:3px;min-height:24px;display:inline-flex;align-items:center}.ap-early [hidden]{display:none}@media (max-width:420px){.ae-cmp{grid-template-columns:1fr}}
+.ap-top{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:.95rem;line-height:1.6;color:var(--ink-2)}.ap-top b{color:var(--ink)}.ap-top__btn{display:inline-block;background:var(--ink);color:var(--paper);border-radius:999px;padding:9px 18px;font-weight:700;text-decoration:none;line-height:26px;white-space:nowrap}
+.ap-early{margin:14px 0 0;border:1.5px solid var(--rule);border-radius:20px;background:var(--well);padding:16px 18px;display:grid;gap:10px;text-align:left}.ap-early .ae-t{margin:0;font-weight:700;font-size:1.05rem;line-height:1.5;color:var(--ink)}.ae-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}.ae-cmp div{background:var(--paper);border-radius:12px;padding:10px 12px;font-size:.86rem;line-height:1.6;color:var(--ink-2)}.ae-cmp dt{font-weight:700;color:var(--ink);margin-bottom:2px}.ae-cmp dd{margin:0}.ap-early .ae-price{margin:0;font-size:.9rem;line-height:1.7;color:var(--ink-2)}.ap-early .ae-btns{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.ap-early .btn{text-decoration:none;display:inline-block;text-align:center;line-height:1.45}.ap-early .inl{font-size:.88rem;color:var(--ink);text-underline-offset:3px;min-height:24px;display:inline-flex;align-items:center}.ap-early [hidden]{display:none}@media (max-width:420px){.ae-cmp{grid-template-columns:1fr}}html[data-os=android] .os-apple,html[data-os=android] .os-noandroid{display:none!important}html:not([data-os=android]) .os-play{display:none!important}html[data-os=ios] .os-noios{display:none!important}.ae-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}.ae-plan{position:relative;background:var(--paper);border:1.5px solid var(--rule);border-radius:14px;padding:12px 10px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}.ae-plan--best{border:2px solid var(--ink)}.ae-plan .ae-tag{position:absolute;top:-10px;left:10px;background:var(--ink);color:var(--paper);font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}.ae-plan .ae-n{font-size:.82rem;font-weight:700;color:var(--ink-2)}.ae-plan .ae-p{font-size:1.35rem;font-weight:800;color:var(--ink);line-height:1.2;letter-spacing:-.01em}.ae-plan .ae-p small{font-size:.74rem;font-weight:500;color:var(--ink-3);margin-left:2px}.ae-plan ul{list-style:none;margin:6px 0 0;padding:6px 0 0;border-top:1px solid var(--rule);display:grid;gap:3px}.ae-plan li{font-size:.78rem;line-height:1.45;color:var(--ink-2);padding-left:1.1em;position:relative}.ae-plan li::before{content:"✓";position:absolute;left:0;font-weight:700;color:var(--ink)}.ap-early .ae-fine{margin:0;font-size:.76rem;line-height:1.6;color:var(--ink-3)}@media (max-width:420px){.ae-plan{padding:12px 8px 8px}.ae-plan .ae-p{font-size:1.1rem}.ae-plan .ae-p small{display:block;margin-left:0}.ae-plan li{font-size:.74rem}}
 .verdict{font-family:var(--serif);font-weight:700;font-size:1.35rem;line-height:1.45}
 .verdict-k{font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--ink-3)}
 .verdict-yes{font-size:1.6rem}
 .res-next{display:flex;flex-wrap:wrap;gap:10px}
 .res-app{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--well);font-size:.92rem;text-align:center}
 #listenApp{margin:0 auto;max-width:460px;background:var(--paper);border:1.5px solid var(--rule)}
-.res-app a{font-weight:700;color:var(--ink);text-underline-offset:3px}
+.res-app a{display:block;margin:-10px -14px;padding:10px 14px;border-radius:12px;font-weight:700;color:var(--ink);text-underline-offset:3px}
 #test{scroll-margin-top:90px}
 .result .meters{border-top:0;padding-top:0}
 .bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:124px;gap:14px 6px;padding-top:8px}
@@ -321,7 +324,9 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
 
 /* 錯題庫 */
 .pairs{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:560px}
-.pairs li{display:grid;grid-template-columns:minmax(0,1fr) 120px 2.6em;gap:14px;align-items:center;font-size:.92rem}
+.pairs li{display:grid;grid-template-columns:minmax(0,1fr) 120px 2.6em auto;gap:14px;align-items:center;font-size:.92rem}
+.pfocus{min-height:36px;padding:0 12px;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font-size:.82rem;font-weight:700;white-space:nowrap}
+.pfocus:hover{background:var(--well)}
 .pairs .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);border-radius:999px;padding:2px 11px 2px 8px;font-family:var(--num);font-weight:600;font-size:.95rem;line-height:1.5;white-space:nowrap}
 .chip i{width:9px;height:9px;border-radius:50%}
@@ -330,7 +335,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
 .pairs .cnt{height:6px;background:var(--well);border-radius:3px;overflow:hidden}
 .pairs .cnt i{display:block;height:100%;background:var(--ink);border-radius:3px}
 .pairs b{font-family:var(--num);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-@media(max-width:560px){.pairs li{grid-template-columns:minmax(0,1fr) 2.6em}.pairs .cnt{display:none}}
+@media(max-width:560px){.pairs li{grid-template-columns:minmax(0,1fr) 2.6em auto}.pairs .cnt{display:none}}
 .bank-foot{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:18px}
 .bank-foot .cap{margin:0}
 .worst{font-size:.88rem;color:var(--ink-2);margin-top:12px}
@@ -372,6 +377,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
 <script>/* 所有連結（含之後由程式產生的）加 vignette 標記，避免點連結跳插頁廣告 */(function(){function tag(r){r.querySelectorAll('a[href]').forEach(function(a){a.setAttribute('data-google-vignette','false')})}document.addEventListener('DOMContentLoaded',function(){tag(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches('a[href]'))n.setAttribute('data-google-vignette','false');tag(n)}})})}).observe(document.body,{childList:true,subtree:true})})})();</script>
 <!-- GA4 -->
+<script>(function(c,l,a,r,i,t,y){if(!/(^|\.)knittinghiyori\.com$/.test(location.hostname))return;c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zwkk7wkdvq");</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQZHTYTRMQ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -380,8 +386,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
   gtag('set', { content_group: 'game', game_id: 'absolute_pitch', page_lang: 'ja', page_title: '遊戲|絕對音感養成所|成人絕對音感訓練' });
   gtag('config', 'G-ZQZHTYTRMQ');
 </script>
-<script type="application/ld+json">
-[
+<script type="application/ld+json">[
  {
   "@context": "https://schema.org",
   "@type": "WebApplication",
@@ -400,7 +405,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
   },
   "image": "https://games.knittinghiyori.com/absolute-pitch/ja/og-2.png",
   "datePublished": "2026-10-03",
-  "dateModified": "2026-11-01",
+  "dateModified": "2026-12-19",
   "author": {
    "@type": "Organization",
    "name": "編織日和",
@@ -427,6 +432,56 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
    "https://doi.org/10.3758/s13414-019-01869-3",
    "https://doi.org/10.3758/s13423-024-02620-2"
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "絶対音感養成所（アプリ）",
+  "description": "大人のための絶対音感トレーニングアプリ：1 日 10 分、1 音ずつ練習。毎日のお知らせ、ミス復習、12 音テスト付き。最初の 3 音は無料。全 12 音は買い切りか月額（初回 7 日間無料）。Web 版の記録を引き継げます。",
+  "url": "https://apps.apple.com/jp/app/id6822936709",
+  "installUrl": "https://apps.apple.com/jp/app/id6822936709",
+  "downloadUrl": [
+   "https://apps.apple.com/jp/app/id6822936709",
+   "https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&hl=ja"
+  ],
+  "sameAs": [
+   "https://apps.apple.com/jp/app/id6822936709",
+   "https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&hl=ja"
+  ],
+  "operatingSystem": "iOS, iPadOS, macOS, Android",
+  "applicationCategory": "EducationalApplication",
+  "inLanguage": "ja",
+  "offers": [
+   {
+    "@type": "Offer",
+    "name": "無料版（最初の 3 音）",
+    "price": "0",
+    "priceCurrency": "JPY"
+   },
+   {
+    "@type": "Offer",
+    "name": "買い切り（全 12 音）",
+    "price": "3000",
+    "priceCurrency": "JPY"
+   },
+   {
+    "@type": "Offer",
+    "name": "月額（全 12 音、初回 7 日間無料）",
+    "price": "800",
+    "priceCurrency": "JPY"
+   }
+  ],
+  "author": {
+   "@type": "Organization",
+   "name": "編織日和",
+   "url": "https://knittinghiyori.com/"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "編織日和",
+   "url": "https://knittinghiyori.com/"
+  },
+  "image": "https://games.knittinghiyori.com/absolute-pitch/ja/og-2.png"
  },
  {
   "@context": "https://schema.org",
@@ -508,8 +563,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
    }
   ]
  }
-]
-</script>
+]</script>
 <meta name="spec-version" content="core-v1.4/games-v1.8">
 </head>
 <body>
@@ -531,6 +585,8 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
       <h1 class="kicker">絶対音感トレーニングゲーム：大人でも練習できる12音の聞き分け</h1>
       <p class="display"><span>一音を聞いて、</span><span>名前を当てる。</span></p>
       <p class="lede">基準音なしで、耳だけでCかF♯かを聞き分ける。研究では、<b>20時間あまりの体系的な訓練を受けた大人の一部</b>が、生まれつき絶対音感を持つ人に近い水準に達しています。このゲームは研究と同じやり方で、1音ずつ練習します。</p>
+      <!-- 2026-12-16 Alison：開頭主力推下載 App（遊戲區照舊）；cta_id app_download_top，ct=webpage-pitch-top；Android 由 appLine() 改連 Google Play -->
+      <p class="ap-top" id="apTop"><span>📱 <b>アプリ版</b>：毎日お知らせ、オフラインでも練習でき、記録がブラウザに消されません。12 音テストもアプリで無料。</span><a class="ap-top__btn os-noandroid" id="apTopLink" href="https://apps.apple.com/jp/app/apple-store/id6822936709?pt=129119700&amp;ct=webpage-pitch-top&amp;mt=8" target="_blank" rel="noopener" data-cta="app_download_top" data-cta-type="other">App Store で入手 →</a><a class="ap-top__btn os-noios" href="https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&amp;hl=ja&amp;referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch%26utm_content%3Dja%26utm_campaign%3Dtop" target="_blank" rel="noopener" data-cta="android_download" data-cta-type="other">Google Play で入手 →</a></p>
     </div>
 
     <div class="side">
@@ -547,6 +603,12 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
       <div class="room-head">
         <span class="mode" id="modeLabel">トレーニング</span>
         <span class="room-sub" id="roomSub">聞こえた音の名前をタップ。まだ解放していない音は「その他」を押します。</span>
+      </div>
+
+      <div class="newbie" id="newbie" hidden>
+        <p class="nb-t">はじめての方へ</p>
+        <ol><li>ヘッドホンをつけて、音量は半分くらいに</li><li>まず「絶対音感テスト」：36問・約3分で今の自分をチェック</li><li>次に「トレーニング開始」：最初の音 C を覚えます。C 以外が聞こえたら「その他」</li></ol>
+        <div class="nb-btns"><button class="btn" type="button" data-nb="test">絶対音感テスト</button><button class="btn line" type="button" data-nb="train">トレーニング開始</button></div>
       </div>
 
       <div class="wheel" id="wheel">
@@ -598,10 +660,11 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
 
   <!-- App 卡（2026-12-07 Alison）：取代原本那一行連結（app_download_game 一週 0 次點擊），照摩斯 12/02 早鳥卡的做法，網頁版／App 兩格比較＋方案＋下載鈕；cta_id 沿用 app_download_game，ct=webpage-pitch-card -->
   <aside class="ap-early" id="apEarly" aria-labelledby="apEarlyT">
-    <p class="ae-t" id="apEarlyT">📱 毎日練習して、記録も消えない：iPhone アプリ</p>
-    <dl class="ae-cmp"><div><dt>Web版（ここ）</dt><dd>無料・12音すべて練習できる<br>記録はブラウザに保存され、消えることも。広告あり</dd></div><div><dt>アプリ（iPhone・iPad・Mac）</dt><dd>毎日お知らせ・オフラインでも練習<br>iCloudバックアップ・広告なし</dd></div></dl>
-    <p class="ae-price">最初の3音はずっと無料。Web版の記録も引っ越しできます。フル版は月額プラン（初回7日間無料、解約しないと自動課金、Apple ID／Google アカウントごとに1回）か買い切り（トライアルなし）。価格はApp Storeでご確認ください。</p>
-    <div class="ae-btns"><a class="btn" href="https://apps.apple.com/jp/app/apple-store/id6822936709?pt=129119700&amp;ct=webpage-pitch-card&amp;mt=8" target="_blank" rel="noopener" data-cta="app_download_game" data-cta-type="other" id="apLineLink">無料でアプリをダウンロード →</a><a class="inl" href="#compare">詳しく比べる</a><a class="inl" href="https://knittinghiyori.com/ja/apps/absolute-pitch/" target="_blank" rel="noopener" data-cta="app_intro" data-cta-type="article">アプリの紹介</a></div>
+    <p class="ae-t" id="apEarlyT">📱 毎日練習して、記録も消えない：アプリ（iPhone・Android）</p>
+    <dl class="ae-cmp"><div><dt>Web版（ここ）</dt><dd>無料・12音すべて練習できる<br>記録はブラウザに保存され、消えることも。広告あり</dd></div><div><dt>アプリ（iPhone・iPad・Mac・Android）</dt><dd>毎日お知らせ・オフラインでも練習<br><span class="os-apple">iCloudバックアップ・</span>広告なし</dd></div></dl>
+    <div class="ae-price ae-plans"><div class="ae-plan"><span class="ae-n">無料</span><span class="ae-p">0円</span><ul><li>最初の 3 音</li><li>Web版の記録を引き継げる</li></ul></div><div class="ae-plan"><span class="ae-n">月額</span><span class="ae-p">800円<small>／月</small></span><ul><li>初回 7 日間無料</li><li>全 12 音</li></ul></div><div class="ae-plan ae-plan--best"><span class="ae-tag">いちばんお得</span><span class="ae-n">買い切り</span><span class="ae-p">3,000円<small>1回</small></span><ul><li>全 12 音をずっと</li><li>2 か月なら 1 日 50 円</li></ul></div></div>
+    <p class="ae-price ae-fine">月額は無料期間終了の 24 時間前までに解約しないと自動課金されます。価格は App Store・Google Play でご確認ください。</p>
+    <div class="ae-btns"><a class="btn os-noandroid" href="https://apps.apple.com/jp/app/apple-store/id6822936709?pt=129119700&amp;ct=webpage-pitch-card&amp;mt=8" target="_blank" rel="noopener" data-cta="app_download_game" data-cta-type="other" id="apLineLink">App Store で入手 →</a><a class="btn os-noios" href="https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&amp;hl=ja&amp;referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch%26utm_content%3Dja%26utm_campaign%3Dcard" target="_blank" rel="noopener" data-cta="android_download" data-cta-type="other">Google Play で入手 →</a><a class="inl" href="#compare">詳しく比べる</a><a class="inl" href="https://knittinghiyori.com/ja/apps/absolute-pitch/" target="_blank" rel="noopener" data-cta="app_intro" data-cta-type="article">アプリの紹介</a></div>
   </aside>
 
   <div class="share" aria-label="シェア">
@@ -616,8 +679,8 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
     </div>
   </div>
 
-  <!-- 下一款（2026-11-26 Alison）：英日西版只有絕對音感和摩斯密碼，兩款互相推薦（都用耳朵學、都照研究設計）。hy-next.js 只有中文，這裡寫死；cta_id next_game -->
-  <section class="xnext" aria-labelledby="xNextH"><style>.xnext{max-width:960px;margin:28px auto;padding:0 16px;box-sizing:border-box}.xnext h2{font-size:18px;line-height:1.4;margin:0 0 4px;font-weight:700}.xnext h2 small{display:block;font-size:12px;font-weight:500;color:var(--ink-3,#5f5f66);letter-spacing:.12em}.xnext>p{margin:0 0 12px;font-size:14px;color:var(--ink-2,#4b4d57)}.xnext a{display:grid;gap:4px;max-width:420px;padding:14px 16px;border:1.5px solid #e2e2e6;border-radius:14px;background:#fff;color:#16161a;text-decoration:none}.xnext a:hover{border-color:#16161a}.xnext a:focus-visible{outline:3px solid #16161a;outline-offset:2px}.xnext a b{font-size:15px;line-height:1.45}.xnext a span{font-size:13px;line-height:1.6;color:#5f5f66}.xnext a em{font-style:normal;font-size:13px;font-weight:700}</style><h2 id="xNextH"><small>NEXT</small>次はこちらもどうぞ</h2><p>同じく耳で学ぶ、研究をもとに作った無料ゲームです。</p><a href="/morse-code/ja/" data-cta="next_game" data-cta-type="game"><b>灯台守のモールス日誌：耳でモールス信号を読み取る</b><span>1936年のKochの研究にもとづき、2文字から始めて正答率90%で1文字ずつ増やします。</span><em>遊ぶ →</em></a></section>
+  <!-- 下一款玩什麼（2026-12-19 zoe）：/lib/hy-next.js 依頁面語言，只推有同語言版本的遊戲；cta_id next_game -->
+  <section data-hy-next hidden></section>
 
   <section class="sec" aria-labelledby="recH">
     <div class="sec-head">
@@ -761,7 +824,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 
-<p class="kh-legal">当サイトはアクセス解析（Google Analytics）と広告配信（Google AdSense）のためにCookieを使用し、一部にアフィリエイトリンクを含みます。<a href="https://knittinghiyori.com/privacy-policy/">プライバシーポリシー</a></p>
+<p class="kh-legal">当サイトはアクセス解析（Google Analytics、Microsoft Clarity）と広告配信（Google AdSense）のためにCookieを使用し、一部にアフィリエイトリンクを含みます。<a href="https://knittinghiyori.com/privacy-policy/">プライバシーポリシー</a></p>
 
 <script>
 /* ===== 編織日和遊戲｜GA4 統一追蹤 v1.0 =====
@@ -919,7 +982,7 @@ function hg(){return window.hyGame||null}
 function pad2(n){return String(n).padStart(2,'0')}
 function dkey(d){d=d||new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
 function lv(){return 'l'+pad2(S.level)}
-function fresh(){return{level:1,total:0,correct:0,days:{},tests:[],recent:[],noise:true,timbre:'mix',err:{},conf:{},fixed:0}}
+function fresh(){return{level:1,total:0,correct:0,days:{},dk:{},tests:[],recent:[],noise:true,timbre:'mix',err:{},conf:{},fixed:0}}
 var S=fresh();
 try{var raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw))}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -1011,7 +1074,8 @@ $('otherBtn').addEventListener('click',function(){answer('other')});
 function active(){return ORDER.slice(0,S.level)}
 
 var mode=null,waiting=false,cur=null,t0=0,queue=[],testLog=[],timer=null,rItems=0,rCorrect=0,lastShareType='game',reviewLeft=0,rFixed=0;
-var REVIEW_N=20;
+var REVIEW_N=20,focus=null; /* focus：錯題庫按「專練」的那一組 */
+var FOCUS_LAB='集中練習',FOCUS_ARIA='この2音だけを集中練習';
 
 /* ---------- 錯題庫：記下「把哪個音聽成哪個音」，答對就把那組次數減 1，減到 0 算改正 ---------- */
 function pairId(k){var p=k.split('>');return CODES[+p[0]]+'_'+(p[1]==='o'?'other':CODES[+p[1]])}
@@ -1028,6 +1092,7 @@ function track(pc,ans,ok){
 }
 function pickReview(){
   var B=bank(),act=active();
+  if(focus){if(focus.a==='o'){var lk=[];for(var q=0;q<12;q++)if(act.indexOf(q)<0)lk.push(q);return (Math.random()<0.6||!lk.length)?focus.t:lk[Math.floor(Math.random()*lk.length)]}return Math.random()<0.5?focus.t:focus.a}
   if(!B.length||Math.random()<0.2)return act[Math.floor(Math.random()*act.length)];
   var tot=0;B.forEach(function(b){tot+=b.c});var r=Math.random()*tot;
   for(var i=0;i<B.length;i++){r-=B[i].c;if(r<=0){var b=B[i];return (b.a==='o'||Math.random()<0.7)?b.t:b.a}}
@@ -1041,13 +1106,14 @@ function renderBank(){
     return;
   }
   var top=B.slice(0,6),mx=top[0].c;
-  var rows=top.map(function(b){return '<li><span class="who">'+F(T.pair,chip(b.t),chip(b.a))+'</span><span class="cnt"><i style="width:'+Math.round(b.c/mx*100)+'%"></i></span><b>'+b.c+'</b></li>'}).join('');
+  var rows=top.map(function(b){return '<li><span class="who">'+F(T.pair,chip(b.t),chip(b.a))+'</span><span class="cnt"><i style="width:'+Math.round(b.c/mx*100)+'%"></i></span><b>'+b.c+'</b><button class="pfocus" type="button" data-k="'+b.k+'" aria-label="'+FOCUS_ARIA+'">'+FOCUS_LAB+'</button></li>'}).join('');
   var worst=[];for(var pc=0;pc<12;pc++){var e=S.err[pc];if(e){if(e.n>=5)worst.push({pc:pc,r:e.w/e.n})}}
   worst.sort(function(x,y){return y.r-x.r});worst=worst.filter(function(x){return x.r>0}).slice(0,3);
   box.innerHTML='<ul class="pairs">'+rows+'</ul>'+
     (worst.length?'<p class="worst">'+T.worst+worst.map(function(w){return NAMES[w.pc]+' <b>'+Math.round(w.r*100)+'%</b>'}).join(T.sep)+'</p>':'')+
     '<div class="bank-foot"><button class="btn" type="button" id="bankReview">'+T.reviewBtn20+'</button><p class="cap">'+F(T.bankFoot,B.length,S.fixed?F(T.bankFootFixed,S.fixed):'')+'</p></div>';
-  $('bankReview').addEventListener('click',function(){if(mode)return;$('room').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});start('review')});
+  $('bankReview').addEventListener('click',function(){if(mode)return;focus=null;$('room').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});start('review')});
+  box.querySelectorAll('.pfocus').forEach(function(bt){bt.addEventListener('click',function(){if(mode)return;var k=bt.getAttribute('data-k');focus=B.filter(function(x){return x.k===k})[0]||null;ev('ap_pair_focus',{pair:pairId(k)});$('room').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});start('review')})});
 }
 function sleep(ms){return new Promise(function(r){timer=setTimeout(r,ms)})}
 function status(html){$('status').innerHTML=html}
@@ -1185,6 +1251,7 @@ async function answer(ans){
     await sleep(350);return nextTrial();
   }
   if(ok)S.correct++;
+  var dq=S.dk[dkey()]||(S.dk[dkey()]=[0,0]);dq[0]++;if(ok)dq[1]++; /* 每天練習題數、答對數（不含測驗） */
   var warming=mode==='train'&&warm>0;if(warming)warm--; /* 熱身題：照常計入今日題數，不列入解鎖成績 */
   if(mode==='train'&&!warming){S.recent.push({ok:ok,rt:Math.round(rt)});if(S.recent.length>BLOCK)S.recent.shift()}
   var hz=freq(cur.pc,cur.oct).toFixed(1),c0=cur;
@@ -1198,11 +1265,13 @@ async function answer(ans){
     btnOf(ans).classList.add('miss');btnOf(ans).setAttribute('data-fb','✕');btnOf(truth).classList.add('answer');btnOf(truth).setAttribute('data-fb',T.fbAns);
     $('fb').innerHTML='✕<small>'+T.fbAns+' '+(truth==='other'?T.other:NAMES[truth])+'</small>';$('fb').className='fb ng show';$('status').className='status ng';
     try{if(navigator.vibrate)navigator.vibrate(70)}catch(e){}
-    var contrast=mode==='review'?(ans!=='other'?(truth!=='other'):false):false;
+    var contrast=(mode==='review'||mode==='train')?(ans!=='other'?(truth!=='other'):false):false;
     if(contrast){
       status(F(T.contrast,sw(ans),NAMES[ans],sw(c0.pc),NAMES[c0.pc]));
-      setTimeout(function(){scopeColor=COLORS[ans];tone(freq(ans,c0.oct),S.timbre,0.9)},350);
-      setTimeout(function(){scopeColor=COLORS[c0.pc];tone(freq(c0.pc,c0.oct),S.timbre,0.9)},1650);
+      var bA=btnOf(ans),bT=btnOf(truth);bT.classList.add('hush'); /* 對照播放：正解先不閃，輪到它出聲才亮 */
+      var glow=function(b){b.classList.add('sounding');setTimeout(function(){b.classList.remove('sounding')},1000)};
+      setTimeout(function(){scopeColor=COLORS[ans];glow(bA);tone(freq(ans,c0.oct),S.timbre,0.9)},350);
+      setTimeout(function(){scopeColor=COLORS[c0.pc];glow(bT);tone(freq(c0.pc,c0.oct),S.timbre,0.9)},1650);
     }else{
       status(sw(c0.pc)+F(T.miss,NAMES[c0.pc]+c0.oct,truth==='other'?T.missOther:''));
       setTimeout(function(){tone(freq(c0.pc,c0.oct),S.timbre,1)},350);
@@ -1241,6 +1310,7 @@ function showBanner(pc,title,text){
 }
 
 function start(m){
+  $('newbie').hidden=true;
   endListen();audio();clearTimeout(timer);hush(maskOut);maskOut=null;mode=m;$('listenBtn').hidden=true;$('result').hidden=true;$('banner').hidden=true;
   $('trainBtn').hidden=true;$('testBtn').hidden=true;$('reviewBtn').hidden=true;$('stopBtn').hidden=false;$('stopBtn').disabled=false;
   $('noiseOpt').disabled=m==='test';
@@ -1266,14 +1336,16 @@ function start(m){
 }
 function stop(msg){if(mode)roundClose('quit');idle(msg)}
 /* first visit (never trained or tested): the test is the main, glowing button */
+document.querySelectorAll('[data-nb]').forEach(function(b){b.addEventListener('click',function(){ev('ap_newbie_card',{choice:b.getAttribute('data-nb')});$(b.getAttribute('data-nb')==='test'?'testBtn':'trainBtn').click()})});
 function paintMainBtn(){
   var fresh=!S.total&&!S.tests.length,tb=$('testBtn'),rb=$('trainBtn');
   tb.classList.toggle('line',!fresh);tb.classList.toggle('first',fresh);
   rb.classList.toggle('line',fresh);rb.classList.toggle('first',false);
   $('testSub').textContent=fresh?T.testFirstSub:T.testSub;
   if(fresh?tb.nextElementSibling!==rb:rb.nextElementSibling!==tb)rb.parentNode.insertBefore(fresh?tb:rb,fresh?rb:tb);
+  $('newbie').hidden=!fresh||!!mode; /* 第一次來：音盤上方放三步驟小卡，按鈕不用往下滑就看得到 */
 }
-function idle(msg){
+function idle(msg){focus=null;
   mode=null;waiting=false;clearTimeout(timer);endListen();hush(maskOut);maskOut=null;paintWheel();paintListen();
   $('trainBtn').hidden=false;$('testBtn').hidden=false;$('reviewBtn').hidden=!bank().length;$('stopBtn').hidden=true;$('noiseOpt').disabled=false;
   $('trainLbl').textContent=trained()?T.cont:T.start;paintMainBtn();
@@ -1332,7 +1404,7 @@ function streak(){
    Android 先不跳（App 只有 iPhone／iPad／Mac 版）。早鳥價 2026-11-23 晚上 12 點（台灣時間）前顯示，之後自動換成不寫金額的版本。 */
 var EARLY_END=Date.parse('2026-11-24T00:00:00+08:00');
 function earlyBird(){return Date.now()<EARLY_END}
-var IS_ANDROID=/Android/i.test(navigator.userAgent||'');
+var IS_ANDROID=/Android/i.test(navigator.userAgent||'');var IS_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent||'')||(/Macintosh/.test(navigator.userAgent||'')&&navigator.maxTouchPoints>1);document.documentElement.setAttribute('data-os',IS_ANDROID?'android':IS_IOS?'ios':'desktop'); /* 2026-12-18 Alison：依手機顯示對應商店與價格（.os-apple／.os-play／.os-noios／.os-noandroid） */
 var APP_NODES=[
   {id:"comeback",title:"おかえりなさい！",body:"iPhoneのSafariは、しばらく開いていないサイトのデータを消すことがあり、ここの練習記録が消えるおそれがあります。アプリの記録はiPhoneに保存され、iCloudバックアップにも含まれます。下の引っ越しコードで今のうちに移しましょう（最大6音まで無料で引き継げます）。",move:true},
   {id:"test1",title:"テスト完了！",body:"研究では週1回のテストを8週間続けました。アプリは毎日練習をお知らせし、テスト結果もグラフで残るので、上達が見えます。"},
@@ -1391,17 +1463,16 @@ function maybeAppCard(st){
 var RES_APP=["アプリなら毎週のテスト結果をグラフで記録。この精度が続くか確かめられます", "いくつかの音はもう安定しています。アプリが毎日リマインドして、残りの音を一つずつ", "絶対音感は1音から練習できます。アプリが毎日10分のリマインド、最初の3音は無料"];
 function resAppLine(vi){
   var a=$('apLineLink');
-  if(IS_ANDROID)return '<p class="res-app"><a href="https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&hl=ja&referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch%26utm_content%3Dja" target="_blank" rel="noopener" data-cta="android_download" data-cta-type="other">🎵 Android版を公開しました！<b>最初の3音は無料</b> →</a></p>';
-  var h=a&&a.getAttribute('href');if(!h)return '';
+  if(IS_ANDROID)return '<p class="res-app"><a href="https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&hl=ja&referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch%26utm_content%3Dja%26utm_campaign%3Dresult" target="_blank" rel="noopener" data-cta="android_download" data-cta-type="other">🎵 Android版を公開しました！<b>最初の3音は無料</b> →</a></p>';
+  var h=a&&a.getAttribute('href');if(!h)return '';h=h.replace('ct=webpage-pitch-card','ct=webpage-pitch-result');
   var p='<p class="res-app"><a href="'+h+'" target="_blank" rel="noopener" data-cta="app_download_result" data-cta-type="other">'+RES_APP[Math.min(vi,2)]+(earlyBird()?"（11/23までリリース記念価格）":"（月額プランは初回7日間無料）")+' →</a></p>';
   /* 2026-12-12 Zoe：電腦版也附 Google Play（iPhone、iPad 只放 App Store；Android 在上面直接給 Google Play） */
   if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform||'')))return p;
-  return p+'<p class="res-app"><a href="https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&hl=ja&referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch-desktop%26utm_content%3Dja" target="_blank" rel="noopener" data-cta="android_download" data-cta-type="other">Android をお使いなら Google Play から →</a></p>';
+  return p+'<p class="res-app"><a href="https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&hl=ja&referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch-desktop%26utm_content%3Dja%26utm_campaign%3Dresult" target="_blank" rel="noopener" data-cta="android_download" data-cta-type="other">Android をお使いなら Google Play から →</a></p>';
 }
 function appLine(){
   var cb=$('apCmpBtn');if(cb&&IS_ANDROID){cb.href='https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&hl=ja&referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch%26utm_content%3Dja';cb.textContent='Google Play で無料ダウンロード →';cb.setAttribute('data-cta','android_download')} /* 比較表的下載鈕：Android 改連 Google Play（2026-12-12） */
   var a=$('apLineLink');if(!a)return;
-  if(IS_ANDROID){var ce=$('apEarly');if(ce){ce.querySelectorAll('.ae-t,.ae-cmp,.ae-price,.inl').forEach(function(e){e.hidden=true})}a.innerHTML='🎵 Android版を公開しました！<b>最初の3音は無料</b> →';a.href='https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&hl=ja&referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch%26utm_content%3Dja';a.setAttribute('data-cta','android_download');a.setAttribute('data-cta-type','other');return}
 }
 function render(){
   var today=S.days[dkey()]||0,st=streak();

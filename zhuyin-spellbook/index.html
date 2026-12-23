@@ -41,46 +41,62 @@
 <!-- Google AdSense（只有手動廣告，不跑 Auto ads） -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
 <script>/* 所有連結（含之後由程式產生的）加 vignette 標記 */(function(){function tag(r){r.querySelectorAll('a[href]').forEach(function(a){a.setAttribute('data-google-vignette','false')})}document.addEventListener('DOMContentLoaded',function(){tag(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches('a[href]'))n.setAttribute('data-google-vignette','false');tag(n)}})})}).observe(document.body,{childList:true,subtree:true})})})();</script>
+<script>
+  /* 遊戲語言（與遊戲本體同一套規則）：網址 ?lang= → 存檔 → 瀏覽器語言 */
+  window.ZQ_L = (function () {
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      if (q === 'zh' || q === 'en') return q;
+      var s = JSON.parse(localStorage.getItem('zhuyin-quest-v1') || '{}') || {};
+      if (s.settings) { if (s.settings.lang === 'zh' || s.settings.lang === 'en') return s.settings.lang; }
+    } catch (e) {}
+    return /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+  })();
+  document.documentElement.lang = window.ZQ_L === 'en' ? 'en' : 'zh-Hant-TW';
+</script>
 <!-- GA4（全站共用 G-ZQZHTYTRMQ） -->
+<script>(function(c,l,a,r,i,t,y){if(!/(^|\.)knittinghiyori\.com$/.test(location.hostname))return;c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zwkk7wkdvq");</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQZHTYTRMQ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('set', { content_group: 'game', game_id: 'zhuyin_spellbook', page_lang: 'zh-Hant', page_title: '遊戲|音音的注音魔法書|注音符號' });
+  gtag('set', { content_group: 'game', game_id: 'zhuyin_spellbook', page_lang: window.ZQ_L === 'en' ? 'en' : 'zh-Hant', page_title: '遊戲|音音的注音魔法書|注音符號' });
   gtag('config', 'G-ZQZHTYTRMQ');
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"音音的注音魔法書","alternateName":"Yinyin’s Zhuyin Spellbook","url":"https://games.knittinghiyori.com/zhuyin-spellbook/","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":["zh-Hant","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"description":"注音符號線上練習：跟著在國外長大的音音和台灣藍鵲藍藍，用聽的認識 37 個注音符號、四個聲調和拼讀，中英雙語、免安裝、手機也能玩。Free Zhuyin (Bopomofo) practice game in Chinese and English.","image":"https://games.knittinghiyori.com/zhuyin-spellbook/og.png","publisher":{"@type":"Organization","name":"編織日和 Knitting Hiyori","url":"https://knittinghiyori.com/"}}</script>
-<meta name="spec-version" content="core-v1.11/games-v1.11.2">
+<meta name="spec-version" content="core-v1.11.1/games-v1.11.3">
 <style>
 html, body { margin: 0; }
 body { background: var(--bg, #E7F0EC); }
 img { max-width: 100%; }
 [hidden] { display: none !important; }
+html[lang="en"] .l-zh, html:not([lang="en"]) .l-en { display: none !important; }
 /* 編織日和品牌列（games §2-0） */
-.kh-brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;padding:6px max(16px, env(safe-area-inset-right, 0px)) 6px max(16px, env(safe-area-inset-left, 0px));max-width:792px;margin:0 auto}
+.kh-brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;padding:6px max(16px, env(safe-area-inset-right, 0px)) 6px max(16px, env(safe-area-inset-left, 0px));margin:0 auto}
 .kh-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:14.4px;font-weight:700;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
 .kh-brand img{width:40px;height:40px;border-radius:8px;flex:none}
 .kh-brand:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:400px){.kh-brand-sub{display:none}}
+.kh-ad{display:block;width:100%;max-width:728px;margin:48px auto;padding:0 16px;text-align:center;clear:both;box-sizing:border-box}
+.kh-ad--game{margin-top:150px}
+.kh-ad__label{display:block;font-size:12px;letter-spacing:.08em;opacity:.6;margin-bottom:6px;line-height:1.4}
+.kh-legal{display:block;max-width:640px;font-size:12px;line-height:1.8;opacity:.7;text-align:center;margin:16px auto 24px;padding:0 16px;box-sizing:border-box}
+.kh-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.kh-brand-row{max-width:792px}
+.kh-legal{color:var(--ink,#1B2632)}
 /* 遊戲下方區塊 */
 .zq-after{max-width:760px;margin:0 auto;padding:0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));box-sizing:border-box;display:flex;flex-direction:column;gap:20px;color:var(--ink,#1B2632)}
 .zq-sec{background:var(--surface,#fff);border-radius:16px;padding:18px 20px}
 .zq-sec h2{font-size:1.15rem;margin:0 0 8px}
 .zq-sec p,.zq-sec li{line-height:1.7}
 .zq-sec a{color:var(--primary,#2A5CA6)}
-.zq-sec .en{color:var(--muted,#5B6B78);font-size:.92em}
 .zq-share{display:flex;flex-wrap:wrap;gap:10px}
 .zq-share button{border:2px solid var(--primary,#2A5CA6);border-radius:12px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;background:transparent;color:var(--primary,#2A5CA6)}
 .zq-share button.main{background:var(--primary,#2A5CA6);color:var(--primary-ink,#fff)}
 .zq-hub{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.1rem;padding:16px 20px;border-radius:16px;background:var(--primary,#2A5CA6);color:var(--primary-ink,#fff);box-shadow:0 5px 0 rgba(0,0,0,.25)}
 .zq-hub:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .zq-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1B2632;color:#fff;padding:10px 16px;border-radius:10px;font-size:.95rem;z-index:50}
-.kh-ad{display:block;width:100%;max-width:728px;margin:48px auto;padding:0 16px;text-align:center;clear:both;box-sizing:border-box}
-.kh-ad--game{margin-top:150px}
-.kh-ad__label{display:block;font-size:12px;letter-spacing:.08em;opacity:.6;margin-bottom:6px;line-height:1.4}
-.kh-legal{display:block;max-width:640px;font-size:12px;line-height:1.8;opacity:.7;text-align:center;margin:16px auto 24px;padding:0 16px;box-sizing:border-box;color:var(--ink,#1B2632)}
-.kh-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 </style>
 <style>
 /* Layout: an island-map adventure in one column. Sticky player bar on top; screens (map, learn, battle, result, collection) swap below it. Answer tiles are 田字格 squares marked with a teacher's red pen. */
@@ -138,6 +154,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .bar-in { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .logo { display: flex; flex-direction: column; line-height: 1.05; margin-right: auto; }
 .logo b { font-family: var(--font-kai); font-size: 1.35rem; }
+html[lang="en"] .logo b { font-family: var(--font-game); font-weight: 600; }
 .logo span { font-family: var(--font-game); font-size: .75rem; color: var(--muted); letter-spacing: .04em; }
 .player { display: flex; align-items: center; gap: 8px; font-family: var(--font-game); }
 .lv { background: var(--gold); color: #2B1C00; border-radius: 8px; padding: 1px 8px; font-weight: 600; font-size: .9rem; }
@@ -149,6 +166,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   border: 1px solid var(--line); background: var(--surface-2); border-radius: 10px; padding: 4px 10px; cursor: pointer;
   display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; position: relative;
 }
+.nav button { padding: 7px 12px; }
+.langsw { display: inline-flex; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; background: var(--surface-2); }
+.langsw button { border: 0; background: none; padding: 4px 12px; cursor: pointer; font-family: var(--font-game); font-size: .85rem; color: var(--muted); }
+.langsw button[aria-pressed="true"] { background: var(--primary); color: var(--primary-ink); font-weight: 600; }
 .nav button small { font-family: var(--font-game); font-size: .65rem; color: var(--muted); }
 .nav button[aria-current="page"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .nav button[aria-current="page"] small { color: inherit; opacity: .75; }
@@ -159,6 +180,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .settings label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
 .voice { color: var(--muted); }
 .voice.warn { color: var(--pen); }
+.voice a { color: inherit; }
 .linkbtn { background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: var(--s-1); }
 .linkbtn.armed { color: var(--pen); }
 
@@ -220,8 +242,11 @@ h2 { font-family: var(--font-kai); font-size: var(--s2); }
 .panel ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
 .panel li { max-width: 62ch; }
 .panel p { margin: 0; max-width: 62ch; }
-.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-@media (max-width: 620px) { .cols { grid-template-columns: 1fr; } }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.panel .note { font-size: .8rem; color: var(--muted); }
+.promo { border-color: var(--gold); text-align: left; max-width: 520px; }
+/* English mode: headings that use the brush font switch to the rounded game font */
+.isen { font-family: var(--font-game) !important; font-weight: 600; letter-spacing: 0; }
 
 /* ---------- learn ---------- */
 .learn-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
@@ -391,6 +416,7 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
 .dlg .who { font-family: var(--font-kai); font-weight: 700; color: var(--primary); }
 .dlg .zhl { font-size: 1.15rem; margin: 2px 0; }
 .dlg.narr .zhl { font-family: var(--font-kai); font-size: 1.3rem; }
+.dlg .zhl.isen { font-family: var(--font-game) !important; font-weight: 500; font-size: 1.1rem; }
 .dlg .enl { font-family: var(--font-game); color: var(--muted); font-size: .92rem; margin: 0; }
 .dlg .nav-row { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; }
 .dlg .count { font-family: var(--font-game); color: var(--muted); font-size: .8rem; }
@@ -402,32 +428,37 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
 </style>
 </head>
 <body>
-<div class="kh-brand-row"><a class="kh-brand" href="https://games.knittinghiyori.com/" data-cta="brand_hub" data-cta-type="game"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt="">編織日和<span class="kh-brand-sub">・小遊戲</span></a></div>
+<div class="kh-brand-row"><a class="kh-brand" href="https://games.knittinghiyori.com/" data-cta="brand_hub" data-cta-type="game"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt=""><span>編織日和<span class="kh-brand-sub"><span class="l-zh">・小遊戲</span><span class="l-en"> · Games</span></span></span></a></div>
 <script>window.ZQ_WEB = true;</script>
 <header class="bar">
   <div class="bar-in">
-    <div class="logo"><b>音音的注音魔法書</b><span>YINYIN’S ZHUYIN SPELLBOOK</span></div>
-    <div class="player" title="等級與經驗值 Level & XP">
+    <div class="logo"><b data-t="音音的注音魔法書|Yinyin’s Spellbook"></b><span data-t="注音符號冒險 · ㄅㄆㄇ|LEARN ZHUYIN · ㄅㄆㄇ"></span></div>
+    <div class="langsw" role="group" aria-label="語言 Language">
+      <button data-lang="zh" lang="zh-Hant-TW">中文</button><button data-lang="en" lang="en">EN</button>
+    </div>
+    <div class="player" data-t-title="等級與經驗值|Level & XP">
       <span class="lv" id="lv">Lv 1</span>
       <span class="xpbar"><i id="xpfill"></i></span>
       <span class="xptext" id="xptext">0 / 100 XP</span>
     </div>
-    <nav class="nav" aria-label="主選單 Main menu">
-      <button id="nav-map" aria-current="page">地圖<small>Map</small></button>
-      <button id="nav-train">練習室<small>Practice</small><span class="badge" id="dueBadge" hidden>0</span></button>
-      <button id="nav-dex">咒語書<small>Spellbook</small></button>
-      <button id="nav-set" aria-expanded="false">設定<small>Settings</small></button>
+    <nav class="nav" data-t-aria="主選單|Main menu">
+      <button id="nav-map" aria-current="page" data-t="地圖|Map"></button>
+      <button id="nav-train"><span data-t="練習室|Practice"></span><span class="badge" id="dueBadge" hidden>0</span></button>
+      <button id="nav-dex" data-t="咒語書|Spellbook"></button>
+      <button id="nav-set" aria-expanded="false" data-t="設定|Settings"></button>
     </nav>
   </div>
   <div class="settings" id="settings" hidden>
     <div class="opts-row">
-      <label><input type="checkbox" id="setSlow"> 慢速 Slow voice</label>
-      <label><input type="checkbox" id="setHint"> 顯示提示字 Show hint character</label>
-      <label><input type="checkbox" id="setSfx" checked> 音效 Sound effects</label>
-      <label><input type="checkbox" id="setAll"> 全部解鎖（試玩用）Unlock all (preview)</label>
+      <label><input type="checkbox" id="setSlow"> <span data-t="慢速|Slow voice"></span></label>
+      <label><input type="checkbox" id="setHint"> <span data-t="顯示提示字|Show hint character"></span></label>
+      <label><input type="checkbox" id="setSfx" checked> <span data-t="音效|Sound effects"></span></label>
+      <label><input type="checkbox" id="setAll"> <span data-t="全部解鎖（試玩用）|Unlock all (preview)"></span></label>
     </div>
-    <div class="voice" id="voice">正在尋找中文語音… Looking for a Chinese voice…</div>
-    <div><button class="linkbtn" id="reset">重設所有進度 Reset all progress</button></div>
+    <div class="voice" id="voice"></div>
+    <div class="voice"><span data-t="注音符號讀音：|Zhuyin symbol audio: "></span><a href="https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/index.html" target="_blank" rel="noopener">2017 © 教育部，國語注音符號手冊-開放部件</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.zh_TW" target="_blank" rel="noopener">CC BY 4.0</a><span data-t="（已轉檔並調整音量）| (converted and volume-adjusted)"></span></div>
+    <div class="voice"><span data-t="聲調例字與詞語讀音：|Tone and word audio: "></span>中華民國教育部（Ministry of Education, R.O.C.）。<a href="https://dict.concised.moe.edu.tw/" target="_blank" rel="noopener">《國語辭典簡編本》</a>（版本編號：2014_20260929），<a href="https://creativecommons.org/licenses/by-nd/3.0/tw/" target="_blank" rel="noopener">CC BY-ND 3.0 TW</a><span data-t="（僅轉為 MP3 格式）| (converted to MP3 only)"></span></div>
+    <div><button class="linkbtn" id="reset" data-t="重設所有進度|Reset all progress"></button></div>
   </div>
 </header>
 
@@ -439,32 +470,32 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
   // ======================= DATA =======================
   // [symbol, type, pinyin, sound char, its pinyin, sound-alikes, word [[char, zhuyin]...], word English, picture, origin [char, gloss] | null]
   const RAW = [
-    ['ㄅ','i','b','玻','bō','ㄆㄇㄉ',[['爸','ㄅㄚˋ'],['爸','˙ㄅㄚ']],'dad','👨',['勹','wrap (包)']],
-    ['ㄆ','i','p','坡','pō','ㄅㄊㄎ',[['葡','ㄆㄨˊ'],['萄','ㄊㄠˊ']],'grapes','🍇',['攴','tap']],
-    ['ㄇ','i','m','摸','mō','ㄅㄋㄈ',[['媽','ㄇㄚ'],['媽','˙ㄇㄚ']],'mom','👩',['冖','cover']],
+    ['ㄅ','i','b','玻','bō','ㄆㄇㄉ',[['包','ㄅㄠ'],['子','˙ㄗ']],'steamed bun','🥟',['勹','wrap (包)']],
+    ['ㄆ','i','p','坡','pō','ㄅㄊㄎ',[['泡','ㄆㄠ'],['泡','ㄆㄠ']],'bubbles','🫧',['攴','tap']],
+    ['ㄇ','i','m','摸','mō','ㄅㄋㄈ',[['帽','ㄇㄠˋ'],['子','˙ㄗ']],'hat','🧢',['冖','cover']],
     ['ㄈ','i','f','佛','fó','ㄏㄆㄇ',[['飛','ㄈㄟ'],['機','ㄐㄧ']],'airplane','✈️',['匚','box']],
     ['ㄉ','i','d','得','dé','ㄊㄅㄍ',[['大','ㄉㄚˋ'],['象','ㄒㄧㄤˋ']],'elephant','🐘',['刀','knife']],
-    ['ㄊ','i','t','特','tè','ㄉㄆㄎ',[['兔','ㄊㄨˋ'],['子','˙ㄗ']],'rabbit','🐰',null],
+    ['ㄊ','i','t','特','tè','ㄉㄆㄎ',[['太','ㄊㄞˋ'],['陽','ㄧㄤˊ']],'sun','☀️',null],
     ['ㄋ','i','n','訥','nè','ㄌㄇㄉ',[['牛','ㄋㄧㄡˊ'],['奶','ㄋㄞˇ']],'milk','🥛',['乃','乃 (nǎi)']],
     ['ㄌ','i','l','勒','lè','ㄋㄖㄉ',[['老','ㄌㄠˇ'],['虎','ㄏㄨˇ']],'tiger','🐯',['力','strength']],
-    ['ㄍ','i','g','哥','gē','ㄎㄉㄏ',[['哥','ㄍㄜ'],['哥','˙ㄍㄜ']],'big brother','👦',null],
-    ['ㄎ','i','k','科','kē','ㄍㄊㄏ',[['咖','ㄎㄚ'],['啡','ㄈㄟ']],'coffee','☕',['丂','丂 (kǎo)']],
-    ['ㄏ','i','h','喝','hē','ㄈㄎㄍ',[['花','ㄏㄨㄚ']],'flower','🌸',['厂','cliff']],
-    ['ㄐ','i','j','雞','jī','ㄑㄓㄗ',[['雞','ㄐㄧ'],['蛋','ㄉㄢˋ']],'egg','🥚',['丩','tangle']],
-    ['ㄑ','i','q','七','qī','ㄐㄔㄘ',[['汽','ㄑㄧˋ'],['車','ㄔㄜ']],'car','🚗',null],
+    ['ㄍ','i','g','哥','gē','ㄎㄉㄏ',[['鴿','ㄍㄜ'],['子','˙ㄗ']],'pigeon','🕊️',null],
+    ['ㄎ','i','k','科','kē','ㄍㄊㄏ',[['筷','ㄎㄨㄞˋ'],['子','˙ㄗ']],'chopsticks','🥢',['丂','丂 (kǎo)']],
+    ['ㄏ','i','h','喝','hē','ㄈㄎㄍ',[['猴','ㄏㄡˊ'],['子','˙ㄗ']],'monkey','🐒',['厂','cliff']],
+    ['ㄐ','i','j','雞','jī','ㄑㄓㄗ',[['雞','ㄐㄧ']],'chicken','🐔',['丩','tangle']],
+    ['ㄑ','i','q','七','qī','ㄐㄔㄘ',[['氣','ㄑㄧˋ'],['球','ㄑㄧㄡˊ']],'balloon','🎈',null],
     ['ㄒ','i','x','西','xī','ㄕㄙㄑ',[['西','ㄒㄧ'],['瓜','ㄍㄨㄚ']],'watermelon','🍉',['丅','below (下)']],
     ['ㄓ','i','zh','知','zhī','ㄗㄐㄔ',[['蜘','ㄓ'],['蛛','ㄓㄨ']],'spider','🕷️',['之','之 (zhī)']],
-    ['ㄔ','i','ch','吃','chī','ㄘㄑㄓ',[['吃','ㄔ'],['飯','ㄈㄢˋ']],'eat a meal','🍚',['彳','step']],
+    ['ㄔ','i','ch','吃','chī','ㄘㄑㄓ',[['船','ㄔㄨㄢˊ']],'boat','⛵',['彳','step']],
     ['ㄕ','i','sh','詩','shī','ㄙㄒㄖ',[['書','ㄕㄨ']],'book','📖',['尸','尸 (shī)']],
     ['ㄖ','i','r','日','rì','ㄌㄕㄦ',[['日','ㄖˋ'],['出','ㄔㄨ']],'sunrise','🌅',['日','sun']],
     ['ㄗ','i','z','資','zī','ㄓㄘㄐ',[['早','ㄗㄠˇ'],['安','ㄢ']],'good morning','🌞',['卩','卩 (jié)']],
-    ['ㄘ','i','c','疵','cī','ㄔㄗㄑ',[['草','ㄘㄠˇ'],['莓','ㄇㄟˊ']],'strawberry','🍓',null],
+    ['ㄘ','i','c','疵','cī','ㄔㄗㄑ',[['菜','ㄘㄞˋ']],'vegetables','🥬',null],
     ['ㄙ','i','s','思','sī','ㄕㄒㄘ',[['雨','ㄩˇ'],['傘','ㄙㄢˇ']],'umbrella','☂️',['厶','厶 (sī)']],
     ['ㄧ','f','i','衣','yī','ㄩㄟㄝ',[['椅','ㄧˇ'],['子','˙ㄗ']],'chair','🪑',['一','one']],
-    ['ㄨ','f','u','屋','wū','ㄩㄛㄡ',[['烏','ㄨ'],['龜','ㄍㄨㄟ']],'turtle','🐢',['㐅','old form of 五']],
+    ['ㄨ','f','u','屋','wū','ㄩㄛㄡ',[['襪','ㄨㄚˋ'],['子','˙ㄗ']],'socks','🧦',['㐅','old form of 五']],
     ['ㄩ','f','ü','迂','yū','ㄧㄨㄝ',[['魚','ㄩˊ']],'fish','🐟',['凵','open box']],
     ['ㄚ','f','a','阿','ā','ㄜㄞㄠ',[['阿','ㄚ'],['姨','ㄧˊ']],'auntie','👱‍♀️',['丫','fork']],
-    ['ㄛ','f','o','喔','ō','ㄜㄨㄡ',[['我','ㄨㄛˇ']],'I, me','🙋',null],
+    ['ㄛ','f','o','喔','ō','ㄜㄨㄡ',[['火','ㄏㄨㄛˇ']],'fire','🔥',null],
     ['ㄜ','f','e','鵝','é','ㄛㄦㄚ',[['鵝','ㄜˊ']],'goose','🪿',null],
     ['ㄝ','f','ê','欸','ê','ㄟㄞㄧ',[['葉','ㄧㄝˋ'],['子','˙ㄗ']],'leaf','🍃',['也','也 (yě)']],
     ['ㄞ','f','ai','哀','āi','ㄟㄚㄢ',[['愛','ㄞˋ']],'love','❤️',null],
@@ -475,7 +506,7 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
     ['ㄣ','f','en','恩','ēn','ㄥㄢㄟ',[['門','ㄇㄣˊ']],'door','🚪',null],
     ['ㄤ','f','ang','昂','áng','ㄢㄥㄠ',[['糖','ㄊㄤˊ']],'candy','🍬',['尢','尢 (wāng)']],
     ['ㄥ','f','eng','鞥','ēng','ㄣㄤㄡ',[['風','ㄈㄥ']],'wind','🌬️',null],
-    ['ㄦ','f','er','兒','ér','ㄜㄖㄚ',[['耳','ㄦˇ'],['朵','˙ㄉㄨㄛ']],'ear','👂',['儿','儿 (ér)']]
+    ['ㄦ','f','er','兒','ér','ㄜㄖㄚ',[['耳','ㄦˇ']],'ear','👂',['儿','儿 (ér)']]
   ];
   const SYMS = RAW.map(r => { const k = r[2].replace('ü', 'v').replace('ê', 'eh'); return { s: r[0], t: r[1], py: r[2], ex: r[3], exPy: r[4], conf: [...r[5]], word: r[6], wordEn: r[7], pic: r[8], origin: r[9], aid: 'sym_' + k, wid: 'word_' + k }; });
   const BY = Object.fromEntries(SYMS.map(x => [x.s, x]));
@@ -491,18 +522,18 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
     ['ㄇㄧ', ['mī','mí','mǐ','mì'], '瞇迷米蜜', ['squint','lost','rice','honey']],
     ['ㄊㄨ', ['tū','tú','tǔ','tù'], '禿圖土兔', ['bald','picture','soil','rabbit']],
     ['ㄈㄟ', ['fēi','féi','fěi','fèi'], '飛肥匪費', ['fly','fat','bandit','fee']],
-    ['ㄍㄨㄛ', ['guō','guó','guǒ','guò'], '鍋國果過', ['pot','country','fruit','pass']],
+    ['ㄉㄧ', ['dī','dí','dǐ','dì'], '低敵底地', ['low','enemy','bottom','ground']],
     ['ㄅㄧ', ['bī','bí','bǐ','bì'], '逼鼻筆必', ['force','nose','pen','must']],
-    ['ㄑㄧ', ['qī','qí','qǐ','qì'], '七騎起氣', ['seven','ride','rise','air']],
+    ['ㄑㄧ', ['qī','qí','qǐ','qì'], '妻騎起氣', ['wife','ride','rise','air']],
     ['ㄐㄧ', ['jī','jí','jǐ','jì'], '雞急擠記', ['chicken','urgent','squeeze','remember']],
     ['ㄒㄧㄤ', ['xiāng','xiáng','xiǎng','xiàng'], '香詳想象', ['fragrant','detailed','think','elephant']]
   ].map(([zy, py, ch, en]) => ({ zy, py, ch: [...ch], en, id: py[0].normalize('NFD').replace(/[\u0300-\u036f]/g, '') }));
   const MARK = ['', 'ˊ', 'ˇ', 'ˋ'];
   const TONES = [
-    { n: 1, zh: '一聲', en: 'Tone 1', mark: 'ˉ', shape: '高平', shapeEn: 'high & level', chao: '55', note: '注音不標符號 · no mark in Zhuyin' },
-    { n: 2, zh: '二聲', en: 'Tone 2', mark: 'ˊ', shape: '上揚', shapeEn: 'rising', chao: '35', note: '像問「蛤？」· like asking "huh?"' },
-    { n: 3, zh: '三聲', en: 'Tone 3', mark: 'ˇ', shape: '低降再升', shapeEn: 'dip', chao: '214', note: '說話時常只念低的部分（半三聲）· often just low in speech' },
-    { n: 4, zh: '四聲', en: 'Tone 4', mark: 'ˋ', shape: '快速下降', shapeEn: 'falling', chao: '51', note: '像生氣說「不！」· like a firm "No!"' }
+    { n: 1, zh: '一聲', en: 'Tone 1', mark: 'ˉ', shape: '高平', shapeEn: 'high & level', chao: '55', note: '注音不標符號', noteEn: 'No mark in Zhuyin.' },
+    { n: 2, zh: '二聲', en: 'Tone 2', mark: 'ˊ', shape: '上揚', shapeEn: 'rising', chao: '35', note: '像問「蛤？」', noteEn: 'Like asking "huh?"' },
+    { n: 3, zh: '三聲', en: 'Tone 3', mark: 'ˇ', shape: '低降再升', shapeEn: 'dip', chao: '214', note: '說話時常只念低的部分（半三聲）', noteEn: 'In speech it is often just the low part.' },
+    { n: 4, zh: '四聲', en: 'Tone 4', mark: 'ˋ', shape: '快速下降', shapeEn: 'falling', chao: '51', note: '像生氣說「不！」', noteEn: 'Like a firm "No!"' }
   ];
   const zyT = (zy, t) => zy + MARK[t - 1];
 
@@ -561,12 +592,26 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
 
   // ======================= STORAGE =======================
   const KEY = 'zhuyin-quest-v1';
-  // Web edition (games.knittinghiyori.com sets window.ZQ_WEB = true): chapters 4–7 stay locked for the app.
-  const WEB = !!window.ZQ_WEB;
-  const track = (fn, p) => { try { if (window.hyGame && window.hyGame[fn]) window.hyGame[fn](p); } catch (e) {} };
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
   const store = Object.assign({ xp: 0, stars: {}, items: {}, learned: {}, scenes: {}, streak: { last: '', n: 0 }, settings: { slow: false, hint: false, sfx: true, all: false } }, load());
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+  // UI language: 'zh' (all Chinese, no pinyin, like a Taiwan classroom) or 'en' (all English UI; the Chinese being learned stays).
+  // ?lang=en / ?lang=zh in the URL wins, then the saved choice, then the browser language.
+  (function () {
+    let q = null; try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (q === 'zh' || q === 'en') store.settings.lang = q;
+    else if (store.settings.lang !== 'zh' && store.settings.lang !== 'en') store.settings.lang = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+  })();
+  const EN = () => store.settings.lang === 'en';
+  const T = (zh, en) => EN() ? en : zh;
+  // Ads and app promotion stay hidden until chapter 1 is cleared, so new players get a clean first session.
+  // Any future ad slot must check adsAllowed() first.
+  const adsAllowed = () => !!store.stars['1-B'];
+  // Web edition (games.knittinghiyori.com sets window.ZQ_WEB = true): chapters 4–7 stay locked for the app,
+  // "unlock all" is hidden, and rounds are reported to the site's analytics (window.hyGame).
+  const WEB = !!window.ZQ_WEB;
+  const track = (fn, p) => { try { if (window.hyGame && window.hyGame[fn]) window.hyGame[fn](p); } catch (e) {} };
+  if (WEB) store.settings.all = false;
   const DAY = 86400000, GAPS = [0, 1, 2, 4, 8, 16];
   function grade(key, ok) {
     const it = store.items[key] || (store.items[key] = { box: 0, due: 0, seen: 0, right: 0 });
@@ -605,15 +650,16 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
   function pickVoice() {
     const el = $('voice');
     const set = (txt, warn) => { el.textContent = txt; el.classList.toggle('warn', !!warn); };
-    if (!synth) { set('這個瀏覽器不能播放語音，請在設定打開「顯示提示字」。This browser cannot speak. Turn on "Show hint character".', true); return; }
+    if (!synth) { set(T('這個瀏覽器不能播放語音，請在設定打開「顯示提示字」。', 'This browser cannot speak. Turn on "Show hint character".'), true); return; }
     const all = synth.getVoices() || [];
     const zh = all.filter(v => /^(zh|cmn)/i.test(v.lang) && !/HK|yue|MO/i.test(v.lang));
     voice = zh.find(v => /TW|Hant/i.test(v.lang)) || zh.find(v => /Taiwan|Mei-?Jia|台灣|臺灣/i.test(v.name)) || zh[0] || null;
     if (voice) {
       const tw = /TW|Hant|Taiwan|Mei-?Jia|台灣|臺灣/i.test(voice.lang + voice.name);
-      set('語音 Voice：' + voice.name + (tw ? '' : '（不是台灣口音 Not a Taiwan voice）'), !tw);
-    } else if (all.length) set('這台裝置沒有中文語音，可在系統設定加入「中文（台灣）」。No Chinese voice on this device; add "Chinese (Taiwan)" in system settings.', true);
-    else if (voicesTried) set('找不到語音清單，播放時會試用系統預設中文語音。No voice list found; the system default will be tried.', true);
+      set(T('錄音無法載入時使用的語音：', 'Backup voice if a recording can’t load: ') + voice.name + (tw ? '' : T('（不是台灣口音）', ' (not a Taiwan voice)')), !tw);
+    } else if (all.length) set(T('這台裝置沒有中文語音，可在系統設定加入「中文（台灣）」。', 'No Chinese voice on this device. Add "Chinese (Taiwan)" in your system settings.'), true);
+    else if (voicesTried) set(T('找不到語音清單，播放時會試用系統預設中文語音。', 'No voice list found. The system default voice will be tried.'), true);
+    else set(T('正在尋找中文語音…', 'Looking for a Chinese voice…'));
   }
   if (synth) {
     if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice); else synth.onvoiceschanged = pickVoice;
@@ -637,28 +683,42 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
   }
   // Recorded voices: upload files as audio/<speaker>/<file id>.mp3 (ids from the recording script)
   // and list the speaker folders here, e.g. ['F01', 'M01', 'K01']. Empty = use the device's voice.
-  const AUDIO = { base: 'audio/', speakers: [] };
-  let curAudio = null;
-  function play(items, opts) {
-    if (!AUDIO.speakers.length) { say(items.map(i => i.text), opts); return; }
+  // audio/moe/ holds the Ministry of Education's 37 symbol readings (CC BY 4.0, see audio/moe/README.md);
+  // symbols always use them (mixed with any recorded speakers), everything else falls back to speech synthesis.
+  // audio/dict/ holds readings from the MOE《國語辭典簡編本》(CC BY-ND 3.0 TW, see audio/dict/README.md) for the tone
+  // characters and example words. The files are kept unedited; CLIP gives the end of the first segment (the
+  // character or word itself), and playback stops there.
+  const AUDIO = { base: 'audio/', speakers: [], symbolSpeakers: ['moe'], dictSpeakers: ['dict'] };
+  const CLIP = {"tone_qi1":0.64,"tone_di1":0.48,"tone_di2":0.48,"tone_di3":0.56,"tone_di4":0.48,"word_b":0.7,"word_p":0.93,"word_m":0.72,"word_t":0.79,"word_g":0.76,"word_k":0.74,"word_h":0.71,"word_q":1.14,"word_ch":0.7,"word_c":0.61,"word_u":0.59,"word_v":0.53,"word_o":0.52,"word_ao":0.71,"word_ou":0.56,"word_en":0.6,"word_ang":0.61,"word_j":0.5,"word_er":0.59,"tone_ma1":0.62,"tone_ma2":0.65,"tone_ma3":0.62,"tone_ma4":0.49,"tone_ba1":0.59,"tone_ba2":0.57,"tone_ba3":0.67,"tone_ba4":0.51,"tone_da1":0.43,"tone_da2":0.45,"tone_da3":0.55,"tone_da4":0.46,"tone_yi1":0.73,"tone_yi2":0.54,"tone_yi3":0.52,"tone_yi4":0.46,"tone_wu1":0.53,"tone_wu2":0.45,"tone_wu3":0.52,"tone_wu4":0.43,"tone_tang1":0.66,"tone_tang2":0.61,"tone_tang3":0.76,"tone_tang4":0.57,"tone_shi1":0.67,"tone_shi2":0.7,"tone_shi3":0.67,"tone_shi4":0.77,"tone_mi1":0.52,"tone_mi2":0.57,"tone_mi3":0.65,"tone_mi4":0.6,"tone_tu1":0.63,"tone_tu2":0.61,"tone_tu3":0.7,"tone_tu4":0.61,"tone_fei1":0.62,"tone_fei2":0.61,"tone_fei3":0.68,"tone_fei4":0.61,"tone_bi1":0.53,"tone_bi2":0.5,"tone_bi3":0.6,"tone_bi4":0.55,"tone_qi2":0.61,"tone_qi3":0.7,"tone_qi4":0.63,"tone_ji1":0.5,"tone_ji2":0.53,"tone_ji3":0.58,"tone_ji4":0.51,"tone_xiang1":0.74,"tone_xiang2":0.89,"tone_xiang3":0.86,"tone_xiang4":0.7,"word_f":0.68,"word_d":0.79,"word_n":0.97,"word_l":1.19,"word_x":1.65,"word_zh":0.87,"word_sh":0.54,"word_r":0.78,"word_z":0.69,"word_s":0.96,"word_i":0.54,"word_a":0.71,"word_e":0.47,"word_eh":0.71,"word_ai":0.39,"word_ei":0.7,"word_an":0.56,"word_eng":0.38};
+  let curAudio = null, clipTimer = null;
+  function play(items, opts, extra) {
+    const pool = AUDIO.speakers.concat(extra || []);
+    if (!pool.length) { say(items.map(i => i.text), opts); return; }
     if (curAudio) { curAudio.pause(); curAudio = null; }
+    clearTimeout(clipTimer);
     if (synth) synth.cancel();
-    const sp = pick(AUDIO.speakers); let k = 0;
+    const sp = pick(pool); let k = 0;
     const next = () => {
       if (k >= items.length) return;
       const it = items[k++], a = new Audio(AUDIO.base + sp + '/' + it.id + '.mp3');
-      curAudio = a; a.onended = () => setTimeout(next, 250);
+      const end = sp === 'dict' ? CLIP[it.id] : 0, rate = store.settings.slow ? 0.75 : 1;
+      a.playbackRate = rate;
+      curAudio = a;
+      const done = () => { if (curAudio !== a) return; clearTimeout(clipTimer); a.pause(); setTimeout(next, 250); };
+      a.onended = done;
+      if (end) a.addEventListener('playing', () => { clearTimeout(clipTimer); clipTimer = setTimeout(done, Math.max(0, end - a.currentTime) * 1000 / rate); }, { once: true });
       a.play().catch(() => say(items.slice(k - 1).map(i => i.text), opts));
     };
     next();
     const p = document.querySelector('.play');
     if (p && !(opts && opts.quiet)) { p.classList.remove('speaking'); void p.offsetWidth; p.classList.add('speaking'); }
   }
-  const speakSym = (s, o) => play([{ id: BY[s].aid, text: BY[s].ex }], o);
-  const speakWord = s => play([{ id: BY[s].wid, text: BY[s].word.map(w => w[0]).join('') }]);
+  const speakSym = (s, o) => play([{ id: BY[s].aid, text: BY[s].ex }], o, AUDIO.symbolSpeakers);
+  const dictPool = ids => ids.every(id => CLIP[id]) ? AUDIO.dictSpeakers : [];
+  const speakWord = s => play([{ id: BY[s].wid, text: BY[s].word.map(w => w[0]).join('') }], undefined, dictPool([BY[s].wid]));
   const toneItem = (si, t) => ({ id: 'tone_' + TONE_SETS[si].id + t, text: TONE_SETS[si].ch[t - 1] });
-  const speakTone = (si, t, o) => play([toneItem(si, t)], o);
-  const speakTones = (si, ts) => play(ts.map(t => toneItem(si, t)));
+  const speakTone = (si, t, o) => play([toneItem(si, t)], o, dictPool([toneItem(si, t).id]));
+  const speakTones = (si, ts) => { const items = ts.map(t => toneItem(si, t)); play(items, undefined, dictPool(items.map(i => i.id))); };
   const speakQ = (q, o) => q.kind === 'sym' ? speakSym(q.answer, o) : speakTone(q.si, q.t, o);
   let actx = null;
   function sfx(kind) {
@@ -708,7 +768,7 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
   const heartSVG = full => '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="' + (full ? 'full' : 'empty') + '" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.2 0 3.6 1.2 4.4 2.5.8-1.3 2.2-2.5 4.4-2.5 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>';
   const markSVG = '<svg class="mark mark-o" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M52 9 C79 8 95 28 92 53 C89 79 68 93 46 92 C21 90 7 71 9 47 C11 24 31 9 60 12"/></svg>' +
     '<svg class="mark mark-x" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M24 22 L77 79"/><path pathLength="1" d="M77 23 L23 78"/></svg>';
-  const starsHTML = (n, cls) => '<span class="' + (cls || 'stars') + '" aria-label="' + n + ' 顆星 stars">' + [1, 2, 3].map(i => '<span class="' + (i <= n ? 'on' : '') + '">★</span>').join('') + '</span>';
+  const starsHTML = (n, cls) => '<span class="' + (cls || 'stars') + '" aria-label="' + T(n + ' 顆星', n + ' stars') + '">' + [1, 2, 3].map(i => '<span class="' + (i <= n ? 'on' : '') + '">★</span>').join('') + '</span>';
   const speakerSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 
   // ======================= HEROINE & STORY =======================
@@ -767,7 +827,7 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
     'c1-in': [
       ['lan', '村子裡的人說話，都變成咕嚕咕嚕的聲音了！', 'Everyone in the village can only make gurgling noises!'],
       ['lan', '先學嘴唇魔法 ㄅㄆㄇㄈ。嘴唇一碰，咒語就出來了。', 'Let’s start with lip magic: ㄅㄆㄇㄈ. Touch your lips together and the spell comes out.'],
-      ['yin', '爸爸的 ㄅ、媽媽的 ㄇ……我記住了！', 'ㄅ like 爸爸, ㄇ like 媽媽… got it!']
+      ['yin', '爸爸的 ㄅ、媽媽的 ㄇ、包子的 ㄅ、帽子的 ㄇ……我記住了！', 'ㄅ like 爸爸 and 包子, ㄇ like 媽媽 and 帽子… got it!']
     ],
     'c1-out': [
       ['narr', '村子裡又聽得到「爸爸」「媽媽」的聲音了。', 'The village can say 爸爸 and 媽媽 again.'],
@@ -825,31 +885,35 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
       ['yin', '阿嬤，我現在可以自己念故事書給你聽了！', 'Grandma, now I can read the storybook to you myself!']
     ]
   };
+  let sceneRender = null;
   function playScene(key, done) {
     const lines = SCENES[key];
     if (!lines) { if (done) done(); return; }
     let i = 0;
-    const names = { yin: '音音 Yinyin', lan: '藍藍 Lanlan', king: '吞音王 Gobbler King' };
+    const names = () => ({ yin: T('音音', 'Yinyin'), lan: T('藍藍', 'Lanlan'), king: T('吞音王', 'Gobbler King') });
     const face = w => w === 'yin' ? yinSVG(rankOf(levelOf(store.xp)).color) : w === 'lan' ? lanSVG() : monsterSVG(CHAPTERS[6], true);
     const o = document.createElement('div');
-    o.className = 'overlay'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', '劇情 Story');
+    o.className = 'overlay'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', T('劇情', 'Story'));
     const onKey = e => { if (e.key === 'Escape') end(); };
-    const end = () => { o.remove(); document.removeEventListener('keydown', onKey); store.scenes[key] = true; save(); if (done) done(); };
+    const end = () => { o.remove(); sceneRender = null; document.removeEventListener('keydown', onKey); store.scenes[key] = true; save(); if (done) done(); };
     const adv = () => { if (i < lines.length - 1) { i++; render(); } else end(); };
     const render = () => {
-      const [w, zh, en] = lines[i];
-      o.innerHTML = '<div class="dlg' + (w === 'narr' ? ' narr' : '') + '" id="dlg">' +
+      const [w, zh, en] = lines[i], nm = names()[w];
+      o.innerHTML = '<div class="dlg' + (w === 'narr' ? ' narr' : '') + '" id="dlg" lang="' + T('zh-Hant-TW', 'en') + '">' +
         (w === 'narr' ? '' : '<div class="dlg-p glow">' + face(w) + '</div>') +
-        '<div>' + (names[w] ? '<div class="who">' + names[w] + '</div>' : '') + '<p class="zhl">' + zh + '</p><p class="enl">' + en + '</p></div>' +
-        '<div class="nav-row"><button class="linkbtn" id="dskip">跳過 Skip</button><span class="count">' + (i + 1) + ' / ' + lines.length + '</span>' +
-        '<button class="btn" id="dnext">' + (i < lines.length - 1 ? '下一句 <small>Next</small>' : '出發！ <small>Let’s go</small>') + '</button></div></div>';
+        '<div>' + (nm ? '<div class="who">' + nm + '</div>' : '') + '<p class="zhl' + (EN() ? ' isen' : '') + '">' + T(zh, en) + '</p></div>' +
+        '<div class="nav-row"><span class="row" style="gap:12px"><button class="linkbtn" id="dskip">' + T('跳過', 'Skip') + '</button>' +
+        '<button class="linkbtn" id="dlang" lang="' + T('en', 'zh-Hant-TW') + '">' + T('English', '中文') + '</button></span><span class="count">' + (i + 1) + ' / ' + lines.length + '</span>' +
+        '<button class="btn" id="dnext">' + (i < lines.length - 1 ? T('下一句', 'Next') : T('出發！', 'Let’s go!')) + '</button></div></div>';
       $('dskip').onclick = e => { e.stopPropagation(); end(); };
+      $('dlang').onclick = e => { e.stopPropagation(); setLang(EN() ? 'zh' : 'en'); };
       $('dnext').onclick = e => { e.stopPropagation(); adv(); };
       $('dlg').onclick = adv;
       $('dnext').focus({ preventScroll: true });
     };
     document.addEventListener('keydown', onKey);
     document.body.appendChild(o);
+    sceneRender = render;
     render();
   }
   const dayKey = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
@@ -861,13 +925,14 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
   }
   function streakHTML() {
     const alive = store.streak.last === dayKey(new Date()) || store.streak.last === dayKey(new Date(Date.now() - DAY));
-    return alive && store.streak.n ? '<span class="streak">連續修行 ' + store.streak.n + ' 天 · ' + store.streak.n + '-day streak</span>'
-      : '<span class="streak">今天也來修行吧 · Start today’s practice</span>';
+    return alive && store.streak.n ? '<span class="streak">' + T('連續修行 ' + store.streak.n + ' 天', store.streak.n + '-day streak') + '</span>'
+      : '<span class="streak">' + T('今天也來修行吧', 'Start today’s practice') + '</span>';
   }
-  const TIPS = ['這個咒語等一下會再出現，再試一次！ It will come back soon.', '慢慢聽，魔法不用急。 Listen slowly. Magic can’t be rushed.', '錯了也是修行的一部分！ Mistakes are part of training.'];
-  const TONE_TIP = '舉起手，跟著音高畫一畫。 Trace the pitch with your hand.';
+  const TIPS = [['這個咒語等一下會再出現，再試一次！', 'This spell will come back soon. Try again!'], ['慢慢聽，魔法不用急。', 'Listen slowly. Magic can’t be rushed.'], ['錯了也是修行的一部分！', 'Mistakes are part of training!']];
+  const TONE_TIP = ['舉起手，跟著音高畫一畫。', 'Raise your hand and trace the pitch.'];
 
   // ======================= PROGRESS =======================
+  let view = null; // redraws the current screen (used by the language switch)
   const stageIndex = id => STAGES.findIndex(s => s.id === id);
   function unlocked(stage) {
     if (WEB && !stage.ch.free) return false;
@@ -889,46 +954,42 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
 
   // ======================= MAP =======================
   function showMap() {
-    setNav('map'); stopBattle();
+    setNav('map'); stopBattle(); view = showMap;
     const nextOpen = STAGES.find(s => unlocked(s) && !store.stars[s.id]);
-    const rk = rankOf(levelOf(store.xp));
+    const rk = rankOf(levelOf(store.xp)), promo = adsAllowed();
     let html = '<section class="storyhead"><div class="portraits"><div class="portrait yinp glow">' + yinSVG(rk.color) + '</div><div class="portrait lanp">' + lanSVG() + '</div></div>' +
-      '<div class="txt"><span class="rank" style="background:' + rk.color + '">' + rk.zh + ' · ' + rk.en + '</span>' +
-      '<h1>吞音怪偷走了島上的聲音！</h1><p class="en" style="margin:0">Help Yinyin learn Zhuyin spells and win back the island’s sounds.</p>' +
-      '<div class="row"><button class="btn ghost" id="replayPrologue">看序章 <small>Prologue</small></button>' + streakHTML() + '</div></div></section>' +
-      '<section class="chapters" aria-label="章節 Chapters">';
+      '<div class="txt"><span class="rank" style="background:' + rk.color + '">' + T(rk.zh, rk.en) + '</span>' +
+      '<h1' + (EN() ? ' class="isen"' : '') + '>' + T('吞音怪偷走了島上的聲音！', 'The Gobblers stole the island’s sounds!') + '</h1>' +
+      '<p style="margin:0">' + T('幫音音學會注音咒語，把聲音找回來。', 'Help Yinyin learn Zhuyin spells and win them back.') + '</p>' +
+      '<div class="row"><button class="btn ghost" id="replayPrologue">' + T('看序章', 'Prologue') + '</button>' + streakHTML() + '</div></div></section>' +
+      '<section class="chapters" aria-label="' + T('章節', 'Chapters') + '">';
     CHAPTERS.forEach(ch => {
       const open = unlocked(ch.stages[0]);
       html += '<article class="chapter' + (open ? '' : ' locked') + '" style="--cc:var(' + ch.cc + ')">' +
         '<div class="emblem">' + monsterSVG(ch, false) + '</div><div class="ch-body"><div class="ch-head">' +
-        '<span class="num">CH ' + ch.n + '</span><h3>' + ch.zh + '</h3><span class="en">' + ch.en + '</span>' +
-        (ch.free ? '<span class="tag free">網頁免費 Free on web</span>' : '<span class="tag app">App 完整版' + (WEB ? '・即將推出 Coming soon' : ' Full app') + '</span>') +
+        '<span class="num">' + T('第 ' + ch.n + ' 章', 'CH ' + ch.n) + '</span><h3' + (EN() ? ' class="isen"' : '') + '>' + T(ch.zh, ch.en) + '</h3>' +
+        (promo ? (ch.free ? '<span class="tag free">' + T('網頁免費', 'Free on web') + '</span>' : '<span class="tag app">' + (WEB ? T('App 完整版・即將推出', 'Coming in the app') : T('App 完整版', 'Full app')) + '</span>') : '') +
         '</div><div class="nodes">';
       ch.stages.forEach(s => {
-        const ok = unlocked(s), st = store.stars[s.id] || 0;
-        const face = s.boss ? '王' : s.type === 'sym' ? s.learn.join('') : s.type === 'tone' ? s.tones.map(t => TONES[t - 1].mark).join('') : s.id.slice(2);
+        const ok = unlocked(s), st = store.stars[s.id] || 0, nm = T(s.zh, s.en);
+        const face = s.boss ? T('王', 'BOSS') : s.type === 'sym' ? s.learn.join('') : s.type === 'tone' ? s.tones.map(t => TONES[t - 1].mark).join('') : s.id.slice(2);
         html += '<button class="node' + (s.boss ? ' boss' : '') + (s === nextOpen ? ' open' : '') + '" data-stage="' + s.id + '"' + (ok ? '' : ' disabled') +
-          ' aria-label="' + s.id + ' ' + s.zh + ' ' + s.en + (ok ? '' : '（未解鎖 locked）') + '">' +
+          ' aria-label="' + s.id + ' ' + nm + (ok ? '' : T('（未解鎖）', ' (locked)')) + '">' +
           '<span class="dot" style="font-size:' + (face.length > 3 ? '.72rem' : face.length > 2 ? '.85rem' : '') + '">' + face + '</span>' +
-          '<span class="lbl">' + s.zh + '<br><span class="en">' + s.en + '</span></span>' + starsHTML(st) + '</button>';
+          '<span class="lbl">' + nm + '</span>' + starsHTML(st) + '</button>';
       });
       html += '</div></div></article>';
     });
-    html += '</section>' +
-      '<section class="cols">' +
-      '<div class="panel"><h3>為什麼這樣設計 <span class="en">Why it works</span></h3><ul>' +
-      '<li>先聽詞語、再認符號，跟台灣小一的「綜合教學法」一樣。<span class="en">Word first, then the symbol, like Grade 1 in Taiwan.</span></li>' +
-      '<li>容易混淆的音放在一起考（ㄓ/ㄗ、ㄣ/ㄥ）。<span class="en">Sound-alikes are tested side by side.</span></li>' +
-      '<li>答錯的題目幾題後會再出現，練習室依遺忘曲線安排複習。<span class="en">Missed items come back; Review follows spaced repetition.</span></li>' +
-      '<li>聲調用 1–5 音高圖和手勢記憶。<span class="en">Tones are drawn as pitch contours on a 1–5 scale.</span></li></ul></div>' +
-      '<div class="panel"><h3>App 完整版會多什麼 <span class="en">What the full app adds</span></h3><ul>' +
-      '<li>男女老少多人真人錄音 <span class="en">Real voices from many speakers</span></li>' +
-      '<li>開口念、看自己的聲調曲線 <span class="en">Speak and see your own tone curve</span></li>' +
-      '<li>第 4–7 章、拼讀與詞語關卡 <span class="en">Chapters 4–7, blending and word stages</span></li>' +
-      '<li>家長與老師的學習報告、班級模式 <span class="en">Parent and teacher reports, class mode</span></li>' +
-      '<li>離線使用、可列印字帖 <span class="en">Offline play, printable worksheets</span></li></ul>' +
-      (WEB ? '<p style="font-size:.85rem">網頁版免費玩第 1–3 章，第 4–7 章會在 App 完整版推出。<span class="en">Chapters 1–3 are free on the web. Chapters 4–7 are coming in the app.</span></p>'
-          : '<p class="en" style="font-size:.8rem">This preview lets you play every chapter.</p>') + '</div></section>';
+    html += '</section><section class="cols">' +
+      '<div class="panel"><h3>' + T('為什麼這樣設計', 'Why it works') + '</h3><ul>' +
+      T('<li>先聽詞語、再認符號，跟台灣小一的「綜合教學法」一樣。</li><li>容易混淆的音放在一起考（ㄓ/ㄗ、ㄣ/ㄥ）。</li><li>答錯的題目幾題後會再出現，練習室依遺忘曲線安排複習。</li><li>聲調用 1–5 音高圖和手勢記憶。</li>',
+        '<li>Word first, then the symbol, the way Grade 1 is taught in Taiwan.</li><li>Sound-alikes are tested side by side (ㄓ/ㄗ, ㄣ/ㄥ).</li><li>Missed items come back a few questions later, and Practice follows spaced repetition.</li><li>Tones are drawn as pitch contours on a 1–5 scale, with hand gestures.</li>') +
+      '</ul></div>' +
+      (promo ? '<div class="panel"><h3>' + T('App 完整版會多什麼', 'What the full app adds') + '</h3><ul>' +
+        T('<li>男女老少多人真人錄音</li><li>開口念、看自己的聲調曲線</li><li>第 4–7 章、拼讀與詞語關卡</li><li>家長與老師的學習報告、班級模式</li><li>離線使用、可列印字帖</li>',
+          '<li>Real voices from many speakers</li><li>Speak and see your own tone curve</li><li>Chapters 4–7, blending and word stages</li><li>Parent and teacher reports, class mode</li><li>Offline play, printable worksheets</li>') +
+        '</ul><p class="note">' + (WEB ? T('網頁版免費玩第 1–3 章，第 4–7 章會在 App 完整版推出。', 'Chapters 1–3 are free on the web. Chapters 4–7 are coming in the app.') : T('這個試玩版可以玩所有章節。', 'This preview lets you play every chapter.')) + '</p></div>' : '') +
+      '</section>';
     app.innerHTML = html;
     app.querySelectorAll('.node').forEach(b => b.addEventListener('click', () => startStage(b.dataset.stage)));
     $('replayPrologue').onclick = () => playScene('prologue');
@@ -941,15 +1002,16 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
     return '<span class="w">' + sym.word.map(([c, zy]) => '<ruby>' + c + '<rt>' + esc(zy).split(sym.s).join('<mark>' + sym.s + '</mark>') + '</rt></ruby>').join('') + '</span>';
   }
   function symCard(sym, ch) {
+    // zh mode: no pinyin or English glosses, like a Taiwan classroom. en mode: pinyin + English.
     return '<div class="card" style="--cc:var(' + (ch ? ch.cc : '--c1') + ')">' +
       '<div class="card-top"><div class="bigsym"><span>' + sym.s + '</span></div><div class="facts">' +
-      '<div class="py">' + sym.py + '</div>' +
-      '<div class="origin">念 Sounds like：<b>' + sym.ex + '</b> ' + sym.exPy + '</div>' +
-      (sym.origin ? '<div class="origin">字源 Origin：<b>' + sym.origin[0] + '</b> ' + esc(sym.origin[1]) + '</div>' : '') +
+      (EN() ? '<div class="py">' + sym.py + '</div>' : '') +
+      '<div class="origin">' + T('念起來像：', 'Sounds like: ') + '<b>' + sym.ex + '</b>' + (EN() ? ' ' + sym.exPy : '') + '</div>' +
+      (sym.origin ? '<div class="origin">' + T('字源：', 'Origin: ') + '<b>' + sym.origin[0] + '</b>' + (EN() ? ' ' + esc(sym.origin[1]) : '') + '</div>' : '') +
       '</div></div>' +
-      '<div class="word"><span class="pic" aria-hidden="true">' + sym.pic + '</span>' + wordHTML(sym) + '<span class="wen">' + esc(sym.wordEn) + '</span></div>' +
-      '<div class="row"><button class="btn" data-say-sym="' + sym.s + '">聽符號 <small>Hear symbol</small></button>' +
-      '<button class="btn ghost" data-say-word="' + sym.s + '">聽詞語 <small>Hear word</small></button></div></div>';
+      '<div class="word"><span class="pic" aria-hidden="true">' + sym.pic + '</span>' + wordHTML(sym) + (EN() ? '<span class="wen">' + esc(sym.wordEn) + '</span>' : '') + '</div>' +
+      '<div class="row"><button class="btn" data-say-sym="' + sym.s + '">' + T('聽符號', 'Hear the symbol') + '</button>' +
+      '<button class="btn ghost" data-say-word="' + sym.s + '">' + T('聽詞語', 'Hear the word') + '</button></div></div>';
   }
   function bindSay(root) {
     root.querySelectorAll('[data-say-sym]').forEach(b => b.addEventListener('click', () => speakSym(b.dataset.saySym)));
@@ -959,24 +1021,24 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
   function toneLesson(stage) {
     const set = TONE_SETS[0];
     return '<div class="card" style="--cc:var(' + stage.ch.cc + ')">' +
-      '<p style="margin:0">同一個音，聲調不同，意思就不同。<span class="en">Same sound, different pitch, different word.</span></p>' +
+      '<p style="margin:0">' + T('同一個音，聲調不同，意思就不同。', 'Same sound, different pitch, different word.') + '</p>' +
       '<div class="tones">' + TONES.map(t => {
         const on = stage.tones.includes(t.n);
         return '<button class="tonecard' + (on ? '' : ' dim') + '" data-say-tone="' + t.n + '" data-set="0">' + contour(t.n) +
-          '<b>' + t.zh + ' ' + (t.n === 1 ? '' : t.mark) + '</b><span class="kai" style="font-size:1.4rem">' + set.ch[t.n - 1] + ' ' + zyT(set.zy, t.n) + '</span>' +
-          '<small>' + set.py[t.n - 1] + ' · ' + set.en[t.n - 1] + '</small><small>' + t.shape + ' ' + t.shapeEn + ' · ' + t.chao + '</small></button>';
+          '<b>' + T(t.zh, t.en) + ' ' + (t.n === 1 ? '' : t.mark) + '</b><span class="kai" style="font-size:1.4rem">' + set.ch[t.n - 1] + ' ' + zyT(set.zy, t.n) + '</span>' +
+          (EN() ? '<small>' + set.py[t.n - 1] + ' · ' + set.en[t.n - 1] + '</small>' : '') + '<small>' + T(t.shape, t.shapeEn) + ' · ' + t.chao + '</small></button>';
       }).join('') + '</div>' +
-      '<div class="row"><button class="btn" id="hearAll">聽四聲 <small>Hear all four</small></button></div>' +
-      '<div class="tip">' + TONES.filter(t => stage.tones.includes(t.n)).map(t => '<div><b>' + t.zh + '</b>：' + t.note + '</div>').join('') +
-      '<div>一邊聽一邊用手畫出音高，記得更牢。<span class="en">Trace the pitch with your hand while you listen; it helps you remember.</span></div></div></div>';
+      '<div class="row"><button class="btn" id="hearAll">' + T('聽四聲', 'Hear all four') + '</button></div>' +
+      '<div class="tip">' + TONES.filter(t => stage.tones.includes(t.n)).map(t => '<div><b>' + T(t.zh, t.en) + '</b>' + T('：', ': ') + T(t.note, t.noteEn) + '</div>').join('') +
+      '<div>' + T('一邊聽一邊用手畫出音高，記得更牢。', 'Trace the pitch with your hand while you listen. It helps you remember.') + '</div></div></div>';
   }
   function blendLesson(stage) {
     return '<div class="card" style="--cc:var(' + stage.ch.cc + ')">' +
-      '<p style="margin:0">看到 <span class="kai" style="font-size:1.5rem">ㄇㄚ</span> 就直接念出 <b>mā</b>，不要一個一個念。<br><span class="en">Read the whole syllable at once. Don\'t sound out each symbol.</span></p>' +
-      '<div class="word"><span class="kai" style="font-size:2rem">ㄇ ＋ ㄚ → ㄇㄚ</span><span class="kai" style="font-size:2rem">媽</span><span class="wen">mā · mom</span></div>' +
-      '<div class="word"><span class="kai" style="font-size:2rem">ㄍ ＋ ㄨ ＋ ㄛ → ㄍㄨㄛˊ</span><span class="kai" style="font-size:2rem">國</span><span class="wen">guó · country</span></div>' +
-      '<div class="row"><button class="btn" id="hearBlend1">聽 媽 <small>Hear mā</small></button><button class="btn ghost" id="hearBlend2">聽 國 <small>Hear guó</small></button></div>' +
-      '<div class="tip">聲調符號寫在最後面，一聲不標。<span class="en">The tone mark goes at the end. Tone 1 has no mark.</span></div></div>';
+      '<p style="margin:0">' + T('看到 <span class="kai" style="font-size:1.5rem">ㄇㄚ</span> 就直接念出「媽」，不要一個一個念。', 'When you see <span class="kai" style="font-size:1.5rem">ㄇㄚ</span>, say <b>mā</b> all at once. Don’t sound out each symbol.') + '</p>' +
+      '<div class="word"><span class="kai" style="font-size:2rem">ㄇ ＋ ㄚ → ㄇㄚ</span><span class="kai" style="font-size:2rem">媽</span>' + (EN() ? '<span class="wen">mā · mom</span>' : '') + '</div>' +
+      '<div class="word"><span class="kai" style="font-size:2rem">ㄒ ＋ ㄧ ＋ ㄤ → ㄒㄧㄤˇ</span><span class="kai" style="font-size:2rem">想</span>' + (EN() ? '<span class="wen">xiǎng · think</span>' : '') + '</div>' +
+      '<div class="row"><button class="btn" id="hearBlend1">' + T('聽「媽」', 'Hear mā') + '</button><button class="btn ghost" id="hearBlend2">' + T('聽「想」', 'Hear xiǎng') + '</button></div>' +
+      '<div class="tip">' + T('聲調符號寫在最後面，一聲不標。', 'The tone mark goes at the end. Tone 1 has no mark.') + '</div></div>';
   }
   function startStage(id) {
     const stage = STAGES.find(s => s.id === id);
@@ -986,12 +1048,14 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
     if (stage.boss) { startBattle(stage); return; }
     let i = 0;
     const render = () => {
+      view = render;
       const total = cards ? cards.length : 1;
-      app.innerHTML = '<div class="learn-head"><h2>' + stage.id + ' ' + stage.zh + ' <span class="en" style="font-size:1rem">' + stage.en + '</span></h2>' +
-        '<span class="step">認識新朋友 Meet new ' + (stage.type === 'sym' ? 'symbols' : stage.type === 'tone' ? 'tones' : 'skills') + ' · ' + (i + 1) + ' / ' + total + '</span></div>' +
+      const what = stage.type === 'sym' ? T('認識新符號', 'Meet new symbols') : stage.type === 'tone' ? T('認識聲調', 'Meet the tones') : T('學新技巧', 'New skill');
+      app.innerHTML = '<div class="learn-head"><h2' + (EN() ? ' class="isen"' : '') + '>' + stage.id + ' ' + T(stage.zh, stage.en) + '</h2>' +
+        '<span class="step">' + what + ' · ' + (i + 1) + ' / ' + total + '</span></div>' +
         (cards ? symCard(cards[i], stage.ch) : stage.type === 'tone' ? toneLesson(stage) : blendLesson(stage)) +
-        '<div class="row" style="justify-content:space-between"><button class="btn ghost" id="lback">回地圖 <small>Map</small></button><div class="row">' +
-        (cards && i < total - 1 ? '<button class="btn ghost" id="lskip">跳過 <small>Skip</small></button><button class="btn" id="lnext">下一個 <small>Next</small></button>' : '<button class="btn" id="lgo">開始戰鬥 <small>Battle!</small></button>') +
+        '<div class="row" style="justify-content:space-between"><button class="btn ghost" id="lback">' + T('回地圖', 'Map') + '</button><div class="row">' +
+        (cards && i < total - 1 ? '<button class="btn ghost" id="lskip">' + T('跳過', 'Skip') + '</button><button class="btn" id="lnext">' + T('下一個', 'Next') + '</button>' : '<button class="btn" id="lgo">' + T('開始戰鬥', 'Battle!') + '</button>') +
         '</div></div>';
       bindSay(app);
       $('lback').onclick = showMap;
@@ -1000,7 +1064,7 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
       if ($('lgo')) $('lgo').onclick = () => startBattle(stage);
       if ($('hearAll')) $('hearAll').onclick = () => speakTones(0, stage.tones);
       if ($('hearBlend1')) $('hearBlend1').onclick = () => speakTone(0, 1);
-      if ($('hearBlend2')) $('hearBlend2').onclick = () => speakTone(10, 2);
+      if ($('hearBlend2')) $('hearBlend2').onclick = () => speakTone(14, 3);
     };
     render();
     window.scrollTo(0, 0);
@@ -1015,8 +1079,8 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
     const t = BY[target];
     return {
       kind: 'sym', key: 'sym:' + target, answer: target, speak: t.ex, hint: t.ex,
-      options: ids.map(s => ({ id: s, html: '<span class="sym">' + s + '</span>' })),
-      info: '<b>' + t.s + '</b>　' + t.py + '　·　' + '<b>' + t.ex + '</b> ' + t.exPy + '　·　' + t.pic + ' <b>' + t.word.map(w => w[0]).join('') + '</b> ' + esc(t.wordEn),
+      options: ids.map(s => ({ id: s, html: () => '<span class="sym">' + s + '</span>' })),
+      info: () => '<b>' + t.s + '</b>　' + (EN() ? t.py + '　·　' : '') + '<b>' + t.ex + '</b>' + (EN() ? ' ' + t.exPy : '') + '　·　' + t.pic + ' <b>' + t.word.map(w => w[0]).join('') + '</b>' + (EN() ? ' ' + esc(t.wordEn) : ''),
       label: s => s
     };
   }
@@ -1025,9 +1089,9 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
     const ch = set.ch[tone - 1];
     return {
       kind: 'tone', key: 'tone:' + tone, answer: String(tone), speak: ch, hint: ch, set: si, allowed, si, t: tone,
-      options: allowed.map(n => ({ id: String(n), html: contour(n, { mini: true }) + '<span class="sub">' + TONES[n - 1].zh + ' ' + (n === 1 ? '' : TONES[n - 1].mark) + ' · ' + TONES[n - 1].en + '</span>' })),
-      info: '<b>' + ch + '</b> ' + zyT(set.zy, tone) + '　' + set.py[tone - 1] + ' · ' + esc(set.en[tone - 1]) + '　·　' + TONES[tone - 1].zh + ' ' + TONES[tone - 1].en,
-      label: id => TONES[+id - 1].zh
+      options: allowed.map(n => ({ id: String(n), html: () => contour(n, { mini: true }) + '<span class="sub">' + T(TONES[n - 1].zh, TONES[n - 1].en) + ' ' + (n === 1 ? '' : TONES[n - 1].mark) + '</span>' })),
+      info: () => '<b>' + ch + '</b> ' + zyT(set.zy, tone) + (EN() ? '　' + set.py[tone - 1] + ' · ' + esc(set.en[tone - 1]) : '') + '　·　' + T(TONES[tone - 1].zh, TONES[tone - 1].en),
+      label: id => T(TONES[+id - 1].zh, TONES[+id - 1].en)
     };
   }
   const SYLL = TONE_SETS.flatMap((s, si) => s.ch.map((c, k) => ({ si, t: k + 1, zy: s.zy, ch: c, py: s.py[k], en: s.en[k] })));
@@ -1047,8 +1111,8 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
     labels = shuffle([...new Set(labels)]);
     return {
       kind: 'blend', key: 'blend', answer: zyT(x.zy, x.t), speak: x.ch, hint: x.ch, si: x.si, t: x.t,
-      options: labels.map(l => ({ id: l, html: '<span class="sym spell">' + l + '</span>' })),
-      info: '<b>' + x.ch + '</b> ' + zyT(x.zy, x.t) + '　' + x.py + ' · ' + esc(x.en),
+      options: labels.map(l => ({ id: l, html: () => '<span class="sym spell">' + l + '</span>' })),
+      info: () => '<b>' + x.ch + '</b> ' + zyT(x.zy, x.t) + (EN() ? '　' + x.py + ' · ' + esc(x.en) : ''),
       label: l => l
     };
   }
@@ -1092,69 +1156,86 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
   let B = null, advanceTimer = null;
   function stopBattle() { clearTimeout(advanceTimer); if (B) track('roundEnd', { result: 'quit', item_count: B.i, correct_count: Math.max(0, B.i - B.mistakes) }); B = null; }
   function startBattle(stage) {
-    setNav(stage ? 'map' : 'train');
     clearTimeout(advanceTimer);
     const queue = stage ? buildQueue(stage) : reviewQueue();
-    if (!queue.length) { toast('還沒有可以複習的內容 Nothing to review yet'); showMap(); return; }
+    if (!queue.length) { toast(T('還沒有可以複習的內容', 'Nothing to review yet')); showMap(); return; }
     const ch = stage ? stage.ch : { cc: '--c2', foe: ['稻草人', 'Practice Scarecrow'], deco: 'hat', n: 0 };
-    B = { stage, ch, queue, i: 0, hp: queue.length, maxHp: queue.length, hearts: 5, maxHearts: 5, combo: 0, best: 0, mistakes: 0, xp: 0, answered: false, review: !stage };
+    B = { stage, ch, queue, i: 0, hp: queue.length, maxHp: queue.length, hearts: 5, maxHearts: 5, combo: 0, best: 0, mistakes: 0, xp: 0, answered: false, picked: null, review: !stage };
     track('roundStart', { option: stage ? (stage.boss ? 'boss' : 'stage') : 'review', level: stage ? 'l' + String(stageIndex(stage.id) + 1).padStart(2, '0') : 'l00' });
-    const foeName = stage && stage.boss ? stage.zh : ch.foe[0];
-    const foeEn = stage && stage.boss ? ch.foe[1] + ' King' : ch.foe[1];
-    app.innerHTML = '<section class="battle" style="--cc:var(' + ch.cc + ')" aria-label="戰鬥 Battle">' +
+    battleShell();
+    renderQ(true);
+    window.scrollTo(0, 0);
+  }
+  // Draws the battle frame from B, so it can be redrawn in the other language without losing the fight.
+  function battleShell() {
+    const { stage, ch } = B, boss = stage && stage.boss;
+    view = () => { battleShell(); renderQ(false); };
+    setNav(stage ? 'map' : 'train');
+    const foeName = boss ? T(stage.zh, ch.foe[1] + ' King') : T(ch.foe[0], ch.foe[1]);
+    app.innerHTML = '<section class="battle" style="--cc:var(' + ch.cc + ')" aria-label="' + T('戰鬥', 'Battle') + '">' +
       '<div class="arena" id="arena"><div class="hero"><div class="yin" id="yin">' + yinSVG(rankOf(levelOf(store.xp)).color) + '</div>' +
-      '<div class="me"><div class="hearts" id="hearts" aria-label="魔力 Hearts"></div><div class="combo" id="combo"></div></div></div>' +
-      '<div class="foe"><div class="monster' + (stage && stage.boss ? ' boss' : '') + '" id="mon">' + monsterSVG(ch, stage && stage.boss) + '</div>' +
-      '<div class="foe-info"><div class="foe-name">' + foeName + '<small>' + foeEn + '</small></div>' +
+      '<div class="me"><div class="hearts" id="hearts" aria-label="' + T('魔力', 'Hearts') + '"></div><div class="combo" id="combo"></div></div></div>' +
+      '<div class="foe"><div class="monster' + (boss ? ' boss' : '') + '" id="mon">' + monsterSVG(ch, boss) + '</div>' +
+      '<div class="foe-info"><div class="foe-name' + (EN() ? ' isen' : '') + '">' + foeName + '</div>' +
       '<div class="hp"><i id="hpfill" style="width:100%"></i></div><div class="hptext" id="hptext"></div></div></div></div>' +
-      '<div class="q"><div class="listen"><button class="play" id="play" aria-label="播放 Play sound">' + speakerSVG + '</button>' +
-      '<div class="ask"><strong id="ask"></strong><span class="en" id="askEn"></span><span class="hintc" id="hintc" hidden></span></div></div>' +
+      '<div class="q"><div class="listen"><button class="play" id="play" aria-label="' + T('播放', 'Play sound') + '">' + speakerSVG + '</button>' +
+      '<div class="ask"><strong id="ask"></strong><span class="hintc" id="hintc" hidden></span></div></div>' +
       '<div class="opts" id="opts"></div><div class="fb" id="fb" aria-live="polite"></div>' +
-      '<div class="qfoot"><span class="keys"><kbd>1</kbd>–<kbd>4</kbd> 選答案 answer · <kbd>R</kbd> 重播 replay · <kbd>Enter</kbd> 下一題 next</span>' +
-      '<div class="row"><button class="btn ghost" id="compare" hidden>聽四聲 <small>Compare</small></button>' +
-      '<button class="btn ghost" id="flee">離開 <small>Leave</small></button><button class="btn" id="next" disabled>下一題 <small>Next</small></button></div></div></div></section>';
+      '<div class="qfoot"><span class="keys">' + T('<kbd>1</kbd>–<kbd>4</kbd> 選答案 · <kbd>R</kbd> 重播 · <kbd>Enter</kbd> 下一題', '<kbd>1</kbd>–<kbd>4</kbd> answer · <kbd>R</kbd> replay · <kbd>Enter</kbd> next') + '</span>' +
+      '<div class="row"><button class="btn ghost" id="compare" hidden>' + T('聽四聲', 'Compare tones') + '</button>' +
+      '<button class="btn ghost" id="flee">' + T('離開', 'Leave') + '</button><button class="btn" id="next" disabled>' + T('下一題', 'Next') + '</button></div></div></div></section>';
     $('play').onclick = () => B && speakQ(cur());
     $('next').onclick = advance;
     $('flee').onclick = showMap;
     $('compare').onclick = () => { const q = cur(); if (q && q.kind === 'tone') speakTones(q.set, q.allowed); };
     renderStatus();
-    renderQ(true);
-    window.scrollTo(0, 0);
   }
   const cur = () => B && B.queue[B.i];
   function renderStatus() {
     $('hearts').innerHTML = Array.from({ length: B.maxHearts }, (_, i) => heartSVG(i < B.hearts)).join('');
     $('hpfill').style.width = (B.hp / B.maxHp * 100) + '%';
     $('hptext').textContent = 'HP ' + B.hp + ' / ' + B.maxHp;
-    $('combo').textContent = B.combo >= 2 ? B.combo + ' 連擊 COMBO' : '';
+    $('combo').textContent = B.combo >= 2 ? B.combo + T(' 連擊', ' COMBO') : '';
   }
   function renderQ(autoplay) {
     const q = cur();
-    B.answered = false;
-    const asks = { sym: ['這是哪個注音咒語？', 'Which spell symbol do you hear?'], tone: ['魔杖要怎麼揮？', 'Which wand stroke (tone) do you hear?'], blend: ['要怎麼詠唱？', 'Which spelling matches the chant?'] }[q.kind];
-    $('ask').textContent = asks[0]; $('askEn').textContent = asks[1];
-    $('hintc').textContent = q.hint; $('hintc').hidden = !store.settings.hint;
+    const asks = { sym: ['這是哪個注音咒語？', 'Which Zhuyin symbol do you hear?'], tone: ['魔杖要怎麼揮？（哪一聲）', 'Which tone do you hear?'], blend: ['要怎麼詠唱？', 'Which spelling matches what you hear?'] }[q.kind];
+    $('ask').textContent = T(asks[0], asks[1]);
+    $('hintc').textContent = q.hint; $('hintc').hidden = !store.settings.hint && !B.answered;
     const opts = $('opts');
     opts.className = 'opts' + (q.options.length === 2 ? ' n2' : q.options.length === 3 ? ' n3' : '');
-    opts.innerHTML = q.options.map((o, i) => '<button class="opt" id="opt-' + i + '" data-id="' + esc(o.id) + '" aria-label="選項 Option ' + (i + 1) + ' ' + esc(q.label(o.id)) + '"><span class="key">' + (i + 1) + '</span>' + o.html + markSVG + '</button>').join('');
+    opts.innerHTML = q.options.map((o, i) => '<button class="opt" id="opt-' + i + '" data-id="' + esc(o.id) + '" aria-label="' + T('選項 ', 'Option ') + (i + 1) + ' ' + esc(q.label(o.id)) + '"><span class="key">' + (i + 1) + '</span>' + o.html() + markSVG + '</button>').join('');
     opts.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => answer(b.dataset.id)));
+    if (B.answered) { showAnswer(q, B.picked); return; }
     $('fb').innerHTML = '';
     $('next').disabled = true;
     $('compare').hidden = true;
     if (autoplay) speakQ(q);
   }
-  function answer(id) {
-    if (!B || B.answered) return;
-    B.answered = true;
-    const q = cur(), ok = id === q.answer;
-    grade(q.key, ok);
-    if (q.kind === 'sym' && ok) store.learned[q.answer] = true;
+  // Marks the options and writes the feedback for an answered question (also used to redraw after a language switch).
+  function showAnswer(q, id) {
+    const ok = id === q.answer;
     document.querySelectorAll('.opt').forEach(b => {
       b.disabled = true;
       if (b.dataset.id === q.answer) b.classList.add('is-correct');
       else if (b.dataset.id === id) b.classList.add('is-wrong');
       else b.classList.add('dim');
     });
+    $('fb').innerHTML = ok
+      ? '<span class="v ok">○ ' + T('咒語成功！', 'Spell cast!') + (B.combo >= 3 ? ' 🔥' : '') + '</span><span class="d">' + q.info() + '</span>'
+      : '<span class="v no">✕ ' + T('答案是 ' + q.label(q.answer) + '，你選了 ' + q.label(id), 'The answer is ' + q.label(q.answer) + '. You picked ' + q.label(id) + '.') + '</span><span class="d">' + q.info() + '</span>' +
+        '<span class="d">' + T('藍藍：', 'Lanlan: ') + T(B.tip[0], B.tip[1]) + '</span>';
+    $('hintc').hidden = false;
+    $('compare').hidden = q.kind !== 'tone';
+    const last = B.i >= B.queue.length - 1, over = !B.review && B.hearts <= 0;
+    $('next').disabled = last || over;
+  }
+  function answer(id) {
+    if (!B || B.answered) return;
+    B.answered = true; B.picked = id;
+    const q = cur(), ok = id === q.answer;
+    grade(q.key, ok);
+    if (q.kind === 'sym' && ok) store.learned[q.answer] = true;
     const mon = $('mon');
     if (ok) {
       B.combo++; B.best = Math.max(B.best, B.combo); B.hp--;
@@ -1167,43 +1248,38 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
       setTimeout(() => { mon.classList.remove('hit'); void mon.offsetWidth; mon.classList.add('hit'); }, 420);
       const d = document.createElement('span'); d.className = 'dmg'; d.textContent = '-1'; d.style.left = '70px'; d.style.top = '0';
       mon.parentElement.appendChild(d); setTimeout(() => d.remove(), 900);
-      $('fb').innerHTML = '<span class="v ok">○ 咒語成功！Spell cast!' + (B.combo >= 3 ? ' 🔥' : '') + '</span><span class="d">' + q.info + '</span>';
     } else {
       B.combo = 0; B.mistakes++;
+      B.tip = q.kind === 'tone' ? TONE_TIP : pick(TIPS);
       const yin = $('yin'); yin.classList.remove('hurt'); void yin.offsetWidth; yin.classList.add('hurt');
       if (!B.review) B.hearts--;
       sfx('no');
       const again = q.kind === 'tone' ? toneQ(+q.answer, q.allowed) : Object.assign({}, q, { options: shuffle(q.options) });
       B.queue.splice(Math.min(B.i + 3, B.queue.length), 0, again);
-      $('fb').innerHTML = '<span class="v no">✕ 答案是 ' + q.label(q.answer) + '，你選了 ' + q.label(id) + ' · The answer is ' + q.label(q.answer) + '</span><span class="d">' + q.info + '</span><span class="d">藍藍：' + (q.kind === 'tone' ? TONE_TIP : pick(TIPS)) + '</span>';
       setTimeout(() => speakQ(q, { quiet: true }), 350);
     }
-    $('hintc').hidden = false;
-    if (q.kind === 'tone') $('compare').hidden = false;
     renderStatus();
+    showAnswer(q, id);
     save(); updateBar();
     if (!B.review && B.hearts <= 0) { advanceTimer = setTimeout(() => finish(false), 1100); return; }
-    if (B.i >= B.queue.length - 1) { advanceTimer = setTimeout(() => finish(true), ok ? 900 : 1600); $('next').disabled = true; return; }
-    $('next').disabled = false;
+    if (B.i >= B.queue.length - 1) { advanceTimer = setTimeout(() => finish(true), ok ? 900 : 1600); return; }
     if (ok) advanceTimer = setTimeout(advance, 1100);
     else $('next').focus({ preventScroll: true });
   }
   function advance() {
     if (!B || !B.answered) return;
     clearTimeout(advanceTimer);
-    B.i++;
+    B.i++; B.answered = false; B.picked = null;
     if (B.i >= B.queue.length) { finish(true); return; }
     renderQ(true);
   }
   function finish(win) {
     if (!B) return;
     const { stage, ch } = B;
-    const answeredN = Math.min(B.i + 1, B.queue.length);
-    track('roundEnd', { result: win ? 'complete' : 'fail', item_count: answeredN, correct_count: Math.max(0, answeredN - B.mistakes) });
-    const lvBefore = levelOf(store.xp);
+    const lvBefore = levelOf(store.xp), promoBefore = adsAllowed();
     let stars = 0, bonus = 0, newSyms = [];
     if (win) {
-      $('mon').classList.add('dead');
+      if ($('mon')) $('mon').classList.add('dead');
       stars = B.mistakes === 0 ? 3 : B.mistakes <= 2 ? 2 : 1;
       bonus = B.review ? 20 : stage.boss ? 80 : 30;
       if (stage) {
@@ -1212,71 +1288,80 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
       }
       sfx('win');
     } else sfx('lose');
+    const answeredN = Math.min(B.i + 1, B.queue.length);
+    track('roundEnd', { result: win ? 'complete' : 'fail', item_count: answeredN, correct_count: Math.max(0, answeredN - B.mistakes) });
     const gained = B.xp + bonus;
     store.xp += gained; save();
-    const lvAfter = levelOf(store.xp);
-    const nextStage = stage && win ? STAGES[stageIndex(stage.id) + 1] : null;
-    const html = '<section class="result" style="--cc:var(' + ch.cc + ')">' +
-      '<div class="monster' + (stage && stage.boss ? ' boss' : '') + '" style="' + (win ? 'opacity:.25;animation:none;transform:rotate(-12deg)' : '') + '">' + monsterSVG(ch, stage && stage.boss) + '</div>' +
-      (win ? '<h2>勝利！</h2><div class="en" style="font-size:1.2rem">Victory! The sounds are back.</div>' + starsHTML(stars, 'bigstars')
-        : '<h2>再修行一下</h2><div class="en" style="font-size:1.2rem">Out of magic. Every try makes Yinyin stronger.</div>') +
-      '<div class="gains"><span class="gain">+' + gained + ' XP</span><span class="gain">最高連擊 Best combo ' + B.best + '</span><span class="gain">答錯 Mistakes ' + B.mistakes + '</span></div>' +
-      (lvAfter > lvBefore ? '<div class="levelup">升級！Level up! Lv ' + lvAfter + '</div>' + (rankOf(lvAfter) !== rankOf(lvBefore) ? '<div class="portrait yinp glow">' + yinSVG(rankOf(lvAfter).color) + '</div><div class="levelup">變身升級！' + rankOf(lvAfter).zh + ' · ' + rankOf(lvAfter).en + '</div>' : '') : '') +
-      (newSyms.length ? '<div><div class="en" style="margin-bottom:6px">收進圖鑑 Added to your collection</div><div class="newsyms">' + newSyms.map(s => '<span>' + s + '</span>').join('') + '</div></div>' : '') +
-      '<div class="row" style="justify-content:center">' +
-      (nextStage && unlocked(nextStage) ? '<button class="btn" id="rnext">下一關 <small>Next stage</small></button>' : '') +
-      '<button class="btn ghost" id="rretry">' + (B.review ? '再練一次 <small>Again</small>' : '再挑戰 <small>Retry</small>') + '</button>' +
-      '<button class="btn ghost" id="rmap">回地圖 <small>Map</small></button></div></section>';
-    const wasReview = B.review;
+    const R = { win, stage, ch, stars, gained, best: B.best, mistakes: B.mistakes, lvBefore, lvAfter: levelOf(store.xp), newSyms, review: B.review,
+      nextStage: stage && win ? STAGES[stageIndex(stage.id) + 1] : null, firstPromo: !promoBefore && adsAllowed() };
     B = null;
+    // First time chapter 1 is cleared: the web page may now show its ad slot (see adsAllowed()).
+    if (R.firstPromo) { try { window.dispatchEvent(new CustomEvent('zq-promo')); } catch (e) {} }
     updateBar();
     setTimeout(() => {
-      app.innerHTML = html;
-      if ($('rnext')) $('rnext').onclick = () => startStage(nextStage.id);
-      $('rretry').onclick = () => wasReview ? startBattle(null) : startBattle(stage);
-      $('rmap').onclick = showMap;
-      ($('rnext') || $('rretry')).focus({ preventScroll: true });
+      showResult(R);
       window.scrollTo(0, 0);
       if (win && stage && stage.boss && SCENES[ch.id + '-out'] && !store.scenes[ch.id + '-out']) playScene(ch.id + '-out');
     }, win ? 500 : 0);
   }
+  function showResult(R) {
+    view = () => showResult(R);
+    const { win, stage, ch } = R, boss = stage && stage.boss, rkA = rankOf(R.lvAfter);
+    app.innerHTML = '<section class="result" style="--cc:var(' + ch.cc + ')">' +
+      '<div class="monster' + (boss ? ' boss' : '') + '" style="' + (win ? 'opacity:.25;animation:none;transform:rotate(-12deg)' : '') + '">' + monsterSVG(ch, boss) + '</div>' +
+      (win ? '<h2' + (EN() ? ' class="isen"' : '') + '>' + T('勝利！', 'Victory!') + '</h2><div style="font-size:1.1rem">' + T('聲音回來了！', 'The sounds are back.') + '</div>' + starsHTML(R.stars, 'bigstars')
+        : '<h2' + (EN() ? ' class="isen"' : '') + '>' + T('再修行一下', 'Out of magic') + '</h2><div style="font-size:1.1rem">' + T('每一次挑戰都讓音音更強。', 'Every try makes Yinyin stronger.') + '</div>') +
+      '<div class="gains"><span class="gain">+' + R.gained + ' XP</span><span class="gain">' + T('最高連擊 ', 'Best combo ') + R.best + '</span><span class="gain">' + T('答錯 ', 'Mistakes ') + R.mistakes + '</span></div>' +
+      (R.lvAfter > R.lvBefore ? '<div class="levelup">' + T('升級！', 'Level up! ') + 'Lv ' + R.lvAfter + '</div>' + (rkA !== rankOf(R.lvBefore) ? '<div class="portrait yinp glow">' + yinSVG(rkA.color) + '</div><div class="levelup">' + T('變身升級！' + rkA.zh, 'New outfit: ' + rkA.en) + '</div>' : '') : '') +
+      (R.newSyms.length ? '<div><div style="margin-bottom:6px;color:var(--muted)">' + T('收進咒語書', 'Added to your Spellbook') + '</div><div class="newsyms">' + R.newSyms.map(s => '<span>' + s + '</span>').join('') + '</div></div>' : '') +
+      (R.firstPromo ? '<div class="panel promo"><h3>' + T('第 1 章完成！', 'Chapter 1 cleared!') + '</h3><p>' +
+        T('第 2、3 章在網頁上也免費。想要真人錄音、開口練習和第 4–7 章，之後可以看看 App 完整版。', 'Chapters 2 and 3 are free on the web too. For real recorded voices, speaking practice and chapters 4–7, check out the full app later.') + '</p></div>' : '') +
+      '<div class="row" style="justify-content:center">' +
+      (R.nextStage && unlocked(R.nextStage) ? '<button class="btn" id="rnext">' + T('下一關', 'Next stage') + '</button>' : '') +
+      '<button class="btn ghost" id="rretry">' + (R.review ? T('再練一次', 'Again') : T('再挑戰', 'Retry')) + '</button>' +
+      '<button class="btn ghost" id="rmap">' + T('回地圖', 'Map') + '</button></div></section>';
+    if ($('rnext')) $('rnext').onclick = () => startStage(R.nextStage.id);
+    $('rretry').onclick = () => R.review ? startBattle(null) : startBattle(stage);
+    $('rmap').onclick = showMap;
+    ($('rnext') || $('rretry')).focus({ preventScroll: true });
+  }
 
   // ======================= COLLECTION =======================
   function showDex() {
-    setNav('dex'); stopBattle();
+    setNav('dex'); stopBattle(); view = showDex;
     const tile = x => {
       const it = store.items['sym:' + x.s], have = store.learned[x.s];
       const lvl = it && it.seen ? it.box : 0;
-      return '<button class="dexitem' + (have ? '' : ' lockd') + '" data-sym="' + x.s + '" data-level="' + lvl + '" style="--m:' + [0, 15, 30, 50, 75, 100][lvl] + '%"' + (have ? '' : ' disabled aria-label="未收集 not collected"') + '>' +
-        '<b>' + (have ? x.s : '?') + '</b><small>' + (have ? x.py + ' · ' + x.ex : '—') + '</small></button>';
+      return '<button class="dexitem' + (have ? '' : ' lockd') + '" data-sym="' + x.s + '" data-level="' + lvl + '" style="--m:' + [0, 15, 30, 50, 75, 100][lvl] + '%"' + (have ? '' : ' disabled aria-label="' + T('未收集', 'Not collected yet') + '"') + '>' +
+        '<b>' + (have ? x.s : '?') + '</b><small>' + (have ? (EN() ? x.py + ' · ' : '') + x.ex : '—') + '</small></button>';
     };
     const toneTile = t => {
       const it = store.items['tone:' + t.n], have = it && it.seen;
       return '<button class="dexitem' + (have ? '' : ' lockd') + '" data-tone="' + t.n + '" data-level="' + (have ? it.box : 0) + '" style="--m:' + [0, 15, 30, 50, 75, 100][have ? it.box : 0] + '%"' + (have ? '' : ' disabled') + '>' +
-        '<b>' + (have ? (t.n === 1 ? 'ˉ' : t.mark) : '?') + '</b><small>' + t.zh + ' ' + t.en + '</small></button>';
+        '<b>' + (have ? (t.n === 1 ? 'ˉ' : t.mark) : '?') + '</b><small>' + T(t.zh, t.en) + '</small></button>';
     };
     const count = SYMS.filter(x => store.learned[x.s]).length;
-    app.innerHTML = '<div class="learn-head"><h2>咒語書 <span class="en" style="font-size:1rem">Spellbook</span></h2><span class="step">' + count + ' / 37</span></div>' +
-      '<div class="panel"><h3>聲母 <span class="en">Initials</span></h3><div class="dex">' + SYMS.filter(x => x.t === 'i').map(tile).join('') + '</div></div>' +
-      '<div class="panel"><h3>介音與韻母 <span class="en">Medials & finals</span></h3><div class="dex">' + SYMS.filter(x => x.t === 'f').map(tile).join('') + '</div></div>' +
-      '<div class="panel"><h3>聲調 <span class="en">Tones</span></h3><div class="dex">' + TONES.map(toneTile).join('') + '</div>' +
-      '<div class="legend">熟練度 Mastery <i style="background:var(--surface)"></i><i style="background:color-mix(in srgb,var(--jade) 30%,var(--surface))"></i><i style="background:color-mix(in srgb,var(--jade) 60%,var(--surface))"></i><i style="background:var(--jade)"></i> 越深越熟 darker = stronger</div></div>';
+    app.innerHTML = '<div class="learn-head"><h2' + (EN() ? ' class="isen"' : '') + '>' + T('咒語書', 'Spellbook') + '</h2><span class="step">' + count + ' / 37</span></div>' +
+      '<div class="panel"><h3>' + T('聲母', 'Initials') + '</h3><div class="dex">' + SYMS.filter(x => x.t === 'i').map(tile).join('') + '</div></div>' +
+      '<div class="panel"><h3>' + T('介音與韻母', 'Medials and finals') + '</h3><div class="dex">' + SYMS.filter(x => x.t === 'f').map(tile).join('') + '</div></div>' +
+      '<div class="panel"><h3>' + T('聲調', 'Tones') + '</h3><div class="dex">' + TONES.map(toneTile).join('') + '</div>' +
+      '<div class="legend">' + T('熟練度', 'Mastery') + ' <i style="background:var(--surface)"></i><i style="background:color-mix(in srgb,var(--jade) 30%,var(--surface))"></i><i style="background:color-mix(in srgb,var(--jade) 60%,var(--surface))"></i><i style="background:var(--jade)"></i> ' + T('顏色越深越熟', 'Darker = stronger') + '</div></div>';
     app.querySelectorAll('[data-sym]').forEach(b => b.addEventListener('click', () => openCard(symCard(BY[b.dataset.sym]), () => speakSym(b.dataset.sym))));
     app.querySelectorAll('[data-tone]').forEach(b => b.addEventListener('click', () => {
       const t = TONES[+b.dataset.tone - 1], s = TONE_SETS[0];
-      openCard('<div class="card" style="--cc:var(--c3)"><div class="card-top">' + contour(t.n) + '<div class="facts"><div class="py">' + t.zh + ' ' + t.en + '</div><div class="origin">' + t.shape + ' ' + t.shapeEn + ' · ' + t.chao + '</div><div class="origin">' + t.note + '</div></div></div>' +
-        '<div class="word"><span class="w">' + s.ch[t.n - 1] + '</span><span class="kai" style="font-size:1.6rem">' + zyT(s.zy, t.n) + '</span><span class="wen">' + s.py[t.n - 1] + ' · ' + s.en[t.n - 1] + '</span></div>' +
-        '<div class="row"><button class="btn" data-say-tone="' + t.n + '" data-set="0">聽 <small>Listen</small></button></div></div>', () => speakTone(0, t.n));
+      openCard('<div class="card" style="--cc:var(--c3)"><div class="card-top">' + contour(t.n) + '<div class="facts"><div class="py">' + T(t.zh, t.en) + '</div><div class="origin">' + T(t.shape, t.shapeEn) + ' · ' + t.chao + '</div><div class="origin">' + T(t.note, t.noteEn) + '</div></div></div>' +
+        '<div class="word"><span class="w">' + s.ch[t.n - 1] + '</span><span class="kai" style="font-size:1.6rem">' + zyT(s.zy, t.n) + '</span>' + (EN() ? '<span class="wen">' + s.py[t.n - 1] + ' · ' + s.en[t.n - 1] + '</span>' : '') + '</div>' +
+        '<div class="row"><button class="btn" data-say-tone="' + t.n + '" data-set="0">' + T('聽', 'Listen') + '</button></div></div>', () => speakTone(0, t.n));
     }));
     updateBar();
     window.scrollTo(0, 0);
   }
   function openCard(html, onOpen) {
     const o = document.createElement('div');
-    o.className = 'overlay'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
+    o.className = 'overlay card-overlay'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
     o.innerHTML = html;
     const close = document.createElement('button');
-    close.className = 'btn ghost'; close.innerHTML = '關閉 <small>Close</small>';
+    close.className = 'btn ghost'; close.textContent = T('關閉', 'Close');
     o.querySelector('.card').appendChild(close);
     const done = () => { o.remove(); document.removeEventListener('keydown', onEsc); };
     const onEsc = e => { if (e.key === 'Escape') done(); };
@@ -1293,11 +1378,10 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
   $('nav-map').onclick = showMap;
   $('nav-dex').onclick = showDex;
   $('nav-train').onclick = () => {
-    if (!Object.keys(store.items).some(k => k !== 'blend')) { toast('先完成第一關才能複習 Clear stage 1-1 first'); return; }
+    if (!Object.keys(store.items).some(k => k !== 'blend')) { toast(T('先完成第一關才能複習', 'Clear stage 1-1 first')); return; }
     startBattle(null);
   };
   $('nav-set').onclick = () => { const s = $('settings'); s.hidden = !s.hidden; $('nav-set').setAttribute('aria-expanded', String(!s.hidden)); };
-  if (WEB) { store.settings.all = false; $('setAll').closest('label').hidden = true; }
   [['setSlow', 'slow'], ['setHint', 'hint'], ['setSfx', 'sfx'], ['setAll', 'all']].forEach(([id, k]) => {
     $(id).checked = !!store.settings[k];
     $(id).addEventListener('change', e => {
@@ -1306,14 +1390,15 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
       if (k === 'all' && !B) showMap();
     });
   });
+  if (WEB) $('setAll').closest('label').hidden = true;
   let armT;
   $('reset').onclick = () => {
     const r = $('reset');
-    if (!r.classList.contains('armed')) { r.classList.add('armed'); r.textContent = '再按一次確認 Tap again to confirm'; armT = setTimeout(() => { r.classList.remove('armed'); r.textContent = '重設所有進度 Reset all progress'; }, 3000); return; }
+    if (!r.classList.contains('armed')) { r.classList.add('armed'); r.textContent = T('再按一次確認', 'Tap again to confirm'); armT = setTimeout(() => { r.classList.remove('armed'); r.textContent = T('重設所有進度', 'Reset all progress'); }, 3000); return; }
     clearTimeout(armT);
     Object.assign(store, { xp: 0, stars: {}, items: {}, learned: {}, scenes: {}, streak: { last: '', n: 0 } }); save();
-    r.classList.remove('armed'); r.textContent = '重設所有進度 Reset all progress';
-    toast('進度已重設 Progress reset'); showMap();
+    r.classList.remove('armed'); r.textContent = T('重設所有進度', 'Reset all progress');
+    toast(T('進度已重設', 'Progress reset')); showMap();
   };
   document.addEventListener('keydown', e => {
     if (!B || e.metaKey || e.ctrlKey || e.altKey || document.querySelector('.overlay')) return;
@@ -1323,8 +1408,34 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
     else if (e.key === 'Enter' && !onBtn && B.answered) { e.preventDefault(); advance(); }
   });
 
+  // Language switch: redraw the fixed labels, then the current screen and any open story scene.
+  function applyLang() {
+    const en = EN();
+    document.documentElement.lang = en ? 'en' : 'zh-Hant-TW';
+    if (!WEB) document.title = T('音音的注音魔法書', 'Yinyin’s Zhuyin Spellbook');
+    const part = v => v.split('|')[en ? 1 : 0];
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = part(el.dataset.t); });
+    document.querySelectorAll('[data-t-title]').forEach(el => { el.title = part(el.dataset.tTitle); });
+    document.querySelectorAll('[data-t-aria]').forEach(el => { el.setAttribute('aria-label', part(el.dataset.tAria)); });
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === store.settings.lang)));
+    pickVoice();
+    // Lets the page around the game (web edition) follow the language too.
+    try { window.dispatchEvent(new CustomEvent('zq-lang', { detail: store.settings.lang })); } catch (e) {}
+  }
+  function setLang(l) {
+    if (store.settings.lang === l) return;
+    if (WEB) { try { window.hyGame.event('lang_switch', { source: 'header', from_lang: store.settings.lang === 'en' ? 'en' : 'zh-Hant' }); } catch (e) {} }
+    store.settings.lang = l; save();
+    applyLang();
+    document.querySelectorAll('.card-overlay').forEach(o => o.remove());
+    if (view) view();
+    if (sceneRender) sceneRender();
+  }
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
   window.__zq = { get B() { return B; }, store, STAGES };
-  pickVoice();
+  window.ZQ_LANG = () => store.settings.lang;
+  applyLang();
   showMap();
   if (!store.scenes.prologue) playScene('prologue');
 })();
@@ -1333,32 +1444,33 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
 <div class="zq-after">
   <section data-hy-next hidden></section>
   <section class="zq-sec">
-    <h2>怎麼玩 <span class="en">How to play</span></h2>
+    <h2><span class="l-zh">怎麼玩</span><span class="l-en">How to play</span></h2>
     <ul>
-      <li>先聽詞語、認識新符號，再進入戰鬥，聽到聲音選出對的注音。<span class="en">Meet each symbol through a word, then battle: listen and pick the right Zhuyin.</span></li>
-      <li>第 1 章聲母、第 2 章更多聲母、第 3 章四個聲調；網頁版免費玩到第 3 章。<span class="en">Chapters 1–3 (initials and the four tones) are free on the web.</span></li>
-      <li>答錯的題目會再出現，「練習室」依遺忘曲線安排複習。<span class="en">Missed items come back, and Practice follows spaced repetition.</span></li>
-      <li>適合在國外長大的孩子、學華語的外國朋友，和海外華語老師。<span class="en">For kids growing up overseas, adult learners and Chinese teachers.</span></li>
+      <li><span class="l-zh">先聽詞語、認識新符號，再進入戰鬥，聽到聲音選出對的注音。</span><span class="l-en">Meet each symbol through a word, then battle: listen and pick the right Zhuyin.</span></li>
+      <li><span class="l-zh">第 1 章聲母、第 2 章更多聲母、第 3 章四個聲調；網頁版免費玩到第 3 章。</span><span class="l-en">Chapters 1–3 (initials and the four tones) are free on the web.</span></li>
+      <li><span class="l-zh">答錯的題目會再出現，「練習室」依遺忘曲線安排複習。</span><span class="l-en">Missed items come back, and Practice follows spaced repetition.</span></li>
+      <li><span class="l-zh">注音符號用教育部的官方錄音，聲調字和詞語用教育部《國語辭典簡編本》的錄音。</span><span class="l-en">Symbols, tone characters and words play recordings from Taiwan’s Ministry of Education.</span></li>
+      <li><span class="l-zh">適合在國外長大的孩子、學華語的外國朋友，和海外華語老師。</span><span class="l-en">For kids growing up overseas, adult learners and Chinese teachers.</span></li>
     </ul>
-    <p>想先看完整注音表和四聲？<a href="/zhuyin-spellbook/learn/" data-cta="about_article" data-cta-type="article">Learn Zhuyin: audio chart, tones and Zhuyin vs Pinyin（英文）</a></p>
+    <p><span class="l-zh">想先看完整注音表和四聲？<a href="zh-tw/learn-zhuyin/" data-cta="about_article" data-cta-type="article">注音符號表與發音：37 個符號、四聲、注音拼音對照</a></span><span class="l-en">Want the full chart and the four tones first? <a href="learn-zhuyin/" data-cta="about_article" data-cta-type="article">Learn Zhuyin: audio chart, tones and Zhuyin vs Pinyin</a></span></p>
   </section>
   <section class="zq-sec">
-    <h2>邀朋友一起學注音 <span class="en">Share with a friend</span></h2>
+    <h2><span class="l-zh">邀朋友一起學注音</span><span class="l-en">Share with a friend</span></h2>
     <div class="zq-share">
-      <button class="main" type="button" data-share="native">分享這個遊戲 <span class="en">Share</span></button>
-      <button type="button" data-share="line">傳到 LINE</button>
-      <button type="button" data-share="copy_link">複製連結 <span class="en">Copy link</span></button>
+      <button class="main" type="button" data-share="native"><span class="l-zh">分享這個遊戲</span><span class="l-en">Share</span></button>
+      <button type="button" data-share="line"><span class="l-zh">傳到 LINE</span><span class="l-en">Send on LINE</span></button>
+      <button type="button" data-share="copy_link"><span class="l-zh">複製連結</span><span class="l-en">Copy link</span></button>
     </div>
   </section>
-  <a class="zq-hub" href="https://games.knittinghiyori.com/" data-cta="about_hub" data-cta-type="game">探索更多互動遊戲 →</a>
+  <a class="zq-hub" href="https://games.knittinghiyori.com/" data-cta="about_hub" data-cta-type="game"><span class="l-zh">探索更多互動遊戲 →</span><span class="l-en">More free learning games →</span></a>
 </div>
 
-<div class="kh-ad kh-ad--game" aria-label="贊助內容">
-  <span class="kh-ad__label">贊助內容</span>
+<!-- 廣告：玩家打完第 1 章魔王（1-B）才出現（遊戲的 adsAllowed() 規則） -->
+<div class="kh-ad kh-ad--game" id="zqAd" aria-label="贊助內容" hidden>
+  <span class="kh-ad__label"><span class="l-zh">贊助內容</span><span class="l-en">Sponsored</span></span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2022028565680247" data-ad-slot="5316670118" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
-<p class="kh-legal">本站使用 Cookie 進行流量分析（Google Analytics）與顯示廣告（Google AdSense）。<a href="https://knittinghiyori.com/privacy-policy/">隱私權政策</a>｜<a href="https://games.knittinghiyori.com/" data-cta="footer_hub" data-cta-type="game">更多小遊戲</a>｜<a href="https://knittinghiyori.com/" data-cta="footer_main" data-cta-type="article">編織日和</a></p>
+<p class="kh-legal"><span class="l-zh">本站使用 Cookie 進行流量分析（Google Analytics、Microsoft Clarity）與顯示廣告（Google AdSense）。<a href="https://knittinghiyori.com/privacy-policy/">隱私權政策</a>｜<a href="https://games.knittinghiyori.com/" data-cta="footer_hub" data-cta-type="game">更多小遊戲</a>｜<a href="https://knittinghiyori.com/" data-cta="footer_main" data-cta-type="article">編織日和</a></span><span class="l-en">This site uses cookies for analytics (Google Analytics, Microsoft Clarity) and ads (Google AdSense). <a href="https://knittinghiyori.com/privacy-policy/">Privacy policy</a> | <a href="https://games.knittinghiyori.com/" data-cta="footer_hub" data-cta-type="game">More games</a> | <a href="https://knittinghiyori.com/" data-cta="footer_main" data-cta-type="article">Knitting Hiyori</a></span></p>
 
 <script>
 /* ===== 編織日和遊戲｜GA4 統一追蹤 v1.0 =====
@@ -1366,7 +1478,7 @@ kbd { font-family: ui-monospace, monospace; font-size: .72rem; border: 1px solid
    注意：整段不含「和號」字元與雙斜線註解，新增程式時請維持 */
 var HY_GAME_ID = 'zhuyin_spellbook';  /* 遊戲登記表的 game_id */
 var HY_GAME_ROOT = 'header.bar, #app';  /* 遊戲本體的容器 */
-var HY_GAME_LANG = function(){ return 'zh'; };  /* 多語遊戲改成回傳目前語言變數 */
+var HY_GAME_LANG = function(){ return window.ZQ_LANG ? window.ZQ_LANG() : window.ZQ_L; };  /* 多語遊戲改成回傳目前語言變數 */
 
 (function(){
   var LANG_MAP = { zh:'zh-Hant', 'zh-Hant':'zh-Hant', en:'en', ja:'ja' };
@@ -1505,20 +1617,32 @@ var HY_GAME_LANG = function(){ return 'zh'; };  /* 多語遊戲改成回傳目�
   try { if (entry === 'direct') { if (localStorage.getItem(SAVE)) entry = 'saved'; } } catch (e) {}
   var start = window.hyGame.start;
   window.hyGame.start = function(e){ return start(e === 'direct' ? entry : e); };
+  /* 語言切換時，GA4 之後的事件跟著換 page_lang */
+  window.addEventListener('zq-lang', function (e) { if (typeof gtag === 'function') gtag('set', { page_lang: e.detail === 'en' ? 'en' : 'zh-Hant' }); });
+  /* 廣告：打完 1-B 才顯示（含這次遊玩中第一次打完） */
+  var adShown = false;
+  function showAd() {
+    if (adShown) return; adShown = true;
+    document.getElementById('zqAd').hidden = false;
+    try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+  }
+  try { var st = JSON.parse(localStorage.getItem(SAVE) || '{}') || {}; if (st.stars) { if (st.stars['1-B']) showAd(); } } catch (e) {}
+  window.addEventListener('zq-promo', showAd);
+  function en(){ return document.documentElement.lang === 'en'; }
   function toast(t){ var d = document.createElement('div'); d.className = 'zq-toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2200); }
-  var text = '我在玩「音音的注音魔法書」，用聽的學注音 Learn Zhuyin by ear：';
   var link = BASE + '?ref=share';
+  function text(){ return en() ? 'I’m learning Zhuyin by ear with Yinyin’s Zhuyin Spellbook:' : '我在玩「音音的注音魔法書」，用聽的學注音：'; }
   document.querySelectorAll('[data-share]').forEach(function(b){
     b.addEventListener('click', function(){
       var m = b.getAttribute('data-share');
       if (m === 'native') {
-        if (navigator.share) { navigator.share({ title: '音音的注音魔法書', text: text, url: link }).then(function(){ window.hyGame.share('native', 'game'); }).catch(function(){ window.hyGame.event('share_cancel', { method: 'native', content_type: 'game' }); }); return; }
+        if (navigator.share) { navigator.share({ title: en() ? 'Yinyin’s Zhuyin Spellbook' : '音音的注音魔法書', text: text(), url: link }).then(function(){ window.hyGame.share('native', 'game'); }).catch(function(){ window.hyGame.event('share_cancel', { method: 'native', content_type: 'game' }); }); return; }
         m = 'copy_link';
       }
       if (m === 'line') { window.open('https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(link), '_blank', 'noopener'); window.hyGame.share('line', 'game'); return; }
-      var done = function(){ toast('已複製連結 Link copied'); window.hyGame.share('copy_link', 'game'); };
-      if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, function(){ prompt('複製連結 Copy link', link); });
-      else prompt('複製連結 Copy link', link);
+      var done = function(){ toast(en() ? 'Link copied' : '已複製連結'); window.hyGame.share('copy_link', 'game'); };
+      if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, function(){ prompt(en() ? 'Copy link' : '複製連結', link); });
+      else prompt(en() ? 'Copy link' : '複製連結', link);
     });
   });
 })();

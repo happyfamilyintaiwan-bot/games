@@ -23,6 +23,7 @@
 <title>找不到這個頁面｜編織日和小遊戲</title>
 <meta name="robots" content="noindex, follow">
 <!-- GA4：404 頁也記錄，報表用 page_location 找出壞掉的連結 -->
+<script>(function(c,l,a,r,i,t,y){if(!/(^|\.)knittinghiyori\.com$/.test(location.hostname))return;c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zwkk7wkdvq");</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQZHTYTRMQ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -98,7 +99,7 @@ html[lang=ja] body{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo
   <!-- 跨站連結一行：到編織日和其他網站（cta_id notfound_site，cta_type 填目的地類型） -->
   <nav class="nf-sites" aria-label="編織日和其他網站"><span id="nfSitesLabel">也可以逛逛：</span><a href="https://story.knittinghiyori.com/" data-cta="notfound_site" data-cta-type="story" data-k="story">故事</a><a href="https://poem.knittinghiyori.com/" data-cta="notfound_site" data-cta-type="poem" data-k="poem">詩</a><a href="https://tools.knittinghiyori.com/" data-cta="notfound_site" data-cta-type="tool" data-k="tools">小工具</a><a href="https://study.knittinghiyori.com/" data-cta="notfound_site" data-cta-type="study" data-k="study">學習筆記</a></nav>
 
-  <p class="kh-legal">本站使用 Cookie 進行流量分析（Google Analytics）與顯示廣告（Google AdSense），部分連結為聯盟連結。<a href="https://knittinghiyori.com/privacy-policy/">隱私權政策</a></p>
+  <p class="kh-legal">本站使用 Cookie 進行流量分析（Google Analytics、Microsoft Clarity）與顯示廣告（Google AdSense），部分連結為聯盟連結。<a href="https://knittinghiyori.com/privacy-policy/">隱私權政策</a></p>
 </div>
 <script>
 /* 404 依語言切換：網址含 /ja/、/en/ 優先，其次看瀏覽器語言；中文以外沒有對應時用英文 */
@@ -107,7 +108,7 @@ html[lang=ja] body{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo
   if(/\/ja(\/|$)/.test(path))lang='ja';else if(/\/en(\/|$)/.test(path))lang='en';
   if(!lang){var nl=(navigator.language||'').toLowerCase();lang=nl.indexOf('zh')===0?'zh':nl.indexOf('ja')===0?'ja':'en'}
   var PAGE_LANG={zh:'zh-Hant',en:'en',ja:'ja'}[lang];
-  /* 有多語版的遊戲：新增多語遊戲時在這裡加一筆（game_id 對應主頁卡片的 data-game） */
+  /* 有多語版的遊戲：新增多語遊戲時在這裡加一筆（game_id 對應主頁卡片的 data-game）；/lib/hy-next.js 的 LANG_GAMES 也要加 */
   var LANG_GAMES={
     morse_code:{
       en:{url:'/morse-code/en/',name:'Lighthouse Morse',desc:'Learn Morse code by ear with the Koch method: start with K and M, light one lamp per character, 41 in all.'},
@@ -116,6 +117,10 @@ html[lang=ja] body{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo
     absolute_pitch:{
       en:{url:'/absolute-pitch/en/',name:'Absolute Pitch Training Lab',desc:'Can adults learn perfect pitch? Train one note at a time, 10 minutes a day, with a 12-note test and your own mistake log.'},
       ja:{url:'/absolute-pitch/ja/',name:'絶対音感養成所',desc:'大人でも絶対音感は身につく？研究と同じ方法で1音ずつ、1日10分。12音の判定テストと苦手リスト付き。'}
+    },
+    classical_key:{
+      en:{url:'/classical-key-quiz/en/',name:'Classical Key Challenge',desc:'Hear the opening of a famous classical piece and name its key. One puzzle a day with 3 tries, plus three practice levels.'},
+      ja:{url:'/classical-key-quiz/ja/',name:'名曲の調当てチャレンジ',desc:'クラシック名曲の冒頭を聴いて何調かを当てる。毎日1問・3回まで、練習モードは3段階。'}
     },
     sleep_rhythm:{
       en:{url:'/sleep-rhythm/en/',name:'Sleep Lighthouse',desc:'Light the lamp when you wake and put it out at bedtime, at the same times every day. The steadier your times, the more boats come home.'},

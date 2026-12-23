@@ -49,6 +49,7 @@
 /* 邀請連結的燈塔資料放在 #f= 片段：送 GA4 之前先取出並從網址移除，避免讀者輸入的燈塔名進入 page_location */
 (function(){try{var h=location.hash||'';if(h.indexOf('#f=')===0){window.HY_SLEEP_INVITE=h.slice(3);history.replaceState(null,'',location.pathname+location.search);}}catch(e){}})();
 </script>
+<script>(function(c,l,a,r,i,t,y){if(!/(^|\.)knittinghiyori\.com$/.test(location.hostname))return;c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zwkk7wkdvq");</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQZHTYTRMQ"></script>
 <script>
 window.dataLayer=window.dataLayer||[];
@@ -193,6 +194,7 @@ button,input,select{font:inherit;color:inherit}
 .appcard img{grid-row:span 2;border-radius:12px}
 .appcard b{font-family:var(--serif);font-size:17px;line-height:1.4}
 .appcard p{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink)}
+.appcard p .buy1{font-family:inherit;font-size:inherit;font-weight:700}
 .appcard .row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:8px}
 .appcard .btn{text-decoration:none;display:inline-flex;align-items:center;background:var(--lamp);border-color:var(--lamp);color:var(--ink)}
 .appcard .btn[hidden]{display:none}
@@ -269,6 +271,13 @@ button,input,select{font:inherit;color:inherit}
 .invite{margin-top:14px;border:1.5px solid var(--lamp);background:var(--lamp-soft);border-radius:16px;padding:14px}
 .invite p{margin:0 0 10px}
 .invite[hidden]{display:none}
+/* 邀請卡的 App 區（2026-12-13 Zoe：iPhone／iPad 從邀請連結進來，先看到預購／下載 App，網頁版為次要） */
+.invite-app{margin:0 0 12px}
+.invite-app[hidden],.invite-web[hidden]{display:none}
+.invite-app .note{margin:8px 0 0}
+/* App 鈕用燈的暖黃、深色字（Zoe 不喜歡黑底白字按鈕） */
+#inviteAppLink{background:var(--lamp);border-color:var(--lamp);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.invite-web{color:var(--sea);font-size:14px;margin:0 0 8px}
 
 /* 對話框 */
 dialog{border:0;padding:0;border-radius:20px;max-width:min(440px,calc(100vw - 32px));width:100%;color:var(--ink);box-shadow:0 20px 60px rgba(20,32,46,.25)}
@@ -407,6 +416,15 @@ details p{margin:0 0 14px;color:#33465a}
   <section id="app" aria-label="Game">
     <div class="invite" id="invite" hidden>
       <p id="inviteText"></p>
+      <div class="invite-app" id="inviteApp" hidden>
+        <p><b id="inviteFromApp" hidden>They keep their lighthouse in the app. </b>Get the app on iPhone or iPad for reminders on time and check-ins from your watch.</p>
+        <div class="btn-row" style="margin-top:0">
+          <a class="btn" href="#" id="inviteAppLink" target="_blank" rel="noopener"><span data-until="2026-12-31">Pre-order the app →</span><span data-from="2027-01-01" hidden>Get the app →</span></a>
+          <button class="btn ghost" type="button" id="inviteCopy">Copy invite link</button>
+        </div>
+        <p class="note">Once the app is installed, paste the invite link in Lighthouse League and their lighthouse will appear on your sea chart.</p>
+      </div>
+      <p class="invite-web" id="inviteWeb" hidden>Not ready for the app? Join on the web for now:</p>
       <div class="btn-row" style="margin-top:0">
         <button class="btn" type="button" id="inviteAdd">Join the Lighthouse League</button>
         <button class="btn ghost" type="button" id="inviteSkip">Not now</button>
@@ -461,7 +479,7 @@ details p{margin:0 0 14px;color:#33465a}
     <div class="appcard" id="appCard">
       <img src="../img/app-icon-104.webp" width="52" height="52" alt="Sleep Lighthouse app icon">
       <b><span data-until="2026-12-31">The app is out Jan 1. Pre-order now</span><span data-from="2027-01-01" hidden>The app is out now</span></b>
-      <p>Light the lamp right from a reminder, check in with one tap from widgets or Apple Watch, and add times you missed. 7-day free trial<span data-until="2027-01-31">; launch price US$5.99 through January</span>.</p>
+      <p>Light the lamp right from a reminder, check in with one tap from widgets or Apple Watch, and add times you missed. 7-day free trial, then a <b>one-time purchase, not a subscription</b><span data-until="2027-01-31">; launch price US$5.99 through January</span>.</p>
       <div class="row">
         <a class="btn" href="#" data-app-link data-cta="app_early_game" data-cta-type="other" target="_blank" rel="noopener" hidden><span data-until="2026-12-31">Pre-order the app →</span><span data-from="2027-01-01" hidden>Get the app →</span></a>
         <a class="btn" href="https://knittinghiyori.com/en/apps/sleep-rhythm/" data-app-intro data-cta="app_intro" data-cta-type="article">About the app →</a>
@@ -572,9 +590,10 @@ details p{margin:0 0 14px;color:#33465a}
           <thead><tr><th scope="col">Feature</th><th scope="col">Web</th><th scope="col">App</th></tr></thead>
           <tbody>
             <tr><td>Price</td><td>Free</td><td>Free download, <b>everything free for 7 days</b>; then a one-time purchase, no subscription</td></tr>
-            <tr><td>Full version</td><td>—</td><td><span data-until="2027-01-31">Launch price <b>US$5.99</b> (January 1–31, 2027)<br>US$19.99 from February 1</span><span data-from="2027-02-01" hidden><b>US$19.99</b></span></td></tr>
+            <tr><td>Full version</td><td>—</td><td><span data-until="2027-01-31">Launch price <b>US$5.99</b> (January 1–31, 2027)<br>US$19.99 from February 1<br><b>Both are one-time purchases, not subscriptions</b></span><span data-from="2027-02-01" hidden><b>US$19.99</b>, a one-time purchase, not a subscription</span></td></tr>
             <tr><td>Daily check-ins</td><td>✓</td><td>✓</td></tr>
             <tr><td>Add times you missed</td><td>—</td><td>✓</td></tr>
+            <tr><td>Three lights before bed: thanks and one thing to look forward to</td><td>—</td><td>✓ One minute after lamp out; see what you looked forward to the next morning</td></tr>
             <tr><td>Harbor, Lamp Spirit, 33-page Keeper’s Journal</td><td>✓</td><td>✓</td></tr>
             <tr><td>Lighthouse League (works with friends on the web)</td><td>✓</td><td>✓</td></tr>
             <tr><td>Wake and lamp-out reminders</td><td>—</td><td>✓ Light the lamp or put it out from the notification</td></tr>
@@ -585,7 +604,7 @@ details p{margin:0 0 14px;color:#33465a}
         </table>
       </div>
       <div class="cmp-go">
-        <p><b>Which to choose:</b> to try it out, the web version is enough. If you want the lighthouse to remind you on time and check in with one tap on your watch, get the app: <b>everything is free for 7 days</b>, and if it helps, buy it once. <span data-until="2026-12-31">The app is <b>out January 1, 2027</b>. </span><span data-until="2027-01-31"><b>Launch price US$5.99 through January 31.</b></span></p>
+        <p><b>Which to choose:</b> to try it out, the web version is enough. If you want the lighthouse to remind you on time and check in with one tap on your watch, get the app: <b>everything is free for 7 days</b>, and if it helps, buy it once. <span data-until="2026-12-31">The app is <b>out January 1, 2027</b>. </span><span data-until="2027-01-31"><b>Launch price US$5.99 through January 31, a one-time purchase, not a subscription.</b></span></p>
         <a class="btn" href="#" data-app-link data-cta="app_compare" data-cta-type="other" target="_blank" rel="noopener" hidden><span data-until="2026-12-31">Pre-order the app (out Jan 1) →</span><span data-from="2027-01-01" hidden>Download free on the App Store →</span></a>
         <a class="btn" href="https://knittinghiyori.com/en/apps/sleep-rhythm/" data-app-intro data-cta="app_intro" data-cta-type="article">About the app (out Jan 1) →</a>
         <a class="more" href="https://knittinghiyori.com/en/apps/sleep-rhythm/" data-app-link-intro data-cta="app_intro" data-cta-type="article" style="font-weight:700;color:var(--ink)">About the app: screens, features and FAQ →</a>
@@ -615,6 +634,9 @@ details p{margin:0 0 14px;color:#33465a}
       </div>
       <a class="hub" href="https://games.knittinghiyori.com/" data-cta="about_hub" data-cta-type="game" data-google-vignette="false" style="margin-top:22px">More games →</a>
     </section>
+
+    <!-- 下一款玩什麼（2026-12-19 zoe）：/lib/hy-next.js 依頁面語言，只推有同語言版本的遊戲；cta_id next_game -->
+    <section data-hy-next hidden></section>
   </div>
 
   <div class="kh-ad kh-ad--game">
@@ -623,7 +645,7 @@ details p{margin:0 0 14px;color:#33465a}
   </div>
 </main>
 
-<footer class="kh-legal">This site uses cookies for analytics (Google Analytics) and ads (Google AdSense); some links are affiliate links. <a href="https://knittinghiyori.com/privacy-policy/" data-google-vignette="false">Privacy Policy</a></footer>
+<footer class="kh-legal">This site uses cookies for analytics (Google Analytics, Microsoft Clarity) and ads (Google AdSense); some links are affiliate links. <a href="https://knittinghiyori.com/privacy-policy/" data-google-vignette="false">Privacy Policy</a></footer>
 
 <dialog id="dlgIntro" aria-labelledby="introH">
   <div class="dlg" id="introBody"></div>
@@ -633,7 +655,7 @@ details p{margin:0 0 14px;color:#33465a}
   <div class="dlg">
     <h2 id="backH">Adding missed times is an app feature</h2>
     <p class="note">On the web version a check-in only counts during the check-in window. If you forget, it’s fine: that day scores zero, your sync rate isn’t reset, and once every 7 days your Lamp Spirit keeps watch for you.</p>
-    <p class="note">To add missed times, get reminders on time or check in with one tap on your watch, try the Sleep Lighthouse app: 7-day free trial<span data-until="2027-01-31">; launch price US$5.99 through January</span>.</p>
+    <p class="note">To add missed times, get reminders on time or check in with one tap on your watch, try the Sleep Lighthouse app: 7-day free trial, then a <b>one-time purchase, not a subscription</b><span data-until="2027-01-31">; launch price US$5.99 through January</span>.</p>
     <div class="btn-row">
       <a class="btn" href="#" data-app-link data-cta="app_backfill" data-cta-type="other" target="_blank" rel="noopener" hidden><span data-until="2026-12-31">Pre-order the app →</span><span data-from="2027-01-01" hidden>Get the app →</span></a>
       <a class="btn ghost" href="#compare" id="backCompare" data-cta="app_compare_link" data-cta-type="other">Web vs. app</a>
@@ -1493,7 +1515,13 @@ function finishIntro(full){
   track(full?'tutorial_complete':'sleep_skip_intro',{});
   var dlg=document.getElementById('dlgIntro');try{dlg.close();}catch(e){dlg.removeAttribute('open');}
   render();fillSettings();
-  showInvite();
+  if(afterIntro){var fn=afterIntro;afterIntro=null;fn();}
+}
+/* 從邀請連結第一次來的人：先看到邀請卡，按「加入」或「先不要」之後才看交接信 */
+var afterIntro=null;
+function closeInvite(then){
+  pending=null;document.getElementById('invite').hidden=true;
+  if(!S.tut){afterIntro=then;intro(0);}else if(then){then();}
 }
 
 /* ---------- 邀請橫幅 ---------- */
@@ -1503,6 +1531,20 @@ function showInvite(){
   if(pending.i===S.id){pending=null;return;}
   document.getElementById('inviteText').textContent=(pending.m?'A signal from “'+pending.n+'”: '+SIG[pending.m]+'. ':'“'+pending.n+'” invites you to keep the light together. ')+'Sync '+pending.s+'%, '+pending.d+'-day streak. Join and their lighthouse will appear on your sea chart.';
   document.getElementById('invite').hidden=false;
+  showInviteApp();
+}
+/* iPhone／iPad（不含 Android）且已有 App 連結：App 區放最前面，網頁加入變次要。from=app 是 App 分享出來的連結 */
+function isIOS(){var ua=navigator.userAgent||'';if(/Android/i.test(ua)){return false;}return /iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
+function inviteFromApp(){try{return /[?&]from=app(&|$)/.test(location.search);}catch(e){return false;}}
+function showInviteApp(){
+  var base=window.SLEEP_APP_URL;
+  if(!base||!isIOS()){return;}
+  var link=document.getElementById('inviteAppLink');
+  link.href=base.replace('ct=webpage-sleep','ct=invite-sleep');
+  document.getElementById('inviteFromApp').hidden=!inviteFromApp();
+  document.getElementById('inviteApp').hidden=false;
+  document.getElementById('inviteWeb').hidden=false;
+  document.getElementById('inviteAdd').className='btn ghost';
 }
 
 /* ---------- 設定 ---------- */
@@ -1527,6 +1569,13 @@ track('game_start',{entry_point:entryPoint});
 
 function bind(id,ev,fn){var el=document.getElementById(id);if(el){el.addEventListener(ev,function(e){try{fn(e);}catch(err){if(window.HY_DEBUG){console.error(err);}}});}}
 
+bind('inviteAppLink','click',function(){track('cta_click',{cta_id:'app_invite',cta_type:'other',option:inviteFromApp()?'from_app':'from_web'});});
+bind('inviteCopy','click',function(){
+  var u=URL_BASE+'?ref=share#f='+(window.HY_SLEEP_INVITE||'');
+  var msg='Copied. After you install the app, paste it in Lighthouse League.';
+  try{if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){toast(msg,false);},function(){fallback(u);toast(msg,false);});return;}}catch(e){}
+  fallback(u);toast(msg,false);
+});
 bind('btnWake','click',function(){checkin('wake',nowMin(),false);});
 bind('btnSleep','click',function(){checkin('sleep',nowMin(),false);});
 bind('toastBtn','click',doUndo);
@@ -1586,10 +1635,14 @@ bind('fleet','click',function(e){
   S.friends=keep;save();render();
 });
 bind('inviteAdd','click',function(){
-  if(addFriend(pending,'link')){toast('“'+pending.n+'” is now on your sea chart. Send them your lighthouse too.',false);}
-  pending=null;document.getElementById('invite').hidden=true;render();selectTab('tab-fleet');
+  var name=pending.n,ok=addFriend(pending,'link');
+  render();
+  closeInvite(function(){
+    selectTab('tab-fleet');
+    if(ok){toast('“'+name+'” is now on your sea chart. Send them your lighthouse too.',false);}
+  });
 });
-bind('inviteSkip','click',function(){pending=null;document.getElementById('invite').hidden=true;});
+bind('inviteSkip','click',function(){closeInvite(null);});
 bind('btnSave','click',function(){
   var w=parseHM(document.getElementById('setWake').value),s=parseHM(document.getElementById('setSleep').value),n=document.getElementById('setName').value.trim();
   var changed=[];
@@ -1655,7 +1708,8 @@ if(window.HY_DEBUG){window.hySleepDialSrc=function(){return dialSrc();};window.h
 if(window.HY_DEBUG){window.hySleepDemo=function(days){days=days||12;var t=today();S.created=addDays(t,-days);S.start=addDays(t,-days);S.tut=1;for(var i=days;i>=1;i--){var k=addDays(t,-i);var j1=Math.round((Math.random()-.4)*70),j2=Math.round((Math.random()-.4)*80);S.log[k]={w:S.wake+j1,s:S.sleep+j2};}S.log[t]={w:S.wake+8};S.name='North Cape Light';S.friends=[{i:'demo01',n:'Harbor Light',s:82,d:9,g:3,t:addDays(t,-1)},{i:'demo02',n:'Fog Point',s:57,d:2,g:1,t:addDays(t,-5)}];save();location.reload();};}
 
 try{render();fillSettings();}catch(e){if(window.HY_DEBUG){console.error(e);}}
-if(!S.tut){intro(0);}else{showInvite();}
+showInvite();
+if(!S.tut&&!pending){intro(0);}
 try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}
 })();
 </script>
