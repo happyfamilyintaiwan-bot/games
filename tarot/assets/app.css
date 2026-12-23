@@ -59,7 +59,8 @@ body[data-v]:not([data-v=table]) .more{display:none}
 /* 看圖 */
 .look{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,5vw,64px);align-items:start}
 .look .card{width:100%;max-width:380px;cursor:crosshair}.look .card.on{cursor:default}
-@media(max-width:700px){.look{grid-template-columns:1fr;gap:18px}.look .card{max-width:min(270px,38vh);margin:auto}.look .ask{order:-1}}
+@media(max-width:700px){.look{grid-template-columns:1fr;gap:12px}.look .card{max-width:min(270px,31vh);margin:auto}#side:has(.ask){display:contents}.look .ask{order:-1}}
+.got{padding:8px 12px;background:var(--panel);border-radius:4px;font-size:16px}.kw p{font-size:16px;margin-top:6px}
 .mark{position:absolute;border:3px solid #c2301c;border-radius:12px;box-shadow:0 0 0 2px #fff;pointer-events:none}
 .mark.help{border-style:dashed}
 .miss{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;border:3px solid #1b1714;background:rgb(255 255 255/.7);pointer-events:none;animation:fade .7s forwards}

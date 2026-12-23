@@ -33,14 +33,14 @@ const show=(h,tab)=>{app.innerHTML=h;$$('#nav button').forEach(b=>b.dataset.go==
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
 
 /* 牌桌 */
-let group='m';
+let group='m',tableY=0;
 const vTable=()=>{const got=g=>g.cards.filter(c=>S.learned.includes(c.id)).length,n=S.learned.length,G=GROUPS.find(g=>g.k===group);
  show(`<section class="band field"><div class="in"><div class="head"><div class="stack" style="gap:6px"><h1>塔羅日和</h1><p>點一張牌，找出三個線索，它就會變成彩色。</p></div><div class="count">${n===CARDS.length?'78 張都上色了':`已上色 ${n} / ${CARDS.length}`}</div></div>
  <div class="tabs" role="group" aria-label="選一組牌">${GROUPS.map(g=>`<button data-g="${g.k}" aria-pressed="${g.k===group}">${g.name}<small>${got(g)}/${g.cards.length}</small></button>`).join('')}</div>
  <p class="gnote">${G.note}</p>
  <div class="table">${G.cards.map(c=>`<button data-c="${c.id}" aria-label="${c.name}${S.learned.includes(c.id)?'，已學會':'，還沒上色'}">${pic(c.id,{on:S.learned.includes(c.id),hide:1,lazy:1,sm:1})}${c.name}</button>`).join('')}</div></div></section>
  <section class="band"><div class="in row" style="justify-content:space-between"><div><h2>${n?'學過的牌，拿來練習解牌':'不想從頭開始？'}</h2><p>練習和抽牌都可以直接玩，不用先解鎖。</p></div><div class="row"><button class="btn" data-go="play">去練習</button><button class="btn alt" data-go="draw">去抽牌</button></div></div></section>`,'table');
- $$('[data-c]').forEach(b=>b.onclick=()=>go('card-'+b.dataset.c));
+ $$('[data-c]').forEach(b=>b.onclick=()=>{tableY=scrollY;go('card-'+b.dataset.c)});if(tableY){scrollTo(0,tableY);tableY=0}
  $$('[data-g]').forEach(b=>b.onclick=()=>{group=b.dataset.g;const y=scrollY;vTable();scrollTo(0,y);$(`[data-g="${group}"]`).focus({preventScroll:true})})};
 
 /* 看圖 */
@@ -52,7 +52,7 @@ const vCard=id=>{const c=by[id],[L,T,R,B]=c.crop,mates=GROUPS.find(g=>g.k===c.g)
  const clues=n=>`<ul class="clues">${c.clues.slice(0,n).map(k=>`<li><b>${k.name}</b>${k.tell}</li>`).join('')}</ul>`;
  const draw=()=>{
   if(step<3){const k=c.clues[step];
-   side.innerHTML=`<div class="stack ask" style="gap:8px"><h1>${c.name}</h1><p class="muted">線索 ${step+1} / 3，直接點牌上的位置</p><p class="big" aria-live="polite">${k.ask}</p><p id="hint">${miss?'不是這裡。提示：'+k.hint+'。':''}</p><div><button class="btn alt" id="tell">直接告訴我</button></div></div>${clues(step)}`;
+   side.innerHTML=`<div class="stack ask" style="gap:8px"><div class="row" style="gap:2px 14px;align-items:baseline"><h1>${c.name}</h1><p class="muted">線索 ${step+1} / 3，直接點牌上的位置</p></div>${step?`<p class="got"><b>${c.clues[step-1].name}</b>：${c.clues[step-1].tell}</p>`:''}<p class="big" aria-live="polite">${k.ask}</p><p id="hint">${miss?'不是這裡。提示：'+k.hint+'。':''}</p></div><div><button class="btn alt" id="tell">直接告訴我</button></div>`;
    $('#tell').onclick=()=>found(1)}
   else{const nx=[...mates.slice(mates.indexOf(c)+1),...mates,...CARDS].find(x=>!S.learned.includes(x.id));
    card.classList.toggle('r',rev);
@@ -62,7 +62,7 @@ const vCard=id=>{const c=by[id],[L,T,R,B]=c.crop,mates=GROUPS.find(g=>g.k===c.g)
    $('#u').onclick=()=>{rev=false;draw()};$('#r').onclick=()=>{rev=true;draw()};if(nx)$('#nx').onclick=()=>go('card-'+nx.id);
    $('#again').onclick=()=>{step=0;miss=0;rev=false;card.classList.remove('on','r');$$('.mark',card).forEach(m=>m.remove());draw();scrollTo(0,0)}}};
  const found=told=>{if(!playing){playing=true;begin('look')}if(!told&&miss<2)self++;$$('.help',card).forEach(m=>m.remove());card.insertAdjacentHTML('beforeend',c.clues[step].box.map(b=>mark(b)).join(''));step++;miss=0;
-  if(step===3){end(3,self);playing=false;self=0;if(!S.learned.includes(id)){S.learned.push(id);save();const k=S.learned.length;if([1,10,22,40,78].includes(k))ga('event','game_unlock',{unlock_id:'tarot_'+String(k).padStart(2,'0')})}setTimeout(()=>{$$('.mark',card).forEach(m=>m.remove());card.classList.add('on')},500);toast(c.name+'上色了')}draw()};
+  if(step===3){end(3,self);playing=false;self=0;if(!S.learned.includes(id)){S.learned.push(id);save();const k=S.learned.length;if([1,10,22,40,78].includes(k))ga('event','game_unlock',{unlock_id:'tarot_'+String(k).padStart(2,'0')})}setTimeout(()=>{$$('.mark',card).forEach(m=>m.remove());card.classList.add('on')},500);toast(c.name+'上色了')}draw();if(innerWidth<=700)scrollTo(0,app.offsetTop)};
  card.onclick=e=>{if(step>2)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,k=c.clues[step];
   /* 小東西（蝸牛、兔子）也至少有 48px 的可點範圍 */
   if(k.box.some(b=>{const p=pos(b),ex=Math.max(8,24-(p[2]-p[0])*r.width/2)/r.width,ey=Math.max(8,24-(p[3]-p[1])*r.height/2)/r.height;return x>=p[0]-ex&&x<=p[2]+ex&&y>=p[1]-ey&&y<=p[3]+ey}))return found();
@@ -93,15 +93,16 @@ const vSuit=()=>{begin('suit');const Q=mix(SUIT).slice(0,6),N=GROUPS.slice(1);le
   $$('[data-o]').forEach(b=>b.onclick=()=>{const ok=b.dataset.o===q.a;if(ok)sc++;else wr.push(q.a+'01');i++;$$('[data-o]').forEach(x=>{x.disabled=true;x.classList.toggle('pick',x.dataset.o===q.a)});
    $('#ans').innerHTML=`<div class="stack say"><h3>${ok?'對，是':'參考想法是'}${nm}</h3><p>${q.why}</p><div><button class="btn" id="n">${i<Q.length?'下一題':'看結果'}</button></div></div>`;$('#n').onclick=next;$('#n').focus({preventScroll:true});$('#ans').scrollIntoView({block:'nearest'})})};next()};
 
+const keysOf=ids=>`<details class="kw"><summary class="link">不熟${ids.length>1?'這兩張':'這張'}牌？看關鍵字</summary>${ids.map(i=>`<p><b>${by[i].name}</b>　正位：${by[i].up.join('、')}。逆位：${by[i].rev.join('、')}。</p>`).join('')}</details>`;
 const vRev=()=>{begin('reverse');const Q=mix(REV).slice(0,5);let i=0,sc=0,wr=[];
  const next=()=>{if(i===Q.length)return done('正逆位練習完成',sc,Q.length,wr,vRev);const q=Q[i],c=by[q.c];
-  show(`<section class="band"><div class="in q stack">${qhead(i,Q.length)}<p class="muted">第 ${i+1} 題，哪一邊的「${c.name}」比較像？</p><p class="big">${q.s}</p><div class="duo">${['u','r'].map(o=>`<button data-o="${o}">${pic(q.c,{on:1,r:o==='r',hide:1})}${ori(o)}</button>`).join('')}</div><div id="ans" aria-live="polite"></div></div></section>`,'play');
+  show(`<section class="band"><div class="in q stack">${qhead(i,Q.length)}<p class="muted">第 ${i+1} 題，哪一邊的「${c.name}」比較像？</p><p class="big">${q.s}</p><div class="duo">${['u','r'].map(o=>`<button data-o="${o}">${pic(q.c,{on:1,r:o==='r',hide:1})}${ori(o)}</button>`).join('')}</div>${keysOf([q.c])}<div id="ans" aria-live="polite"></div></div></section>`,'play');
   $$('[data-o]').forEach(b=>b.onclick=()=>{const ok=b.dataset.o===q.a;if(ok)sc++;else wr.push(q.c);i++;$$('[data-o]').forEach(x=>{x.disabled=true;x.classList.toggle('pick',x.dataset.o===q.a)});
    $('#ans').innerHTML=`<div class="stack say"><h3>${ok?'對，比較像':'參考想法是'}${ori(q.a)}${q.kind?'：'+q.kind:''}</h3><p>${q.why}</p>${q.kind?'<p class="muted">逆位常見四種讀法：受阻、過頭、往內、鬆開。不是單純變成相反。</p>':''}<div><button class="btn" id="n">${i<Q.length?'下一題':'看結果'}</button></div></div>`;$('#n').onclick=next;$('#n').focus({preventScroll:true});$('#ans').scrollIntoView({block:'nearest'})})};next()};
 
 const vPair=()=>{begin('pair');const Q=mix(PAIR).slice(0,5);let i=0,sc=0,wr=[];
  const next=()=>{if(i===Q.length)return done('合牌練習完成',sc,Q.length,wr,vPair);const q=Q[i],O=mix(q.o);
-  show(`<section class="band"><div class="in q stack">${qhead(i,Q.length)}<p class="big">「${by[q.c[0]].name}」接著「${by[q.c[1]].name}」，哪一句比較合理？</p><div class="duo">${q.c.map(c=>`<div>${pic(c,{on:1})}</div>`).join('')}</div><div class="opts">${O.map((o,k)=>`<button data-k="${k}">${o.t}</button>`).join('')}</div><div id="ans" aria-live="polite"></div></div></section>`,'play');
+  show(`<section class="band"><div class="in q stack">${qhead(i,Q.length)}<p class="big">「${by[q.c[0]].name}」接著「${by[q.c[1]].name}」，哪一句比較合理？</p><div class="duo">${q.c.map(c=>`<div>${pic(c,{on:1})}</div>`).join('')}</div>${keysOf(q.c)}<div class="opts">${O.map((o,k)=>`<button data-k="${k}">${o.t}</button>`).join('')}</div><div id="ans" aria-live="polite"></div></div></section>`,'play');
   $$('[data-k]').forEach(b=>b.onclick=()=>{const ok=!!O[b.dataset.k].ok;if(ok)sc++;else wr.push(...q.c);i++;
    $$('[data-k]').forEach(x=>{const o=O[x.dataset.k];x.disabled=true;if(o.ok)x.className='ok';else{x.className='no';x.insertAdjacentHTML('beforeend',`<small>${o.no}</small>`)}});
    $('#ans').innerHTML=`<div class="stack say"><h3>${ok?'抓到了，':'這兩張是'}${ok?'這兩張是':''}${q.rel}</h3><p>${q.why}</p><div><button class="btn" id="n">${i<Q.length?'下一題':'看結果'}</button></div></div>`;$('#n').onclick=next;$('#n').focus({preventScroll:true});$('#ans').scrollIntoView({block:'nearest'})})};next()};
@@ -151,6 +152,9 @@ const peel=(box,c,onDone)=>{
   if(Math.hypot(P[0]-C[0],P[1]-C[1])>W*.95)turn();else run(C,260,0,()=>{P=null;paint(C);el.style.transform=''})};
  box.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!over){e.preventDefault();size(W||1e4);turn()}}};
 
+/* 解到一半去查牌義、切到 AI 再回來，寫的字還在。只放在這個分頁，存進筆記或換問題就清掉 */
+const WIP='hy_tarot_wip';
+const wip={get(){try{const d=cleanNote(JSON.parse(sessionStorage.getItem(WIP)));return d&&d.cards.length?d:null}catch(e){return null}},set(d){try{sessionStorage.setItem(WIP,JSON.stringify(d))}catch(e){}},clear(){try{sessionStorage.removeItem(WIP)}catch(e){}}};
 const vDraw=()=>{let n=3,q='',D=[],full=false;const DECK=()=>full?CARDS:GROUPS[0].cards;const P=()=>n===1?['給我的提醒']:['現在的樣子','卡住的地方','可以試試看'];
  const stage=(h,p,body)=>show(`<section class="band field desk"><div class="in q stack"><div class="stack" style="gap:4px"><h1>${h}</h1><p id="say" aria-live="polite">${p}</p></div>${body}</div></section>`,'draw');
  const start=()=>{show(`<section class="band field"><div class="in q stack"><h1>抽牌，自己解</h1><p>這裡會給提示，不會替你下結論，也不接 AI。</p></div></section><section class="band"><div class="in q stack"><label for="q">你想問什麼？<small>試試看用「我可以怎麼做」來問。</small><input type="text" id="q" maxlength="300" placeholder="例如：面對新工作，我可以怎麼準備？" autocomplete="off"></label><div class="seg" role="group" aria-label="張數"><button data-n="1">一張</button><button data-n="3">三張</button></div><p id="why" class="muted"></p><div class="seg" role="group" aria-label="用哪些牌"><button data-d="0">22 張大牌</button><button data-d="1">全部 78 張</button></div><p id="why2" class="muted"></p><div class="row"><button class="btn" id="go">開始洗牌</button><button class="link" id="fast">不洗牌，直接抽</button></div></div></section>`,'draw');
@@ -199,12 +203,13 @@ const vDraw=()=>{let n=3,q='',D=[],full=false;const DECK=()=>full?CARDS:GROUPS[0
     $('#ask').innerHTML=`<label for="say1"><span class="big">${hit?`是「${hit.name}」。在你的問題裡，它像誰，或像什麼？`:'這裡讓你想到什麼？'}</span><input type="text" id="say1" maxlength="200" autocomplete="off" placeholder="想到什麼就寫什麼"></label><div><button class="btn" id="n1">${i+1<cs.length?'下一張':'開始解牌'}</button></div>`;$('#say1').value=old;
     $('#n1').onclick=()=>{const t=$('#say1').value.trim();seen.push(hit||t?`${by[c[0]].name}：${hit?'第一眼看到'+hit.name:'第一眼的感覺'}${t?'，'+t:''}`:'');nx()};if(innerWidth<=700)$('#ask').scrollIntoView({block:'nearest'})}};step()};
 
- const after=(cs,seen)=>{end(cs.length);let h=0;const H=[['看圖上的線索',cs.map(c=>`<b>${by[c[0]].name}</b>：${by[c[0]].clues.map(k=>k.name).join('、')}。剛才漏看了哪一個？`)],['看關鍵字',cs.map(c=>`<b>${cname(c)}</b>：${(c[1]==='r'?by[c[0]].rev:by[c[0]].up).join('、')}`)],[n>1?'合起來看':'放回問題裡',n>1?relate(cs):['把關鍵字放進你的問題，唸唸看哪一個最有感覺。','想一件今天就能做的小事。']]];
-  show(`<section class="band"><div class="in q stack"><h1 style="font-size:clamp(25px,4vw,34px)">${esc(q)||'自己解解看'}</h1>${tri(cs)}<div id="after" class="stack"><div id="hs" class="stack" aria-live="polite"></div><div><button class="btn alt" id="hb">給我提示：看圖上的線索</button></div>${form({mine:seen.filter(Boolean).join('\n')+(seen.some(Boolean)?'\n\n合起來，我覺得：':'')})}<div class="row"><button class="btn" id="sv">存進筆記</button><button class="btn alt" id="cp">複製問題和牌</button><button class="link" id="re">換一個問題</button></div><p class="muted">「複製問題和牌」可以拿去貼給你自己用的 AI，再把對話貼回來。這個網頁不會連到任何 AI。</p></div></div></section>`,'draw');
+ const after=(cs,seen,old)=>{if(!old)end(cs.length);let h=0;const H=[['看圖上的線索',cs.map(c=>`<b>${by[c[0]].name}</b>：${by[c[0]].clues.map(k=>k.name).join('、')}。剛才漏看了哪一個？`)],['看關鍵字',cs.map(c=>`<b>${cname(c)}</b>：${(c[1]==='r'?by[c[0]].rev:by[c[0]].up).join('、')}`)],[n>1?'合起來看':'放回問題裡',n>1?relate(cs):['把關鍵字放進你的問題，唸唸看哪一個最有感覺。','想一件今天就能做的小事。']]];
+  show(`<section class="band"><div class="in q stack"><h1 style="font-size:clamp(25px,4vw,34px)">${esc(q)||'自己解解看'}</h1>${tri(cs)}<div id="after" class="stack"><div id="hs" class="stack" aria-live="polite"></div><div><button class="btn alt" id="hb">給我提示：看圖上的線索</button></div>${form(old||{mine:seen.filter(Boolean).join('\n')+(seen.some(Boolean)?'\n\n合起來，我覺得：':'')})}<div class="row"><button class="btn" id="sv">存進筆記</button><button class="btn alt" id="cp">複製問題和牌</button><button class="link" id="re">換一個問題</button></div><p class="muted">「複製問題和牌」可以拿去貼給你自己用的 AI，再把對話貼回來。這個網頁不會連到任何 AI。</p></div></div></section>`,'draw');
+  const keep=()=>wip.set({q,cards:cs,...read($('#after'))});keep();$('#after').oninput=keep;
   $('#hb').onclick=e=>{const x=H[h++];$('#hs').insertAdjacentHTML('beforeend',`<div class="say"><h3>${x[0]}</h3>${x[1].map(t=>`<p>${t}</p>`).join('')}</div>`);if(h<H.length)e.target.textContent='下一個提示：'+H[h][0];else e.target.hidden=true};
-  $('#sv').onclick=e=>{const f=read($('#after'));S.notes.unshift(cleanNote({q:q||'沒有寫下問題',cards:cs,...f}));const ok=save();e.target.disabled=true;toast(ok?'存好了':'這個瀏覽器不能存，請到筆記頁備份','看筆記',()=>go('notes'))};
-  $('#cp').onclick=()=>copy({q,cards:cs,mine:$('[name=mine]',$('#after')).value});$('#re').onclick=()=>{q='';start()}};
- start()};
+  $('#sv').onclick=e=>{const f=read($('#after'));S.notes.unshift(cleanNote({q:q||'沒有寫下問題',cards:cs,...f}));const ok=save();e.target.disabled=true;$('#after').oninput=null;wip.clear();toast(ok?'存好了':'這個瀏覽器不能存，請到筆記頁備份','看筆記',()=>go('notes'))};
+  $('#cp').onclick=()=>copy({q,cards:cs,mine:$('[name=mine]',$('#after')).value});$('#re').onclick=()=>{wip.clear();q='';start()}};
+ const w=wip.get();if(w){q=w.q;n=w.cards.length;after(w.cards,[],w);toast('接著上次解到一半的牌')}else start()};
 const copy=async n=>{const t=`我在練習自己解塔羅牌。\n問題：${n.q||'（沒有寫）'}\n${n.cards.map(c=>(c[2]?c[2]+'：':'')+cname(c)).join('\n')}${n.mine?.trim()?'\n我的解讀：'+n.mine.trim():''}\n請不要直接告訴我結論，先問我問題，幫我把自己的解讀想得更完整。`;
  clip(t,'複製好了')};
 const clip=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();toast(ok?m:'這個瀏覽器不能複製')}};
@@ -219,7 +224,7 @@ const vNotes=()=>{const opt=GROUPS.map(g=>`<optgroup label="${g.name}">${g.cards
  <details><summary class="link">匯入備份</summary><div class="stack" style="padding:8px 0 20px"><label for="bt">把備份文字貼在這裡<textarea id="bt"></textarea></label><div class="row"><button class="btn" id="bi">匯入</button><button class="btn alt" id="im">選備份檔</button><input type="file" id="fi" accept=".json,application/json" hidden></div></div></details>
  <details><summary class="link">用實體牌抽的？在這裡記一筆</summary><div class="stack" id="add" style="padding:8px 0 20px"><label for="nq">問題<input type="text" id="nq" maxlength="300" autocomplete="off"></label>${[0,1,2].map(i=>`<div class="row" style="flex-wrap:nowrap"><label for="nc${i}" style="flex:1">第 ${i+1} 張<select id="nc${i}"><option value="">${i?'沒有':'選一張'}</option>${opt}</select></label><label for="no${i}">方向<select id="no${i}"><option value="u">正位</option><option value="r">逆位</option></select></label></div>`).join('')}${form({})}<div><button class="btn" id="ad">存進筆記</button></div></div></details>
  <div id="list">${S.notes.length?S.notes.map(n=>`<details class="note" data-id="${esc(n.id)}"><summary><b>${esc(n.q)||'沒有寫下問題'}</b><br><span class="muted">${esc(n.date)}　${n.cards.map(c=>esc(cname(c))).join('、')}${n.later?'　已回來補寫':''}</span></summary><div class="stack">${n.cards.length?tri(n.cards):''}${form(n)}<label for="l${esc(n.id)}">後來怎麼了<small>過一陣子再回來寫，不用算準不準。</small><textarea id="l${esc(n.id)}" name="later">${esc(n.later)}</textarea></label><div class="row"><button class="btn" data-a="sv">存起來</button><button class="btn alt" data-a="cp">複製問題和牌</button><button class="link" data-a="rm">刪除</button></div></div></details>`).join(''):`<div class="say stack"><h3>還沒有筆記</h3><p>抽一次牌，寫下你怎麼解，就會出現在這裡。</p><div><button class="btn" data-go="draw">去抽牌</button></div></div>`}</div></div></section>`,'notes');
- $$('.note').forEach(d=>{const id=d.dataset.id,f=()=>S.notes.find(n=>n.id===id);d.onclick=e=>{const a=e.target.dataset.a;if(!a)return;const n=f();
+ $$('.note').forEach(d=>{const id=d.dataset.id,f=()=>S.notes.find(n=>n.id===id);d.oninput=()=>{const n=f();if(n){Object.assign(n,read(d));save()}};d.onclick=e=>{const a=e.target.dataset.a;if(!a)return;const n=f();
   if(a==='sv'){Object.assign(n,read(d));toast(save()?'存好了':'這個瀏覽器不能存，請複製備份文字')}
   if(a==='cp')copy({...n,mine:$('[name=mine]',d).value});
   if(a==='rm'){const i=S.notes.indexOf(n);S.notes.splice(i,1);save();vNotes();toast('刪掉了','復原',()=>{S.notes.splice(i,0,n);save();if(cur==='notes')vNotes()})}}});

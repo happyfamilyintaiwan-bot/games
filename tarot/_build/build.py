@@ -18,7 +18,7 @@ ROOT = R.parent
 SITE = 'https://games.knittinghiyori.com/'
 URL = SITE + 'tarot/'
 OG = SITE + 'assets/og-tarot.jpg'
-V = '1'
+V = '2'
 SPEC = 'core-v1.14/games-v1.11.5'
 W, H = 560, 980   # 裁到黑框後的統一大小，彩色和黑白才會對齊
 

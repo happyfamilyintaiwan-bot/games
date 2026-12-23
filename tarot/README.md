@@ -29,6 +29,7 @@
 - 一局：`option`＝`look`（找完一張牌的三個線索）、`suit`／`reverse`／`pair`（做完一組題目）、`spread`（解完一題三張牌）、`draw`（從開始洗牌到開始解牌）。中途離開送 `quit`。
 - `item_count`＝線索、題目或牌的張數；`correct_count`＝答對的題數（`look`＝沒看答案就找到的線索數）。
 - `game_unlock`：`tarot_01`／`10`／`22`／`40`／`78`（上色張數）。`export`：`method`＝`file`／`copy_text`。
+- 解到一半的牌暫存在 sessionStorage `hy_tarot_wip`，存進筆記或換問題就清掉。
 - **不送**：使用者寫的內容、抽到哪張牌、存了幾則筆記。
 
 ## 隱私與廣告（和其他遊戲不同）
