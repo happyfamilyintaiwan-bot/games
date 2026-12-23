@@ -61,7 +61,7 @@ PAIRS = [
  '{"@type":"Question","name":"Is there an app?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Sleep Lighthouse app comes out on the App Store on January 1, 2027, for iPhone, iPad and Apple Watch. It adds reminders, Home Screen widgets and check-ins from your watch. Everything is free for the first 7 days, then it’s a one-time purchase. The web version will always be free."}}'),
 ('{"@type":"Question","name":"這可以取代醫師建議嗎？","acceptedAnswer":{"@type":"Answer","text":"不行。這是幫你養成習慣的遊戲，不是醫療工具。如果長期失眠、白天嗜睡或打鼾嚴重，請諮詢醫師或睡眠專科。"}}',
  '{"@type":"Question","name":"Can this replace medical advice?","acceptedAnswer":{"@type":"Answer","text":"No. This is a game to help you build a habit, not a medical tool. If you have long-term insomnia, daytime sleepiness or heavy snoring, please see a doctor or sleep specialist."}}'),
-("page_title:'遊戲|固定作息燈塔|固定睡眠時間養成'", "page_title:'遊戲|固定作息燈塔|固定睡眠時間養成'"),
+("page_title:'games|遊戲|固定作息燈塔|固定睡眠時間養成'", "page_title:'games|遊戲|固定作息燈塔|固定睡眠時間養成'"),
 
 # ---------- 頁首、遊戲本體 ----------
 ('<span>編織日和<span class="kh-brand-sub">・小遊戲</span></span>', '<span>編織日和<span class="kh-brand-sub"> · Games</span></span>'),

@@ -1,0 +1,43 @@
+# 塔羅日和（tarot）
+
+- 網址：games.knittinghiyori.com/tarot/（遊戲）、/tarot/cards/（78 張牌意思一覽）
+- game_id：`tarot`｜前綴：`tarot_`｜page_title：`games|遊戲|塔羅日和|學會自己解牌`、`…|78張牌意思`
+- 規範：core-v1.14／games-v1.11.5｜製作：Alison，2026-12-24（公開測試）
+
+## 改內容
+
+`index.html`、`cards/index.html`、`assets/content.js` 由 `_build/build.py` 產生，不要直接改。改完跑 `python3 tarot/_build/build.py`（需要 node）。
+
+| 檔案 | 內容 |
+|---|---|
+| `_build/cards/core.js` | 最早的 10 張大牌，和正逆位、兩張、三張的題目 |
+| `_build/cards/major.js`、`wands.js`、`cups.js`、`swords.js`、`pentacles.js` | 其他 68 張牌 |
+| `_build/cards/quiz.js` | 四組小牌、數字、人物的記法，和後來加的題目 |
+| `_build/crop.json` | 每張牌黑框的位置（線索座標是整張牌圖 370×636） |
+| `_build/og.html` | 分享圖原稿，截成 `/assets/og-tarot.jpg`（1200×630） |
+| `assets/app.css`、`assets/app.js` | 樣式與程式；改完把 build.py 的 `V` 加 1 |
+
+## 玩法
+
+- 牌桌：看圖找三個線索，牌從黑白變彩色，再看正位、逆位。
+- 練習：分四組、正位或逆位、兩張合起來、三張解一題。
+- 抽牌：洗牌、切牌、選牌、掀牌、第一眼，再看提示自己解。不接 AI。牌的順序在洗完那一刻就決定。
+- 筆記：問題、牌、自己的解讀、和 AI 的對話、別人怎麼說、後來怎麼了。只存在這台裝置。
+
+## 追蹤
+
+- 一局：`option`＝`look`（找完一張牌的三個線索）、`suit`／`reverse`／`pair`（做完一組題目）、`spread`（解完一題三張牌）、`draw`（從開始洗牌到開始解牌）。中途離開送 `quit`。
+- `item_count`＝線索、題目或牌的張數；`correct_count`＝答對的題數（`look`＝沒看答案就找到的線索數）。
+- `game_unlock`：`tarot_01`／`10`／`22`／`40`／`78`（上色張數）。`export`：`method`＝`file`／`copy_text`。
+- 解到一半的牌暫存在 sessionStorage `hy_tarot_wip`，存進筆記或換問題就清掉。
+- **不送**：使用者寫的內容、抽到哪張牌、存了幾則筆記。
+
+## 隱私與廣告（和其他遊戲不同）
+
+- 遊戲頁可以寫私人筆記：不放 Clarity、Drive、AdSense。
+- 測試期整款都不放 AdSense。之後要放，先確認有裸體人物的牌（戀人、惡魔、星星、審判、太陽、世界）符不符合 Google 的規定。
+- 存檔：localStorage `hy_tarot_v1`。
+
+## 牌圖
+
+1909 年 Pamela Colman Smith 畫的牌。彩色掃描自 1910 年印刷版，黑白來自 1911 年的書，取自維基共享資源，標示為公共領域。每張的來源網頁在 `_build/圖片來源.csv`。
