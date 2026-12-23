@@ -1,5 +1,6 @@
-/* 籤詩日和｜查籤、讀詩猜意思、籤詩帖
-   存檔 localStorage hy_slip_v1：{seen:[籤號], won:[籤號], book:[{id,n,q,d,r,o}]}
+/* 籤詩日和｜查籤、讀詩猜意思、線上擲筊求籤、籤詩帖
+   存檔 localStorage hy_slip_v1：{seen:[籤號], won:[籤號], book:[{id,n,q,d,r,o,s}], last:{d,q,n}}
+   s＝1 是線上抽的；last＝最近一次線上抽籤，用來提醒同一件事今天抽過了
    使用者寫的內容只留在瀏覽器：不送 GA4，籤號也不當事件參數 */
 (function(){
 var K = 'hy_slip_v1', PAGE = document.body.getAttribute('data-page');
@@ -19,17 +20,20 @@ try { hadSave = localStorage.getItem(K) !== null; } catch(e) {}
 function cleanRec(x){
   var dt = /^\d{4}-\d{2}-\d{2}$/;
   if (!x || !okN(x.n) || !dt.test(x.d) || !dt.test(x.r)) return null;
-  return { id: Number(x.id) || Date.now(), n: x.n, q: String(x.q || '').slice(0, 300), d: x.d, r: x.r, o: String(x.o || '').slice(0, 1000) };
+  return { id: Number(x.id) || Date.now(), n: x.n, q: String(x.q || '').slice(0, 300), d: x.d, r: x.r, o: String(x.o || '').slice(0, 1000), s: x.s === 1 ? 1 : 0 };
 }
 function load(){
   if (mem) return mem;
   var a = null;
   try { a = JSON.parse(localStorage.getItem(K)); } catch(e) {}
   a = a || {};
-  mem = { seen: (a.seen || []).filter(okN), won: (a.won || []).filter(okN), book: (a.book || []).map(cleanRec).filter(Boolean) };
+  mem = { seen: (a.seen || []).filter(okN), won: (a.won || []).filter(okN), book: (a.book || []).map(cleanRec).filter(Boolean),
+    last: a.last && okN(a.last.n) ? { d: String(a.last.d), q: String(a.last.q || ''), n: a.last.n } : null };
   return mem;
 }
 function save(){ try { localStorage.setItem(K, JSON.stringify(mem)); return true; } catch(e) { return false; } }
+function p2(n){ return ('0' + n).slice(-2); }
+function iso(d){ return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
 function add(k, n){ var a = load()[k]; if (a.indexOf(n) > -1) return false; a.push(n); save(); return true; }
 
 var ENTRY = /[?&]ref=share/.test(location.search) ? 'shared' : (hadSave ? 'saved' : 'direct');
@@ -59,6 +63,7 @@ $$('[data-share]').forEach(function(b){
 
 if (PAGE === 'home') home();
 if (PAGE === 'lot') lot();
+if (PAGE === 'draw') drawLot();
 if (PAGE === 'book') book();
 
 /* ===== 首頁：查籤、籤櫃、讀詩猜意思 ===== */
@@ -187,25 +192,166 @@ function lot(){
   });
 }
 
+/* ===== 線上擲筊求籤 =====
+   抽籤：100 支機率相同。擲筊：每個筊平面、凸面各半，所以聖筊 1/2、笑筊 1/4、陰筊 1/4。
+   聖筊→看籤；笑筊→同一支再擲；陰筊→放回去重抽（這一輪不再抽到同一支）。 */
+function drawLot(){
+  var LOTS = JSON.parse($('#lots').textContent), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var act = $('#act'), alt = $('#alt'), q = $('#w-q'), stage = $('.stage'), out = $('#out'), cups = $$('.cup');
+  var mode = 'draw', step = 'ask', n = 0, tried = [], throws = 0, busy = false, live = false;
+  function rnd(k){
+    if (!window.crypto || !crypto.getRandomValues) return Math.random() * k | 0;
+    var a = new Uint32Array(1), top = Math.floor(4294967296 / k) * k;
+    do crypto.getRandomValues(a); while (a[0] >= top);
+    return a[0] % k;
+  }
+  function say(b, t){ $('.say b').textContent = b; $('.say span').textContent = t || ''; }
+  function button(t, t2){ act.textContent = t; alt.hidden = !t2; alt.textContent = t2 || ''; }
+  function wait(ms, f){ busy = true; setTimeout(function(){ busy = false; f(); }, calm ? 250 : ms); }
+  function face(c, flat){ c.classList.toggle('is-flat', !!flat); }
+  function lock(on){
+    var t = q.value.trim(), p = $('.play-d .asked');
+    $('.wish').hidden = on;
+    p.hidden = !on || !t;
+    p.textContent = '你問的是：' + t;
+  }
+  function reset(m){
+    if (live) { live = false; track(function(g){ g.roundEnd({ result: 'quit', item_count: throws }); }); }
+    mode = m || mode; step = 'ask'; n = throws = 0; tried = [];
+    $$('[data-m]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.m === mode); });
+    $('#w-t').textContent = mode === 'cup' ? '問可不可以的事，不寫也可以' : '一次問一件，不寫也可以';
+    out.hidden = true; out.innerHTML = ''; $('.play-d').hidden = false; $('.dh').hidden = false;
+    lock(false); stage.dataset.s = mode === 'cup' ? 'cup' : 'tube'; stage.classList.remove('up');
+    cups.forEach(function(c, i){ face(c, i === 0); c.style.setProperty('--r', (i ? 14 : -14) + 'deg'); });
+    say('', ''); button(mode === 'cup' ? '想好了，擲筊' : '想好了，搖籤筒');
+  }
+
+  function begin(sure){
+    var l = load().last, t = q.value.trim();
+    if (!sure && l && l.d === iso(new Date()) && l.q === t) {
+      step = 'again'; n = l.n;
+      say(t ? '這件事今天抽過了' : '今天已經抽過一支', '是第' + cn(n) + '首。先照著想一想，過幾天再問也不遲。');
+      button('看那一首', '還是想再抽');
+      return;
+    }
+    live = true; throws = 0; tried = [];
+    track(function(g){ g.start(ENTRY); g.roundStart({ option: 'draw' }); });
+    lock(true); shake();
+  }
+  function shake(){
+    stage.dataset.s = 'tube'; stage.classList.remove('up'); stage.classList.add('shake');
+    step = 'shake'; say('搖籤筒中…', ''); alt.hidden = true;
+    wait(1100, function(){
+      do n = rnd(100) + 1; while (tried.indexOf(n) > -1);
+      tried.push(n);
+      stage.classList.remove('shake'); stage.classList.add('up');
+      step = 'cup'; say('第' + cn(n) + '首', '擲筊問問看，是不是這一支。'); button('擲筊');
+    });
+  }
+  function toss(done){
+    var a = rnd(2), b = rnd(2), t;
+    stage.dataset.s = 'cup';
+    say('擲筊中…', ''); alt.hidden = true;
+    cups.forEach(function(c, i){
+      c.style.setProperty('--r', (rnd(61) - 30 + (i ? 8 : -8)) + 'deg');
+      c.classList.remove('fly'); void c.offsetWidth; c.classList.add('fly');
+    });
+    if (!calm) t = setInterval(function(){ cups.forEach(function(c){ c.classList.toggle('is-flat'); }); }, 95);
+    wait(850, function(){
+      clearInterval(t);
+      face(cups[0], a); face(cups[1], b);
+      cups.forEach(function(c){ c.classList.remove('fly'); });
+      throws++;
+      done(a !== b ? 'yes' : a ? 'smile' : 'no');
+    });
+  }
+  function ask(){
+    step = 'toss';
+    toss(function(r){
+      if (r === 'yes') { step = 'open'; say('聖筊，就是這一支', '第' + cn(n) + '首，打開來看看。'); button('看籤詩'); }
+      else if (r === 'smile') { step = 'cup'; say('笑筊，再問一次', '把想問的事在心裡說清楚一點，同一支再擲一次。'); button('再擲一次'); }
+      else { step = 'redraw'; say('陰筊，不是這一支', '把第' + cn(n) + '首放回去，重新抽。'); button('再搖一次籤筒'); }
+    });
+  }
+  function only(){
+    step = 'toss'; lock(true);
+    live = true; throws = 0;
+    track(function(g){ g.start(ENTRY); g.roundStart({ option: 'cup' }); });
+    toss(function(r){
+      live = false; step = 'only';
+      track(function(g){ g.roundEnd({ result: 'complete', item_count: 1 }); });
+      if (r === 'yes') say('聖筊', '一平一凸，表示同意。');
+      else if (r === 'smile') say('笑筊', '兩個平面朝上，笑而不答。換個更清楚的問法試試。');
+      else say('陰筊', '兩個凸面朝上，表示不同意。先放一放，或想想別的做法。');
+      button('再擲一次', '換一件事問');
+    });
+  }
+  function show(){
+    var x = LOTS[n - 1], t = q.value.trim(), s = load();
+    if (live) {
+      live = false;
+      s.last = { d: iso(new Date()), q: t, n: n }; save();
+      track(function(g){ g.roundEnd({ result: 'complete', item_count: throws }); });
+    }
+    step = 'done';
+    $('.play-d').hidden = true; $('.dh').hidden = true; out.hidden = false;
+    out.innerHTML = '<div class="slip"><div class="in"><div class="seal" aria-hidden="true">日和</div><div class="no">第' + cn(n) + '首</div><div class="poem">' +
+      x[0].map(function(l){ return '<p>' + esc(l) + '</p>'; }).join('') + '</div></div></div>' +
+      '<div class="res"><h1 tabindex="-1">你抽到第' + cn(n) + '首</h1>' + (t ? '<p class="asked">你問的是：' + esc(t) + '</p>' : '') +
+      (x[1] ? '<p class="gist">這首在說：' + esc(x[1]) + '。</p>' : '<p>這首的白話解說還在寫，先讀讀四句原文，看哪一句最像你現在的心情。</p>') +
+      '<div class="act">' + (x[1] ? '<a class="go" data-google-vignette="false" href="/fortune-slip/guandi/' + n + '/">看白話解籤</a>' : '') +
+      '<button type="button" class="go' + (x[1] ? ' alt' : '') + '" id="keep">收進籤詩帖</button><button type="button" class="txt" id="more">問另一件事</button></div>' +
+      '<p class="tiny">隨機抽出的流傳版本，供你整理想法。</p></div>';
+    $('#keep').onclick = function(){
+      try { sessionStorage.setItem('hy_slip_draw', JSON.stringify({ n: n, q: t })); } catch(e) {}
+      location.href = '/fortune-slip/book/';
+    };
+    $('#more').onclick = function(){ q.value = ''; reset(); q.focus(); };
+    $('.res h1').focus({ preventScroll: true });
+    out.scrollIntoView({ block: 'start' });
+  }
+
+  act.onclick = function(){
+    if (busy) return;
+    if (mode === 'cup') only();
+    else if (step === 'ask') begin(false);
+    else if (step === 'cup') ask();
+    else if (step === 'redraw') shake();
+    else if (step === 'open' || step === 'again') show();
+  };
+  alt.onclick = function(){
+    if (busy) return;
+    if (mode === 'cup') { q.value = ''; reset(); q.focus(); }
+    else if (step === 'again') { begin(true); act.focus(); }
+  };
+  q.addEventListener('input', function(){ if (step === 'again') { step = 'ask'; say('', ''); button('想好了，搖籤筒'); } });
+  $$('[data-m]').forEach(function(b){ b.onclick = function(){ if (!busy && b.dataset.m !== mode) reset(b.dataset.m); }; });
+  reset();
+}
+
 /* ===== 籤詩帖 ===== */
 function book(){
-  var h = window.__slipHash || '', box = $('#book'), s = load(), cur = null, msg = '', pre = '', adding = false, m;
-  function p2(n){ return ('0' + n).slice(-2); }
-  function iso(d){ return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+  var h = window.__slipHash || '', box = $('#book'), s = load(), cur = null, msg = '', pre = '', preQ = '', online = 0, adding = false, m;
   function zh(t){ var p = t.split('-'); return +p[0] + ' 年 ' + (+p[1]) + ' 月 ' + (+p[2]) + ' 日'; }
   function bytes(t){ return new TextEncoder().encode(t); }
   function enc(x){
     var t = '';
-    bytes(JSON.stringify([x.id, x.n, x.q, x.d, x.r, x.o])).forEach(function(c){ t += String.fromCharCode(c); });
+    bytes(JSON.stringify([x.id, x.n, x.q, x.d, x.r, x.o, x.s])).forEach(function(c){ t += String.fromCharCode(c); });
     return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
   function dec(t){
     var r = atob(t.replace(/-/g, '+').replace(/_/g, '/')), b = new Uint8Array(r.length);
     for (var i = 0; i < r.length; i++) b[i] = r.charCodeAt(i);
     var a = JSON.parse(new TextDecoder().decode(b));
-    return cleanRec({ id: a[0], n: a[1], q: a[2], d: a[3], r: a[4], o: a[5] });
+    return cleanRec({ id: a[0], n: a[1], q: a[2], d: a[3], r: a[4], o: a[5], s: a[6] });
   }
   if ((m = /^#n=(\d{1,3})$/.exec(h)) && okN(+m[1])) { pre = +m[1]; adding = true; }
+  /* 從求籤頁帶過來的籤號和問題：只經過 sessionStorage，讀完就刪，不放進網址 */
+  try {
+    var c = JSON.parse(sessionStorage.getItem('hy_slip_draw'));
+    sessionStorage.removeItem('hy_slip_draw');
+    if (c && okN(c.n)) { pre = online = c.n; preQ = String(c.q || '').slice(0, 300); adding = true; }
+  } catch(e) {}
   if ((m = /^#r=([\w-]+)$/.exec(h))) {
     var got = null;
     try { got = dec(m[1]); } catch(e) {}
@@ -240,7 +386,7 @@ function book(){
   function formHTML(){
     return '<form class="memo" id="new" novalidate><div class="sp" aria-hidden="true"><span>籤詩帖</span></div><div class="fc"><h2>記下一首籤</h2>' +
       '<label for="bn">第幾首？</label><input id="bn" inputmode="numeric" maxlength="3" autocomplete="off" value="' + pre + '">' +
-      '<label for="q">你問了什麼？</label><textarea id="q" maxlength="300"></textarea>' +
+      '<label for="q">你問了什麼？</label><textarea id="q" maxlength="300">' + esc(preQ) + '</textarea>' +
       '<label for="w">什麼時候回來看？</label><select id="w"><option value="1">1 個月後</option><option value="3" selected>3 個月後</option><option value="6">半年後</option></select>' +
       '<button class="go">收進籤詩帖</button><p class="err" role="alert"></p></div></form>';
   }
@@ -249,7 +395,7 @@ function book(){
       (y.o ? '已回顧' : zh(y.r) + '見') + '</em>' + (y.o ? '<span class="dn" aria-hidden="true">回顧</span>' : '') + '</button>';
   }
   function recHTML(x){
-    return '<form class="rec" id="rec"><dl><dt>第' + cn(x.n) + '首，' + zh(x.d) + '記下</dt><dd>' + esc(x.q) + '</dd><dt>約好回來看的日子</dt><dd>' + zh(x.r) + '</dd></dl>' +
+    return '<form class="rec" id="rec"><dl><dt>第' + cn(x.n) + '首，' + zh(x.d) + (x.s ? '線上抽的' : '記下') + '</dt><dd>' + esc(x.q) + '</dd><dt>約好回來看的日子</dt><dd>' + zh(x.r) + '</dd></dl>' +
       '<button type="button" class="go alt" id="cal">加入行事曆</button><small>手機瀏覽器可能會清掉太久沒開的紀錄。加入行事曆後，點裡面的連結就能把這一頁找回來。連結裡有你寫的內容，請不要放進和別人共用的行事曆。</small>' +
       '<label for="o">後來怎麼了？</label><textarea id="o" maxlength="1000">' + esc(x.o) + '</textarea>' +
       '<div class="act"><button class="go">存起來</button><button type="button" class="txt" id="del">刪掉這一頁</button></div></form>';
@@ -260,7 +406,7 @@ function book(){
       (full ? formHTML() : '<p><button type="button" class="go" id="addb">記下一首籤</button></p>') +
       (s.book.length ? '<div class="rack">' + s.book.map(pageHTML).join('') + '</div>' : '') + (x ? recHTML(x) : '');
     if (full) $('#new').onsubmit = create;
-    else $('#addb').onclick = function(){ adding = true; pre = ''; msg = ''; draw(); $('#bn').focus(); };
+    else $('#addb').onclick = function(){ adding = true; pre = preQ = ''; online = 0; msg = ''; draw(); $('#bn').focus(); };
     $$('.page').forEach(function(b){ b.onclick = function(){ cur = +b.dataset.id; msg = ''; draw(); $('#rec').scrollIntoView({ block: 'nearest' }); }; });
     if (!x) return;
     $('#cal').onclick = function(){ ics(x); };
@@ -284,8 +430,8 @@ function book(){
     if (!okN(n)) { er.textContent = '籤號請輸入 1 到 100。'; $('#bn').focus(); return; }
     if (!q) { er.textContent = '寫一句你問的事就好。'; $('#q').focus(); return; }
     var t = new Date(), k = +$('#w').value, max = new Date(t.getFullYear(), t.getMonth() + k + 1, 0).getDate();
-    var y = { id: +t, n: n, q: q, d: iso(t), r: iso(new Date(t.getFullYear(), t.getMonth() + k, Math.min(t.getDate(), max))), o: '' };
-    s.book.push(y); cur = y.id; pre = ''; adding = false;
+    var y = { id: +t, n: n, q: q, d: iso(t), r: iso(new Date(t.getFullYear(), t.getMonth() + k, Math.min(t.getDate(), max))), o: '', s: n === online ? 1 : 0 };
+    s.book.push(y); cur = y.id; pre = preQ = ''; online = 0; adding = false;
     msg = save() ? '收好了。記得加入行事曆，到時候才找得到。' : '這個瀏覽器不讓網頁存檔，關掉就會不見。請先加入行事曆。';
     track(function(g){ g.start(ENTRY); g.event('slip_save', {}); });
     draw(); $('#msg').scrollIntoView({ block: 'nearest' });

@@ -66,6 +66,30 @@ dialog::backdrop{background:rgba(36,33,30,.55)}
 .seal{position:absolute;right:16px;top:18px;width:34px;height:34px;background:var(--shu);color:#fff;border-radius:3px;font-family:var(--serif);font-size:14px;line-height:1.08;writing-mode:vertical-rl;display:grid;place-items:center;transform:rotate(-3deg)}
 .src{font-size:14px;color:var(--sumi2);max-width:290px;line-height:1.7;margin:0;text-align:center}
 
+/* 線上擲筊求籤 */
+.away{margin:6px 0 0;font-size:16px}.away a{display:inline-block;padding:8px 0}
+.drawp{max-width:560px;margin:0 auto;padding-top:20px;text-align:center}
+.drawp h1{font-size:28px;outline:none}.dh p{margin:4px auto 12px;color:var(--sumi2);max-width:27em;text-wrap:balance}
+.mode{display:inline-flex;gap:24px}.mode button{background:none;border:0;border-bottom:2px solid transparent;min-height:44px;padding:4px 6px;color:var(--sumi2)}.mode button[aria-pressed=true]{color:var(--sumi);border-color:var(--shu);font-weight:600}
+.wish{text-align:left;margin:14px 0 0}.wish label{display:block;font-weight:600}.wish label span{font-weight:400;font-size:14px;color:var(--sumi2);margin-left:10px}
+.wish textarea{width:100%;display:block;resize:vertical;border:1px solid #a9aca6;border-radius:3px;background:#fff;padding:8px 12px;line-height:1.7}
+.asked{margin:14px auto 0;font-size:16px;color:var(--sumi2);overflow-wrap:anywhere;white-space:pre-wrap;max-width:30em}
+.stage{height:236px;display:grid;place-items:center;overflow:hidden;margin-top:6px}
+.stage[data-s=tube] .cups,.stage[data-s=cup] .tube{display:none}
+.tube{height:226px;width:auto;transform-origin:50% 85%}.pick{transition:transform .45s cubic-bezier(.2,.9,.3,1)}.up .pick{transform:translateY(-32px)}
+.shake .tube{animation:shk .28s ease-in-out infinite alternate}.shake .sticks{animation:jig .14s linear infinite alternate}
+@keyframes shk{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes jig{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+.cups{display:flex;gap:22px;padding-top:40px}.cup{width:118px;transform:rotate(var(--r,0deg));filter:drop-shadow(0 8px 6px rgba(40,30,20,.22))}.cup svg{display:block;width:100%}
+.cup .flat,.cup.is-flat .round{display:none}.cup.is-flat .flat{display:inline}
+.cup.fly{animation:fly .85s cubic-bezier(.3,.1,.5,1)}
+@keyframes fly{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-84px) rotate(220deg)}82%{transform:translateY(6px) rotate(350deg)}100%{transform:translateY(0) rotate(calc(360deg + var(--r,0deg)))}}
+.say{min-height:102px}.say:has(b:empty){min-height:14px}.say b{display:block;font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.6}.say span{display:block;font-size:16px;line-height:1.7}
+.drawp .act{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;align-items:center}.drawp #act{min-width:210px}
+.tiny{font-size:14px;color:var(--sumi2);margin:14px 0 0;line-height:1.7}
+#out{scroll-margin-top:12px}#out .slip{margin:0 auto 26px}#out .gist{font-size:19px;font-family:var(--serif)}
+.jiao{margin:6px 0 0}.jiao dt{font-family:var(--serif);font-weight:600;font-size:18px}.jiao dd{margin:0 0 10px}
+
 /* 單籤頁 */
 .crumb{font-size:14px;color:var(--sumi2);padding-top:12px}.crumb a{color:inherit}
 .lot{display:grid;gap:34px;padding-top:22px}.lot-h{font-size:27px;margin:4px 0 0}
