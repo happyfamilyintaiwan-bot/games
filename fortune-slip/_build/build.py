@@ -2,7 +2,7 @@
 """籤詩日和產生器：python3 fortune-slip/_build/build.py
 
 data.json（P＝100 首原文、L＝已寫解說）＋gist.json（一句話大意，也是猜意思的選項）
-→ index.html、guandi/<n>/index.html、book/index.html，並更新根目錄 sitemap.xml。
+→ index.html、guandi/<n>/index.html、draw/index.html（內容在 draw.html、cup.svg）、book/index.html，並更新根目錄 sitemap.xml。
 頁面不要直接改：文字改 json 或本檔，樣式與程式改 ../assets/（改完把 V 加 1）。
 """
 import html
@@ -24,7 +24,7 @@ SITE = 'https://games.knittinghiyori.com/'
 URL = SITE + 'fortune-slip/'
 OG = SITE + 'assets/og-fortune-slip.jpg'
 DATE = '2026-12-23'
-V = '1'
+V = '2'
 SPEC = 'core-v1.14/games-v1.11.5'
 
 
@@ -60,7 +60,7 @@ def gz(n):
 
 
 def page(kind, path, title, desc, body, gt, ld=None, n=None):
-    """kind：home／lot／book。book 會寫下私人內容：不放 Drive、AdSense，noindex；全遊戲都不放 Clarity。"""
+    """kind：home／lot／draw／book。draw、book 會寫下私人內容：不放 Drive、AdSense；book 另加 noindex。全遊戲都不放 Clarity。"""
     private = kind == 'book'
     ad = kind == 'lot'
     url = URL + path
@@ -68,7 +68,7 @@ def page(kind, path, title, desc, body, gt, ld=None, n=None):
     head = []
     if private:
         head.append("<script>/* 還原連結帶有使用者寫的內容：先收起來、從網址拿掉，再載入其他程式 */window.__slipHash=location.hash;if(location.hash)history.replaceState(null,'',location.pathname);</script>")
-    else:
+    elif kind != 'draw':
         head.append(DRIVE)
     head += [
         '<meta charset="utf-8">',
@@ -125,6 +125,8 @@ def page(kind, path, title, desc, body, gt, ld=None, n=None):
                  '<section data-hy-next hidden></section>')
         libs = '<script src="/lib/hy-fav.js" defer></script>\n<script src="/lib/hy-next.js" defer></script>\n'
         legal = '本站使用 Cookie 進行流量分析（Google Analytics）與顯示廣告（Google AdSense），部分連結為聯盟連結。'
+    if kind == 'draw':
+        legal = '這一頁不放廣告，只用 Google Analytics 計算使用次數。你寫的問題只留在這台裝置，不會傳給我們。'
     adhtml = ('<div class="kh-ad kh-ad--game" aria-label="廣告"><span class="kh-ad__label">廣告</span>'
               '<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2022028565680247" data-ad-slot="5316670118" data-ad-format="auto" data-full-width-responsive="true"></ins>'
               '<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>') if ad else ''
@@ -179,7 +181,7 @@ def build_home():
     body = f'''<div id="game">
 <section class="hero"><div class="temple">{TEMPLE}<h1>籤詩日和</h1></div>
 <p class="lead">在廟裡求到籤了嗎？輸入第幾首，看籤詩的原文、白話解籤和典故。</p>
-<form class="find" novalidate><label for="n">第</label><input id="n" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="75"><span>首</span><button class="go">看這首籤</button></form><p class="err" role="alert"></p></section>
+<form class="find" novalidate><label for="n">第</label><input id="n" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="75"><span>首</span><button class="go">看這首籤</button></form><p class="err" role="alert"></p><p class="away">人不在廟裡？<a href="/fortune-slip/draw/">線上擲筊求籤</a></p></section>
 <section class="play"><div><h2>讀詩猜意思</h2><p>抽屜會隨機開一格，讀完四句詩，猜猜它在說什麼。猜對就蓋一枚朱印。</p></div><button type="button" class="go" id="playb">開一格來猜</button></section>
 <div class="prog"><b id="rank">還沒蓋朱印</b>　<span id="cnt">看過 0／{len(L)} 首，朱印 0 枚</span><div class="pb"><i></i></div></div>
 <div class="cab"><ol>{''.join(drawers)}</ol></div>
@@ -187,7 +189,7 @@ def build_home():
 <dialog id="dlg" aria-label="打開的抽屜"><div class="dg"></div></dialog>
 </div>
 <section class="about"><h2>這裡查的是哪一種籤？</h2><p>是雷雨師一百籤，也叫關帝靈籤、關聖帝君一百籤，台灣許多主祀關聖帝君的廟都用這一套，行天宮的籤詩也是。各廟用字可能不同，請以你手上的籤紙為準。</p>
-<h2>「讀詩猜意思」是線上求籤嗎？</h2><p>不是。它是認識籤詩的小遊戲，開到哪一格是隨機的，和你的運勢沒有關係。拉環和朱印的顏色只記錄你讀過哪些，不分好籤壞籤。想問事情，請到廟裡好好說給神明聽。</p>
+<h2>「讀詩猜意思」是線上求籤嗎？</h2><p>不是。它是認識籤詩的小遊戲，開到哪一格是隨機的，和你的運勢沒有關係。拉環和朱印的顏色只記錄你讀過哪些，不分好籤壞籤。想抽籤問事情，可以到<a href="/fortune-slip/draw/">線上擲筊求籤</a>，或到廟裡好好說給神明聽。</p>
 <h2>求到的籤可以記下來嗎？</h2><p>可以。<a href="/fortune-slip/book/">我的籤詩帖</a>可以寫下當時問的事，約好一個日子回來看。內容只存在你的裝置裡。</p></section>
 <section class="all"><h2>雷雨師一百籤 100 首原文</h2><p>已經寫好 {len(L)} 首解說，其他先放原文，會分批補上。</p><ol>{''.join(poems)}</ol></section>
 <script type="application/json" id="gist">{gist}</script>'''
@@ -229,17 +231,31 @@ def build_lots():
     return ids
 
 
+def build_draw():
+    lots = json.dumps([[P[n - 1], G.get(n, '')] for n in range(1, 101)], ensure_ascii=False, separators=(',', ':'))
+    body = (B / 'draw.html').read_text('utf-8').strip()
+    for k, v in (('__CUP__', (B / 'cup.svg').read_text('utf-8').strip()), ('__LOTS__', lots), ('__DONE__', str(len(L)))):
+        body = body.replace(k, v)
+    u = URL + 'draw/'
+    desc = '免費線上求籤：想好一件事，搖籤筒抽一支雷雨師一百籤（關帝靈籤），再線上擲筊確認。附籤詩原文與白話解籤，也可以只擲筊。不用註冊，寫下的問題只留在你的裝置。'
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebApplication', 'name': '線上擲筊求籤', 'url': u, 'applicationCategory': 'GameApplication', 'operatingSystem': 'Any', 'inLanguage': 'zh-Hant',
+         'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'TWD'}, 'description': desc, 'publisher': PUB}, crumbs(('線上擲筊求籤', u))]}
+    page('draw', 'draw/', '線上求籤：線上擲筊抽雷雨師一百籤，附白話解籤｜籤詩日和', desc, body, '線上擲筊求籤', ld)
+
+
 def build_sitemap(ids):
     f = ROOT / 'sitemap.xml'
     s = re.sub(r'  <url><loc>[^<]*/fortune-slip/[^\n]*\n', '', f.read_text('utf-8'))
-    rows = ''.join(f'  <url><loc>{u}</loc><lastmod>{DATE}</lastmod></url>\n' for u in [URL] + [f'{URL}guandi/{n}/' for n in ids])
+    rows = ''.join(f'  <url><loc>{u}</loc><lastmod>{DATE}</lastmod></url>\n' for u in [URL, URL + 'draw/'] + [f'{URL}guandi/{n}/' for n in ids])
     f.write_text(s.replace('</urlset>', rows + '</urlset>'), 'utf-8')
 
 
 build_home()
 done = build_lots()
+build_draw()
 page('book', 'book/', '我的籤詩帖｜籤詩日和', '寫下求籤時問的事，約好一個日子回來看。內容只存在你的裝置。',
      '<div class="book" id="game"><h1>我的籤詩帖</h1><p>寫下當時問的事，約好一個日子回來看。內容只存在這台裝置的瀏覽器，我們看不到。</p>'
      '<div id="book"></div><noscript><p>這一頁需要開啟 JavaScript 才能記錄。</p></noscript></div>', '我的籤詩帖')
 build_sitemap(done)
-print('OK：首頁、籤詩帖、單籤頁', len(done), '首')
+print('OK：首頁、求籤頁、籤詩帖、單籤頁', len(done), '首')
