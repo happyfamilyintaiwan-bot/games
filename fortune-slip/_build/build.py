@@ -24,7 +24,8 @@ SITE = 'https://games.knittinghiyori.com/'
 URL = SITE + 'fortune-slip/'
 OG = SITE + 'assets/og-fortune-slip.jpg'
 DATE = '2026-12-23'
-V = '2'
+MOD = '2026-12-24'  # 內容最近一次大改
+V = '3'
 SPEC = 'core-v1.14/games-v1.11.5'
 
 
@@ -226,7 +227,7 @@ def build_lots():
 <div class="tie"><h2>這是你求到的籤嗎？</h2><p>把問的事寫進籤詩帖，過一陣子再回來看走到哪了。</p><a class="go" href="/fortune-slip/book/#n={n}">記下這首籤</a></div></article></div>'''
         ld = {'@context': 'https://schema.org', '@graph': [
             {'@type': 'Article', 'headline': f'雷雨師第 {n} 籤解籤：{p[0]}', 'description': desc, 'url': u, 'mainEntityOfPage': u, 'image': OG, 'inLanguage': 'zh-Hant',
-             'datePublished': DATE, 'dateModified': DATE, 'author': PUB, 'publisher': PUB}, crumbs((f'第 {n} 首', u))]}
+             'datePublished': DATE, 'dateModified': MOD, 'author': PUB, 'publisher': PUB}, crumbs((f'第 {n} 首', u))]}
         page('lot', f'guandi/{n}/', f'雷雨師第 {n} 籤解籤：{p[0]}｜關帝靈籤白話與典故', desc, body, f'關帝第{n}籤', ld, n)
     return ids
 
@@ -247,7 +248,7 @@ def build_draw():
 def build_sitemap(ids):
     f = ROOT / 'sitemap.xml'
     s = re.sub(r'  <url><loc>[^<]*/fortune-slip/[^\n]*\n', '', f.read_text('utf-8'))
-    rows = ''.join(f'  <url><loc>{u}</loc><lastmod>{DATE}</lastmod></url>\n' for u in [URL, URL + 'draw/'] + [f'{URL}guandi/{n}/' for n in ids])
+    rows = ''.join(f'  <url><loc>{u}</loc><lastmod>{MOD}</lastmod></url>\n' for u in [URL, URL + 'draw/'] + [f'{URL}guandi/{n}/' for n in ids])
     f.write_text(s.replace('</urlset>', rows + '</urlset>'), 'utf-8')
 
 
