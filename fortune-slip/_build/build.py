@@ -177,7 +177,7 @@ def build_home():
         link = f'　<a href="guandi/{n}/">雷雨師第 {n} 籤白話與典故</a>' if done else ''
         poems.append(f'<li id="p{n}"><b>第{cn(n)}首</b>{link}<span>{"／".join(P[n - 1])}</span></li>')
     gist = json.dumps({str(n): G[n] for n in sorted(L)}, ensure_ascii=False)
-    desc = f'雷雨師一百籤（關帝靈籤）解籤：輸入第幾首，看 100 首籤詩原文，其中 {len(L)} 首附白話解釋、典故，以及感情、工作、錢、健康怎麼看。還能玩讀詩猜意思，幫籤櫃蓋朱印。'
+    desc = f'雷雨師一百籤（關帝靈籤）解籤：輸入第幾首，看 100 首籤詩的原文、白話解釋、典故，以及感情、工作、錢、健康怎麼看。還能玩讀詩猜意思，幫籤櫃蓋朱印。'
     body = f'''<div id="game">
 <section class="hero"><div class="temple">{TEMPLE}<h1>籤詩日和</h1></div>
 <p class="lead">在廟裡求到籤了嗎？輸入第幾首，看籤詩的原文、白話解籤和典故。</p>
@@ -185,13 +185,13 @@ def build_home():
 <section class="play"><div><h2>讀詩猜意思</h2><p>抽屜會隨機開一格，讀完四句詩，猜猜它在說什麼。猜對就蓋一枚朱印。</p></div><button type="button" class="go" id="playb">開一格來猜</button></section>
 <div class="prog"><b id="rank">還沒蓋朱印</b>　<span id="cnt">看過 0／{len(L)} 首，朱印 0 枚</span><div class="pb"><i></i></div></div>
 <div class="cab"><ol>{''.join(drawers)}</ol></div>
-<ul class="key"><li><i></i>還沒看</li><li><i class="seen"></i>你看過了</li><li><i class="won"></i>猜對，蓋了朱印</li><li><i class="raw"></i>解說整理中，先看原文</li></ul>
+<ul class="key"><li><i></i>還沒看</li><li><i class="seen"></i>你看過了</li><li><i class="won"></i>猜對，蓋了朱印</li></ul>
 <dialog id="dlg" aria-label="打開的抽屜"><div class="dg"></div></dialog>
 </div>
 <section class="about"><h2>這裡查的是哪一種籤？</h2><p>是雷雨師一百籤，也叫關帝靈籤、關聖帝君一百籤，台灣許多主祀關聖帝君的廟都用這一套，行天宮的籤詩也是。各廟用字可能不同，請以你手上的籤紙為準。</p>
 <h2>「讀詩猜意思」是線上求籤嗎？</h2><p>不是。它是認識籤詩的小遊戲，開到哪一格是隨機的，和你的運勢沒有關係。拉環和朱印的顏色只記錄你讀過哪些，不分好籤壞籤。想抽籤問事情，可以到<a href="/fortune-slip/draw/">線上擲筊求籤</a>，或到廟裡好好說給神明聽。</p>
 <h2>求到的籤可以記下來嗎？</h2><p>可以。<a href="/fortune-slip/book/">我的籤詩帖</a>可以寫下當時問的事，約好一個日子回來看。內容只存在你的裝置裡。</p></section>
-<section class="all"><h2>雷雨師一百籤 100 首原文</h2><p>已經寫好 {len(L)} 首解說，其他先放原文，會分批補上。</p><ol>{''.join(poems)}</ol></section>
+<section class="all"><h2>雷雨師一百籤 100 首原文</h2><p>100 首都有白話解釋和典故，點籤號就能看。</p><ol>{''.join(poems)}</ol></section>
 <script type="application/json" id="gist">{gist}</script>'''
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebApplication', 'name': '籤詩日和', 'url': URL, 'applicationCategory': 'GameApplication', 'operatingSystem': 'Any', 'inLanguage': 'zh-Hant',
