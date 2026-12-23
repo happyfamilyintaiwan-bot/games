@@ -110,6 +110,10 @@ html[lang=ja] body{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo
   var PAGE_LANG={zh:'zh-Hant',en:'en',ja:'ja'}[lang];
   /* 有多語版的遊戲：新增多語遊戲時在這裡加一筆（game_id 對應主頁卡片的 data-game）；/lib/hy-next.js 的 LANG_GAMES 也要加 */
   var LANG_GAMES={
+    snowboard_game:{
+      en:{url:'/snowboard-game/en/',name:'Eyes Up!',desc:'Free browser snowboard game. Dodge trees and snowmen, then link butters, presses and spins before your 45-second run is up.'},
+      ja:{url:'/snowboard-game/ja/',name:'目線は前！',desc:'45秒のグラトリゲーム。木や雪だるまをよけながら、プレスやスピンをつないでコンボを狙おう。顔でも操作できます。'}
+    },
     morse_code:{
       en:{url:'/morse-code/en/',name:'Lighthouse Morse',desc:'Learn Morse code by ear with the Koch method: start with K and M, light one lamp per character, 41 in all.'},
       ja:{url:'/morse-code/ja/',name:'灯台守のモールス日誌',desc:'欧文モールスを耳だけで覚える練習ゲーム。KとMから始めて、1文字覚えるごとに灯りがひとつ、全41文字。'}
