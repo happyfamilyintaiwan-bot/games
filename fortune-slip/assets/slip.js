@@ -70,7 +70,10 @@ if (PAGE === 'book') book();
 function home(){
   var GIST = JSON.parse($('#gist').textContent), IDS = Object.keys(GIST).map(Number);
   var dlg = $('#dlg'), box = $('.dg', dlg), open = false, last = 0;
-  var RANK = [[30, '籤櫃管理員'], [20, '讀詩的人'], [10, '籤櫃小幫手'], [5, '廟裡的常客'], [1, '初訪的香客'], [0, '還沒蓋朱印']];
+  var RANK = [[100, '百籤全讀懂'], [60, '廟裡的活字典'], [30, '籤櫃管理員'], [20, '讀詩的人'], [10, '籤櫃小幫手'], [5, '廟裡的常客'], [1, '初訪的香客'], [0, '還沒蓋朱印']];
+  /* 意思相近的籤不同時出現在選項裡，免得兩個答案都說得通 */
+  var NEAR = [[26, 70, 93], [9, 35, 38, 71, 73], [43, 48, 53, 71, 72, 74], [16, 17, 47, 77], [5, 24, 25, 31, 65, 92, 98], [8, 12, 19, 88, 95, 97], [37, 67], [60, 64, 75, 82, 99], [55, 66], [3, 68, 78, 83], [13, 28, 36, 54], [10, 32, 90]];
+  function near(a, b){ return NEAR.some(function(g){ return g.indexOf(a) > -1 && g.indexOf(b) > -1; }); }
   function rank(c){ for (var i = 0; i < RANK.length; i++) if (c >= RANK[i][0]) return RANK[i]; }
   function wins(){ return load().won.filter(function(n){ return GIST[n]; }).length; }
 
@@ -109,7 +112,7 @@ function home(){
     if (!left.length) left = IDS.filter(function(n){ return n !== last; });
     var n = left[Math.random() * left.length | 0];
     last = n;
-    var opts = shuffle([n].concat(shuffle(IDS.filter(function(x){ return x !== n; })).slice(0, 2)));
+    var opts = shuffle([n].concat(shuffle(IDS.filter(function(x){ return x !== n && !near(x, n); })).slice(0, 2)));
     pull(n, function(){
       open = true;
       track(function(g){ g.start(ENTRY); g.roundStart({ option: 'read' }); });
@@ -352,6 +355,12 @@ function book(){
     sessionStorage.removeItem('hy_slip_draw');
     if (c && okN(c.n)) { pre = online = c.n; preQ = String(c.q || '').slice(0, 300); adding = true; }
   } catch(e) {}
+  /* 抽完籤先去看解籤，再按「記下這首籤」：把今天抽這一支時寫的問題帶回來 */
+  if (pre && !online && s.last && s.last.n === pre && s.last.d === iso(new Date())) { online = pre; preQ = s.last.q; }
+  if (online && preQ) s.book.forEach(function(y){
+    if (y.n === online && y.q === preQ && y.d === iso(new Date())) { cur = y.id; adding = false; msg = '這一支今天已經收好了。'; }
+  });
+  if (!adding) { pre = preQ = ''; online = 0; }
   if ((m = /^#r=([\w-]+)$/.exec(h))) {
     var got = null;
     try { got = dec(m[1]); } catch(e) {}
