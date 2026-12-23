@@ -172,10 +172,10 @@ def build_home():
         href = f'guandi/{n}/' if done else f'#p{n}'
         cls = 'dr' if done else 'dr raw'
         drawers.append(f'<li><a class="{cls}" data-n="{n}" href="{href}" aria-label="第{cn(n)}首"><span>{cn(n)}</span><i></i></a></li>')
-        link = f'　<a href="guandi/{n}/">關帝靈籤第 {n} 籤白話與典故</a>' if done else ''
+        link = f'　<a href="guandi/{n}/">雷雨師第 {n} 籤白話與典故</a>' if done else ''
         poems.append(f'<li id="p{n}"><b>第{cn(n)}首</b>{link}<span>{"／".join(P[n - 1])}</span></li>')
     gist = json.dumps({str(n): G[n] for n in sorted(L)}, ensure_ascii=False)
-    desc = f'籤詩解籤：輸入第幾首，看關帝靈籤 100 首原文，其中 {len(L)} 首附白話解釋、典故，以及感情、工作、錢、健康怎麼看。還能玩讀詩猜意思，幫籤櫃蓋朱印。'
+    desc = f'雷雨師一百籤（關帝靈籤）解籤：輸入第幾首，看 100 首籤詩原文，其中 {len(L)} 首附白話解釋、典故，以及感情、工作、錢、健康怎麼看。還能玩讀詩猜意思，幫籤櫃蓋朱印。'
     body = f'''<div id="game">
 <section class="hero"><div class="temple">{TEMPLE}<h1>籤詩日和</h1></div>
 <p class="lead">在廟裡求到籤了嗎？輸入第幾首，看籤詩的原文、白話解籤和典故。</p>
@@ -186,15 +186,15 @@ def build_home():
 <ul class="key"><li><i></i>還沒看</li><li><i class="seen"></i>你看過了</li><li><i class="won"></i>猜對，蓋了朱印</li><li><i class="raw"></i>解說整理中，先看原文</li></ul>
 <dialog id="dlg" aria-label="打開的抽屜"><div class="dg"></div></dialog>
 </div>
-<section class="about"><h2>這裡查的是哪一種籤？</h2><p>是關帝靈籤，也叫關聖帝君一百籤、雷雨師一百籤，台灣許多主祀關聖帝君的廟都用這一套，行天宮的籤詩也是。各廟用字可能不同，請以你手上的籤紙為準。</p>
+<section class="about"><h2>這裡查的是哪一種籤？</h2><p>是雷雨師一百籤，也叫關帝靈籤、關聖帝君一百籤，台灣許多主祀關聖帝君的廟都用這一套，行天宮的籤詩也是。各廟用字可能不同，請以你手上的籤紙為準。</p>
 <h2>「讀詩猜意思」是線上求籤嗎？</h2><p>不是。它是認識籤詩的小遊戲，開到哪一格是隨機的，和你的運勢沒有關係。拉環和朱印的顏色只記錄你讀過哪些，不分好籤壞籤。想問事情，請到廟裡好好說給神明聽。</p>
 <h2>求到的籤可以記下來嗎？</h2><p>可以。<a href="/fortune-slip/book/">我的籤詩帖</a>可以寫下當時問的事，約好一個日子回來看。內容只存在你的裝置裡。</p></section>
-<section class="all"><h2>關帝靈籤 100 首原文</h2><p>已經寫好 {len(L)} 首解說，其他先放原文，會分批補上。</p><ol>{''.join(poems)}</ol></section>
+<section class="all"><h2>雷雨師一百籤 100 首原文</h2><p>已經寫好 {len(L)} 首解說，其他先放原文，會分批補上。</p><ol>{''.join(poems)}</ol></section>
 <script type="application/json" id="gist">{gist}</script>'''
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebApplication', 'name': '籤詩日和', 'url': URL, 'applicationCategory': 'GameApplication', 'operatingSystem': 'Any', 'inLanguage': 'zh-Hant',
          'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'TWD'}, 'description': desc, 'publisher': PUB}, crumbs()]}
-    page('home', '', '籤詩解籤：關帝靈籤 100 首原文、白話與典故｜籤詩日和', desc, body, '讀懂關帝籤詩', ld)
+    page('home', '', '雷雨師一百籤解籤：關帝籤詩 100 首原文、白話與典故｜籤詩日和', desc, body, '讀懂關帝籤詩', ld)
 
 
 def build_lots():
@@ -202,7 +202,7 @@ def build_lots():
     for i, n in enumerate(ids):
         a, p, u = L[n], P[n - 1], f'{URL}guandi/{n}/'
         topics = '、'.join(x[0] for x in a['ask'])
-        desc = f'關帝靈籤第 {n} 籤（第{cn(n)}首）「{p[0]}」在說什麼？{G[n]}。附四句原文、白話解釋、{topics}怎麼看，還有典故〈{a["storyT"]}〉。'
+        desc = f'雷雨師一百籤第 {n} 籤（關帝靈籤第{cn(n)}首）「{p[0]}」在說什麼？{G[n]}。附四句原文、白話解釋、{topics}怎麼看，還有典故〈{a["storyT"]}〉。'
         sub = f'<small>{gz(n)}</small>{a["grade"]}' if a.get('grade') else gz(n)
         prev = f'<a href="/fortune-slip/guandi/{ids[i - 1]}/">第 {ids[i - 1]} 首</a>' if i else ''
         nxt = f'<a href="/fortune-slip/guandi/{ids[i + 1]}/">第 {ids[i + 1]} 首</a>' if i + 1 < len(ids) else ''
@@ -215,7 +215,7 @@ def build_lots():
 <div class="lot" id="game"><div class="slipw"><div class="slip"><div class="in"><div class="seal" aria-hidden="true">日和</div><div class="no">第{cn(n)}首</div><div class="sub">{sub}</div><hr><div class="poem">{poem}</div></div></div>
 <p class="src">{src}</p><nav class="nav" aria-label="其他籤">{prev}<a href="/fortune-slip/">回籤櫃</a>{nxt}</nav></div>
 <article class="read"><h1 class="lot-h">第{cn(n)}首（第 {n} 籤）{p[0]}</h1>
-<p class="gist">關聖帝君一百籤的第 {n} 籤在說：{G[n]}。</p>
+<p class="gist">雷雨師一百籤（關帝靈籤）的第 {n} 籤在說：{G[n]}。</p>
 <h2>先看這三句</h2><ul class="three">{three}</ul>{note}
 <h2>這首詩在說什麼</h2><p>{a['mean']}</p>
 <h2>你問的是</h2><div class="ask" role="tablist" aria-label="你問的是" hidden></div><div class="ans">{ask}</div>
@@ -223,9 +223,9 @@ def build_lots():
 <h2>今天可以做的一件事</h2><p>{a['act']}</p>
 <div class="tie"><h2>這是你求到的籤嗎？</h2><p>把問的事寫進籤詩帖，過一陣子再回來看走到哪了。</p><a class="go" href="/fortune-slip/book/#n={n}">記下這首籤</a></div></article></div>'''
         ld = {'@context': 'https://schema.org', '@graph': [
-            {'@type': 'Article', 'headline': f'關帝靈籤第 {n} 籤：{p[0]}', 'description': desc, 'url': u, 'mainEntityOfPage': u, 'image': OG, 'inLanguage': 'zh-Hant',
+            {'@type': 'Article', 'headline': f'雷雨師第 {n} 籤解籤：{p[0]}', 'description': desc, 'url': u, 'mainEntityOfPage': u, 'image': OG, 'inLanguage': 'zh-Hant',
              'datePublished': DATE, 'dateModified': DATE, 'author': PUB, 'publisher': PUB}, crumbs((f'第 {n} 首', u))]}
-        page('lot', f'guandi/{n}/', f'關帝靈籤第 {n} 籤解籤：{p[0]}｜白話與典故', desc, body, f'關帝第{n}籤', ld, n)
+        page('lot', f'guandi/{n}/', f'雷雨師第 {n} 籤解籤：{p[0]}｜關帝靈籤白話與典故', desc, body, f'關帝第{n}籤', ld, n)
     return ids
 
 
