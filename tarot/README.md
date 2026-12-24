@@ -1,12 +1,12 @@
 # 塔羅日和（tarot）
 
-- 網址：games.knittinghiyori.com/tarot/（遊戲）、/tarot/cards/（78 張牌意思一覽）
+- 網址：games.knittinghiyori.com/tarot/（遊戲）、/tarot/draw/（線上塔羅抽牌）、/tarot/cards/（78 張牌意思一覽）
 - game_id：`tarot`｜前綴：`tarot_`｜page_title：`games|遊戲|塔羅日和|學會自己解牌`、`…|78張牌意思`
 - 規範：core-v1.14／games-v1.11.5｜製作：Alison，2026-12-24（公開測試）
 
 ## 改內容
 
-`index.html`、`cards/index.html`、`assets/content.js` 由 `_build/build.py` 產生，不要直接改。改完跑 `python3 tarot/_build/build.py`（需要 node）。
+`index.html`、`draw/index.html`、`cards/index.html`、`assets/content.js` 由 `_build/build.py` 產生，不要直接改。改完跑 `python3 tarot/_build/build.py`（需要 node）。
 
 | 檔案 | 內容 |
 |---|---|
@@ -24,13 +24,15 @@
 - 練習：分四組、正位或逆位、兩張合起來、三張解一題。
 - 今天複習：上過色或答錯過的牌，一次最多 5 張。答對隔 1、3、7、14、30 天再出，答錯的下次先出。不做連續簽到，沒來也不歸零。
 - 抽牌：洗牌、切牌、選牌、掀牌、第一眼，再看提示自己解。不接 AI。牌的順序在洗完那一刻就決定。
+- 抽牌頁和遊戲共用 app.js、同一份存檔；舊網址 `/tarot/#draw` 會轉到 `/tarot/draw/`。
+- 分享圖：解牌時可以做 1080×1350 的圖，只有牌、牌名、日期，**不放問題、解讀和筆記**。
 - 筆記：問題、牌、自己的解讀、和 AI 的對話、別人怎麼說、後來怎麼了。只存在這台裝置。
 
 ## 追蹤
 
 - 一局：`option`＝`look`（找完一張牌的三個線索）、`suit`／`reverse`／`pair`／`review`（做完一組題目）、`spread`（解完一題三張牌）、`draw`（從開始洗牌到開始解牌）。中途離開送 `quit`。
 - `item_count`＝線索、題目或牌的張數；`correct_count`＝答對的題數（`look`＝沒看答案就找到的線索數）。
-- `game_unlock`：`tarot_01`／`10`／`22`／`40`／`78`（上色張數）。`export`：`method`＝`file`／`copy_text`。
+- `game_unlock`：`tarot_01`／`10`／`22`／`40`／`78`（上色張數）。`export`：`method`＝`file`／`copy_text`（備份）、`image`（下載分享圖）。`share`：`content_type`＝`game`（分享網頁）／`result`（分享圖）。
 - 解到一半的牌暫存在 sessionStorage `hy_tarot_wip`，存進筆記或換問題就清掉。
 - `tarot_save`：新存一則筆記時送一次，`option`＝`draw`（抽牌）／`spread`（三張題）／`manual`（實體牌自己記）。
 - **不送**：使用者寫的內容、抽到哪張牌。

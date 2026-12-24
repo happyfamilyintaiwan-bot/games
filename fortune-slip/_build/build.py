@@ -25,7 +25,7 @@ URL = SITE + 'fortune-slip/'
 OG = SITE + 'assets/og-fortune-slip.jpg'
 DATE = '2026-12-23'
 MOD = '2026-12-24'  # 內容最近一次大改
-V = '3'
+V = '4'
 SPEC = 'core-v1.14/games-v1.11.5'
 
 
@@ -196,7 +196,7 @@ def build_home():
 <dialog id="dlg" aria-label="打開的抽屜"><div class="dg"></div></dialog>
 </div>
 <section class="about"><h2>這裡查的是哪一種籤？</h2><p>是雷雨師一百籤，也叫關帝靈籤、關聖帝君一百籤，台灣許多主祀關聖帝君的廟都用這一套，行天宮的籤詩也是。各廟用字可能不同，請以你手上的籤紙為準。</p>
-<h2>「讀詩猜意思」是線上求籤嗎？</h2><p>不是。它是認識籤詩的小遊戲，開到哪一格是隨機的，和你的運勢沒有關係。拉環和朱印的顏色只記錄你讀過哪些，不分好籤壞籤。想抽籤問事情，可以到<a href="/fortune-slip/draw/">線上擲筊求籤</a>，或到廟裡好好說給神明聽。</p>
+<h2>「讀詩猜意思」是線上求籤嗎？</h2><p>不是。它是認識籤詩的小遊戲，開到哪一格是隨機的，和你的運勢沒有關係。拉環和朱印的顏色只記錄你讀過哪些，不分好籤壞籤。想抽籤問事情，可以到<a href="/fortune-slip/draw/">線上擲筊求籤</a>，或到廟裡好好說給神明聽。喜歡看圖想事情，也可以試試<a href="/tarot/draw/" data-cta="related_game" data-cta-type="game">線上塔羅抽牌</a>。</p>
 <h2>求到的籤可以記下來嗎？</h2><p>可以。<a href="/fortune-slip/book/">我的籤詩帖</a>可以寫下當時問的事，約好一個日子回來看。內容只存在你的裝置裡。</p>
 <h2>第一次到行天宮求籤，要注意什麼？</h2><p>先稟告、擲到聖筊再抽籤，抽到後再擲筊確認。台北本宮農曆初一、十五暫停求籤，2027 年的暫停日期整理在<a href="https://knittinghiyori.com/hsing-tian-kong-fortune-slip-guide/">行天宮求籤流程與時間</a>。</p></section>
 <section class="all"><h2>雷雨師一百籤 100 首原文</h2><p>100 首都有白話解釋和典故，點籤號就能看。</p><ol>{''.join(poems)}</ol></section>
@@ -205,6 +205,10 @@ def build_home():
         {'@type': 'WebApplication', 'name': '籤詩日和', 'url': URL, 'applicationCategory': 'GameApplication', 'operatingSystem': 'Any', 'inLanguage': 'zh-Hant',
          'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'TWD'}, 'description': desc, 'publisher': PUB}, crumbs()]}
     page('home', '', '雷雨師一百籤解籤：關帝籤詩 100 首原文、白話與典故｜籤詩日和', desc, body, '讀懂關帝籤詩', ld)
+
+
+# 籤紙用字回報（Google 表單，最後接籤號會自動帶入「第幾首」）
+REPORT = 'https://docs.google.com/forms/d/e/1FAIpQLSfH41lG1G78XmpplxP3UDtGvnHi-x73r5dq5D4mbIQiHOV3pA/viewform?usp=pp_url&amp;entry.761741839='
 
 
 def build_lots():
@@ -223,7 +227,7 @@ def build_lots():
         ask = ''.join(f'<section><h3>{x}</h3><p>{y}</p></section>' for x, y in a['ask'])
         body = f'''<nav class="crumb" aria-label="目前位置"><a href="/">小遊戲</a> › <a href="/fortune-slip/">籤詩日和</a> › 第 {n} 首</nav>
 <div class="lot" id="game"><div class="slipw"><div class="slip"><div class="in"><div class="seal" aria-hidden="true">日和</div><div class="no">第{cn(n)}首</div><div class="sub">{sub}</div><hr><div class="poem">{poem}</div></div></div>
-<p class="src">{src}</p><nav class="nav" aria-label="其他籤">{prev}<a href="/fortune-slip/">回籤櫃</a>{nxt}</nav></div>
+<p class="src">{src}</p><p class="src rep"><a href="{REPORT}{n}" target="_blank" rel="noopener" data-cta="slip_report" data-cta-type="other">我的籤紙字不一樣？拍給我們看</a><br>需登入 Google，會記錄帳號姓名和 Email。照片只用來核對，不公開，核對完刪除。</p><nav class="nav" aria-label="其他籤">{prev}<a href="/fortune-slip/">回籤櫃</a>{nxt}</nav></div>
 <article class="read"><h1 class="lot-h">第{cn(n)}首（第 {n} 籤）{p[0]}</h1>
 <p class="gist">雷雨師一百籤（關帝靈籤）的第 {n} 籤在說：{G[n]}。</p>
 <h2>先看這三句</h2><ul class="three">{three}</ul>{note}
