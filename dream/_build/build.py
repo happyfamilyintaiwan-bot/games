@@ -4,10 +4,9 @@
 import html, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 sys.dont_write_bytecode = True
-from grilles import GRILLES, grille
-from scenes import scene
+from scenes import scene, grille
 
-V = 2          # 改了 app.css、app.js 或題目就加 1
+V = 3          # 改了 app.css、app.js 或題目就加 1
 TRIAL = True   # 試玩版：noindex。上線時改 False，其他上線步驟看 README
 B = pathlib.Path(__file__).resolve().parent
 ROOT, REPO = B.parent, B.parent.parent
@@ -29,7 +28,7 @@ def dump(x):
     return json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
-content = [{**d, 'svg': scene(d['id']), 'gr': grille(d['id']), 'gn': GRILLES[d['id']][0]} for d in D]
+content = [{**d, 'svg': scene(d['id']), 'gr': grille(d['id'])} for d in D]
 (ROOT / 'assets/content.js').write_text('/* 由 dream/_build/build.py 產生，不要直接改 */\nwindow.DREAMS=' + dump(content) + ';\nwindow.DREAM_SRC=' + dump(SRC) + ';\n', 'utf8')
 
 # 追蹤碼跟 _template 同一份，只換遊戲代號和容器
@@ -71,6 +70,9 @@ def page(path, title, desc, ptitle, ogalt, ld, body, scripts):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&amp;display=swap">
 <link rel="stylesheet" href="/dream/assets/app.css?v={V}">
+<script>/* 手機返回鍵：先回到窗邊。要放在 GA 前面，GA 才不會多算一次瀏覽 */
+window.dreamPush=history.pushState.bind(history);
+addEventListener('popstate',function(e){{if(window.dreamBack){{e.stopImmediatePropagation();window.dreamBack(e);}}}},true);</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQZHTYTRMQ"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
@@ -128,7 +130,6 @@ body = brand('/dream/common/', '八種常見的夢') + '''
 <main id="app" tabindex="-1"><section class="wall band"><div class="in stack"><h1>解夢日和</h1><p>天剛亮，窗戶還起著霧。選一扇擦開，看看是什麼夢。</p><noscript><p>這個小遊戲要開啟 JavaScript 才能玩。你也可以直接看<a href="/dream/common/">八種常見的夢</a>。</p></noscript></div></section></main>
 <div id="about"><section class="band"><div class="in stack"><h2>先分清楚，這句話是誰說的</h2><p>同一個夢，上網查常常查到相反的答案，因為古書、研究和個人想法全混在一起。這裡陪你一句一句分開，再回頭想自己的夢。</p>
 <ul><li><b>窗邊</b>：擦開霧，找到夢裡的三樣東西，再分四句話。一扇大約兩分鐘。</li><li><b>記夢</b>：趁還記得，寫下夢和醒來的感覺。</li><li><b>夢帖</b>：把夢裡的東西和你想到的事排在一起，變成你自己的夢詞典。</li></ul><p>這裡不算吉凶、不給號碼，也不用 AI 幫你解夢。</p></div></section>
-<section class="band"><div class="in stack"><h2>八扇窗，八種鐵窗花</h2><p>窗上的花樣來自台灣老屋的鐵窗花。這種做法在 1920 年代隨西洋建築傳入，1950、60 年代蓋房子的人多，師傅就在防盜的鐵條上彎出花瓶、山、音符和海浪。起霧的玻璃，用的是老屋常見的海棠花壓花玻璃。</p><p class="muted">八款都是我們自己畫的。參考：<a href="https://www.cna.com.tw/culture/article/20180316w004" rel="noopener" data-cta="source_link" data-cta-type="other">中央社〈鐵窗花的時代美學〉</a>、<a href="https://smiletaiwan.cw.com.tw/article/758" rel="noopener" data-cta="source_link" data-cta-type="other">微笑台灣〈壓花玻璃〉</a></p></div></section>
 <section class="band"><div class="in stack"><h2>常見問題</h2>''' + ''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' + (f'<p class="muted">出處：{link(s)}</p>' if s else '') for (q, a), s in zip(FAQ, FAQ_SRC)) + '</div></section></div>\n<section class="band"><div class="in stack">' + MORE + HUB + '</div></section>'
 ld = [
     {"@type": ["Game", "WebApplication"], "name": "解夢日和", "url": BASE + "/dream/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "inLanguage": "zh-Hant", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "description": desc, "publisher": ORG},
@@ -144,7 +145,7 @@ for i, d in enumerate(D):
     li = ''.join(f'<p><span class="{c["k"]}">{KIND[c["k"]]}：</span>{e(c["t"])}<br>{e(c["why"])}<span class="muted">（{link(c["s"])}）</span></p>' for c in d['cards'] if c['k'] != 'me')
     ms = f'<span class="muted">（{link(d["ms"])}）</span>' if d.get('ms') else ''
     care = f'<p class="care">{e(d["care"].replace("這扇窗", "這一段"))}</p>' if d.get('care') else ''
-    secs += f'<section class="dream" id="{d["id"]}"><div><div class="pane">{scene(d["id"])}</div></div><div class="stack"><h2>{e(d["head"])}</h2>{care}{li}<p><b>小心這句：「{e(d["myth"][0])}」</b><br>{e(d["myth"][1])}{ms}</p><p><b>問問自己：</b>{e(d["ask"])}</p></div></section>\n'
+    secs += f'<section class="dream" id="{d["id"]}"><div><div class="pane">{scene(d["id"])}{grille(d["id"])}</div></div><div class="stack"><h2>{e(d["head"])}</h2>{care}{li}<p><b>小心這句：「{e(d["myth"][0])}」</b><br>{e(d["myth"][1])}{ms}</p><p><b>問問自己：</b>{e(d["ask"])}</p></div></section>\n'
 cdesc = '夢到蛇、掉牙齒、從高處掉下來、被追、考試、飛、過世的人、地震，代表什麼？把《周公解夢》原文、民間說法和研究發現分開寫，每句都附出處。'
 cbody = brand('/dream/', '玩解夢日和') + f'''
 <main id="app"><section class="wall band"><div class="in stack"><h1>八種常見的夢，古書和研究怎麼說</h1><p>沒有一張對照表能查出夢的正確答案。這裡把不同來源分開寫，讓你自己判斷。</p><p><a class="btn" href="/dream/">玩玩看：擦開霧窗</a></p></div></section>

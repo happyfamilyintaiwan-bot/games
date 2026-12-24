@@ -45,10 +45,18 @@ const wip = {
 let tt;
 const toast = t => { $('#toast').textContent = t; clearTimeout(tt); tt = setTimeout(() => { $('#toast').textContent = ''; }, 3200); };
 
+/* 手機返回鍵：離開窗邊時多放一格紀錄，按返回就先回到窗邊。網址不變，也不記是哪一扇 */
+let atHome = true, guarded = false;
+try { guarded = !!(history.state && history.state.dream); } catch (e) {}
+const guard = () => { if (guarded) return; try { window.dreamPush({ dream: 1 }, ''); guarded = true; } catch (e) {} };
+const goHome = () => { quit(); if (guarded && !atHome) history.back(); else home(); };
+window.dreamBack = e => { guarded = !!(e.state && e.state.dream); if (!atHome) { quit(); home(); } };
+
 function show(h, nav, wins) {
   app.innerHTML = h;
   $$('#nav button').forEach(b => b.dataset.go === nav ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   $('#about').hidden = !wins;
+  atHome = !!wins; if (!atHome) guard();
   window.scrollTo(0, 0); app.focus({ preventScroll: true });
 }
 let playing = false;
@@ -60,7 +68,7 @@ const ICON = {
   sci: svg('<circle cx="17" cy="17" r="11" fill="#cfe3ee"/><path d="M25 25l10 10M12 20v-4M17 20v-8M22 20v-5"/>'),
   me: svg('<path d="M9 23q-6-8 3-12q7-8 15-1q9 3 4 12q-8 7-22 1z" fill="#f6d5c8"/><circle cx="12" cy="31" r="2.5"/><circle cx="6" cy="36" r="1"/>')
 };
-const KIND = { old: ['傳統說法', '古書或民間流傳'], sci: ['研究發現', '有人調查過'], me: ['個人聯想', '說的人自己想到'] };
+const KIND = { old: ['傳統說法', '古書或民間流傳'], sci: ['研究發現', '調查過很多人'], me: ['個人聯想', '一個人的經驗'] };
 const links = s => arr(s).map(k => `<a href="${esc(SRC[k][1])}" target="_blank" rel="noopener" data-google-vignette="false" data-cta="source_link" data-cta-type="other">${esc(SRC[k][0])}</a>`).join('、');
 
 /* ---------- 窗邊 ---------- */
@@ -81,18 +89,13 @@ function wipe(d) {
 <div class="glass"><span class="pane">${d.svg}<canvas role="img" aria-label="起霧的玻璃。不方便擦的話，用下面的按鈕也可以"></canvas></span></div>
 <ul class="chips" aria-live="polite">${d.frag.map(() => '<li>？</li>').join('')}</ul>
 <div class="row mid"><button class="btn alt" id="help">幫我擦一塊</button><button class="btn" id="nx" hidden>看看大家怎麼說</button></div></div></section>`, 'home');
-  $('#bk').onclick = () => { quit(); home(); };
+  $('#bk').onclick = goHome;
   const cv = $('canvas', app), pane = $('.pane', app), W = 300, H = 380, U = 5, GX = W / U, GY = H / U;
   const mask = new Uint8Array(GX * GY), got = new Set(), c = cv.getContext('2d');
   cv.width = W * 2; cv.height = H * 2; c.scale(2, 2);
   const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#eef3f2'); g.addColorStop(1, '#c6d5d6');
   c.fillStyle = g; c.fillRect(0, 0, W, H);
   for (let i = 0; i < 150; i++) { c.fillStyle = `rgba(255,255,255,${.1 + Math.random() * .25})`; c.beginPath(); c.arc(Math.random() * W, Math.random() * H, 1 + Math.random() * 4, 0, 7); c.fill(); }
-  /* 海棠花壓花玻璃的紋路 */
-  const f = (x, y) => `M${x - 5} ${y - 5}a7 7 0 1 1 10 0a7 7 0 1 1 0 10a7 7 0 1 1-10 0a7 7 0 1 1 0-10z`;
-  const pat = new Path2D(Array.from({ length: 8 * 20 }, (_, i) => { const row = Math.floor(i / 8); return f((i % 8) * 40 + (row % 2 ? 20 : 0), row * 20); }).join(''));
-  c.save(); c.translate(1, 1); c.strokeStyle = 'rgba(110,142,146,.45)'; c.lineWidth = 1.2; c.stroke(pat); c.restore();
-  c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 1.4; c.stroke(pat);
   c.globalCompositeOperation = 'destination-out';
   /* 逐格走過圓內的格子；擦過的格子記在 mask */
   const cells = (x, y, r, f) => {
@@ -146,7 +149,7 @@ function sort(d) {
 <p class="muted">夢到「${esc(d.name)}」，有人這樣說：</p><p class="say">${esc(q.t)}</p><h1 class="sm">這句話是哪一種？</h1>
 <div class="kinds">${Object.keys(KIND).map(k => `<button data-k="${k}">${ICON[k]}<span><b>${KIND[k][0]}</b><small>${KIND[k][1]}</small></span></button>`).join('')}</div>
 <div class="why stack" id="why" aria-live="polite" hidden></div></div></section>`, 'home');
-    $('#bk').onclick = () => { quit(); home(); };
+    $('#bk').onclick = goHome;
     $$('.kinds button').forEach(b => { b.onclick = () => {
       const yes = b.dataset.k === q.k, w = $('#why'); if (yes) ok++;
       $$('.kinds button').forEach(x => { x.disabled = true; if (x.dataset.k === q.k) x.classList.add('yes'); });
@@ -173,11 +176,10 @@ function end(d, ok, n) {
 <div class="row lit"><span class="win on"><span class="pane">${d.svg}</span></span><div><h1 class="sm">這扇窗亮了</h1><p>${n} 句裡，你分對 ${ok} 句。</p></div></div>
 <div class="myth stack"><p class="muted">常聽到，但要小心的一句</p><h2>「${esc(d.myth[0])}」</h2><p>${esc(d.myth[1])}</p>${d.ms ? `<p class="muted">出處：${links(d.ms)}</p>` : ''}</div>
 <div class="stack"><h2>如果你也夢過</h2><p class="ask">${esc(d.ask)}</p><p class="muted">這題沒有標準答案，想到什麼就是什麼。</p></div>
-<div class="row"><button class="btn" id="mine">記下我的夢</button>${nxt ? `<button class="btn alt" id="nx">擦下一扇：${esc(nxt.name)}</button>` : ''}<button class="link" id="bk">回到窗邊</button></div>
-<div class="got-gr"><span class="pane"><span class="fog"></span>${d.gr}</span><p><span class="muted">這扇窗的鐵窗花</span><br><b>${esc(d.gn)}</b></p></div></div></section>`, 'home');
+<div class="row"><button class="btn" id="mine">記下我的夢</button>${nxt ? `<button class="btn alt" id="nx">擦下一扇：${esc(nxt.name)}</button>` : ''}<button class="link" id="bk">回到窗邊</button></div></div></section>`, 'home');
   $('#mine').onclick = () => write();
   if (nxt) $('#nx').onclick = () => wipe(nxt);
-  $('#bk').onclick = home;
+  $('#bk').onclick = goHome;
 }
 
 /* ---------- 記夢 ---------- */
@@ -275,7 +277,7 @@ ${has ? '<div><button class="link" id="all">刪除全部的夢</button></div>' :
 }
 
 /* ---------- 選單、分享 ---------- */
-$$('#nav button').forEach(b => { b.onclick = () => { quit(); ({ home, write: () => write(), book })[b.dataset.go](); }; });
+$$('#nav button').forEach(b => { b.onclick = () => { if (b.dataset.go !== 'home') quit(); ({ home: goHome, write: () => write(), book })[b.dataset.go](); }; });
 try {
   const u = 'https://games.knittinghiyori.com/dream/?ref=share', t = '解夢日和：擦開起霧的窗，分清楚哪句是古書、哪句是研究';
   $$('[data-share]').forEach(b => {

@@ -1,4 +1,4 @@
-"""八種夢的場景（自己畫的 SVG，viewBox 0 0 300 380）。鐵窗花在 grilles.py。"""
+"""八種夢的場景（自己畫的 SVG，viewBox 0 0 300 380）與鐵窗花紋。"""
 INK = '#22313a'
 
 
@@ -62,5 +62,27 @@ SCENES = {
 }
 
 
+def flower(x, y, r):
+    petals = ''.join(f'<ellipse cx="{x}" cy="{y - r * .55:.1f}" rx="{r * .3:.1f}" ry="{r * .45:.1f}" transform="rotate({a} {x} {y})"/>' for a in range(0, 360, 60))
+    return petals + f'<circle cx="{x}" cy="{y}" r="{r * .14:.1f}"/>'
+
+
+BARS = '<path d="M75 0v380M150 0v380M225 0v380M0 300h300"/>'
+GRILLES = {
+    'snake': BARS + flower(150, 150, 72),
+    'teeth': '<path d="M0 95h300M0 190h300M0 285h300M100 0v380M200 0v380"/><path d="M100 95l50-45 50 45-50 45zM100 285l50-45 50 45-50 45zM0 190l50-45 50 45-50 45zM200 190l50-45 50 45-50 45z"/>',
+    'fall': '<path d="M60 0v380M120 0v380M180 0v380M240 0v380"/><path d="M0 230l80-90 50 56 60-80 110 114"/><circle cx="235" cy="80" r="28"/>',
+    'chase': '<path d="M0 0l300 380M300 0L0 380M0 190h300M150 0v380"/><circle cx="150" cy="190" r="62"/>',
+    'exam': '<path d="M50 0v380M250 0v380M0 60h300M0 320h300"/><path d="M50 60h200v260H50zM90 110h120v160H90zM130 160h40v60h-40z"/>',
+    'fly': BARS + '<path d="M40 190q55-70 110 0q55-70 110 0M40 230q55-70 110 0q55-70 110 0M40 150q55-70 110 0q55-70 110 0"/>',
+    'gone': '<path d="M0 340h300M150 0v380"/>' + flower(80, 110, 56) + flower(220, 110, 56) + flower(150, 235, 56),
+    'quake': '<path d="M0 76q37-34 75 0t75 0 75 0 75 0M0 152q37-34 75 0t75 0 75 0 75 0M0 228q37-34 75 0t75 0 75 0 75 0M0 304q37-34 75 0t75 0 75 0 75 0M75 0v380M225 0v380"/>',
+}
+
+
 def scene(k):
     return f'<svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{SCENES[k]}</svg>'
+
+
+def grille(k):
+    return f'<svg class="gr" viewBox="0 0 300 380" preserveAspectRatio="none" aria-hidden="true">{GRILLES[k]}</svg>'
