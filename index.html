@@ -150,6 +150,11 @@ h1 .mark{background:linear-gradient(transparent 62%,#fbdbe5 62%)}
 @media (max-width:560px){.frow{flex-direction:column;gap:6px}.frow-label{padding-top:0}.chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
 
 /* ── 卡片 ── */
+.guides{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 20px;font-size:15px}
+.guides b{font-weight:700}
+.guides a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid #1d6c93;border-radius:12px;color:#1d5f80;font-weight:700;text-decoration:none;background:#fff}
+.guides a:hover{background:#eaf3f7}
+.guides a:focus-visible{outline:3px solid #f4581c;outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
 .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;background:#fff;transition:.2s}
 .card:hover{transform:translateY(-3px);border-color:#f3c3d2;box-shadow:0 14px 30px rgba(217,72,115,.10)}
@@ -271,6 +276,9 @@ footer a:hover{text-decoration:underline}
   <div class="frow"><span class="frow-label">練習重點</span><div class="chips" data-group="skill"></div></div>
   <p class="fstatus" aria-live="polite"></p>
 </div>
+
+<!-- 動畫圖解入口：不是遊戲，所以不用 a.card（才不會進篩選和「下一款」）；cta_id hub_guide -->
+<nav class="guides" aria-label="動畫圖解"><b>單板滑雪動畫圖解</b><a href="/snowboard-game/basics/" data-cta="hub_guide" data-cta-type="article">基本功 6 招</a><a href="/snowboard-game/butter-tricks/" data-cta="hub_guide" data-cta-type="article">平花 10 招</a></nav>
 
 <main class="grid">
   <!-- ▼ 新遊戲：複製一整個 <a class="card"> 區塊貼在最上面，新的排前面

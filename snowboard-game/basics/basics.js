@@ -2,8 +2,10 @@
    座標（公尺）：x＝畫面右、y＝離開雪面、z＝山下（靠近讀者）。預設左腳在前（Regular）；右腳在前（Goofy）＝x 鏡射。
    角度（度）：0＝朝畫面右、-90＝朝山下、-180＝朝畫面左。
    每招的關鍵影格：a 板頭朝向、m 實際前進方向（和 a 不同就是在搓雪）、v 速度、e 立刃（負＝後刃、正＝前刃）、c 蹲低。
-   前刃版＝後刃版左右對調（flip），字幕另外寫。改動作先核對頁尾的資料來源，改完把 index.html 的 ?v= 加 1 */
-const flip=(K,cap)=>({...K,a:K.a.map(q=>[q[0],-180-q[1]]),m:K.m.map(q=>[q[0],-180-q[1]]),e:K.e.map(q=>[q[0],-q[1]]),cap});
+   前刃版＝後刃版左右對調（flip），字幕另外寫。改動作先核對頁尾的資料來源，改完把三語頁的 ?v= 加 1。
+   英文、日文頁在載入前設定 window.BASICS_TX（字幕、標籤、字型），沒設定就是中文；字幕只換文字，時間點共用 */
+const TX=window.BASICS_TX||{};
+const flip=(K,cap)=>({...K,a:K.a.map(q=>[q[0],-180-q[1]]),m:K.m.map(q=>[q[0],-180-q[1]]),e:K.e.map(q=>[q[0],-q[1]]),fall:K.fall&&K.fall.map(q=>[q[0],-q[1]]),cap});
 const MOVES={};
 MOVES.slipH={T:6.4,a:[[0,0]],m:[[0,-90]],v:[[1.5,.9],[2.3,.25],[3.3,.25],[4,.95],[4.9,.95],[5.5,0]],e:[[1.5,-.3],[2.3,-.75],[3.3,-.75],[4,-.3],[4.9,-.3],[5.5,-1]],
  cap:[[0,'板子橫擺，用後刃慢慢往下滑'],[1.6,'腳尖抬高一點，變慢'],[3.4,'腳尖放低一點，變快'],[4.9,'腳尖再抬高，停住']]};
@@ -22,6 +24,13 @@ MOVES.s={T:10.2,a:[[.4,-162],[3,-18],[3.7,-18],[6.3,-162],[7,-162],[9.6,-18]],m:
 const cw=2*Math.PI/4.4;
 MOVES.carve={T:8.8,inc:1.7,f:t=>{const a=-90+46*Math.sin(cw*t);return{a,m:a,v:2.7,e:-Math.cos(cw*t)*.95,c:.45+.35*Math.abs(Math.cos(cw*t))}},
  cap:[[0,'後刃立起來，順著弧線走'],[.9,'板子放平，換到前刃'],[1.6,'前刃立起來，板尾跟著板頭'],[3.1,'板子放平，換到後刃'],[3.8,'後刃立起來，不要用力甩板尾'],[5.3,'換刃，節奏一樣'],[6.4,'雪上只留下一條細線'],[7.5,'換刃，再接下一個彎']]};
+/* 卡刃對照：okH／okT＝靠山上的刃一直立著；cxH／cxT＝板子放太平，靠山下的刃卡住。fall 是往山下倒的程度（正＝往腳尖側） */
+MOVES.okH={T:5.6,a:[[0,0]],m:[[0,-90]],v:[[0,.8],[2,.8],[3.6,0]],e:[[1,-.5],[2.4,-.6],[3.6,-1]],
+ cap:[[0,'兩邊都用後刃慢慢往下滑'],[1.1,'右邊的板子放得太平'],[1.9,'靠山下的前刃卡進雪裡，人往山下摔'],[3.4,'左邊的後刃一直立著，穩穩停住']]};
+MOVES.cxH={T:5.6,a:[[0,0]],m:[[0,-90]],v:[[0,.8],[1.6,1],[1.95,1],[2.1,0]],e:[[.8,-.45],[1.7,0],[2,.4]],fall:[[1.95,0],[2.7,1]],cap:[]};
+MOVES.okT=flip(MOVES.okH,[[0,'兩邊都用前刃慢慢往下滑'],[1.1,'右邊的板子放得太平'],[1.9,'靠山下的後刃卡進雪裡，人往山下摔'],[3.4,'左邊的前刃一直立著，穩穩停住']]);
+MOVES.cxT=flip(MOVES.cxH,[]);
+if(TX.caps)for(const k in TX.caps)MOVES[k].cap=MOVES[k].cap.map((q,i)=>[q[0],TX.caps[k][i]]);
 const C={ink:'#10303f',or:'#f4581c',or2:'#d94810',ye:'#ffc62b',pa:'#274b5c',sn:'#f4f9fb',ln:'#d3e2ea',tr:'#a9c6d5',heel:'#1d6c93',toe:'#d3410d',flat:'#6b7f88'},rad=a=>a*Math.PI/180,DT=.02;
 const val=(k,t)=>{if(!k)return 0;if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0]){const a=k[i-1],b=k[i],q=(t-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*q*q*(3-2*q)}return k[k.length-1][1]};
 const add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],mid=(a,b)=>a.map((q,i)=>(q+b[i])/2),up=(q,y)=>[q[0],q[1]+y,q[2]];
@@ -36,8 +45,11 @@ function pose(K,t){const b=board(K,t),{s,d,f}=b,c=s.c,e=s.e*(K.inc||1),he=e<0?e*
  const lk=state(K,Math.min(K.T,t+.45)),chest=s.a-90;let look=s.v<.15?s.a-45:lk.m,df=((look-chest+540)%360)-180;if(Math.abs(df)>150)df=85;df=Math.max(-85,Math.min(85,df));const hy=rad(chest+df),rs=b.r+rad(df*.18),ds=dir(rs),fs=toe(rs);
  const J=[1,-1].map(k=>add(hip,d,.09*k)),N=[0,1].map(i=>add(add(mid(F[i],J[i]),d,(i?-1:1)*.07),f,.07+.17*c));
  const S=[1,-1].map(k=>add(sh,ds,.19*k)),E=S.map((q,i)=>up(add(add(q,ds,i?-.17:.17),fs,.03),-.17)),H=E.map((q,i)=>up(add(add(q,ds,i?-.17:.17),fs,.12),.03));
- return{b,F,J,N,S,E,H,hip,sh,head:up(add(sh,f,.05),.25),look:dir(hy),fs}}
-const edge=e=>e<-.12?['後刃',C.heel]:e>.12?['前刃',C.toe]:['放平',C.flat];
+ const R={b,F,J,N,S,E,H,hip,sh,head:up(add(sh,f,.05),.25),look:dir(hy),fs};
+ const w=K.fall?val(K.fall,t):0;if(w){const q=w*1.36,co=Math.cos(q),si=Math.sin(q),g=p=>{const h=p[1]-o[1],l=(p[0]-o[0])*f[0]+(p[2]-o[2])*f[2],n=add(p,f,l*co+h*si-l);n[1]=Math.max(.13,o[1]-l*si+h*co);return n};
+  for(const k of['J','N','S','E','H'])R[k]=R[k].map(g);for(const k of['hip','sh','head'])R[k]=g(R[k])}
+ return R}
+const ET=TX.edge||['後刃','前刃','放平'],edge=e=>e<-.12?[ET[0],C.heel]:e>.12?[ET[1],C.toe]:[ET[2],C.flat];
 function draw(g,W,H,K,t,mir,o={}){const A=rad(42),ca=Math.cos(A),sa=Math.sin(A),u=o.u||Math.min(W/3.9,H/2.75),P=path(K),p=pose(K,t),b=p.b,cx=W*(o.x||.42),cy=H*(o.y||.66),M=mir?-1:1;
  const Pj=q=>[cx+M*(q[0]-b.s.x)*u,cy+((q[2]-b.s.z)*sa-q[1]*ca)*u],Z=q=>q[2]*ca+q[1]*sa*.3;
  const line=(c,w,...a)=>{g.strokeStyle=c;g.lineWidth=w*u;g.lineCap=g.lineJoin='round';g.beginPath();a.forEach((q,i)=>g[i?'lineTo':'moveTo'](...Pj(q)));g.stroke()},poly=(c,a)=>{g.fillStyle=c;g.beginPath();a.forEach((q,i)=>g[i?'lineTo':'moveTo'](...Pj(q)));g.closePath();g.fill()},ball=(c,q,r)=>{const s=Pj(q);g.fillStyle=c;g.beginPath();g.arc(s[0],s[1],r*u,0,7);g.fill()};
@@ -57,27 +69,34 @@ function draw(g,W,H,K,t,mir,o={}){const A=rad(42),ca=Math.cos(A),sa=Math.sin(A),
  limb(Z(p.sh)+.1,()=>{line(C.or,.27,up(p.hip,.1),p.sh);line(C.or,.2,p.S[0],p.S[1]);if(p.fs[2]>.15)line('#ffd9c7',.022,add(p.sh,p.fs,.13),add(p.hip,p.fs,.13))});
  limb(Z(p.head)+.25,()=>{const f=p.look[2];if(f>-.3)ball('#f2c29c',add(add(p.head,p.look,.05),[0,-1,0],.05),.095);ball(C.ink,p.head,.143);ball('#fff',p.head,.128);
   if(f>-.35){const r=[p.look[2],0,-p.look[0]],n=.105*Math.max(.35,Math.abs(f)),m=add(add(p.head,p.look,.1),[0,-1,0],.012);line(C.ink,.075,add(m,r,-n),add(m,r,n));line(C.ye,.03,add(m,r,-n*.8),add(m,r,n*.8))}});
- L.sort((a,c)=>a[0]-c[0]).forEach(q=>q[1]());g.restore();if(!o.clear)hud(g,W,H,K,b,M)}
+ L.sort((a,c)=>a[0]-c[0]).forEach(q=>q[1]());g.restore();if(!o.clear)hud(g,W,H,K,b,M,o.half)}
 /* 左上：現在用哪條刃；左下：山下方向；右上：整條路線 */
-function hud(g,W,H,K,b,M){const F='"Noto Sans TC","PingFang TC",sans-serif',[n,c]=edge(b.s.e);g.save();g.textBaseline='middle';
- g.fillStyle=c;g.beginPath();g.roundRect(10,10,64,32,10);g.fill();g.fillStyle='#fff';g.font='900 17px '+F;g.textAlign='center';g.fillText(n,42,27);
- g.fillStyle=C.ink;g.font='900 14px '+F;g.textAlign='left';g.fillText('↓ 山下',12,H-18);
+function hud(g,W,H,K,b,M,half){const F=TX.font||'"Noto Sans TC","PingFang TC",sans-serif',[n,c]=edge(b.s.e);g.save();g.textBaseline='middle';
+ g.font='900 17px '+F;const nw=Math.max(64,g.measureText(n).width+22);g.fillStyle=c;g.beginPath();g.roundRect(10,10,nw,32,10);g.fill();g.fillStyle='#fff';g.textAlign='center';g.fillText(n,10+nw/2,27);
+ g.fillStyle=C.ink;g.font='900 14px '+F;g.textAlign='left';g.fillText(TX.down||'↓ 山下',12,H-18);if(half){g.restore();return}
  const P=path(K),xs=P.map(q=>q.x*M),zs=P.map(q=>q.z),x0=Math.min(...xs),x1=Math.max(...xs),z1=Math.max(...zs),bw=Math.min(118,W*.3),bh=H*.5,k=Math.min((bw-34)/Math.max(.1,x1-x0),(bh-46)/z1),ox=W-10-bw/2-(x0+x1)/2*k,oy=10+30+(bh-46-z1*k)/2;
- g.fillStyle='#fff';g.strokeStyle=C.ink;g.lineWidth=2;g.beginPath();g.roundRect(W-10-bw,10,bw,bh,12);g.fill();g.stroke();g.fillStyle=C.ink;g.font='900 12px '+F;g.textAlign='center';g.fillText('整條路線',W-10-bw/2,23);
+ g.fillStyle='#fff';g.strokeStyle=C.ink;g.lineWidth=2;g.beginPath();g.roundRect(W-10-bw,10,bw,bh,12);g.fill();g.stroke();g.fillStyle=C.ink;g.font='900 12px '+F;g.textAlign='center';g.fillText(TX.path||'整條路線',W-10-bw/2,23);
  g.lineWidth=4;g.lineCap='round';for(let i=5;i<P.length;i+=5){g.strokeStyle=edge(P[i].e)[1];g.beginPath();g.moveTo(ox+xs[i-5]*k,oy+zs[i-5]*k);g.lineTo(ox+xs[i]*k,oy+zs[i]*k);g.stroke()}
  g.translate(ox+b.s.x*M*k,oy+b.s.z*k);g.rotate(Math.atan2(b.d[2],b.d[0]*M));g.fillStyle=C.ink;g.beginPath();g.roundRect(-13,-4.5,26,9,4.5);g.fill();g.fillStyle=C.ye;g.beginPath();g.roundRect(5,-3,6.5,6,3);g.fill();g.restore()}
 if(typeof document!=='undefined'&&!window.SG_NOAUTO){
- const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,ev=(n,p)=>gtag('event',n,{...p,game_id:'snowboard_game',page_lang:'zh-Hant',content_group:'game'});
- let mir=false,slow=1;const cards=[...document.querySelectorAll('[data-move]')].map(el=>{const K=MOVES[el.dataset.move],cv=el.querySelector('canvas'),r=el.querySelector('input'),b=el.querySelector('.pp'),q={el,K,cv,g:cv.getContext('2d'),r,b,cap:el.querySelector('.cap'),t:calm?K.T*.45:0,on:!calm,vis:false,dirty:true};
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,ev=(n,p)=>gtag('event',n,{...p,game_id:'snowboard_game',page_lang:TX.lang||'zh-Hant',content_group:'game'});
+ let mir=false,slow=1;const cards=[...document.querySelectorAll('[data-move]')].map(el=>{const K=MOVES[el.dataset.move],cv=el.querySelector('canvas'),r=el.querySelector('input'),b=el.querySelector('.pp'),q={el,K,cv,g:cv.getContext('2d'),r,b,two:el.dataset.two?{cv:el.querySelectorAll('canvas')[1],K:MOVES[el.dataset.two]}:null,cap:el.querySelector('.cap'),t:calm?K.T*.45:0,on:!calm,vis:false,dirty:true};
   r.max=K.T;b.onclick=()=>{q.on=!q.on;q.dirty=true};r.oninput=()=>{q.t=+r.value;q.on=false;q.dirty=true};
-  el.querySelectorAll('[data-var]').forEach(x=>x.onclick=()=>{q.K=MOVES[x.dataset.var];q.t=calm?q.t:0;q.dirty=true;el.querySelectorAll('[data-var]').forEach(y=>y.setAttribute('aria-pressed',y===x));ev('game_settings',{option:/T$/.test(x.dataset.var)?'edge_toe':'edge_heel'})});return q});
+  el.querySelectorAll('[data-var]').forEach(x=>x.onclick=()=>{q.K=MOVES[x.dataset.var];if(q.two)q.two.K=MOVES[x.dataset.two];q.t=calm?q.t:0;q.dirty=true;el.querySelectorAll('[data-var]').forEach(y=>y.setAttribute('aria-pressed',y===x));ev('game_settings',{option:/T$/.test(x.dataset.var)?'edge_toe':'edge_heel'})});return q});
  const io=new IntersectionObserver(a=>a.forEach(e=>{const q=cards.find(c=>c.cv===e.target);q.vis=e.isIntersecting;q.dirty=true}),{rootMargin:'60px'});cards.forEach(q=>io.observe(q.cv));
  const all=()=>cards.forEach(q=>{q.dirty=true});addEventListener('resize',all);
  let last=0;(function frame(n){const dt=Math.min(.05,(n-last)/1000||0);last=n;for(const q of cards){if(!q.vis||!q.on&&!q.dirty)continue;if(q.on)q.t=(q.t+dt*slow)%q.K.T;
-  const W=q.cv.clientWidth,H=q.cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(q.cv.width!==Math.round(W*d)||q.cv.height!==Math.round(H*d)){q.cv.width=Math.round(W*d);q.cv.height=Math.round(H*d)}
-  q.g.setTransform(d,0,0,d,0,0);draw(q.g,W,H,q.K,q.t,mir);q.r.value=q.t;const c=q.K.cap.filter(a=>a[0]<=q.t).pop()[1];if(q.cap.textContent!==c)q.cap.textContent=c;const m=q.on?'暫停':'播放';if(q.b.textContent!==m)q.b.textContent=m;q.dirty=false}
+  const show=(cv,K)=>{const g=cv.getContext('2d'),W=cv.clientWidth,H=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+   g.setTransform(d,0,0,d,0,0);draw(g,W,H,K,q.t,mir,q.two?{half:true,x:.5,y:.56,u:Math.min(W/2.1,H/3)}:{})};show(q.cv,q.K);if(q.two)show(q.two.cv,q.two.K);q.r.value=q.t;const c=q.K.cap.filter(a=>a[0]<=q.t).pop()[1];if(q.cap.textContent!==c)q.cap.textContent=c;const m=q.on?TX.pause||'暫停':TX.play||'播放';if(q.b.textContent!==m)q.b.textContent=m;q.dirty=false}
   requestAnimationFrame(frame)})(0);
  document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.set.split(':');if(k==='st')mir=v==='goofy';else slow=+v;document.querySelectorAll('[data-set^="'+k+':"]').forEach(x=>x.setAttribute('aria-pressed',x===b));all();ev('game_settings',{option:k==='st'?v:v==='1'?'speed_normal':'speed_slow'})});
  document.querySelectorAll('details[data-q]').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)ev('faq_open',{option:d.dataset.q})}));
  document.addEventListener('click',e=>{const a=e.target.closest('[data-cta]');if(a)ev('cta_click',{cta_id:a.dataset.cta,cta_type:a.dataset.ctaType||'other',link_url:(a.href||'').split('?')[0]})},true);
+ /* 打勾進度：只存在這台裝置的 localStorage（sg_basics） */
+ const KEY='sg_basics',box=[...document.querySelectorAll('[data-done]')],st=document.getElementById('prog');let done=[];try{done=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}if(!Array.isArray(done))done=[];
+ const P=TX.prog||{none:'練會一個，就在那張卡片打勾。進度只存在這台裝置。',some:'已打勾 {n}／{t}，下一個：',all:'{t} 個動作都打勾了！換平花試試：'};
+ const prog=()=>{const n=box.filter(b=>b.checked).length,nx=box.find(b=>!b.checked);box.forEach(b=>{const a=document.querySelector('.toc a[href="#'+b.dataset.done+'"]');if(a)a.classList.toggle('did',b.checked)});
+  st.textContent=(n===0?P.none:nx?P.some:P.all).replace('{n}',n).replace('{t}',box.length);if(n){const a=document.createElement('a');if(nx){a.href='#'+nx.dataset.done;a.textContent=nx.dataset.name}else{a.href=st.dataset.next;a.textContent=st.dataset.nextName;a.dataset.cta='progress_next';a.dataset.ctaType='article'}st.append(a)}};
+ if(st){box.forEach(b=>{b.checked=done.includes(b.dataset.done);b.onchange=()=>{try{localStorage.setItem(KEY,JSON.stringify(box.filter(x=>x.checked).map(x=>x.dataset.done)))}catch(e){}prog();ev('game_settings',{option:(b.checked?'done_':'undo_')+b.dataset.done.replace(/-/g,'_')})}});prog()}
+ document.querySelectorAll('[data-lang-link]').forEach(a=>a.addEventListener('click',()=>ev('lang_switch',{source:'header',from_lang:TX.lang||'zh-Hant'})));
  window.__t={cards,path,MOVES}}
