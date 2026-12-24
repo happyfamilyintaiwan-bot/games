@@ -25,7 +25,7 @@ URL = SITE + 'fortune-slip/'
 OG = SITE + 'assets/og-fortune-slip.jpg'
 DATE = '2026-12-23'
 MOD = '2026-12-24'  # 內容最近一次大改
-V = '3'
+V = '4'
 SPEC = 'core-v1.14/games-v1.11.5'
 
 

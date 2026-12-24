@@ -348,6 +348,8 @@ function book(){
     var a = JSON.parse(new TextDecoder().decode(b));
     return cleanRec({ id: a[0], n: a[1], q: a[2], d: a[3], r: a[4], o: a[5], s: a[6] });
   }
+  /* 籤詩帖已經開著時，點行事曆的還原連結只會換 # 後面，要重新載入才會還原 */
+  window.addEventListener('hashchange', function(){ if (/^#[nr]=/.test(location.hash)) location.reload(); });
   if ((m = /^#n=(\d{1,3})$/.exec(h)) && okN(+m[1])) { pre = +m[1]; adding = true; }
   /* 從求籤頁帶過來的籤號和問題：只經過 sessionStorage，讀完就刪，不放進網址 */
   try {
@@ -405,7 +407,7 @@ function book(){
   }
   function recHTML(x){
     return '<form class="rec" id="rec"><dl><dt>第' + cn(x.n) + '首，' + zh(x.d) + (x.s ? '線上抽的' : '記下') + '</dt><dd>' + esc(x.q) + '</dd><dt>約好回來看的日子</dt><dd>' + zh(x.r) + '</dd></dl>' +
-      '<button type="button" class="go alt" id="cal">加入行事曆</button><small>手機瀏覽器可能會清掉太久沒開的紀錄。加入行事曆後，點裡面的連結就能把這一頁找回來。連結裡有你寫的內容，請不要放進和別人共用的行事曆。</small>' +
+      '<button type="button" class="go alt" id="cal">加入行事曆</button><small>iPhone 的 Safari 可能會清掉 7 天以上沒開的紀錄，其他瀏覽器也可能清掉。加入行事曆後，點裡面的連結就能把這一頁找回來。連結裡有你寫的內容，請不要放進和別人共用的行事曆。</small>' +
       '<label for="o">後來怎麼了？</label><textarea id="o" maxlength="1000">' + esc(x.o) + '</textarea>' +
       '<div class="act"><button class="go">存起來</button><button type="button" class="txt" id="del">刪掉這一頁</button></div></form>';
   }
