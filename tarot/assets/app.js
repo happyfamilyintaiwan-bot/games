@@ -166,7 +166,7 @@ const vDraw=()=>{let n=3,q='',D=[],full=false;const DECK=()=>full?CARDS:GROUPS[0
  /* 1 洗牌：手指推牌，推到牌的邊邊會轉。收牌時頭朝下的，就是逆位 */
  const wash=()=>{stage('洗牌','心裡想著問題，用手指在桌上把牌攪開。','<div class="mat" id="mat"></div><div class="row"><button class="btn" id="ok" disabled>洗好了，收牌</button><button class="btn alt" id="auto">幫我洗</button></div>');
   const m=$('#mat'),W=m.clientWidth,H=m.clientHeight,cw=Math.min(92,W*(full?.17:.2)),ch=cw*1.75;let far=0,last=null;
-  const N=DECK().length,K=DECK().map((c,i)=>{const e=document.createElement('div');e.className='chip';e.style.width=cw+'px';e.innerHTML=BACK;m.append(e);return{id:c.id,e,x:W/2+(i/N-.5)*34,y:H/2+(i/N-.5)*22,a:0}});
+  const N=DECK().length,K=DECK().map((c,i)=>{const e=document.createElement('div');e.className='chip';e.style.width=cw+'px';e.innerHTML=BACK;m.append(e);return{id:c.id,e,x:W/2+i/N*9,y:H/2-i/N*9,a:0}});
   const put=k=>k.e.style.transform=`translate(${k.x-cw/2}px,${k.y-ch/2}px) rotate(${k.a}deg)`;K.forEach(put);
   const ready=()=>{$('#ok').disabled=false;$('#say').textContent='覺得可以了，就收牌。想多洗一下也沒關係。'};
   const at=e=>{const r=m.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
@@ -197,9 +197,9 @@ const vDraw=()=>{let n=3,q='',D=[],full=false;const DECK=()=>full?CARDS:GROUPS[0
  /* 5 第一眼：先看圖，不看牌名 */
  const first=cs=>{const seen=[];let i=0;
   const step=()=>{if(i===cs.length)return after(cs,seen);const c=cs[i];let hit=null;const up=c[1]!=='r';
-   show(`<section class="band"><div class="in"><div class="look"><div><div class="card on eye ${up?'':'r'}" id="eye"><img src="${src(c[0])}" alt="牌面，${up?'正':'倒'}著"><i class="cover"></i></div></div><div class="stack"><p class="muted">${esc(c[2])}${n>1?`，第 ${i+1} 張`:''}</p><h1>你第一眼看到哪裡？</h1><p>先不管這張牌叫什麼，點一下最先吸引你的地方。</p><div id="ask" class="stack" aria-live="polite"></div><div><button class="link" id="skip">跳過這張</button></div></div></div></div></section>`,'draw');
+   show(`<section class="band"><div class="in"><div class="look"><div><div class="card on eye ${up?'':'r'}" id="eye"><img src="${src(c[0])}" alt="牌面，${up?'正':'倒'}著"><i class="cover"></i></div></div><div class="stack"><p class="muted">${esc(c[2])}${n>1?`，第 ${i+1} 張`:''}</p><h1>你第一眼看到哪裡？</h1><p id="how">先不管這張牌叫什麼，點一下最先吸引你的地方。</p><div id="ask" class="stack" aria-live="polite"></div><div><button class="link" id="skip">跳過這張</button></div></div></div></div></section>`,'draw');
    const e=$('#eye'),nx=()=>{i++;step()};$('#skip').onclick=()=>{seen.push('');nx()};
-   e.onclick=ev=>{const r=e.getBoundingClientRect();let x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;if(!up){x=1-x;y=1-y}if(y>.925)return;const old=$('#say1')?.value||'';hit=inClue(c[0],x,y);$('.dot',e)?.remove();e.insertAdjacentHTML('beforeend',`<i class="dot" style="left:${x*100}%;top:${y*100}%"></i>`);
+   e.onclick=ev=>{const r=e.getBoundingClientRect();let x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;if(!up){x=1-x;y=1-y}if(y>.925)return;const old=$('#say1')?.value||'';hit=inClue(c[0],x,y);$('.dot',e)?.remove();$('#how').hidden=true;e.insertAdjacentHTML('beforeend',`<i class="dot" style="left:${x*100}%;top:${y*100}%"></i>`);
     $('#ask').innerHTML=`<label for="say1"><span class="big">${hit?`是「${hit.name}」。在你的問題裡，它像誰，或像什麼？`:'這裡讓你想到什麼？'}</span><input type="text" id="say1" maxlength="200" autocomplete="off" placeholder="想到什麼就寫什麼"></label><div><button class="btn" id="n1">${i+1<cs.length?'下一張':'開始解牌'}</button></div>`;$('#say1').value=old;
     $('#n1').onclick=()=>{const t=$('#say1').value.trim();seen.push(hit||t?`${by[c[0]].name}：${hit?'第一眼看到'+hit.name:'第一眼的感覺'}${t?'，'+t:''}`:'');nx()};if(innerWidth<=700)$('#ask').scrollIntoView({block:'nearest'})}};step()};
 
