@@ -33,11 +33,14 @@ try {
   S = norm(JSON.parse(localStorage.getItem(KEY) || '{}') || {});
   localStorage.setItem(KEY + '_t', '1'); localStorage.removeItem(KEY + '_t');
 } catch (e) { canSave = false; }
+/* 別的分頁存了東西，這邊先跟上，才不會用舊資料蓋掉新的夢 */
+window.addEventListener('storage', e => { if (e.key !== KEY && e.key !== null) return; try { S = norm(JSON.parse(localStorage.getItem(KEY) || '{}') || {}); } catch (x) {} });
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; } catch (e) { canSave = false; } return canSave; };
 const wip = {
-  get() { try { return JSON.parse(sessionStorage.getItem(WIP) || 'null'); } catch (e) { return null; } },
-  set(v) { try { sessionStorage.setItem(WIP, JSON.stringify(v)); } catch (e) {} },
-  clear() { try { sessionStorage.removeItem(WIP); } catch (e) {} }
+  get(id) { try { const w = JSON.parse(sessionStorage.getItem(WIP + (id || '')) || 'null'); return w && typeof w === 'object' ? w : null; } catch (e) { return null; } },
+  set(v, id) { try { sessionStorage.setItem(WIP + (id || ''), JSON.stringify(v)); } catch (e) {} },
+  clear(id) { try { sessionStorage.removeItem(WIP + (id || '')); } catch (e) {} },
+  clearAll() { try { Object.keys(sessionStorage).filter(k => k.startsWith(WIP)).forEach(k => sessionStorage.removeItem(k)); } catch (e) {} }
 };
 let tt;
 const toast = t => { $('#toast').textContent = t; clearTimeout(tt); tt = setTimeout(() => { $('#toast').textContent = ''; }, 3200); };
@@ -85,6 +88,11 @@ function wipe(d) {
   const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#eef3f2'); g.addColorStop(1, '#c6d5d6');
   c.fillStyle = g; c.fillRect(0, 0, W, H);
   for (let i = 0; i < 150; i++) { c.fillStyle = `rgba(255,255,255,${.1 + Math.random() * .25})`; c.beginPath(); c.arc(Math.random() * W, Math.random() * H, 1 + Math.random() * 4, 0, 7); c.fill(); }
+  /* 海棠花壓花玻璃的紋路 */
+  const f = (x, y) => `M${x - 5} ${y - 5}a7 7 0 1 1 10 0a7 7 0 1 1 0 10a7 7 0 1 1-10 0a7 7 0 1 1 0-10z`;
+  const pat = new Path2D(Array.from({ length: 8 * 20 }, (_, i) => { const row = Math.floor(i / 8); return f((i % 8) * 40 + (row % 2 ? 20 : 0), row * 20); }).join(''));
+  c.save(); c.translate(1, 1); c.strokeStyle = 'rgba(110,142,146,.45)'; c.lineWidth = 1.2; c.stroke(pat); c.restore();
+  c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 1.4; c.stroke(pat);
   c.globalCompositeOperation = 'destination-out';
   /* 逐格走過圓內的格子；擦過的格子記在 mask */
   const cells = (x, y, r, f) => {
@@ -165,7 +173,8 @@ function end(d, ok, n) {
 <div class="row lit"><span class="win on"><span class="pane">${d.svg}</span></span><div><h1 class="sm">這扇窗亮了</h1><p>${n} 句裡，你分對 ${ok} 句。</p></div></div>
 <div class="myth stack"><p class="muted">常聽到，但要小心的一句</p><h2>「${esc(d.myth[0])}」</h2><p>${esc(d.myth[1])}</p>${d.ms ? `<p class="muted">出處：${links(d.ms)}</p>` : ''}</div>
 <div class="stack"><h2>如果你也夢過</h2><p class="ask">${esc(d.ask)}</p><p class="muted">這題沒有標準答案，想到什麼就是什麼。</p></div>
-<div class="row"><button class="btn" id="mine">記下我的夢</button>${nxt ? `<button class="btn alt" id="nx">擦下一扇：${esc(nxt.name)}</button>` : ''}<button class="link" id="bk">回到窗邊</button></div></div></section>`, 'home');
+<div class="row"><button class="btn" id="mine">記下我的夢</button>${nxt ? `<button class="btn alt" id="nx">擦下一扇：${esc(nxt.name)}</button>` : ''}<button class="link" id="bk">回到窗邊</button></div>
+<div class="got-gr"><span class="pane"><span class="fog"></span>${d.gr}</span><p><span class="muted">這扇窗的鐵窗花</span><br><b>${esc(d.gn)}</b></p></div></div></section>`, 'home');
   $('#mine').onclick = () => write();
   if (nxt) $('#nx').onclick = () => wipe(nxt);
   $('#bk').onclick = home;
@@ -192,20 +201,22 @@ function read(r) {
 const byDate = (a, b) => b.date.localeCompare(a.date);
 function write(id) {
   const old = id ? S.notes.find(n => n.id === id) : null, blank = { date: today(), what: '', feel: [], things: [], recent: '', end: '', others: '', later: '' };
-  const w = wip.get(), n = old || (w && typeof w === 'object' ? { ...blank, ...w, feel: arr(w.feel), things: arr(w.things) } : blank);
+  const key = old ? old.id : '', w = wip.get(key), base = old || blank, n = w ? { ...base, ...w, feel: arr(w.feel), things: arr(w.things) } : base;
   show(`<section class="band"><form class="in narrow stack" style="gap:24px"><div class="stack" style="gap:6px"><h1>${old ? '修改這個夢' : '趁還記得，寫下來'}</h1><p class="muted">只存在這台裝置，不會傳給我們。</p>${canSave ? '' : '<p class="care">這個瀏覽器現在不能存東西。寫完請到「夢帖」複製備份文字。</p>'}</div>${form(n)}
 <div class="row"><button class="btn" type="submit">存進夢帖</button>${old ? '<button class="link" type="button" id="cx">不改了</button>' : ''}</div>
 <p class="care">惡夢常常出現，讓你不敢睡，或白天很累的話，可以找睡眠門診或身心科聊聊。</p></form></section>`, old ? 'book' : 'write');
   const f = $('form', app);
-  if (old) $('#cx').onclick = book; else f.oninput = () => wip.set(read(f));
+  f.oninput = () => wip.set(read(f), key);
+  if (old) $('#cx').onclick = () => { wip.clear(key); book(); };
   f.onsubmit = e => {
     e.preventDefault();
     const c = clean({ ...read(f), id: old ? old.id : newId() });
     if (!c) { toast('先寫幾個字再存'); $('[name=what]', f).focus(); return; }
-    if (old) S.notes = S.notes.map(x => x.id === old.id ? c : x); else S.notes.unshift(c);
+    S.notes = [c, ...S.notes.filter(x => x.id !== c.id)];
     S.notes.sort(byDate);
     const ok = save();
-    if (!old) { ga('event', 'dream_save'); wip.clear(); }
+    wip.clear(key);
+    if (!old) ga('event', 'dream_save');
     book(); toast(ok ? '存好了' : '這個瀏覽器不能存，請馬上複製備份文字');
   };
 }
@@ -238,9 +249,9 @@ ${has ? '<div><button class="link" id="all">刪除全部的夢</button></div>' :
   $$('.note button', app).forEach(b => { b.onclick = () => {
     const id = b.closest('.note').dataset.id;
     if (b.dataset.a === 'ed') return write(id);
-    twice(b, () => { S.notes = S.notes.filter(n => n.id !== id); const ok = save(); book(); toast(ok ? '刪掉了' : '這個瀏覽器不能存，重新整理後可能還在'); });
+    twice(b, () => { S.notes = S.notes.filter(n => n.id !== id); wip.clear(id); const ok = save(); book(); toast(ok ? '刪掉了' : '這個瀏覽器不能存，重新整理後可能還在'); });
   }; });
-  on('#all', b => twice(b, () => { S.notes = []; const ok = save(); wip.clear(); book(); toast(ok ? '全部刪掉了' : '這個瀏覽器不能存，重新整理後可能還在'); }));
+  on('#all', b => twice(b, () => { S.notes = []; const ok = save(); wip.clearAll(); book(); toast(ok ? '全部刪掉了' : '這個瀏覽器不能存，重新整理後可能還在'); }));
   on('#cb', () => {
     const t = pack(), no = () => { const a = $('#bt'); a.closest('details').open = true; a.value = t; a.select(); toast('請手動複製框裡的文字'); };
     if (!navigator.clipboard) return no();

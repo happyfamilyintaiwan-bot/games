@@ -10,7 +10,8 @@
 | :-- | :-- |
 | `_build/dreams.json` | 八種夢的題目、解說、提問 |
 | `_build/sources.json` | 出處名稱和網址 |
-| `_build/scenes.py` | 插圖和鐵窗花（自己畫的 SVG） |
+| `_build/scenes.py` | 插圖（自己畫的 SVG） |
+| `_build/grilles.py` | 八款鐵窗花（自己畫的，題材參考台灣老屋） |
 | `_build/build.py` | 產生兩個頁面和 `assets/content.js` |
 | `_build/og.py` | 產生分享圖的來源頁 |
 | `assets/app.js`、`assets/app.css` | 遊戲程式和樣式 |
