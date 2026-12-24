@@ -94,7 +94,7 @@ body{padding:8px 12px 32px;font-family:"Noto Sans TC","PingFang TC","Microsoft J
 .kh-brand:hover{text-decoration:underline;text-underline-offset:4px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;900">
-<link rel="stylesheet" href="/snowboard-game/assets/game.css?v=1">
+<link rel="stylesheet" href="/snowboard-game/assets/game.css?v=2">
 </head>
 <body>
 <!-- 編織日和品牌列（每款遊戲必有，點了回遊戲主頁；cta_click：brand_hub／game） -->
@@ -109,12 +109,16 @@ body{padding:8px 12px 32px;font-family:"Noto Sans TC","PingFang TC","Microsoft J
 <section class="p" id="start">
 <h1>眼睛看前方<span>單板滑雪平花小遊戲</span></h1>
 <p>閃過障礙物，做招式拿分。小人有時會忍不住低頭，一低頭就看不到遠方。</p>
-<fieldset id="fm"><legend>怎麼控制</legend>
-<label><input type="radio" name="md" id="md0" value="0" checked>手指滑動</label><label><input type="radio" name="md" id="md1" value="1">鏡頭追蹤</label></fieldset>
-<p id="how"></p>
+<p class="chal" id="chal" hidden></p>
+<p id="msg" role="alert"></p>
+<button id="go">出發</button>
+<button class="b2" id="goC">開鏡頭，用臉滑</button>
+<small class="cam-note">鏡頭畫面只在你的裝置上處理，不上傳、不儲存。</small>
+<p id="sndT"></p>
+<details><summary>設定：天氣和聲音</summary>
 <fieldset id="fw"><legend>天氣</legend>
 <label><input type="radio" name="wt" id="wt4" value="4" checked>隨機</label><label><input type="radio" name="wt" id="wt0" value="0">晴天</label><label><input type="radio" name="wt" id="wt1" value="1">下雪</label><label><input type="radio" name="wt" id="wt2" value="2">風雪</label><label><input type="radio" name="wt" id="wt3" value="3">夜滑</label></fieldset>
-<div id="snd"><p id="sndT"></p><div><button class="b2" id="hear">試聽</button><button class="b2" id="mute"></button></div></div>
+<div id="snd"><div><button class="b2" id="hear">試聽</button><button class="b2" id="mute"></button></div></div></details>
 <details><summary>看全部招式</summary>
 <table><tr><th>招式</th><th>怎麼做</th></tr>
 <tr><td>C 轉彎、連續 S 轉彎</td><td>左右大幅度換方向，越連越高分</td></tr>
@@ -125,18 +129,16 @@ body{padding:8px 12px 32px;font-family:"Noto Sans TC","PingFang TC","Microsoft J
 <tr><td>連段加倍</td><td>做完一招，2 秒內接沒用過的招式。最高 4 倍，滿 8 招自動結算，摔倒就全部沒了</td></tr>
 <tr><td>跳躍</td><td>按「跳」，可飛越石頭和倒木</td></tr>
 <tr><td>跳台轉體、抓板</td><td>滑上橘邊跳台，空中按「轉體」或按住「抓板」，落地前要轉完</td></tr></table></details>
-<p id="msg" role="alert"></p>
-<button id="go">出發</button>
 <small>電腦可以用方向鍵，空白鍵跳、Z 平花、X 翹板。這是搞笑模擬，不是滑雪教學，技術請交給教練。</small>
 </section>
 <section class="p" id="cal" hidden><p id="say2" role="status"></p></section>
 <section class="p" id="end" hidden>
-<h2 id="name"></h2><p id="line"></p>
+<p class="nm" id="name"></p><p id="line"></p>
 <dl><div><dt>分數</dt><dd id="r1"></dd></div><div><dt>摔倒</dt><dd id="r2"></dd></div><div><dt>最高分</dt><dd id="r3"></dd></div></dl>
-<p id="best"></p><div id="tr"></div>
-<p id="log"></p>
+<p class="chal" id="vs" hidden></p><p id="best"></p><div id="tr"></div>
+<p id="got"></p><p id="log"></p>
 <button id="again">再滑一趟</button>
-<div class="card3"><button class="b2" id="imgS" hidden>分享圖片</button><button class="b2" id="imgD">下載圖片</button><button class="b2" id="cpy">複製連結</button></div><button class="b2" id="menu">換控制方式或天氣</button>
+<div class="card3"><button class="b2" id="imgS" hidden>分享圖片</button><button class="b2" id="imgD">下載圖片</button><button class="b2" id="cpy">複製連結</button></div><button class="b2" id="menu">回開始畫面</button>
 </section>
 </div>
 <div class="sg-share" aria-label="分享這款遊戲"><button type="button" data-share="threads">分享到 Threads</button><button type="button" data-share="line">傳到 LINE</button><button type="button" data-share="copy_link">複製連結</button></div>
@@ -323,7 +325,7 @@ var HY_GAME_LANG = function(){ return 'zh'; };  /* 多語遊戲改成回傳目�
 })();
 /* ===== /GA4 統一追蹤 ===== */
 </script>
-<script src="/snowboard-game/assets/game.js?v=1"></script>
+<script src="/snowboard-game/assets/game.js?v=2"></script>
 <script src="/lib/hy-fav.js" defer></script>
 <script src="/lib/hy-next.js" defer></script>
 </body>
