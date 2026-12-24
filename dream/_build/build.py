@@ -7,7 +7,7 @@ sys.dont_write_bytecode = True
 from scenes import scene, grille
 
 V = 3          # 改了 app.css、app.js 或題目就加 1
-TRIAL = True   # 試玩版：noindex。上線時改 False，其他上線步驟看 README
+TRIAL = False  # 試玩版：noindex。上線時改 False，其他上線步驟看 README
 B = pathlib.Path(__file__).resolve().parent
 ROOT, REPO = B.parent, B.parent.parent
 BASE = 'https://games.knittinghiyori.com'

@@ -2,7 +2,7 @@
 
 擦開起霧的窗，看見八種常見的夢，再分辨每句話是傳統說法、研究發現，還是個人聯想。也能記下自己的夢，慢慢長成自己的夢詞典。
 
-**現況：試玩版，還沒上線。** 頁面有 `noindex`，主頁、sitemap 都還沒放連結。
+**現況：2026-12-24 上線。** Alison 負責內容。
 
 ## 檔案
 
@@ -58,10 +58,8 @@ python3 dream/_build/build.py --preview 資料夾
 | `export` | `method=file` 或 `copy_text` |
 | `share`、`share_cancel` | 共用分享列 |
 
-## 上線前要做（Alison 同意後）
+## 還沒做
 
-1. `build.py` 的 `TRIAL` 改成 `False`，重新產生。
-2. 主頁加卡片，`sitemap.xml`、`llms.txt` 加 `/dream/` 和 `/dream/common/`。
-3. `lib/hy-next.js` 的 `SAVE_KEYS` 加 `hy_dream_v1`。
-4. 規範的遊戲登記表加一列：game_id `dream`、解鎖前綴 `dream_`、存檔 `hy_dream_v1`、事件 `dream_save`。
-5. 用 iPhone 和 Android 實機各擦一次、存一次。
+- iPhone 和 Android 實機各擦一次、按一次返回、存一次。
+- 智慧財產局商標查詢。
+- 找沒看過的人試玩，確認題目不會太好猜。
