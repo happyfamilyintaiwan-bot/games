@@ -61,7 +61,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@900">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One">
-<link rel="stylesheet" href="/camino-walk/assets/game.css?v=2">
+<link rel="stylesheet" href="/camino-walk/assets/game.css?v=3">
 </head>
 <body>
 <div class="kh-brand-row"><a class="kh-brand" href="https://games.knittinghiyori.com/" data-cta="brand_hub" data-cta-type="game"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt=""><span>編織日和<span class="kh-brand-sub">・ミニゲーム</span></span></a><nav class="langs" aria-label="言語"><a href="https://games.knittinghiyori.com/camino-walk/" hreflang="zh-Hant" lang="zh-Hant" data-lang-link="zh">中文</a><a href="https://games.knittinghiyori.com/camino-walk/en/" hreflang="en" lang="en" data-lang-link="en">EN</a><a href="https://games.knittinghiyori.com/camino-walk/ja/" hreflang="ja" lang="ja" data-lang-link="ja" aria-current="page">日本語</a><a href="https://games.knittinghiyori.com/camino-walk/es/" hreflang="es" lang="es" data-lang-link="es">ES</a></nav></div>
@@ -75,12 +75,17 @@
 <p>買い物、通勤、犬の散歩。いつもの歩数で、スペインの巡礼路を歩けます。スマホの歩数を見て数字を入力すると、旅人が前へ進みます。</p>
 <h2>遊び方</h2>
 <ul><li>道を選びます。はじめてなら、フランス人の道の最後の区間（約114km）がおすすめ。</li><li>旅の仲間を選びます。絵を描くルシア、引退した郵便配達員のマルティン、犬のトリゴ。</li><li>毎日の歩数を入力します。忘れても、7日前までさかのぼって記録できます。同じ日にもう一度入力すると、新しい合計に置きかわります。</li><li>町に着くたびにスタンプがひとつ増え、その土地の小さな話が読めます。道中のできごとやおみやげも。</li><li>最後の区間を歩くと銀、全行程を歩くと金の貝がら。歩かない日があっても、減るものはありません。</li></ul>
+<h2 id="shortcut">iPhoneなら、ワンタップで歩数を取り込めます</h2>
+<p>ショートカットを一度入れておけば、タップするだけで直近7日分の歩数が入ります。毎日でなくても、週に一度で大丈夫です。</p>
+<ol><li>このページをSafariで開き、道を選んで出発します。</li><li>下の「ショートカットをダウンロード」を押し、ダウンロードしたファイルを開いて「ショートカットを追加」を押します。</li><li>「ショートカット」アプリを開き、追加したショートカットをタップします。</li><li>はじめに、歩数の読み取りとURLを開く許可を求められます。どちらも許可してください。</li></ol>
+<p><a class="btn" id="scGet" href="/camino-walk/shortcut/camino-walk-ja.shortcut" download="ゆっくりサンティアゴへ.shortcut">ショートカットをダウンロード</a></p>
+<p class="sm">ショートカットは、いつも使う設定のブラウザ（デフォルトのブラウザ）でゲームを開きます。同じブラウザで遊んでください。LINEなどのアプリ内で遊んだ記録とは別になります。読み取るのは歩数だけで、お使いのiPhoneのゲームに渡すだけです。私たちには送られません。Androidは、今のところ手入力です。</p>
 <h2>10本の巡礼路と距離</h2>
 <table><thead><tr><th>道</th><th>最後の区間</th><th>全行程</th></tr></thead><tbody><tr><td>フランス人の道<small>サン＝ジャン＝ピエ＝ド＝ポルからサンティアゴまで</small></td><td>114km</td><td>782km</td></tr><tr><td>ポルトガルの道<small>ポルトからサンティアゴまで</small></td><td>116km</td><td>241km</td></tr><tr><td>ポルトガル海岸の道<small>ポルトからサンティアゴまで</small></td><td>121km</td><td>277km</td></tr><tr><td>イギリス人の道<small>フェロルからサンティアゴまで</small></td><td>なし</td><td>115km</td></tr><tr><td>北の道<small>イルンからサンティアゴまで</small></td><td>119km</td><td>822km</td></tr><tr><td>原始の道<small>オビエドからサンティアゴまで</small></td><td>101km</td><td>317km</td></tr><tr><td>銀の道<small>セビリアからサンティアゴまで</small></td><td>110km</td><td>976km</td></tr><tr><td>冬の道<small>ポンフェラーダからサンティアゴまで</small></td><td>134km</td><td>264km</td></tr><tr><td>アロウサ海とウリャ川の道<small>オ・グローベからサンティアゴまで</small></td><td>なし</td><td>86km</td></tr><tr><td>フィステーラとムシーアの道<small>サンティアゴからムシーアまで</small></td><td>なし</td><td>114km</td></tr></tbody></table>
 <p class="sm">距離はおおよその数字です。資料によって測る道が少し違い、数kmの差があります。実際に歩くときは、現地の最新情報を確認してください。</p>
 
 <h2>よくある質問</h2>
-<div><details data-q="steps_auto"><summary>歩数は自動で読み込まれますか？</summary><p>いいえ。ウェブページからスマホの健康データは読めないので、自分で入力します。iPhoneは「ヘルスケア」、Androidはスマホに入っている健康アプリで確認できます。</p></details><details data-q="privacy"><summary>歩数はどこかに送られますか？</summary><p>いいえ。歩数、距離、歩幅、名前はこのブラウザにだけ保存され、位置情報も使いません。集計しているのは、始めた人、半分まで来た人、歩き終えた人、日を空けて戻ってきた人の数だけです。</p></details><details data-q="backup"><summary>機種変更やブラウザのデータ削除で、記録は消えますか？</summary><p>消えます。「あつめた物」のいちばん下でバックアップコードをコピーして、メモに保存してください。iPhoneのSafariは、しばらく開いていないサイトのデータを消すことがあります。</p></details><details data-q="credential"><summary>到着の記念カードで巡礼証明書はもらえますか？</summary><p>もらえません。ゲームの記念カードです。本物の証明書には、実際に歩いて、公式の巡礼手帳にスタンプを集める必要があります。</p></details><details data-q="stride"><summary>1歩は何メートルですか？</summary><p>はじめは0.65mで計算します。6,000歩で約3.9kmです。「あつめた物」で自分の歩幅に変えられます。</p></details></div>
+<div><details data-q="steps_auto"><summary>歩数は自動で読み込まれますか？</summary><p>iPhoneならできます。ショートカットを入れると、タップするだけで直近7日分を取り込めます。くわしくは上の<a href="#shortcut">入れ方</a>をご覧ください。Androidは今のところ手入力です。スマホに入っている健康アプリで歩数を確認できます。</p></details><details data-q="privacy"><summary>歩数はどこかに送られますか？</summary><p>いいえ。歩数、距離、歩幅、名前はこのブラウザにだけ保存され、位置情報も使いません。集計しているのは、始めた人、半分まで来た人、歩き終えた人、日を空けて戻ってきた人、ショートカットを使った人の数だけです。</p></details><details data-q="backup"><summary>機種変更やブラウザのデータ削除で、記録は消えますか？</summary><p>消えます。「あつめた物」のいちばん下でバックアップコードをコピーして、メモに保存してください。iPhoneのSafariは、しばらく開いていないサイトのデータを消すことがあります。</p></details><details data-q="credential"><summary>到着の記念カードで巡礼証明書はもらえますか？</summary><p>もらえません。ゲームの記念カードです。本物の証明書には、実際に歩いて、公式の巡礼手帳にスタンプを集める必要があります。</p></details><details data-q="stride"><summary>1歩は何メートルですか？</summary><p>はじめは0.65mで計算します。6,000歩で約3.9kmです。「あつめた物」で自分の歩幅に変えられます。</p></details></div>
 </section>
 <p class="hub"><a href="https://games.knittinghiyori.com/" data-cta="about_hub" data-cta-type="game">ほかのゲームも見る →</a></p>
 <div class="kh-ad kh-ad--game" aria-label="広告">
@@ -230,11 +235,11 @@ var HY_GAME_LANG = function(){ return 'ja'; };  /* 多語遊戲改成回傳目�
 document.querySelectorAll('.about details').forEach(function(d){ d.addEventListener('toggle', function(){ if (d.open) hyGame.event('faq_open', { option: d.dataset.q }); }); });
 window.CWALK_LANG = 'ja';
 </script>
-<script src="/camino-walk/assets/routes.js?v=2"></script>
-<script src="/camino-walk/assets/engine.js?v=2"></script>
-<script src="/camino-walk/assets/text.ja.js?v=2"></script>
-<script src="/camino-walk/assets/art.js?v=2"></script>
-<script src="/camino-walk/assets/ui.js?v=2"></script>
+<script src="/camino-walk/assets/routes.js?v=3"></script>
+<script src="/camino-walk/assets/engine.js?v=3"></script>
+<script src="/camino-walk/assets/text.ja.js?v=3"></script>
+<script src="/camino-walk/assets/art.js?v=3"></script>
+<script src="/camino-walk/assets/ui.js?v=3"></script>
 <script src="/lib/hy-fav.js" defer></script>
 <script src="/lib/hy-next.js" defer></script>
 </body>

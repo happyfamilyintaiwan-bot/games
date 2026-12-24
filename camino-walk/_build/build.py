@@ -3,7 +3,7 @@
 改 assets 裡的 js／css 後，把 V 加 1 再跑一次，瀏覽器才會抓新檔。"""
 import json, subprocess, html, re, pathlib
 from pages import P
-V = 2
+V = 3
 HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parent; BASE = 'https://games.knittinghiyori.com/camino-walk/'
 tpl = (ROOT.parent / '_template/index.html').read_text()
 cut = lambda a, b, s=tpl: s[s.index(a):s.index(b, s.index(a)) + len(b)]
@@ -82,6 +82,11 @@ for L, p in P.items():
 <p>{p['lead']}</p>
 <h2>{p['how']}</h2>
 <ul>{''.join(f'<li>{x}</li>' for x in p['how_li'])}</ul>
+<h2 id="shortcut">{p['sc_h']}</h2>
+<p>{p['sc_p']}</p>
+<ol>{''.join(f'<li>{x}</li>' for x in p['sc_li'])}</ol>
+<p><a class="btn" id="scGet" href="/camino-walk/shortcut/camino-walk{SUF[L]}.shortcut" download="{e(p['name'])}.shortcut">{p['sc_dl']}</a></p>
+<p class="sm">{p['sc_n']}</p>
 <h2>{p['table']}</h2>
 <table><thead><tr>{''.join(f'<th>{x}</th>' for x in p['th'])}</tr></thead><tbody>{''.join(f'<tr><td>{a}<small>{b}</small></td><td>{km(c)}</td><td>{km(d)}</td></tr>' for a, b, c, d in rows[L])}</tbody></table>
 <p class="sm">{p['table_note']}</p>
