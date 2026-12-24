@@ -22,6 +22,9 @@
 #g p.nm{margin:0}
 #g .chal{background:#ffc62b;border-radius:12px;padding:9px 13px;font-weight:900}
 #g .cam-note{margin:6px 0 12px}
+#g .gl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0;font-size:15px}
+#g .gl a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:2px solid #1d6c93;border-radius:12px;color:#1d5f80;font-weight:900;text-decoration:none;background:#fff}
+#g .gl a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 #g #got{font-weight:900;margin:8px 0}
 #g small{font-size:13px;display:block;margin-top:10px}
 #g fieldset{border:0;padding:0;margin:0 0 10px;display:grid;gap:7px}
