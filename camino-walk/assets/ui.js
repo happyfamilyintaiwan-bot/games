@@ -69,7 +69,7 @@
     <div class="say">${face(S.mate)}<p class="hand">${nearEv && !tr.done ? U.near : tr.done ? T.mates[S.mate].end : T.mates[S.mate].say[(n + seg) % 4]}</p></div>
     ${tr.done ? `<p class="msg" role="status">${msg}</p><button class="btn" type="button" data-tab="map">${U.another}</button><button class="btn alt" type="button" data-card="1">${U.card}</button>` : `<form class="form" id="form"><label class="f">${U.which}<select id="day">${days}</select></label>
     <div class="row"><label class="f" for="steps">${d === td ? U.steps : t('stepsD', { d: md(d) })}<input id="steps" inputmode="numeric" autocomplete="off" value="${day ? nf(day.n) : ''}" placeholder="${nf(6000)}"></label><button class="btn" type="submit">${U.upd}</button></div>
-    <p class="msg ${bad ? 'bad' : ''}" id="msg" role="status">${msg}</p><p class="sm">${t('calc', { a: kmf((day ? day.n * day.s : 0) / 1000), b: kmf(km), c: kmf(P.len) })} ${U.note}</p></form>`}
+    <p class="msg ${bad ? 'bad' : ''}" id="msg" role="status">${msg}</p><p class="sm">${t('calc', { a: kmf((day ? day.n * day.s : 0) / 1000), b: kmf(km), c: kmf(P.len) })} ${U.note}</p></form>${/iPhone/.test(navigator.userAgent) ? `<a class="btn alt" href="#shortcut">${U.scGo}</a>` : ''}`}
     ${prev ? `<p class="sm"><b>${esc(stn(prev.id))}</b><br>${T.st[prev.id][1]}</p>` : ''}${mem ? '' : `<p class="msg bad">${U.noSave}</p>`}${Object.keys(S.days).length ? `<div class="want" id="want">${sent().app ? `<p>${U.appT}</p>` : `<p>${U.appQ}</p><button class="btn alt" type="button" data-app="1">${U.appB}</button>`}</div>` : ''}</div>`;
   }
 
@@ -174,7 +174,7 @@
     const m = /^#steps=(.*)$/.exec(location.hash), v = m ? m[1] : window.CWALK_IN; window.CWALK_IN = undefined;
     if (m) history.replaceState(null, '', location.pathname + location.search);
     if (v === undefined || v === null) return false;
-    const d = E.parseSteps(v, today()); if (Object.keys(d).length) { pend = d; if (!openDlg) bring(); return true; }
+    const d = E.parseSteps(v, today()); if (Object.keys(d).length) { pend = d; once('scu', 'cwalk_shortcut', { option: 'used' }); if (!openDlg) bring(); return true; }
     tab = S.active ? 'walk' : 'map'; pick = null; msg = U.scBad; bad = true; draw(); return true;
   }
   addEventListener('hashchange', fromShortcut);
@@ -222,6 +222,7 @@
     ev('share', { method: how, content_type: 'game' });
   }));
   document.querySelectorAll('[data-lang-link]').forEach(a => a.addEventListener('click', () => ev('lang_switch', { source: 'header', from_lang: T.lang })));
+  $('scGet').addEventListener('click', () => once('scd', 'cwalk_shortcut', { option: 'get' }));
   const entry = /[?&]ref=share/.test(location.search) ? 'shared' : S.active ? 'saved' : 'direct';
   /* 掛在 window，才會比共用追蹤碼先送出正確的 entry_point */
   ['click', 'input', 'keydown'].forEach(n => addEventListener(n, e => { if (e.target.closest && e.target.closest('#app')) try { window.hyGame.start(entry); } catch (x) {} }, true));
