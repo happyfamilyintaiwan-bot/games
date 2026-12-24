@@ -87,11 +87,15 @@
   if(on)t+=dt*(mode==='slow'?.5:1);if(t>TT){t=on?0:TT}if(!on&&!dirty)return;dirty=false;const[h,q]=at(t);if(charm){V=charmScene(cv,g,[h,q]);const i=ends.findIndex((e,i)=>h<=e[0]+1e-6&&q<=e[1]+1e-6);cap(t>=TT-1.2?'完成！'+K.done:`第 ${i+1} 步：${K.parts[i][1]}`);$('bar').value=t/TT;$('pp').textContent=on?'暫停':'播放';return}V=scene(cv,g,h,q);const st=stepOf(h);cap(h>=END-1e-6?(q>=1?'完成！'+K.done:'拉緊：'+K.pull):`第 ${st+1} 步：${K.steps[st].cap}`);$('bar').value=t/TT;$('pp').textContent=on?'暫停':'播放'}
  function buildList(){$('steps').replaceChildren();list=(charm?K.parts.map((p,i)=>[ends[i],0,p[1]]):[...K.steps.map((s,i)=>[stepEnd[i],0,s.cap]),[END,1,'拉緊：'+K.pull]]).map(([h,q,c],i)=>{const li=document.createElement('li'),c2=document.createElement('canvas'),p=document.createElement('p');c2.setAttribute('role','img');c2.setAttribute('aria-label','第 '+(i+1)+' 步：'+c);p.textContent=`${i+1}. ${c}`;li.append(c2,p);$('steps').append(li);return[c2,h,q]})}
  function stills(){list.forEach(([c,h,q])=>(charm?charmScene:scene)(c,c.getContext('2d'),h,q))}
- /* 基本功小動畫，會動的線走完停一下再重播 */
- let bt=0,bon=!calm,bvis=false;const bs=BASICS.map(b=>{const f=document.createElement('figure'),c=document.createElement('canvas'),k=document.createElement('figcaption'),n=document.createElement('b'),R=C.build(b.strands);c.setAttribute('role','img');c.setAttribute('aria-label',b.name+'：'+b.cap);n.textContent=b.name;k.append(n,b.cap);f.append(c,k);$('blist').append(f);return{b,c,R,X:C.crossings(R),e:R.E[b.move]}});
- function basics(){bs.forEach(({b,c,R,X,e})=>{const g=c.getContext('2d'),V=view(c,g);V.u=Math.min(V.W/(b.to?4.6:3.5),V.H/3.2);V.y=V.H/2-(b.cy||0)*V.u;const q=Math.min(1,bt/2.4);if(b.to){const R=C.build(C.mix(b.strands,b.to,q));C.draw(g,V,R,C.crossings(R),{w:.23,colors:[GOLD,RED],bg:BG,overs:b.overs});return}const h=e.l0+.15+(e.l1-e.l0-.15)*q;C.draw(g,V,R,X,{w:.24,colors:[b.move?GOLD:RED,RED],bg:BG,overs:b.overs,head:h})})}
- $('bpp').onclick=()=>{bon=!bon;$('bpp').textContent=bon?'暫停':'播放'};if(calm){bt=2.4;$('bpp').textContent='播放'}
- new IntersectionObserver(a=>{bvis=a[0].isIntersecting;if(bvis)basics()}).observe($('blist'));
+ /* 基本功：平常停在做好的樣子，點一下才播一次 */
+ const bs=BASICS.map(b=>{const f=document.createElement('button'),c=document.createElement('canvas'),k=document.createElement('span'),n=document.createElement('b'),p=document.createElement('span'),R=C.build(b.strands),o={b,c,R,X:C.crossings(R),e:R.E[b.move],t:9,p};
+  f.type='button';f.className='basic';c.setAttribute('aria-hidden','true');n.textContent=b.name;k.className='bcap';k.append(n,b.cap);p.className='bplay';p.textContent='▶ 點一下看';f.append(c,k,p);f.onclick=()=>{o.t=0;p.textContent='播放中'};$('blist').append(f);return o});
+ const BT=2.4;
+ function basic({b,c,R,X,e,t}){const g=c.getContext('2d'),V=view(c,g);V.u=Math.min(V.W/(b.to?4.6:3.5),V.H/3.2);V.y=V.H/2-(b.cy||0)*V.u;const q=Math.min(1,t/BT);
+  if(b.to){const R=C.build(C.mix(b.strands,b.to,q));C.draw(g,V,R,C.crossings(R),{w:.23,colors:[GOLD,RED],bg:BG,overs:b.overs});return}
+  C.draw(g,V,R,X,{w:.24,colors:[b.move?GOLD:RED,RED],bg:BG,overs:b.overs,head:e.l0+.15+(e.l1-e.l0-.15)*q})}
+ function basics(){bs.forEach(basic)}
+ function basicsTick(dt){bs.forEach(o=>{if(o.t>BT)return;o.t+=dt;basic(o);if(o.t>BT)o.p.textContent='↻ 再看一次'})}
  /* 換一個結：資料、文字和步驟圖一起換 */
  function setKnot(id){quit();knot=id;load(id);buildList();$('intro').textContent=K.intro;$('next').textContent=id==='coin'?'下一個：雙聯結':'把它們組成吊飾';$('sname').textContent=K.name;cv.setAttribute('aria-label',K.name+'：'+K.intro);
   document.querySelectorAll('[data-knot]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.knot===id));document.querySelectorAll('[data-for]').forEach(e=>{e.hidden=!e.dataset.for.split(' ').includes(id)});
@@ -103,5 +107,5 @@
   else window.open(m==='line'?'https://social-plugins.line.me/lineit/share?url='+q(u)+'&text='+q(w):'https://www.threads.net/intent/post?text='+q(w+u),'_blank','noopener');
   if(ok&&HG())HG().share(m,Object.keys(done).length?'result':'game')});
  marks();setKnot('coin');
- (function frame(n){const dt=Math.min(.05,(n-last)/1000||0);last=n;if(vis)tick(dt);if(bvis&&bon){bt=(bt+dt)%3.6;basics()}requestAnimationFrame(frame)})(0);
+ (function frame(n){const dt=Math.min(.05,(n-last)/1000||0);last=n;if(vis)tick(dt);basicsTick(dt);requestAnimationFrame(frame)})(0);
  window.__t={get P(){return P},get K(){return K},get X0(){return X0},get TT(){return TT},tick,setMode,setKnot,pick,seek:x=>{t=x;on=false;dirty=true}}})();

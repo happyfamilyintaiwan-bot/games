@@ -15,5 +15,5 @@ for(const id in K){const k=K[id],R=C.build(k.strands),X=C.crossings(R),sig=C.sig
   for(let i=0;i<r.P.length;i++)for(let j=i+1;j<r.P.length;j++){if(r.S[i]===r.S[j]&&r.L[j]-r.L[i]<k.w*4)continue;if(r.P[i][1]<-3.2)continue;
    const p=r.P[i],q=r.P[j],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d<min&&!x.some(c=>Math.hypot(c.x-p[0],c.y-p[1])<k.w*2.2)){min=d;at=t}}}
  ok(same,'拉緊 101 格都是同一個結');ok(min>=k.w*1.02,`交叉以外，線的最小距離 ${min.toFixed(3)}（線粗 ${k.w}，在 ${at}%）`)}
-for(const b of BASICS){if(b.to)ok([0,.5,1].every(t=>C.signature(C.crossings(C.build(C.mix(b.strands,b.to,t))))===C.signature(C.crossings(C.build(b.to)))),'基本功「'+b.name+'」全程是同一個結');const n=C.crossings(C.build(b.strands)).length;ok(n===b.overs.length,`基本功「${b.name}」交叉 ${n} 個`)}
+for(const b of BASICS){if(b.to)ok(Array.from({length:501},(_,i)=>i/500).every(t=>C.signature(C.crossings(C.build(C.mix(b.strands,b.to,t))))===C.signature(C.crossings(C.build(b.to)))),'基本功「'+b.name+'」全程是同一個結');const n=C.crossings(C.build(b.strands)).length;ok(n===b.overs.length,`基本功「${b.name}」交叉 ${n} 個`)}
 process.exit(bad?1:0);

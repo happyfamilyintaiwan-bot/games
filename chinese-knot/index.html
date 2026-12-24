@@ -93,7 +93,7 @@ canvas{display:block;width:100%}#cv{height:min(430px,54vh);min-height:340px}#cv.
 .pick.on button{border-color:var(--red);background:#fff4f2}
 .more{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}[hidden]{display:none!important}
 .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0;list-style:none}.steps li{border:1px solid var(--line);border-radius:14px;overflow:hidden}.steps canvas{height:190px;background:var(--bg)}.steps p{margin:0;padding:6px 10px 10px;font-size:15px;line-height:1.55}
-.basics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.basics figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}.basics canvas{height:120px;background:var(--bg)}.basics figcaption{padding:6px 8px 10px;font-size:14px;line-height:1.5}.basics b{display:block;font-size:18px}
+.basics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.basic{display:flex;flex-direction:column;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;font-weight:400}.basics canvas{height:120px;background:var(--bg)}.bcap{padding:6px 10px 2px;font-size:14px;line-height:1.5;flex:1}.bplay{padding:2px 10px 10px;font-size:14px;font-weight:700;color:#8c2a1f}.basics b{display:block;font-size:18px}
 .note{border-left:4px solid var(--red);padding:2px 12px;font-size:15px}
 @media(min-width:720px){#cv{height:470px}.steps{grid-template-columns:repeat(3,1fr)}.basics{grid-template-columns:repeat(4,1fr)}}
 .share{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.names{width:100%;border-collapse:collapse;font-size:15px}.names th,.names td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}.names th{font-size:14px}.names td:first-child{white-space:nowrap}
@@ -124,8 +124,8 @@ canvas{display:block;width:100%}#cv{height:min(430px,54vh);min-height:340px}#cv.
 </div>
 </div>
 <h2 id="basics">先會這四個基本功</h2>
+<p>點一格，看一次動畫。</p>
 <div class="basics" id="blist"></div>
-<div class="more"><button type="button" id="bpp">暫停</button></div>
 <h2>拿真的線，照著打一次：<span id="sname"></span></h2>
 <p data-for="coin link">先把線對折，折起來的地方朝上。左邊那段叫 b，右邊那段叫 a。</p>
 <p data-for="charm">真的做的時候，只用一條線對折，所以整個吊飾是同一個顏色。</p>
@@ -301,9 +301,9 @@ var HY_GAME_LANG = function(){ return 'zh'; };  /* 多語遊戲改成回傳目�
 })();
 /* ===== /GA4 統一追蹤 ===== */
 </script>
-<script src="/lib/hy-cord/cord.js?v=5"></script>
+<script src="/lib/hy-cord/cord.js?v=6"></script>
 <script src="knots.js?v=7"></script>
-<script src="game.js?v=9"></script>
+<script src="game.js?v=10"></script>
 <script src="/lib/hy-fav.js" defer></script>
 <script src="/lib/hy-next.js" defer></script>
 </body>
