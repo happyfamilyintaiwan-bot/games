@@ -61,7 +61,7 @@ PAIRS = [
  '{"@type":"Question","name":"Is there an app?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Sleep Lighthouse app comes out on the App Store on January 1, 2027, for iPhone, iPad and Apple Watch. It adds reminders, Home Screen widgets and check-ins from your watch. Everything is free for the first 7 days, then it’s a one-time purchase. The web version will always be free."}}'),
 ('{"@type":"Question","name":"這可以取代醫師建議嗎？","acceptedAnswer":{"@type":"Answer","text":"不行。這是幫你養成習慣的遊戲，不是醫療工具。如果長期失眠、白天嗜睡或打鼾嚴重，請諮詢醫師或睡眠專科。"}}',
  '{"@type":"Question","name":"Can this replace medical advice?","acceptedAnswer":{"@type":"Answer","text":"No. This is a game to help you build a habit, not a medical tool. If you have long-term insomnia, daytime sleepiness or heavy snoring, please see a doctor or sleep specialist."}}'),
-("page_title:'遊戲|固定作息燈塔|固定睡眠時間養成'", "page_title:'遊戲|固定作息燈塔|固定睡眠時間養成'"),
+("page_title:'games|遊戲|固定作息燈塔|固定睡眠時間養成'", "page_title:'games|遊戲|固定作息燈塔|固定睡眠時間養成'"),
 
 # ---------- 頁首、遊戲本體 ----------
 ('<span>編織日和<span class="kh-brand-sub">・小遊戲</span></span>', '<span>編織日和<span class="kh-brand-sub"> · Games</span></span>'),
@@ -359,7 +359,7 @@ PAIRS = [
 ("navigator.share({title:'一起守燈',text:text,url:url})", "navigator.share({title:'Keep the light with me',text:text,url:url})"),
 ("toast('讀不到燈塔資料，請貼上完整的邀請連結。',false);", "toast('Couldn’t read that lighthouse. Please paste the full invite link.',false);"),
 ("toast('「'+f.n+'」的燈塔出現在海圖上了。',false);", "toast('“'+f.n+'” is now on your sea chart.',false);"),
-("toast('「'+pending.n+'」的燈塔出現在海圖上了。也把你的燈塔傳回給他吧。',false);", "toast('“'+pending.n+'” is now on your sea chart. Send them your lighthouse too.',false);"),
+("toast('「'+name+'」的燈塔出現在海圖上了。也把你的燈塔傳回給他吧。',false);", "toast('“'+name+'” is now on your sea chart. Send them your lighthouse too.',false);"),
 ("toast(changed.length?'已儲存。':'沒有變更。',false);", "toast(changed.length?'Saved.':'No changes.',false);"),
 ("if(!window.confirm('清除全部打卡紀錄、燈靈與海圖？這個動作不能復原。')){return;}", "if(!window.confirm('Clear all check-ins, your Lamp Spirit and your sea chart? This can’t be undone.')){return;}"),
 ("toast('已清除，從今天重新開始。',false);", "toast('Cleared. Starting fresh today.',false);"),

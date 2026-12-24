@@ -55,7 +55,7 @@
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());
-gtag('set',{content_group:'game',game_id:'sleep_rhythm',page_lang:'zh-Hant',page_title:'遊戲|固定作息燈塔|固定睡眠時間養成'});
+gtag('set',{content_group:'game',game_id:'sleep_rhythm',page_lang:'zh-Hant',page_title:'games|遊戲|固定作息燈塔|固定睡眠時間養成'});
 window.HY_DEBUG=(location.search.indexOf('hy_debug=1')>-1);
 gtag('config','G-ZQZHTYTRMQ',window.HY_DEBUG?{debug_mode:true}:{});
 </script>
@@ -1353,7 +1353,7 @@ function parseInvite(code){
     var o=JSON.parse(b64d(code));
     if(!o){return null;}
     if(typeof o.i!=='string'){return null;}
-    return {i:o.i.slice(0,8),n:String(o.n||'無名燈塔').slice(0,20),s:Math.max(0,Math.min(100,+o.s||0)),d:Math.max(0,Math.min(9999,+o.d||0)),g:Math.max(0,Math.min(5,+o.g||0)),t:String(o.t||'').slice(0,10),m:(typeof o.m==='string'?(SIG[o.m]?o.m:''):'')};
+    return {i:o.i.slice(0,8),n:String(o.n||'無名燈塔').slice(0,20),s:Math.max(0,Math.min(100,+o.s||0)),d:Math.max(0,Math.min(9999,+o.d||0)),g:Math.floor(Math.max(0,Math.min(5,+o.g||0))),t:String(o.t||'').slice(0,10),m:(typeof o.m==='string'?(SIG[o.m]?o.m:''):'')};
   }catch(e){return null;}
 }
 function addFriend(f,how){
@@ -1366,7 +1366,7 @@ function addFriend(f,how){
   track('sleep_friend_add',{result:found?'update':'new',source:how});
   return true;
 }
-function esc(s){return String(s).split('<').join('＜').split('>').join('＞');}
+function esc(s){return String(s).split('<').join('＜').split('>').join('＞').split('"').join('\x26quot;').split("'").join('\x26#39;');}
 function renderAlly(sy){
   var fc=S.friends.length,h='';
   for(var i=0;i<TIERS.length;i++){var got=fc>=TIERS[i][0];h+='<li class="'+(got?'got':'')+'"><b>'+TIERS[i][0]+' 座・'+TIERS[i][1]+'</b><span>'+TIERS[i][2]+'</span><i>'+(got?'已解鎖':'還差 '+(TIERS[i][0]-fc)+' 座')+'</i></li>';}
@@ -1521,7 +1521,13 @@ function finishIntro(full){
   track(full?'tutorial_complete':'sleep_skip_intro',{});
   var dlg=document.getElementById('dlgIntro');try{dlg.close();}catch(e){dlg.removeAttribute('open');}
   render();fillSettings();
-  showInvite();
+  if(afterIntro){var fn=afterIntro;afterIntro=null;fn();}
+}
+/* 從邀請連結第一次來的人：先看到邀請卡，按「加入」或「先不要」之後才看交接信 */
+var afterIntro=null;
+function closeInvite(then){
+  pending=null;document.getElementById('invite').hidden=true;
+  if(!S.tut){afterIntro=then;intro(0);}else if(then){then();}
 }
 
 /* ---------- 邀請橫幅 ---------- */
@@ -1635,10 +1641,14 @@ bind('fleet','click',function(e){
   S.friends=keep;save();render();
 });
 bind('inviteAdd','click',function(){
-  if(addFriend(pending,'link')){toast('「'+pending.n+'」的燈塔出現在海圖上了。也把你的燈塔傳回給他吧。',false);}
-  pending=null;document.getElementById('invite').hidden=true;render();selectTab('tab-fleet');
+  var name=pending.n,ok=addFriend(pending,'link');
+  render();
+  closeInvite(function(){
+    selectTab('tab-fleet');
+    if(ok){toast('「'+name+'」的燈塔出現在海圖上了。也把你的燈塔傳回給他吧。',false);}
+  });
 });
-bind('inviteSkip','click',function(){pending=null;document.getElementById('invite').hidden=true;});
+bind('inviteSkip','click',function(){closeInvite(null);});
 bind('btnSave','click',function(){
   var w=parseHM(document.getElementById('setWake').value),s=parseHM(document.getElementById('setSleep').value),n=document.getElementById('setName').value.trim();
   var changed=[];
@@ -1704,7 +1714,8 @@ if(window.HY_DEBUG){window.hySleepDialSrc=function(){return dialSrc();};window.h
 if(window.HY_DEBUG){window.hySleepDemo=function(days){days=days||12;var t=today();S.created=addDays(t,-days);S.start=addDays(t,-days);S.tut=1;for(var i=days;i>=1;i--){var k=addDays(t,-i);var j1=Math.round((Math.random()-.4)*70),j2=Math.round((Math.random()-.4)*80);S.log[k]={w:S.wake+j1,s:S.sleep+j2};}S.log[t]={w:S.wake+8};S.name='北岬燈塔';S.friends=[{i:'demo01',n:'小港燈塔',s:82,d:9,g:3,t:addDays(t,-1)},{i:'demo02',n:'霧角',s:57,d:2,g:1,t:addDays(t,-5)}];save();location.reload();};}
 
 try{render();fillSettings();}catch(e){if(window.HY_DEBUG){console.error(e);}}
-if(!S.tut){intro(0);}else{showInvite();}
+showInvite();
+if(!S.tut&&!pending){intro(0);}
 try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}
 })();
 </script>
