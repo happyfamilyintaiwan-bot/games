@@ -167,9 +167,21 @@ body{padding:8px 12px 32px;font-family:"Noto Sans JP","Hiragino Sans",system-ui,
 @media(max-width:400px){.langs a{padding:0 6px}.kh-brand{font-size:13px;letter-spacing:0;gap:7px}.kh-brand-row{gap:4px}}
 @media(min-width:720px){.bt .two canvas{height:330px}}
 </style>
+<style>
+/* 兩頁圖解互相切換：現在這頁是深色，另一頁是橘色大按鈕 */
+.gs{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:760px;margin:10px auto 0}
+.gs>*{display:grid;place-items:center;min-height:50px;box-sizing:border-box;border-radius:14px;padding:6px 8px;font-size:17px;line-height:1.25;font-weight:900;text-align:center}
+.gs b{border:2px solid #10303f;color:#10303f;background:#fff}
+.gs a{background:#f4581c;color:#10212a;text-decoration:none}
+.gs a:hover,.bt .go:hover{background:#ff7038}
+.gs a:focus-visible{outline:3px solid #1d6c93;outline-offset:2px}
+.bt .gos{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:480px){.bt .gos .go{flex:1 1 100%;box-sizing:border-box;text-align:center}}
+</style>
 </head>
 <body>
 <div class="kh-brand-row"><a class="kh-brand" href="https://games.knittinghiyori.com/" data-cta="brand_hub" data-cta-type="game"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt="">編織日和<span class="kh-brand-sub">・ミニゲーム</span></a><nav class="langs" aria-label="言語"><a href="https://games.knittinghiyori.com/snowboard-game/basics/" hreflang="zh-Hant" lang="zh-Hant" data-lang-link="zh">中文</a><a href="https://games.knittinghiyori.com/snowboard-game/basics/en/" hreflang="en" lang="en" data-lang-link="en">EN</a><a href="https://games.knittinghiyori.com/snowboard-game/basics/ja/" hreflang="ja" lang="ja" data-lang-link="ja" aria-current="page">日本語</a></nav></div>
+<nav class="gs" aria-label="アニメ図解"><b aria-current="page">基本の滑り方</b><a href="/snowboard-game/butter-tricks/ja/" data-cta="guide_tab" data-cta-type="article">グラトリ18種 →</a></nav>
 <main class="bt">
 <h1><span>スノボの基本の滑り方：</span> <span>木の葉落としから</span> <span>カービングまで</span></h1>
 <p class="lead">今どちらのエッジで、板はどこへ向かっている？アニメを止めて確かめられます。</p>
@@ -190,7 +202,7 @@ body{padding:8px 12px 32px;font-family:"Noto Sans JP","Hiragino Sans",system-ui,
 <p class="vid"><a href="https://www.youtube.com/watch?v=HURCix0zEt4" rel="noopener" target="_blank" data-cta="video_link" data-cta-type="other">動画で見る：DMK SNOWBOARD「横滑りを覚える」（YouTube）</a></p>
 <p class="meta"><span>カナダの指導者課程：コントロールの段階</span><span class="ref">出典 <a href="#s1">1</a>、<a href="#s2">2</a>、<a href="#s3">3</a>、<a href="#s5">5</a></span><span><a href="mailto:newsletters@knittinghiyori.com?subject=%E3%82%B9%E3%83%8E%E3%83%9C%E3%81%AE%E5%9F%BA%E6%9C%AC%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%B8%E3%81%AE%E3%81%94%E6%84%8F%E8%A6%8B%EF%BC%9A%E6%A8%AA%E6%BB%91%E3%82%8A" data-cta="feedback_email" data-cta-type="other">間違いを知らせる</a></span></p>
 </section>
-<details class="how"><summary>アニメの見方</summary><p>斜面の下から見上げていて、ライダーがこちらへ滑ってきます。黄色い側がノーズ。左上は今使っているエッジ、右上はコース全体の跡です。<b style="color:#1d6c93">青がヒールサイド（かかと側）</b>、<b style="color:#d3410d">オレンジがトゥサイド（つま先側）</b>、グレーは板がフラットな状態です。</p></details><p class="prog" id="prog" role="status" data-next="/snowboard-game/ja/" data-next-name="ゲームで遊ぶ"></p>
+<details class="how"><summary>アニメの見方</summary><p>斜面の下から見上げていて、ライダーがこちらへ滑ってきます。黄色い側がノーズ。左上は今使っているエッジ、右上はコース全体の跡です。<b style="color:#1d6c93">青がヒールサイド（かかと側）</b>、<b style="color:#d3410d">オレンジがトゥサイド（つま先側）</b>、グレーは板がフラットな状態です。</p></details><p class="prog" id="prog" role="status" data-next="/snowboard-game/butter-tricks/ja/" data-next-name="グラトリ18種のアニメ"></p>
 <section class="card" id="catch-edge" data-move="okH" data-two="cxH">
 <h2 style="margin-top:0">逆エッジで転ぶのはなぜ？</h2>
 <p>同じように滑っていても、板がフラットになりすぎると、谷側のエッジが雪に引っかかることがあります。</p>
@@ -280,9 +292,9 @@ body{padding:8px 12px 32px;font-family:"Noto Sans JP","Hiragino Sans",system-ui,
 <p>最初に覚えるのはズレるターンで、ドリフトターンやスライドターンと呼ばれます。間違った滑り方ではなく、スピードを調整する基本の技術です。<span class="ref">出典 <a href="#s10">10</a>、<a href="#s9">9</a>、<a href="#s11">11</a>、<a href="#s8">8</a></span></p>
 <div class="tw"><table><thead><tr><th></th><th>ドリフトターン（ズレ）</th><th>カービングターン（キレ）</th></tr></thead><tbody>
 <tr><td>テール</td><td>ノーズより外へ流れる</td><td>ノーズと同じ弧を通る</td></tr><tr><td>雪の跡</td><td>幅が広い</td><td>細い線</td></tr><tr><td>スピード</td><td>曲がりながら落ちる</td><td>あまり落ちない</td></tr></tbody></table></div>
-<h2>ちょっと休憩</h2>
-<p>「目線は前！」は、初レッスンで足元ばかり見ていた私が作った、45秒のスノボゲームです。</p>
-<p><a class="go" href="/snowboard-game/ja/" data-cta="body_play" data-cta-type="game">ゲームで遊ぶ</a></p>
+<h2>ターンができたら、次は？</h2>
+<p>ゆるい斜面で遊ぶなら、プレスや180などのグラトリへ。ちょっと休憩したい人にはゲームもあります。「目線は前！」は、初レッスンで足元ばかり見ていた私が作った、45秒のスノボゲームです。</p>
+<p class="gos"><a class="go" href="/snowboard-game/butter-tricks/ja/" data-cta="next_guide" data-cta-type="article">グラトリ18種を見る</a><a class="go" href="/snowboard-game/ja/" data-cta="body_play" data-cta-type="game">ゲームで遊ぶ</a></p>
 <h2>よくある質問</h2>
 <details data-q="order"><summary>スノボは、どんな順番で練習すればいいですか？</summary><p>よくあるのは、横滑り、木の葉落とし、Jターン、エッジの切り替え、連続ターン、カービングの順です。スクールによって違い、カナダの指導者課程では先にJターンを一度試してから、横滑りと木の葉に戻ります。</p></details><details data-q="side"><summary>ヒールサイドとトゥサイド、どちらから始めますか？</summary><p>スノマガは、ヒールエッジ側の木の葉落としから練習しようとすすめています。ただしヒールサイドでは斜面の上が見えないので、後ろから来る人に注意が必要です。</p></details><details data-q="term"><summary>フロントサイド、バックサイドとは違うのですか？</summary><p>ターンについては、フロントサイドがトゥサイド、バックサイドがヒールサイドの古い呼び方だと、スノマガが説明しています。このページではヒールサイドとトゥサイドで統一しました。</p></details><details data-q="catch"><summary>逆エッジはどうして起こりますか？</summary><p>谷側のエッジが急に雪へ引っかかり、谷側へ投げ出されるためです。横滑り中に板をフラットにしすぎたときや、切り替えで次のエッジへ乗るのが早すぎたときに起こりやすくなります。</p></details><details data-q="gear"><summary>初心者はどんなプロテクターが必要ですか？</summary><p>ゲレナビはヒッププロテクターを特にすすめていて、ヘルメット、手首のプロテクター、ひざ当ても挙げています。</p></details>
 <h2>どうやって調べたか</h2>
