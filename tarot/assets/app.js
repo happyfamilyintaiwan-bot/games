@@ -5,7 +5,18 @@ const app=$('#app'), by=Object.fromEntries(CARDS.map(c=>[c.id,c]));
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const KEY='hy_tarot_v1';
-let canSave=true, S={learned:[],notes:[]};
+let canSave=true, S={learned:[],notes:[],rev:{}};
+/* 今天複習：S.rev[牌]=[第幾級,上次複習日]。答對升一級，隔 1、3、7、14、30 天再出；答錯回到 0，下次先出。
+   練習時答錯的牌日期留空，馬上可以複習。沒有連續簽到，隔多久回來都不會歸零 */
+const GAP=[0,1,3,7,14,30];
+const cleanRev=r=>Object.fromEntries(Object.entries(r&&typeof r==='object'&&!Array.isArray(r)?r:{}).filter(([k,v])=>by[k]&&Array.isArray(v)&&Number.isInteger(v[0])&&v[0]>=0&&v[0]<GAP.length&&(v[1]===''||/^\d{4}-\d{2}-\d{2}$/.test(v[1]))).map(([k,v])=>[k,[v[0],v[1]>today()?'':v[1]]]));
+const missed=ids=>{ids.forEach(i=>S.rev[i]=[0,'']);save()};
+const daysAgo=d=>d?Math.round((new Date(today()+'T12:00')-new Date(d+'T12:00'))/864e5):999;
+const due=id=>{const v=S.rev[id];return !v||daysAgo(v[1])>=Math.max(1,GAP[v[0]])};
+/* 先出答錯的，再出隔最久的；all＝還沒到時間的也可以拿來練，但同一天不重複 */
+const pool=all=>{const w=id=>{const v=S.rev[id];return !v?1:v[0]?daysAgo(v[1])/GAP[v[0]]:1000};
+ return mix([...new Set([...S.learned,...Object.keys(S.rev)])]).filter(id=>all?!S.rev[id]||daysAgo(S.rev[id][1])>0:due(id)).sort((a,b)=>w(b)-w(a))};
+const reviewText=()=>{const n=Math.min(5,pool().length);return n?[`今天複習 ${n} 張`,'答錯的和很久沒看的牌，會先出現。']:S.learned.length||Object.keys(S.rev).length?['今天複習完了','想多練幾張也可以。']:['今天複習 5 張','先到牌桌幫一張牌上色，這裡就會有題目。']};
 /* 讀進來的資料一律檢查過才用，匯入別人的檔案也一樣 */
 const cleanNote=n=>{
   if(!n||typeof n!=='object')return null;
@@ -14,7 +25,7 @@ const cleanNote=n=>{
   return {id:t(n.id,40)||newId(),date:/^\d{4}-\d{2}-\d{2}$/.test(n.date)?n.date:today(),q:t(n.q,300),cards,mine:t(n.mine),ai:t(n.ai),aiName:t(n.aiName,60),other:t(n.other),later:t(n.later)}};
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');S.learned=(Array.isArray(d.learned)?d.learned:[]).filter(i=>by[i]);S.notes=(Array.isArray(d.notes)?d.notes:[]).map(cleanNote).filter(Boolean)}catch(e){canSave=false}
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');S.learned=(Array.isArray(d.learned)?d.learned:[]).filter(i=>by[i]);S.notes=(Array.isArray(d.notes)?d.notes:[]).map(cleanNote).filter(Boolean);S.rev=cleanRev(d.rev)}catch(e){canSave=false}
 const saved=(ok,from)=>{if(ok)ga('event','tarot_save',{option:from});return ok};
 /* 筆記和上色進度的備份文字 */
 const pack=()=>JSON.stringify({app:'tarot-hiyori',v:1,site:'https://games.knittinghiyori.com/tarot/',...S},null,1);
@@ -43,7 +54,7 @@ const vTable=()=>{const got=g=>g.cards.filter(c=>S.learned.includes(c.id)).lengt
  <div class="tabs" role="group" aria-label="選一組牌">${GROUPS.map(g=>`<button data-g="${g.k}" aria-pressed="${g.k===group}">${g.name}<small>${got(g)}/${g.cards.length}</small></button>`).join('')}</div>
  <p class="gnote">${G.note}</p>
  <div class="table">${G.cards.map(c=>`<button data-c="${c.id}" aria-label="${c.name}${S.learned.includes(c.id)?'，已學會':'，還沒上色'}">${pic(c.id,{on:S.learned.includes(c.id),hide:1,lazy:1,sm:1})}${c.name}</button>`).join('')}</div></div></section>
- <section class="band"><div class="in row" style="justify-content:space-between"><div><h2>${n?'學過的牌，拿來練習解牌':'不想從頭開始？'}</h2><p>練習和抽牌都可以直接玩，不用先解鎖。</p></div><div class="row"><button class="btn" data-go="play">去練習</button><button class="btn alt" data-go="draw">去抽牌</button></div></div></section>`,'table');
+ <section class="band"><div class="in row" style="justify-content:space-between"><div><h2>${n?reviewText()[0]:'不想從頭開始？'}</h2><p>${n?reviewText()[1]:'練習和抽牌都可以直接玩，不用先解鎖。'}</p></div><div class="row">${n?'<button class="btn" data-go="review">去複習</button>':''}<button class="btn ${n?'alt':''}" data-go="play">去練習</button><button class="btn alt" data-go="draw">去抽牌</button></div></div></section>`,'table');
  $$('[data-c]').forEach(b=>b.onclick=()=>{tableY=scrollY;go('card-'+b.dataset.c)});if(tableY){scrollTo(0,tableY);tableY=0}
  $$('[data-g]').forEach(b=>b.onclick=()=>{group=b.dataset.g;const y=scrollY;vTable();scrollTo(0,y);$(`[data-g="${group}"]`).focus({preventScroll:true})})};
 
@@ -75,7 +86,7 @@ const vCard=id=>{const c=by[id],[L,T,R,B]=c.crop,mates=GROUPS.find(g=>g.k===c.g)
  draw()};
 
 /* 練習選單 */
-const vPlay=()=>{const G=[['suit','這件事像哪一組','權杖、聖杯、寶劍、星幣，先分清楚四組在說什麼。',[['w01','u'],['c01','u']]],['rev','正位還是逆位','看一個生活情境，選出比較像的那一邊。',[['18','u'],['18','r']]],['pair','兩張合起來','兩張牌放在一起，挑出比較合理的說法。',[['16','u'],['17','u']]],['three','三張解一題','先寫自己的解讀，再看參考想法。',[['09','u'],['18','u'],['01','u']]]];
+const vPlay=()=>{const G=[['review',...reviewText(),[['14','u']]],['suit','這件事像哪一組','權杖、聖杯、寶劍、星幣，先分清楚四組在說什麼。',[['w01','u'],['c01','u']]],['rev','正位還是逆位','看一個生活情境，選出比較像的那一邊。',[['18','u'],['18','r']]],['pair','兩張合起來','兩張牌放在一起，挑出比較合理的說法。',[['16','u'],['17','u']]],['three','三張解一題','先寫自己的解讀，再看參考想法。',[['09','u'],['18','u'],['01','u']]]];
  show(`<section class="band"><div class="in"><h1>練習解牌</h1><p>第一次接觸小牌？先看 <button class="link" data-go="minor">56 張小牌怎麼記</button></p><div class="games">${G.map(g=>`<button data-go="${g[0]}"><span class="mini">${g[3].map(c=>pic(c[0],{on:1,r:c[1]==='r',hide:1})).join('')}</span><span><h3>${g[1]}</h3><span>${g[2]}</span></span><span class="go">開始</span></button>`).join('')}</div>
  <div class="stack" style="margin-top:36px"><h2>解牌前，記得這幾件事</h2><ul style="margin:0;padding-left:1.3em"><li>問「我可以怎麼做」，少問「會不會」。</li><li>不替不在場的人下定論。</li><li>死神和高塔說的是改變，不是預告壞事。</li><li>同一題不要一直重抽。</li></ul></div></div></section>`,'play')};
 
@@ -87,8 +98,8 @@ const vMinor=()=>show(`<section class="band field"><div class="in q stack"><butt
  <div class="say stack"><h3>試一次</h3><p>聖杯是感情，5 是卡住。合起來：心裡有件難過的事，一時走不出來。再去看「聖杯五」的圖，是不是很像？</p><div><button class="btn" data-go="card-c05">看聖杯五</button></div></div>
  <p class="muted">這是幫助記憶的方法，不是死規則。最後還是回到牌面，看圖在說什麼。</p><div><button class="btn alt" data-go="suit">去練習分四組</button></div></div></section>`,'play');
 
-const done=(t,score,total,wrong,again)=>{end(total,score);show(`<section class="band field"><div class="in q stack"><h1>${t}</h1><p class="big">${total} 題裡，有 ${score} 題和參考想法一樣。</p><p>${score===total?'線索抓得很準。換一種練習看看。':'不一樣的地方，回去看看那張牌的線索。'}</p></div></section>
- <section class="band"><div class="in q stack">${wrong.length?`<h2>可以再看一次的牌</h2><div class="row">${[...new Set(wrong)].map(i=>`<button class="btn alt" data-go="card-${i}">${by[i].name}</button>`).join('')}</div>`:''}<div class="row"><button class="btn" id="again">再玩一次</button><button class="btn alt" data-go="play">換一種練習</button></div></div></section>`,'play');$('#again').onclick=again};
+const done=(t,score,total,wrong,again,lab='再玩一次',tip='')=>{end(total,score);show(`<section class="band field"><div class="in q stack"><h1>${t}</h1><p class="big">${total} 題裡，有 ${score} 題和參考想法一樣。</p><p>${score===total?'線索抓得很準。換一種練習看看。':'不一樣的地方，回去看看那張牌的線索。'+tip}</p></div></section>
+ <section class="band"><div class="in q stack">${wrong.length?`<h2>可以再看一次的牌</h2><div class="row">${[...new Set(wrong)].map(i=>`<button class="btn alt" data-go="card-${i}">${by[i].name}</button>`).join('')}</div>`:''}<div class="row"><button class="btn" id="again">${lab}</button><button class="btn alt" data-go="play">換一種練習</button></div></div></section>`,'play');$('#again').onclick=again};
 const qhead=(i,n)=>`<div class="bar" role="progressbar" aria-label="進度" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i}"><i style="width:${i/n*100}%"></i></div>`;
 
 const vSuit=()=>{begin('suit');const Q=mix(SUIT).slice(0,6),N=GROUPS.slice(1);let i=0,sc=0,wr=[];
@@ -101,13 +112,30 @@ const keysOf=ids=>`<details class="kw"><summary class="link">不熟${ids.length>
 const vRev=()=>{begin('reverse');const Q=mix(REV).slice(0,5);let i=0,sc=0,wr=[];
  const next=()=>{if(i===Q.length)return done('正逆位練習完成',sc,Q.length,wr,vRev);const q=Q[i],c=by[q.c];
   show(`<section class="band"><div class="in q stack">${qhead(i,Q.length)}<p class="muted">第 ${i+1} 題，哪一邊的「${c.name}」比較像？</p><p class="big">${q.s}</p><div class="duo">${['u','r'].map(o=>`<button data-o="${o}">${pic(q.c,{on:1,r:o==='r',hide:1})}${ori(o)}</button>`).join('')}</div>${keysOf([q.c])}<div id="ans" aria-live="polite"></div></div></section>`,'play');
-  $$('[data-o]').forEach(b=>b.onclick=()=>{const ok=b.dataset.o===q.a;if(ok)sc++;else wr.push(q.c);i++;$$('[data-o]').forEach(x=>{x.disabled=true;x.classList.toggle('pick',x.dataset.o===q.a)});
+  $$('[data-o]').forEach(b=>b.onclick=()=>{const ok=b.dataset.o===q.a;if(ok)sc++;else{wr.push(q.c);missed([q.c])}i++;$$('[data-o]').forEach(x=>{x.disabled=true;x.classList.toggle('pick',x.dataset.o===q.a)});
    $('#ans').innerHTML=`<div class="stack say"><h3>${ok?'對，比較像':'參考想法是'}${ori(q.a)}${q.kind?'：'+q.kind:''}</h3><p>${q.why}</p>${q.kind?'<p class="muted">逆位常見四種讀法：受阻、過頭、往內、鬆開。不是單純變成相反。</p>':''}<div><button class="btn" id="n">${i<Q.length?'下一題':'看結果'}</button></div></div>`;$('#n').onclick=next;$('#n').focus({preventScroll:true});$('#ans').scrollIntoView({block:'nearest'})})};next()};
+
+/* 選項：同一張牌的另一邊，加上一張關鍵字沒有重複字詞的牌 */
+const pairs2=k=>new Set(k.flatMap(t=>[...t].slice(1).map((c,i)=>t[i]+c)));
+const vReview=all=>{const Q=pool(all===true).slice(0,5);
+ if(!Q.length){const any=S.learned.length||Object.keys(S.rev).length,more=pool(true).length;
+  show(`<section class="band field"><div class="in q stack"><h1>${any?'今天複習完了':'還沒有可以複習的牌'}</h1><p>${any?'過幾天再回來，會先出現答錯的和很久沒看的牌。':'到牌桌找出一張牌的三個線索，它就會加進複習。'}</p><div class="row">${more?'<button class="btn" id="more">再複習幾張</button>':''}<button class="btn ${more?'alt':''}" data-go="table">${any?'去看新的牌':'去牌桌'}</button></div></div></section>`,'play');
+  if(more)$('#more').onclick=()=>vReview(true);return}
+ begin('review');let i=0,sc=0,wr=[];
+ const next=()=>{if(i===Q.length)return done('複習完成',sc,Q.length,wr,()=>vReview(true),'再複習幾張','答錯的牌，下次會先出現。');
+  const c=by[Q[i]],o=Math.random()<.5?'r':'u',K=(x,s)=>s==='r'?x.rev:x.up,mine=pairs2([...c.up,...c.rev]);
+  const x=mix(CARDS).find(x=>x.g!==c.g&&![...pairs2(K(x,o))].some(p=>mine.has(p)));
+  const O=mix([{c,o,ok:1},{c,o:o==='r'?'u':'r'},{c:x,o}]);
+  show(`<section class="band"><div class="in q stack">${qhead(i,Q.length)}<p class="big">第 ${i+1} 題，${ori(o)}的「${c.name}」在說什麼？</p><div class="solo" style="max-width:150px"><figure>${pic(c.id,{on:1,r:o==='r'})}</figure></div><div class="opts">${O.map((q,k)=>`<button data-k="${k}">${K(q.c,q.o).join('、')}</button>`).join('')}</div><div id="ans" aria-live="polite"></div></div></section>`,'play');
+  $$('[data-k]').forEach(b=>b.onclick=()=>{const ok=!!O[b.dataset.k].ok,was=S.rev[c.id]||[0,''],k=mix(c.clues)[0];
+   S.rev[c.id]=[ok?(due(c.id)?Math.min(was[0]+1,GAP.length-1):was[0]):0,today()];save();if(ok)sc++;else wr.push(c.id);i++;
+   $$('[data-k]').forEach(y=>{const q=O[y.dataset.k];y.disabled=true;if(q.ok)y.className='ok';else{y.className='no';y.insertAdjacentHTML('beforeend',`<small>這是${ori(q.o)}的「${q.c.name}」。</small>`)}});
+   $('#ans').innerHTML=`<div class="stack say"><h3>${ok?'想起來了':'再看一次圖'}</h3><p>${o==='r'?c.revText:c.upText}</p><p><b>${k.name}</b>：${k.tell}</p><div><button class="btn" id="n">${i<Q.length?'下一題':'看結果'}</button></div></div>`;$('#n').onclick=next;$('#n').focus({preventScroll:true});$('#ans').scrollIntoView({block:'nearest'})})};next()};
 
 const vPair=()=>{begin('pair');const Q=mix(PAIR).slice(0,5);let i=0,sc=0,wr=[];
  const next=()=>{if(i===Q.length)return done('合牌練習完成',sc,Q.length,wr,vPair);const q=Q[i],O=mix(q.o);
   show(`<section class="band"><div class="in q stack">${qhead(i,Q.length)}<p class="big">「${by[q.c[0]].name}」接著「${by[q.c[1]].name}」，哪一句比較合理？</p><div class="duo">${q.c.map(c=>`<div>${pic(c,{on:1})}</div>`).join('')}</div>${keysOf(q.c)}<div class="opts">${O.map((o,k)=>`<button data-k="${k}">${o.t}</button>`).join('')}</div><div id="ans" aria-live="polite"></div></div></section>`,'play');
-  $$('[data-k]').forEach(b=>b.onclick=()=>{const ok=!!O[b.dataset.k].ok;if(ok)sc++;else wr.push(...q.c);i++;
+  $$('[data-k]').forEach(b=>b.onclick=()=>{const ok=!!O[b.dataset.k].ok;if(ok)sc++;else{wr.push(...q.c);missed(q.c)}i++;
    $$('[data-k]').forEach(x=>{const o=O[x.dataset.k];x.disabled=true;if(o.ok)x.className='ok';else{x.className='no';x.insertAdjacentHTML('beforeend',`<small>${o.no}</small>`)}});
    $('#ans').innerHTML=`<div class="stack say"><h3>${ok?'抓到了，':'這兩張是'}${ok?'這兩張是':''}${q.rel}</h3><p>${q.why}</p><div><button class="btn" id="n">${i<Q.length?'下一題':'看結果'}</button></div></div>`;$('#n').onclick=next;$('#n').focus({preventScroll:true});$('#ans').scrollIntoView({block:'nearest'})})};next()};
 
@@ -235,10 +263,10 @@ const vNotes=()=>{const opt=GROUPS.map(g=>`<optgroup label="${g.name}">${g.cards
  $('#ad').onclick=()=>{const cs=[0,1,2].map(i=>[$('#nc'+i).value,$('#no'+i).value,'第 '+(i+1)+' 張']).filter(c=>c[0]);if(!cs.length)return toast('先選一張牌');S.notes.unshift(cleanNote({q:$('#nq').value.trim(),cards:cs,...read($('#add'))}));const ok=saved(save(),'manual');vNotes();toast(ok?'存好了':'這個瀏覽器不能存，請複製備份文字')};
  $('#cb').onclick=backup;
  $('#ex').onclick=()=>{ga('event','export',{method:'file'});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pack()],{type:'application/json'}));a.download='塔羅日和備份_'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('備份檔開始下載')};
- const load=t=>{try{const d=JSON.parse(t);if(d.app!=='tarot-hiyori'||!Array.isArray(d.notes))throw 0;const has=new Set(S.notes.map(n=>n.id)),add=d.notes.map(cleanNote).filter(n=>n&&!has.has(n.id));S.notes=[...S.notes,...add].sort((a,b)=>b.date.localeCompare(a.date));S.learned=[...new Set([...S.learned,...(Array.isArray(d.learned)?d.learned:[]).filter(i=>by[i])])];save();vNotes();toast('加進 '+add.length+' 筆筆記')}catch(x){toast('這不是塔羅日和的備份')}};
+ const load=t=>{try{const d=JSON.parse(t);if(d.app!=='tarot-hiyori'||!Array.isArray(d.notes))throw 0;const has=new Set(S.notes.map(n=>n.id)),add=d.notes.map(cleanNote).filter(n=>n&&!has.has(n.id));S.notes=[...S.notes,...add].sort((a,b)=>b.date.localeCompare(a.date));S.learned=[...new Set([...S.learned,...(Array.isArray(d.learned)?d.learned:[]).filter(i=>by[i])])];Object.entries(cleanRev(d.rev)).forEach(([k,v])=>{if(!S.rev[k]||v[1]>S.rev[k][1])S.rev[k]=v});save();vNotes();toast('加進 '+add.length+' 筆筆記')}catch(x){toast('這不是塔羅日和的備份')}};
  $('#bi').onclick=()=>load($('#bt').value);$('#im').onclick=()=>$('#fi').click();$('#fi').onchange=async e=>{const f=e.target.files[0];if(f)load(await f.text())}};
 
-const V={table:vTable,play:vPlay,suit:vSuit,minor:vMinor,rev:vRev,pair:vPair,three:vThree,draw:vDraw,notes:vNotes};
+const V={table:vTable,play:vPlay,review:vReview,suit:vSuit,minor:vMinor,rev:vRev,pair:vPair,three:vThree,draw:vDraw,notes:vNotes};
 const route=()=>{const h=location.hash.slice(1);if(h.startsWith('card-')&&by[h.slice(5)])return vCard(h.slice(5));(V[h]||vTable)()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 addEventListener('hashchange',()=>{$('#toast').innerHTML='';quit();route()});route();
