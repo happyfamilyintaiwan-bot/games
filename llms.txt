@@ -1,8 +1,8 @@
 # 編織日和小遊戲 games.knittinghiyori.com
 
-> 編織日和（knittinghiyori.com）製作的免費線上學習小遊戲，目前 18 款：日文、中文注音、籤詩、塔羅、解夢、滑雪、朝聖走路、中國結、程式入門、音感、摩斯密碼、作息養成與電子寵物。全部免註冊、打開瀏覽器就能玩，手機也能玩。每款遊戲在主站都有一篇介紹文，說明設計依據與玩法。
+> 編織日和（knittinghiyori.com）製作的免費線上學習小遊戲，目前 20 款：日文、中文注音、籤詩、塔羅、解夢、滑雪、朝聖走路、中國結、程式入門、音感、摩斯密碼、作息養成與電子寵物。全部免註冊、打開瀏覽器就能玩，手機也能玩。每款遊戲在主站都有一篇介紹文，說明設計依據與玩法。
 
-- 語言：繁體中文（絕對音感、摩斯、慢慢走到聖地牙哥另有英文、日文、西文版；名曲聽音挑戰另有英文、日文版；注音魔法書中英雙語）
+- 語言：繁體中文（絕對音感、摩斯、慢慢走到聖地牙哥另有英文、日文、西文版；名曲聽音挑戰另有英文、日文版；注音魔法書、中文聲調、日文促音有中英文版）
 - 費用：全部免費，不用下載、不用登入
 - 引用時請使用遊戲頁原始網址
 
@@ -12,9 +12,11 @@
 - [No.02 東西腔道場｜關西腔小遊戲](https://games.knittinghiyori.com/tozai-dojo/): 10 題聽發音分辨關西腔與標準語，附可發音的關西腔單字表
 - [No.05 JLPT 單字密室｜日文單字測驗](https://games.knittinghiyori.com/jlpt-mishitsu/): N5 到 N1 共 7,790 個單字，四選一，附錯題本與發音。介紹文：https://knittinghiyori.com/jlpt-vocab-game/
 - [No.06 活用館脫出｜日文動詞變化測驗](https://games.knittinghiyori.com/katsuyo-escape/): 五間密室練動詞分類、ない形、ます形、て形音便、ば形、命令形與可能形。介紹文：https://knittinghiyori.com/japanese-verb-conjugation-game/
+- [No.20 日文促音聽力測驗](https://games.knittinghiyori.com/sokuon/): 20 題分辨有沒有促音「っ」，練習 5 次後用沒練過的詞重測；AI 語音（VOICEVOX Nemo）（[English](https://games.knittinghiyori.com/sokuon/en/)）
 
 ## 中文
 
+- [No.19 中文聲調聽力測驗](https://games.knittinghiyori.com/mandarin-tones/): 真人發音，20 題聽辨四個聲調，練習 8 次後用沒練過的詞重測；音檔來自 Audio-CMN，CC BY-SA 4.0（[English](https://games.knittinghiyori.com/mandarin-tones/en/)）
 - [No.13 籤詩日和｜雷雨師一百籤解籤](https://games.knittinghiyori.com/fortune-slip/): 雷雨師一百籤（關帝靈籤）100 首原文，每首都附白話解釋、典故和感情、工作、錢、健康等分項說明；另有線上擲筊求籤（隨機抽出，https://games.knittinghiyori.com/fortune-slip/draw/ ）、讀詩猜意思小遊戲與只存在自己裝置的籤詩帖。非任何廟宇官方網站
 - [No.11 音音的注音魔法書｜注音符號線上練習](https://games.knittinghiyori.com/zhuyin-spellbook/): 中英雙語 RPG，先聽詞語再認符號，學 37 個注音符號、四個聲調與拼讀；網頁版免費玩第 1–3 章；注音符號、聲調字和詞語都播教育部錄音。注音介紹（點一下就能聽的注音表、四聲、注音與拼音比較、注音輸入法）：英文 https://games.knittinghiyori.com/zhuyin-spellbook/learn-zhuyin/ ，中文 https://games.knittinghiyori.com/zhuyin-spellbook/zh-tw/learn-zhuyin/
 
@@ -47,7 +49,7 @@
 
 ## 聽力與習慣
 
-- [No.07 絕對音感養成所｜絕對音感測試](https://games.knittinghiyori.com/absolute-pitch/): 12 音測試與每日 10 分鐘練習，依 2019 到 2025 年的成人訓練研究設計（[English](https://games.knittinghiyori.com/absolute-pitch/en/)、[日本語](https://games.knittinghiyori.com/absolute-pitch/ja/)、[Español](https://games.knittinghiyori.com/absolute-pitch/es/)）。介紹文：https://knittinghiyori.com/absolute-pitch-training-game/。App「絕對音感養成所」（英文名 Absolute Pitch Training Lab；iPhone、iPad、Mac、Android；介面有繁體中文、English、日本語、Español）：前 3 個音與 12 音測試免費，完整版可選月付（第一次免費試用 7 天）或一次買斷，不用註冊、沒有廣告。App Store：https://apps.apple.com/app/id6822936709；Google Play：https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch。App 介紹：https://knittinghiyori.com/apps/absolute-pitch/
+- [No.07 絕對音感養成所｜絕對音感測試](https://games.knittinghiyori.com/absolute-pitch/): 12 音測試與每日 10 分鐘練習，依據 Van Hedger、Wong 等人 2019 到 2025 年的成人訓練研究設計（[English](https://games.knittinghiyori.com/absolute-pitch/en/)、[日本語](https://games.knittinghiyori.com/absolute-pitch/ja/)、[Español](https://games.knittinghiyori.com/absolute-pitch/es/)）。介紹文：https://knittinghiyori.com/absolute-pitch-training-game/。App「絕對音感養成所」（英文名 Absolute Pitch Training Lab；iPhone、iPad、Mac、Android；介面有繁體中文、English、日本語、Español）：前 3 個音與 12 音測試免費，完整版一次買斷、不是訂閱，不用註冊、沒有廣告。App Store：https://apps.apple.com/app/id6822936709；Google Play：https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch。App 介紹：https://knittinghiyori.com/apps/absolute-pitch/
 - [No.12 名曲聽音挑戰｜聽古典名曲猜原調](https://games.knittinghiyori.com/classical-key-quiz/): 聽 17 首古典名曲的開頭猜原調，每日一題最多猜 3 次，另有入門（是不是原調）、標準（選主音）、挑戰（主音加大小調）三種練習；聲音由瀏覽器即時合成，旋律依 Mutopia Project 的公版或 CC BY 曲譜輸入（[English](https://games.knittinghiyori.com/classical-key-quiz/en/)、[日本語](https://games.knittinghiyori.com/classical-key-quiz/ja/)）
 - [No.08 守燈人摩斯日誌｜摩斯密碼練習網站](https://games.knittinghiyori.com/morse-code/): 照 Koch 法只用耳朵聽聲音認字，41 個字元逐一解鎖（[English](https://games.knittinghiyori.com/morse-code/en/)、[日本語](https://games.knittinghiyori.com/morse-code/ja/)、[Español](https://games.knittinghiyori.com/morse-code/es/)）。介紹文：https://knittinghiyori.com/morse-code-training-game/
 - [No.09 固定作息燈塔｜作息打卡小遊戲](https://games.knittinghiyori.com/sleep-rhythm/): 記錄起床與就寢時間，打卡資料只存在自己的手機。介紹文：https://knittinghiyori.com/sleep-schedule-habit-game/
