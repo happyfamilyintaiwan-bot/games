@@ -20,7 +20,7 @@
 
 ## 塔羅
 
-- [No.15 塔羅日和｜學塔羅牌小遊戲](https://games.knittinghiyori.com/tarot/): 看圖找線索學 78 張塔羅牌，練正位逆位、兩張合起來、三張解一題，也能線上洗牌抽牌、自己解牌、寫筆記（只存在自己的裝置）。不接 AI、不預測未來。78 張牌的正逆位白話說明與牌面線索：https://games.knittinghiyori.com/tarot/cards/
+- [No.15 塔羅日和｜學塔羅牌小遊戲](https://games.knittinghiyori.com/tarot/): 看圖找線索學 78 張塔羅牌，練正位逆位、兩張合起來、三張解一題，也能線上洗牌抽牌、自己解牌、寫筆記（只存在自己的裝置）。不接 AI、不預測未來。線上塔羅抽牌（自己洗牌、選牌，單張或三張）：https://games.knittinghiyori.com/tarot/draw/ 。78 張牌的正逆位白話說明與牌面線索：https://games.knittinghiyori.com/tarot/cards/
 
 ## 運動
 

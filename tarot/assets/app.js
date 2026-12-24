@@ -25,7 +25,7 @@ const cleanNote=n=>{
   return {id:t(n.id,40)||newId(),date:/^\d{4}-\d{2}-\d{2}$/.test(n.date)?n.date:today(),q:t(n.q,300),cards,mine:t(n.mine),ai:t(n.ai),aiName:t(n.aiName,60),other:t(n.other),later:t(n.later)}};
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');S.learned=(Array.isArray(d.learned)?d.learned:[]).filter(i=>by[i]);S.notes=(Array.isArray(d.notes)?d.notes:[]).map(cleanNote).filter(Boolean);S.rev=cleanRev(d.rev)}catch(e){canSave=false}
+const reload=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');S.learned=(Array.isArray(d.learned)?d.learned:[]).filter(i=>by[i]);S.notes=(Array.isArray(d.notes)?d.notes:[]).map(cleanNote).filter(Boolean);S.rev=cleanRev(d.rev)}catch(e){canSave=false}};reload();
 const saved=(ok,from)=>{if(ok)ga('event','tarot_save',{option:from});return ok};
 /* 筆記和上色進度的備份文字 */
 const pack=()=>JSON.stringify({app:'tarot-hiyori',v:1,site:'https://games.knittinghiyori.com/tarot/',...S},null,1);
@@ -44,8 +44,10 @@ const begin=o=>ga('roundStart',{option:o}), end=(n,ok)=>ga('roundEnd',{result:'c
 const ori=r=>r==='r'?'逆位':'正位';
 const cname=c=>by[c[0]].name+'（'+ori(c[1])+'）';
 let cur='';
-const show=(h,tab)=>{app.innerHTML=h;$$('#nav button').forEach(b=>b.dataset.go===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.body.dataset.v=tab;scrollTo(0,cur?app.offsetTop-(innerWidth>=760?$('#nav').offsetHeight:0):0);if(cur)app.focus({preventScroll:true});cur=tab};
-const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
+const show=(h,tab)=>{app.innerHTML=h;$$('#nav button').forEach(b=>b.dataset.go===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.body.dataset.v=tab;delete document.body.dataset.start;scrollTo(0,cur?app.offsetTop-(innerWidth>=760?$('#nav').offsetHeight:0):0);if(cur)app.focus({preventScroll:true});cur=tab};
+/* 抽牌在 /tarot/draw/，其他都在 /tarot/ */
+const ON=document.body.dataset.page==='draw';
+const go=h=>{if(ON)h==='draw'?route():location.href='/tarot/#'+h;else if(h==='draw')location.href='/tarot/draw/';else if(location.hash==='#'+h)route();else location.hash=h};
 
 /* 牌桌 */
 let group='m',tableY=0;
@@ -184,12 +186,36 @@ const peel=(box,c,onDone)=>{
   if(Math.hypot(P[0]-C[0],P[1]-C[1])>W*.95)turn();else run(C,260,0,()=>{P=null;paint(C);el.style.transform=''})};
  box.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!over){e.preventDefault();size(W||1e4);turn()}}};
 
+/* 分享圖：在瀏覽器裡畫，不經過伺服器。圖上只有牌、牌名、日期，不放問題、解讀和筆記 */
+const FF='"LXGW WenKai TC","Klee One","Kaiti TC",serif',DRAWURL='https://games.knittinghiyori.com/tarot/draw/';
+const pull=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+const drawCard=async cs=>{const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const k=c.getContext('2d');
+ const head='你第一眼看到哪裡？',words=head+'塔羅日和編織日和・小遊戲免費玩→，正逆位0123456789/'+cs.map(x=>by[x[0]].name+x[2]).join('');
+ const [imgs,logo]=await Promise.all([Promise.all(cs.map(x=>pull(src(x[0])))),pull('/icons/logo-knitting-240.webp').catch(()=>null),Promise.race([document.fonts.load('700 60px "LXGW WenKai TC"',words).catch(()=>{}),new Promise(r=>setTimeout(r,1500))])]);
+ const T=(t,x,y,z,col='#fbf3d8',al='center',max=960)=>{k.font=`700 ${z}px ${FF}`;k.fillStyle=col;k.textAlign=al;k.fillText(t,x,y,max)};
+ k.fillStyle='#17343f';k.fillRect(0,0,W,H);
+ const n=cs.length;T('塔羅日和',60,96,38,'#f3cf3f','left');T(today().replaceAll('-','/'),W-60,96,32,'#b9c4c2','right');T(head,W/2,n>1?270:238,76);
+ const w=n>1?304:440,h=w*1.75,gap=30,x0=(W-n*w-(n-1)*gap)/2,y0=n>1?400:300;
+ cs.forEach((x,i)=>{const X=x0+i*(w+gap),tilt=n>1?[-.014,.008,.016][i]:0;k.save();k.translate(X+w/2,y0+h/2);k.rotate(tilt);k.fillStyle='#0b1c23';k.fillRect(-w/2+8,-h/2+10,w,h);if(x[1]==='r')k.rotate(Math.PI);k.drawImage(imgs[i],-w/2,-h/2,w,h);k.restore();
+  const m=X+w/2,b=y0+h+(n>1?74:62);if(n>1)T(x[2],m,b,34,'#f3cf3f','center',w);T(by[x[0]].name+'，'+ori(x[1]),m,b+(n>1?54:0),n>1?38:48,'#fbf3d8','center',n>1?w+20:900)});
+ k.save();k.globalAlpha=.08;k.translate(W/2,H/2+60);k.rotate(-.3);T('編織日和',0,0,210,'#fff');T('games.knittinghiyori.com',0,90,62,'#fff');k.restore();
+ k.fillStyle='#f3cf3f';k.fillRect(0,H-104,W,104);if(logo)k.drawImage(logo,44,H-86,68,68);T('編織日和・小遊戲',130,H-40,34,'#1b1714','left');T('games.knittinghiyori.com/tarot/draw　免費玩 →',W-44,H-40,28,'#1b1714','right',600);
+ return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),'image/jpeg',.92))};
+const shareBox=(box,cs)=>{const msg=(cs.length>1?'我抽到這三張塔羅牌':'我抽到這張塔羅牌')+'，你第一眼看到哪裡？',link=DRAWURL+'?ref=share';
+ $('#mk').onclick=async e=>{const b=e.target;b.disabled=true;b.textContent='正在畫圖';
+  try{const blob=await drawCard(cs);if(!box.isConnected)return;const name='tarot-'+today()+'.jpg',file=new File([blob],name,{type:'image/jpeg'}),u=URL.createObjectURL(blob);let can=false;try{can=!!navigator.canShare?.({files:[file]})}catch(x){}
+   box.innerHTML=`<h3>分享圖做好了</h3><img class="shot" src="${u}" alt="分享圖：${cs.map(cname).join('、')}" width="1080" height="1350"><div class="row">${can?'<button class="btn" id="s1">分享圖片</button>':''}<button class="btn ${can?'alt':''}" id="s2">下載圖片</button><button class="btn alt" id="s3">複製連結</button></div>`;
+   if(can)$('#s1').onclick=()=>navigator.share({files:[file],text:msg+' '+link}).then(()=>ga('share','native','result'),x=>{if(x?.name==='AbortError')ga('event','share_cancel',{method:'native',content_type:'result'});else toast('這裡不能直接分享，請先下載圖片')});
+   $('#s2').onclick=()=>{const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();ga('event','export',{method:'image',content_type:'result'})};
+   $('#s3').onclick=()=>{clip(msg+' '+link,'複製好了');ga('share','copy_link','result')};box.scrollIntoView({block:'nearest'})}
+  catch(x){b.disabled=false;b.textContent='再試一次';toast('圖沒有畫好，請再試一次')}}};
+
 /* 解到一半去查牌義、切到 AI 再回來，寫的字還在。只放在這個分頁，存進筆記或換問題就清掉 */
 const WIP='hy_tarot_wip';
 const wip={get(){try{const d=cleanNote(JSON.parse(sessionStorage.getItem(WIP)));return d&&d.cards.length?d:null}catch(e){return null}},set(d){try{sessionStorage.setItem(WIP,JSON.stringify(d))}catch(e){}},clear(){try{sessionStorage.removeItem(WIP)}catch(e){}}};
 const vDraw=()=>{let n=3,q='',D=[],full=false;const DECK=()=>full?CARDS:GROUPS[0].cards;const P=()=>n===1?['給我的提醒']:['現在的樣子','卡住的地方','可以試試看'];
  const stage=(h,p,body)=>show(`<section class="band field desk"><div class="in q stack"><div class="stack" style="gap:4px"><h1>${h}</h1><p id="say" aria-live="polite">${p}</p></div>${body}</div></section>`,'draw');
- const start=()=>{show(`<section class="band field"><div class="in q stack"><h1>抽牌，自己解</h1><p>這裡會給提示，不會替你下結論，也不接 AI。</p></div></section><section class="band"><div class="in q stack"><label for="q">你想問什麼？<small>試試看用「我可以怎麼做」來問。</small><input type="text" id="q" maxlength="300" placeholder="例如：面對新工作，我可以怎麼準備？" autocomplete="off"></label><div class="seg" role="group" aria-label="張數"><button data-n="1">一張</button><button data-n="3">三張</button></div><p id="why" class="muted"></p><div class="seg" role="group" aria-label="用哪些牌"><button data-d="0">22 張大牌</button><button data-d="1">全部 78 張</button></div><p id="why2" class="muted"></p><div class="row"><button class="btn" id="go">開始洗牌</button><button class="link" id="fast">不洗牌，直接抽</button></div></div></section>`,'draw');
+ const start=()=>{show(`<section class="band field"><div class="in q stack"><h1>線上塔羅抽牌</h1><p>自己洗牌、切牌、選牌。這裡會給提示，不會替你下結論，也不接 AI。</p></div></section><section class="band"><div class="in q stack"><label for="q">你想問什麼？<small>試試看用「我可以怎麼做」來問。</small><input type="text" id="q" maxlength="300" placeholder="例如：面對新工作，我可以怎麼準備？" autocomplete="off"></label><div class="seg" role="group" aria-label="張數"><button data-n="1">一張</button><button data-n="3">三張</button></div><p id="why" class="muted"></p><div class="seg" role="group" aria-label="用哪些牌"><button data-d="0">22 張大牌</button><button data-d="1">全部 78 張</button></div><p id="why2" class="muted"></p><div class="row"><button class="btn" id="go">開始洗牌</button><button class="link" id="fast">不洗牌，直接抽</button></div></div></section>`,'draw');document.body.dataset.start='1';
   const p=()=>{$$('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));$('#why').textContent=n===1?'一張適合每天的小提醒。':'三張依序是：現在的樣子、卡住的地方、可以試試看。'};$$('[data-n]').forEach(b=>b.onclick=()=>{n=+b.dataset.n;p()});p();
   const p2=()=>{$$('[data-d]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.d==='1')===full));$('#why2').textContent=full?'大牌加小牌，會抽到更多日常小事。':'張數少，比較好上手。'};$$('[data-d]').forEach(b=>b.onclick=()=>{full=b.dataset.d==='1';p2()});p2();
   $('#q').value=q;const keep=f=>()=>{q=$('#q').value.trim();begin('draw');f()};$('#go').onclick=keep(wash);
@@ -236,10 +262,11 @@ const vDraw=()=>{let n=3,q='',D=[],full=false;const DECK=()=>full?CARDS:GROUPS[0
     $('#n1').onclick=()=>{const t=$('#say1').value.trim();seen.push(hit||t?`${by[c[0]].name}：${hit?'第一眼看到'+hit.name:'第一眼的感覺'}${t?'，'+t:''}`:'');nx()};if(innerWidth<=700)$('#ask').scrollIntoView({block:'nearest'})}};step()};
 
  const after=(cs,seen,old)=>{if(!old)end(cs.length);let h=0;const H=[['看圖上的線索',cs.map(c=>`<b>${by[c[0]].name}</b>：${by[c[0]].clues.map(k=>k.name).join('、')}。剛才漏看了哪一個？`)],['看關鍵字',cs.map(c=>`<b>${cname(c)}</b>：${(c[1]==='r'?by[c[0]].rev:by[c[0]].up).join('、')}`)],[n>1?'合起來看':'放回問題裡',n>1?relate(cs):['把關鍵字放進你的問題，唸唸看哪一個最有感覺。','想一件今天就能做的小事。']]];
-  show(`<section class="band"><div class="in q stack"><h1 style="font-size:clamp(25px,4vw,34px)">${esc(q)||'自己解解看'}</h1>${tri(cs)}<div id="after" class="stack"><div id="hs" class="stack" aria-live="polite"></div><div><button class="btn alt" id="hb">給我提示：看圖上的線索</button></div>${form(old||{mine:seen.filter(Boolean).join('\n')+(seen.some(Boolean)?'\n\n合起來，我覺得：':'')})}<div class="row"><button class="btn" id="sv">存進筆記</button><button class="btn alt" id="cp">複製問題和牌</button><button class="link" id="re">換一個問題</button></div><div class="say stack" id="bk" hidden><p>這則筆記只在這台裝置。太久沒打開，iPhone 的 Safari 可能會把它清掉。想留久一點，可以複製起來貼到備忘錄。</p><div class="row"><button class="btn alt" id="bkb">複製備份文字</button><button class="link" data-go="notes">看我的筆記</button></div></div><p class="muted">「複製問題和牌」可以拿去貼給你自己用的 AI，再把對話貼回來。這個網頁不會連到任何 AI。</p></div></div></section>`,'draw');
+  show(`<section class="band"><div class="in q stack"><h1 style="font-size:clamp(25px,4vw,34px)">${esc(q)||'自己解解看'}</h1>${tri(cs)}<div id="after" class="stack"><div id="hs" class="stack" aria-live="polite"></div><div><button class="btn alt" id="hb">給我提示：看圖上的線索</button></div>${form(old||{mine:seen.filter(Boolean).join('\n')+(seen.some(Boolean)?'\n\n合起來，我覺得：':'')})}<div class="row"><button class="btn" id="sv">存進筆記</button><button class="btn alt" id="cp">複製問題和牌</button><button class="link" id="re">換一個問題</button></div><div class="say stack" id="bk" hidden><p id="bkt">這則筆記只在這台裝置。太久沒打開，iPhone 的 Safari 可能會把它清掉。想留久一點，可以複製起來貼到備忘錄。</p><div class="row"><button class="btn alt" id="bkb">複製備份文字</button><button class="link" data-go="notes">看我的筆記</button></div></div><p class="muted">「複製問題和牌」可以拿去貼給你自己用的 AI，再把對話貼回來。這個網頁不會連到任何 AI。</p><div class="say stack" id="pic1"><h3>想給朋友看牌？</h3><p>圖上只有牌、牌名和日期，沒有你的問題、解讀和筆記。</p><div><button class="btn alt" id="mk">做分享圖</button></div></div></div></div></section>`,'draw');
   const keep=()=>wip.set({q,cards:cs,...read($('#after'))});keep();$('#after').oninput=keep;
   $('#hb').onclick=e=>{const x=H[h++];$('#hs').insertAdjacentHTML('beforeend',`<div class="say"><h3>${x[0]}</h3>${x[1].map(t=>`<p>${t}</p>`).join('')}</div>`);if(h<H.length)e.target.textContent='下一個提示：'+H[h][0];else e.target.hidden=true};
-  $('#sv').onclick=e=>{const f=read($('#after'));S.notes.unshift(cleanNote({q:q||'沒有寫下問題',cards:cs,...f}));const ok=saved(save(),'draw');e.target.disabled=true;$('#after').oninput=null;wip.clear();if(ok){$('#bk').hidden=false;$('#bkb').onclick=backup}toast(ok?'存好了':'這個瀏覽器不能存，請到筆記頁備份','看筆記',()=>go('notes'))};
+  $('#sv').onclick=e=>{const f=read($('#after'));S.notes.unshift(cleanNote({q:q||'沒有寫下問題',cards:cs,...f}));const ok=saved(save(),'draw');e.target.disabled=true;$('#after').oninput=null;$('#bk').hidden=false;$('#bkb').onclick=backup;if(ok){wip.clear();toast('存好了','看筆記',()=>go('notes'))}else{$('#bkt').textContent='這個瀏覽器不能存筆記，離開這一頁就會不見。請先複製起來，貼到備忘錄。';$('#bk [data-go]').hidden=true;toast('這個瀏覽器不能存')}};
+  shareBox($('#pic1'),cs);
   $('#cp').onclick=()=>copy({q,cards:cs,mine:$('[name=mine]',$('#after')).value});$('#re').onclick=()=>{wip.clear();q='';start()}};
  const w=wip.get();if(w){q=w.q;n=w.cards.length;after(w.cards,[],w);toast('接著上次解到一半的牌')}else start()};
 const copy=async n=>{const t=`我在練習自己解塔羅牌。\n問題：${n.q||'（沒有寫）'}\n${n.cards.map(c=>(c[2]?c[2]+'：':'')+cname(c)).join('\n')}${n.mine?.trim()?'\n我的解讀：'+n.mine.trim():''}\n請不要直接告訴我結論，先問我問題，幫我把自己的解讀想得更完整。`;
@@ -266,13 +293,15 @@ const vNotes=()=>{const opt=GROUPS.map(g=>`<optgroup label="${g.name}">${g.cards
  const load=t=>{try{const d=JSON.parse(t);if(d.app!=='tarot-hiyori'||!Array.isArray(d.notes))throw 0;const has=new Set(S.notes.map(n=>n.id)),add=d.notes.map(cleanNote).filter(n=>n&&!has.has(n.id));S.notes=[...S.notes,...add].sort((a,b)=>b.date.localeCompare(a.date));S.learned=[...new Set([...S.learned,...(Array.isArray(d.learned)?d.learned:[]).filter(i=>by[i])])];Object.entries(cleanRev(d.rev)).forEach(([k,v])=>{if(!S.rev[k]||v[1]>S.rev[k][1])S.rev[k]=v});save();vNotes();toast('加進 '+add.length+' 筆筆記')}catch(x){toast('這不是塔羅日和的備份')}};
  $('#bi').onclick=()=>load($('#bt').value);$('#im').onclick=()=>$('#fi').click();$('#fi').onchange=async e=>{const f=e.target.files[0];if(f)load(await f.text())}};
 
-const V={table:vTable,play:vPlay,review:vReview,suit:vSuit,minor:vMinor,rev:vRev,pair:vPair,three:vThree,draw:vDraw,notes:vNotes};
-const route=()=>{const h=location.hash.slice(1);if(h.startsWith('card-')&&by[h.slice(5)])return vCard(h.slice(5));(V[h]||vTable)()};
+const V={table:vTable,play:vPlay,review:vReview,suit:vSuit,minor:vMinor,rev:vRev,pair:vPair,three:vThree,notes:vNotes};
+const route=()=>{if(ON)return vDraw();const h=location.hash.slice(1);if(h==='draw')return location.replace('/tarot/draw/'+location.search);if(h.startsWith('card-')&&by[h.slice(5)])return vCard(h.slice(5));(V[h]||vTable)()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
-addEventListener('hashchange',()=>{$('#toast').innerHTML='';quit();route()});route();
+addEventListener('pageshow',e=>{if(e.persisted){reload();if(cur==='notes'||cur==='table'||cur==='play')route()}});
+addEventListener('storage',e=>{if(e.key===KEY)reload()});
+addEventListener('hashchange',()=>{if(ON)return;$('#toast').innerHTML='';quit();route()});route();
 if(/[?\x26]ref=share/.test(location.search))document.addEventListener('pointerdown',()=>ga('start','shared'),{once:true,capture:true});
 else if(S.learned.length||S.notes.length)document.addEventListener('pointerdown',()=>ga('start','saved'),{once:true,capture:true});
-$$('[data-share]').forEach(b=>{const m=b.dataset.share,u=$('link[rel=canonical]').href+'?ref=share',t='塔羅日和：看圖找線索，學會自己解牌';if(m==='native'&&!navigator.share){b.hidden=true;return}
+$$('[data-share]').forEach(b=>{const m=b.dataset.share,u=$('link[rel=canonical]').href+'?ref=share',t=ON?'線上塔羅抽牌：自己洗牌、選牌，自己解':'塔羅日和：看圖找線索，學會自己解牌';if(m==='native'&&!navigator.share){b.hidden=true;return}
  b.onclick=()=>{const sent=()=>ga('share',m,'game');if(m==='native')return navigator.share({title:t,url:u}).then(sent,()=>ga('event','share_cancel',{method:m,content_type:'game'}));
   if(m==='line'){sent();return open('https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(u),'_blank','noopener')}
   clip(t+' '+u,'複製好了');sent()}});

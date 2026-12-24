@@ -34,8 +34,9 @@ button{cursor:pointer;touch-action:manipulation}
 .kh-brand-row .bk{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:15px}
 a{color:var(--red);text-underline-offset:4px}a.btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--bg)}a.btn.alt{color:inherit}
 [hidden]{display:none!important}
-/* 介紹文字只在牌桌頁顯示 */
-body[data-v]:not([data-v=table]) .more{display:none}
+/* 介紹文字只在牌桌頁和抽牌的第一個畫面顯示 */
+body[data-v]:not([data-v=table]):not([data-start]) .more{display:none}
+.shot{width:100%;max-width:280px;height:auto;display:block;border:2px solid var(--line)}
 .more .in>*+*{margin-top:14px}.more .in>h2{margin-top:36px}.more .in>h3{margin-top:24px}.more ul{padding-left:1.3em;margin-bottom:0}
 .more .hy-next{margin-left:0;padding:0;font-family:inherit}.more .hy-next h2{color:var(--ink)}.more .hy-next h2 small{color:var(--soft)}
 .share-row{display:flex;flex-wrap:wrap;gap:10px}
