@@ -25,6 +25,7 @@
 ## 運動
 
 - [No.14 眼睛看前方｜單板滑雪平花小遊戲](https://games.knittinghiyori.com/snowboard-game/): 45 秒的單板滑雪網頁遊戲，左右閃障礙，用平花、翹板、跳台接連段；手指或鏡頭控制，鏡頭畫面只在玩家裝置上處理、不上傳。頁面附平花的意思與招式中英日對照。搞笑模擬，不是滑雪教學（[English](https://games.knittinghiyori.com/snowboard-game/en/)、[日本語](https://games.knittinghiyori.com/snowboard-game/ja/)）
+  - [滑雪平花招式圖解](https://games.knittinghiyori.com/snowboard-game/butter-tricks/): 單板平花 10 招的動畫、中英日名稱與動作重點，附 16 個資料來源。整理自教練協會與專業雪板網站，未經教練審訂，不是滑雪教學
 
 ## 走路
 
