@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="spec-version" content="core-v1.14/games-v1.11.6">
+<!-- 試玩版：還沒放 GA4、廣告、分享圖；上線前補，並拿掉 noindex -->
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/icons/favicon.ico?v=2" sizes="any">
+<title>雙錢結試玩版｜中國結動畫教學</title>
+<style>
+:root{--ink:#3a2a26;--red:#b3261e;--line:#e6d9c8;--bg:#fbf6ee;--soft:#f3e9da}
+html,body{margin:0;background:#fff;color:var(--ink)}
+body{padding:8px 12px 32px;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7}
+.kh-brand-row,main{max-width:560px;margin:0 auto}
+.kh-brand{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;font-weight:700}
+h1{font-size:24px;line-height:1.35;margin:8px 0 2px}h2{font-size:20px;margin:30px 0 6px}p{margin:6px 0}
+main a{color:#8c2a1f}
+button{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:1.5px solid #c9b59b;border-radius:12px;min-height:44px;padding:6px 12px;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #2f7fb5;outline-offset:2px}
+button:disabled{opacity:.42;cursor:default}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 8px}.modes button{padding:6px 4px}
+.stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
+canvas{display:block;width:100%}#cv{height:min(430px,54vh);min-height:340px}#cv.play{touch-action:none;cursor:grab}
+.cap{min-height:3.4em;margin:0;padding:8px 14px;background:var(--soft);font-weight:700;font-size:17px;line-height:1.7;display:flex;align-items:center}
+.cap.bad{background:#fbe3df;color:#8c1c15}.cap.good{background:#e6f0e2;color:#2c5a27}
+.row{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:10px}input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.pick button{min-height:60px;font-size:19px;line-height:1.25}.pick small{display:block;font-size:13px;font-weight:500}
+.pick.on button{border-color:var(--red);background:#fff4f2}
+.more{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}[hidden]{display:none!important}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0;list-style:none}.steps li{border:1px solid var(--line);border-radius:14px;overflow:hidden}.steps canvas{height:190px;background:var(--bg)}.steps p{margin:0;padding:6px 10px 10px;font-size:15px;line-height:1.55}
+.basics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.basics figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}.basics canvas{height:120px;background:var(--bg)}.basics figcaption{padding:6px 8px 10px;font-size:14px;line-height:1.5}.basics b{display:block;font-size:18px}
+.note{border-left:4px solid var(--red);padding:2px 12px;font-size:15px}
+@media(min-width:720px){#cv{height:470px}.steps{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="kh-brand-row"><a class="kh-brand" href="https://games.knittinghiyori.com/"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt="">編織日和・小遊戲</a></div>
+<main>
+<h1>雙錢結：看一次，換你拉線</h1>
+<p>兩條線一上一下，就會變成兩枚相疊的銅錢。<a href="#basics">第一次打？先看基本功</a></p>
+<div class="modes" role="group" aria-label="玩法"><button type="button" data-mode="watch">看動畫</button><button type="button" data-mode="slow">慢動作</button><button type="button" data-mode="play">換你拉線</button></div>
+<div class="stage"><canvas id="cv" role="img" aria-label="雙錢結：a、b 兩段線交叉八次，打成兩枚相疊的銅錢"></canvas><p class="cap" id="cap" aria-live="polite"></p></div>
+<div class="row" id="ctl"><button type="button" id="pp">暫停</button><input type="range" id="bar" min="0" max="1" step="0.001" value="0" aria-label="動畫進度"></div>
+<div id="play" hidden>
+<div class="pick" id="pick"><button type="button" data-pick="1">壓<small>從上面過</small></button><button type="button" data-pick="0">挑<small>從下面過</small></button></div>
+<div class="more"><button type="button" id="walk">幫我走到交叉口</button><button type="button" id="pull">拉緊</button><button type="button" id="again">重來</button></div>
+</div>
+<h2 id="basics">先會這三個基本功</h2>
+<div class="basics" id="blist"></div>
+<div class="more"><button type="button" id="bpp">暫停</button></div>
+<h2>拿真的線，照著打一次</h2>
+<p>先把線對折。左邊那段叫 b，右邊那段叫 a。</p>
+<ol class="steps" id="steps"></ol>
+<p class="note">「壓」是從別條線上面過，「挑」是從下面過。線先放鬆，八個交叉都對了再拉緊。</p>
+<h2>這頁怎麼查證的</h2>
+<p>上下順序核對過<a href="https://www.cxe.com.tw/tutorials/diy-5/" target="_blank" rel="noopener">承薪串珠中國結的雙錢結圖解</a>和 <a href="https://chineseknotting.org/coin/howto2/" target="_blank" rel="noopener">Chinese Knotting</a>。動畫是自己畫的示意，還沒有老師審訂。</p>
+</main>
+<script src="/lib/hy-cord/cord.js?v=3"></script>
+<script src="knots.js?v=3"></script>
+<script src="game.js?v=4"></script>
+</body>
+</html>
