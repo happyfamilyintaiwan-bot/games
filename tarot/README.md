@@ -13,6 +13,7 @@
 | `_build/cards/core.js` | 最早的 10 張大牌，和正逆位、兩張、三張的題目 |
 | `_build/cards/major.js`、`wands.js`、`cups.js`、`swords.js`、`pentacles.js` | 其他 68 張牌 |
 | `_build/cards/quiz.js` | 四組小牌、數字、人物的記法，和後來加的題目 |
+| `_build/cards/quiz2.js` | 第二批題目；78 張牌都要至少出現在一題，build 會檢查 |
 | `_build/crop.json` | 每張牌黑框的位置（線索座標是整張牌圖 370×636） |
 | `_build/og.html` | 分享圖原稿，截成 `/assets/og-tarot.jpg`（1200×630） |
 | `assets/app.css`、`assets/app.js` | 樣式與程式；改完把 build.py 的 `V` 加 1 |
@@ -21,12 +22,13 @@
 
 - 牌桌：看圖找三個線索，牌從黑白變彩色，再看正位、逆位。
 - 練習：分四組、正位或逆位、兩張合起來、三張解一題。
+- 今天複習：上過色或答錯過的牌，一次最多 5 張。答對隔 1、3、7、14、30 天再出，答錯的下次先出。不做連續簽到，沒來也不歸零。
 - 抽牌：洗牌、切牌、選牌、掀牌、第一眼，再看提示自己解。不接 AI。牌的順序在洗完那一刻就決定。
 - 筆記：問題、牌、自己的解讀、和 AI 的對話、別人怎麼說、後來怎麼了。只存在這台裝置。
 
 ## 追蹤
 
-- 一局：`option`＝`look`（找完一張牌的三個線索）、`suit`／`reverse`／`pair`（做完一組題目）、`spread`（解完一題三張牌）、`draw`（從開始洗牌到開始解牌）。中途離開送 `quit`。
+- 一局：`option`＝`look`（找完一張牌的三個線索）、`suit`／`reverse`／`pair`／`review`（做完一組題目）、`spread`（解完一題三張牌）、`draw`（從開始洗牌到開始解牌）。中途離開送 `quit`。
 - `item_count`＝線索、題目或牌的張數；`correct_count`＝答對的題數（`look`＝沒看答案就找到的線索數）。
 - `game_unlock`：`tarot_01`／`10`／`22`／`40`／`78`（上色張數）。`export`：`method`＝`file`／`copy_text`。
 - 解到一半的牌暫存在 sessionStorage `hy_tarot_wip`，存進筆記或換問題就清掉。

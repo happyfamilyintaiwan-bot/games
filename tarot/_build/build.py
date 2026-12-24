@@ -18,7 +18,7 @@ ROOT = R.parent
 SITE = 'https://games.knittinghiyori.com/'
 URL = SITE + 'tarot/'
 OG = SITE + 'assets/og-tarot.jpg'
-V = '4'
+V = '5'
 SPEC = 'core-v1.14/games-v1.11.5'
 W, H = 560, 980   # 裁到黑框後的統一大小，彩色和黑白才會對齊
 
@@ -106,7 +106,7 @@ const ORDER_G='mwcsp';
 CARDS.sort((a,b)=>ORDER_G.indexOf(a.g)-ORDER_G.indexOf(b.g)||(a.id<b.id?-1:1));
 const GROUPS=[...ORDER_G].map(k=>({k,...GROUP_INFO[k],cards:CARDS.filter(c=>c.g===k)}));
 """
-names = ['core', 'major', 'wands', 'cups', 'swords', 'pentacles', 'quiz']
+names = ['core', 'major', 'wands', 'cups', 'swords', 'pentacles', 'quiz', 'quiz2']
 src = HEAD + '\n'.join((ADD if n == 'major' else '') + (B / 'cards' / f'{n}.js').read_text('utf-8') for n in names) + TAIL
 D = json.loads(subprocess.run(['node', '-e', src + ';console.log(JSON.stringify({CARDS,GROUPS,REV,PAIR,THREE,SUIT,NUMS,COURT}))'],
                               capture_output=True, text=True, check=True).stdout)
@@ -129,6 +129,8 @@ for q in D['PAIR']:
     assert all(i in by for i in q['c']) and sum(1 for o in q['o'] if o.get('ok')) == 1, q
 for q in D['THREE']:
     assert all(x[0] in by for x in q['c']), q
+used = {q['c'] for q in D['REV']} | {i for q in D['PAIR'] for i in q['c']} | {x[0] for q in D['THREE'] for x in q['c']}
+assert used == set(by), ('還沒出題的牌', set(by) - used)
 (R / 'assets/content.js').write_text(src, 'utf-8')
 
 
@@ -235,7 +237,7 @@ desc = '免費學塔羅牌的小遊戲：看圖找出三個線索，黑白的牌
 body = '''<nav id="nav" aria-label="塔羅日和選單"><button data-go="table" aria-current="page">牌桌</button><button data-go="play">練習</button><button data-go="draw">抽牌</button><button data-go="notes">筆記</button></nav>
 <main id="app" tabindex="-1" style="outline:0"><section class="band field"><div class="in stack"><h1>塔羅日和</h1><p>點一張牌，找出三個線索，它就會變成彩色。看圖學 78 張塔羅牌，練到會自己解牌。</p><noscript><p>這個小遊戲要開啟 JavaScript 才能玩。你也可以直接看<a href="/tarot/cards/">78 張牌的意思</a>。</p></noscript></div></section></main>
 <section class="band more"><div class="in q"><h2>別人幫你解牌，我們陪你練到會自己解</h2><p>很多網站抽完牌就給答案。這裡剛好相反：先看圖、先想、先寫自己的，再看參考。</p>
-<h3>怎麼開始？</h3><ul><li><b>牌桌</b>：看圖找線索，一張牌大約一分鐘。</li><li><b>練習</b>：分清楚四組小牌、正位和逆位、兩張合起來、三張解一題。</li><li><b>抽牌</b>：自己洗牌、切牌、選牌、翻牌，再看提示慢慢解。</li><li><b>筆記</b>：記下問題、自己的解讀，過一陣子再回來寫後來怎麼了。</li></ul>
+<h3>怎麼開始？</h3><ul><li><b>牌桌</b>：看圖找線索，一張牌大約一分鐘。</li><li><b>練習</b>：分清楚四組小牌、正位和逆位、兩張合起來、三張解一題。學過的牌，每天可以複習 5 張。</li><li><b>抽牌</b>：自己洗牌、切牌、選牌、翻牌，再看提示慢慢解。</li><li><b>筆記</b>：記下問題、自己的解讀，過一陣子再回來寫後來怎麼了。</li></ul>
 <p>想直接查意思，可以看<a href="/tarot/cards/">78 張塔羅牌意思一覽</a>。</p>
 <h2>常見問題</h2>''' + ''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in FAQ) + '</div></section>'
 page('', '學塔羅牌小遊戲：看圖找線索，線上抽牌自己解｜塔羅日和', desc, '學會自己解牌', body, {'@context': 'https://schema.org', '@graph': [
