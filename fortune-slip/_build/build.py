@@ -196,7 +196,7 @@ def build_home():
 <dialog id="dlg" aria-label="打開的抽屜"><div class="dg"></div></dialog>
 </div>
 <section class="about"><h2>這裡查的是哪一種籤？</h2><p>是雷雨師一百籤，也叫關帝靈籤、關聖帝君一百籤，台灣許多主祀關聖帝君的廟都用這一套，行天宮的籤詩也是。各廟用字可能不同，請以你手上的籤紙為準。</p>
-<h2>「讀詩猜意思」是線上求籤嗎？</h2><p>不是。它是認識籤詩的小遊戲，開到哪一格是隨機的，和你的運勢沒有關係。拉環和朱印的顏色只記錄你讀過哪些，不分好籤壞籤。想抽籤問事情，可以到<a href="/fortune-slip/draw/">線上擲筊求籤</a>，或到廟裡好好說給神明聽。</p>
+<h2>「讀詩猜意思」是線上求籤嗎？</h2><p>不是。它是認識籤詩的小遊戲，開到哪一格是隨機的，和你的運勢沒有關係。拉環和朱印的顏色只記錄你讀過哪些，不分好籤壞籤。想抽籤問事情，可以到<a href="/fortune-slip/draw/">線上擲筊求籤</a>，或到廟裡好好說給神明聽。喜歡看圖想事情，也可以試試<a href="/tarot/draw/" data-cta="related_game" data-cta-type="game">線上塔羅抽牌</a>。</p>
 <h2>求到的籤可以記下來嗎？</h2><p>可以。<a href="/fortune-slip/book/">我的籤詩帖</a>可以寫下當時問的事，約好一個日子回來看。內容只存在你的裝置裡。</p>
 <h2>第一次到行天宮求籤，要注意什麼？</h2><p>先稟告、擲到聖筊再抽籤，抽到後再擲筊確認。台北本宮農曆初一、十五暫停求籤，2027 年的暫停日期整理在<a href="https://knittinghiyori.com/hsing-tian-kong-fortune-slip-guide/">行天宮求籤流程與時間</a>。</p></section>
 <section class="all"><h2>雷雨師一百籤 100 首原文</h2><p>100 首都有白話解釋和典故，點籤號就能看。</p><ol>{''.join(poems)}</ol></section>
