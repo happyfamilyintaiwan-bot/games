@@ -10,3 +10,4 @@
 - 三語共用 `assets/game.js`、`assets/game.css`；中文原文就是 key，英日文字放各頁的 `window.SG_TX`。改中文字串時，英日頁的 key 要一起改；改 js／css 要把 `?v=` 加 1
 - 英日版依當地雪場說法重寫，不是逐字翻譯；三語共用同一份存檔
 - 規則（step、trick、bank）和畫面分開寫，改難度可以直接用 node 模擬
+- `butter-tricks/`：平花招式圖解（說明頁）。動畫在 `tricks.js`，每招用關鍵影格寫重心、壓板、高度和轉角；改動作先核對頁尾的資料來源，改 js 要把 `?v=` 加 1
