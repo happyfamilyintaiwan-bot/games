@@ -17,3 +17,4 @@
 - `basics/en/`、`basics/ja/`：英文、日文版，共用 `basics.js`，文字放在頁內 `window.BASICS_TX`。改 `basics.js` 要把三頁的 `?v=` 一起加 1；字幕句數要和中文版相同
 - 打勾進度存在 localStorage `sg_basics`（三語共用）；英日頁不放蝦皮聯盟
 - `butter-tricks/` 共 18 招：卡片的 `data-lv` 是難度（1 入門、2 初級、3 中級），`yaw` 是橫滑招式的鏡頭角度。真人影片連回原作者的 YouTube，清單參考らくスノ，頁面要保留出處
+- `butter-tricks/en/`、`butter-tricks/ja/` 是依當地說法重寫的版本，共用上一層的 `tricks.js`；字幕和按鈕文字放在頁面裡的 `window.TRICKS_TX`，字幕數量要和中文版一樣

@@ -40,6 +40,9 @@ const TRICKS={
  pretzel:{T:5.4,yaw:-32,piv:.45,c:[[.3,.3],[.9,.9],[1.3,.4],[1.7,.6],[2.6,1],[2.95,.3],[3.3,.9],[3.75,.4],[3.95,.9],[4.6,.3]],l:[[.5,0],[1,22],[1.7,10],[2.6,32],[3.05,-42],[3.8,0]],w:[[.7,0],[1.1,-.4],[1.65,1],[2.75,1],[3.1,0]],P:[[1.4,0],[1.85,1],[2.75,1],[3.05,0]],h:[[1.1,0],[1.35,.15,'o'],[1.6,0,'i'],[2.85,0],[3.3,.45,'o'],[3.8,0,'i']],r:[[1,0],[1.6,90],[2.8,90],[3.8,-180]],
   cap:[[0,'往前滑'],[.6,'輕輕跳起，往胸口那側轉 90 度'],[1.6,'壓著板頭橫滑（Nose Slide）'],[2.7,'用板頭彈起，往反方向轉回去'],[3.75,'轉完 270 度落地，換另一腳在前'],[4.5,'反腳（switch）滑走']]}
 };
+/* 英日版頁面先放 window.TRICKS_TX，換掉字幕和按鈕文字；沒有就用中文 */
+const TX=(typeof window!=='undefined'&&window.TRICKS_TX)||{};
+for(const k in TX.caps||{})TRICKS[k].cap=TRICKS[k].cap.map((a,i)=>[a[0],TX.caps[k][i]]);
 const C={ink:'#10303f',or:'#f4581c',or2:'#d94810',ye:'#ffc62b',pa:'#274b5c',sn:'#f4f9fb',ln:'#c9dbe4'},V=1.7,rad=a=>a*Math.PI/180;
 const up2=(q,y)=>[q[0],q[1]+y,q[2]],val=(k,t)=>{if(!k)return 0;if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0]){const a=k[i-1],b=k[i],q=(t-a[0])/(b[0]-a[0]),m=b[2]==='o'?1-(1-q)**2:b[2]==='i'?q*q:q*q*(3-2*q);return a[1]+(b[1]-a[1])*m}return k[k.length-1][1]};
 const add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],mid=(a,b)=>a.map((q,i)=>(q+b[i])/2);
@@ -81,26 +84,27 @@ function draw(g,W,H,K,t,mir,o={}){const A=rad(21),ca=Math.cos(A),sa=Math.sin(A),
  if(!o.clear)inset(g,W,H,p,mir,K)}
 /* 右上角俯視圖 */
 function inset(g,W,H,p,mir,K){const R=Math.min(58,H*.235),x=W-R-10,y=R+10,k=R/1.05,b=p.b;g.save();g.fillStyle='#fff';g.strokeStyle=C.ink;g.lineWidth=2;g.beginPath();g.arc(x,y,R,0,7);g.fill();g.stroke();
- g.fillStyle=C.ink;g.font='900 12px "Noto Sans TC","PingFang TC",sans-serif';g.textAlign='center';g.fillText('俯視',x,y-R+17);
+ g.fillStyle=C.ink;g.font='900 12px '+(TX.font||'"Noto Sans TC","PingFang TC",sans-serif');g.textAlign='center';g.fillText(TX.top||'俯視',x,y-R+17);
  g.strokeStyle='#8fb0c0';g.beginPath();g.moveTo(x-R*.5,y+R*.74);g.lineTo(x+R*.5,y+R*.74);g.moveTo(x+R*.36,y+R*.64);g.lineTo(x+R*.5,y+R*.74);g.lineTo(x+R*.36,y+R*.84);g.stroke();
  g.translate(x,y);g.rotate(mir?b.r:-b.r);const l=.72*k,w=.15*k;g.fillStyle=C.or;g.beginPath();g.roundRect(-l,-w,l*2,w*2,w);g.fill();g.fillStyle=C.ye;g.beginPath();g.roundRect(l*.62,-w,l*.38,w*2,[0,w,w,0]);g.fill();
  g.strokeStyle=C.ink;g.lineWidth=4;for(const q of[.27,-.27]){g.beginPath();g.moveTo(q*k,-w*.8);g.lineTo(q*k,w*.8);g.stroke()}
  g.fillStyle='#fff';g.beginPath();g.arc(p.w*.36*k,0,7.5,0,7);g.fill();g.fillStyle='#d3123a';g.beginPath();g.arc(p.w*.36*k,0,5.5,0,7);g.fill();g.restore()}
 if(typeof document!=='undefined'&&!window.SG_NOAUTO){
- const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,ev=(n,p)=>gtag('event',n,{...p,game_id:'snowboard_game',page_lang:'zh-Hant',content_group:'game'});
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,ev=(n,p)=>gtag('event',n,{...p,game_id:'snowboard_game',page_lang:TX.lang||'zh-Hant',content_group:'game'});
  let mir=false,slow=1;const cards=[...document.querySelectorAll('[data-trick]')].map(el=>{const K=TRICKS[el.dataset.trick],cv=el.querySelector('canvas'),r=el.querySelector('input'),b=el.querySelector('.pp'),cap=el.querySelector('.cap'),q={K,cv,g:cv.getContext('2d'),r,b,cap,t:calm?K.T*.38:0,on:!calm,vis:false,dirty:true};
   r.max=K.T;b.onclick=()=>{q.on=!q.on;q.dirty=true};r.oninput=()=>{q.t=+r.value;q.on=false;q.dirty=true};return q});
  const io=new IntersectionObserver(a=>a.forEach(e=>{const q=cards.find(c=>c.cv===e.target);q.vis=e.isIntersecting;q.dirty=true}),{rootMargin:'60px'});cards.forEach(q=>io.observe(q.cv));
  const all=()=>cards.forEach(q=>{q.dirty=true});addEventListener('resize',all);
  let last=0;(function frame(n){const dt=Math.min(.05,(n-last)/1000||0);last=n;for(const q of cards){if(!q.vis||!q.on&&!q.dirty)continue;if(q.on)q.t=(q.t+dt*slow)%q.K.T;
   const W=q.cv.clientWidth,H=q.cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(q.cv.width!==Math.round(W*d)){q.cv.width=Math.round(W*d);q.cv.height=Math.round(H*d)}
-  q.g.setTransform(d,0,0,d,0,0);draw(q.g,W,H,q.K,q.t,mir);q.r.value=q.t;const c=q.K.cap.filter(a=>a[0]<=q.t).pop()[1];if(q.cap.textContent!==c)q.cap.textContent=c;const m=q.on?'暫停':'播放';if(q.b.textContent!==m)q.b.textContent=m;q.dirty=false}
+  q.g.setTransform(d,0,0,d,0,0);draw(q.g,W,H,q.K,q.t,mir);q.r.value=q.t;const c=q.K.cap.filter(a=>a[0]<=q.t).pop()[1];if(q.cap.textContent!==c)q.cap.textContent=c;const m=q.on?TX.pause||'暫停':TX.play||'播放';if(q.b.textContent!==m)q.b.textContent=m;q.dirty=false}
   requestAnimationFrame(frame)})(0);
  document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.set.split(':');if(k==='st')mir=v==='goofy';else slow=+v;document.querySelectorAll('[data-set^="'+k+':"]').forEach(x=>x.setAttribute('aria-pressed',x===b));all();ev('game_settings',{option:k==='st'?v:v==='1'?'speed_normal':'speed_slow'})});
  /* 難度篩選：點目錄或帶 # 進來時先還原成全部，免得跳到藏起來的卡片 */
  const lv=v=>{document.querySelectorAll('[data-lv]').forEach(x=>x.hidden=v!=='0'&&x.dataset.lv!==v);document.querySelectorAll('[data-level]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.level===v))};
  document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{lv(b.dataset.level);all();ev('game_settings',{option:'level_'+b.dataset.level})});
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),t=a&&document.getElementById(a.getAttribute('href').slice(1));if(t&&t.hidden)lv('0')},true);
+ document.querySelectorAll('[data-lang-link]').forEach(a=>a.addEventListener('click',()=>ev('lang_switch',{source:'header',from_lang:TX.lang||'zh-Hant'})));
  document.querySelectorAll('details[data-q]').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)ev('faq_open',{option:d.dataset.q})}));
  document.addEventListener('click',e=>{const a=e.target.closest('[data-cta]');if(a)ev('cta_click',{cta_id:a.dataset.cta,cta_type:a.dataset.ctaType||'other',link_url:(a.href||'').split('?')[0]})},true);
  window.__t={cards,pose,TRICKS}}

@@ -167,9 +167,21 @@ body{padding:8px 12px 32px;font-family:"Noto Sans TC","PingFang TC","Microsoft J
 @media(max-width:400px){.langs a{padding:0 6px}.kh-brand{font-size:13px;letter-spacing:0;gap:7px}.kh-brand-row{gap:4px}}
 @media(min-width:720px){.bt .two canvas{height:330px}}
 </style>
+<style>
+/* 兩頁圖解互相切換：現在這頁是深色，另一頁是橘色大按鈕 */
+.gs{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:760px;margin:10px auto 0}
+.gs>*{display:grid;place-items:center;min-height:50px;box-sizing:border-box;border-radius:14px;padding:6px 8px;font-size:17px;line-height:1.25;font-weight:900;text-align:center}
+.gs b{border:2px solid #10303f;color:#10303f;background:#fff}
+.gs a{background:#f4581c;color:#10212a;text-decoration:none}
+.gs a:hover,.bt .go:hover{background:#ff7038}
+.gs a:focus-visible{outline:3px solid #1d6c93;outline-offset:2px}
+.bt .gos{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:480px){.bt .gos .go{flex:1 1 100%;box-sizing:border-box;text-align:center}}
+</style>
 </head>
 <body>
 <div class="kh-brand-row"><a class="kh-brand" href="https://games.knittinghiyori.com/" data-cta="brand_hub" data-cta-type="game"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt="">編織日和<span class="kh-brand-sub">・小遊戲</span></a><nav class="langs" aria-label="語言"><a href="https://games.knittinghiyori.com/snowboard-game/basics/" hreflang="zh-Hant" lang="zh-Hant" data-lang-link="zh" aria-current="page">中文</a><a href="https://games.knittinghiyori.com/snowboard-game/basics/en/" hreflang="en" lang="en" data-lang-link="en">EN</a><a href="https://games.knittinghiyori.com/snowboard-game/basics/ja/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></nav></div>
+<nav class="gs" aria-label="動畫圖解"><b aria-current="page">基本功 6 招</b><a href="/snowboard-game/butter-tricks/" data-cta="guide_tab" data-cta-type="article">平花 18 招 →</a></nav>
 <main class="bt">
 <h1><span>單板滑雪基本功圖解：</span> <span>從落葉飄到刻滑</span></h1>
 <p class="lead">單板靠兩側的「刃」控制速度和方向。後刃在腳跟側，前刃在腳尖側。</p>
@@ -286,8 +298,8 @@ body{padding:8px 12px 32px;font-family:"Noto Sans TC","PingFang TC","Microsoft J
 <tr><td><a href="#side-slip">推坡</a></td><td>Side slip</td><td>サイドスリップ（横滑り）</td><td>板子橫擺，直直往山下慢慢滑。這是最早學會的煞車。</td></tr><tr><td><a href="#falling-leaf">落葉飄</a></td><td>Falling leaf／Pendulum</td><td>木の葉落とし（木の葉滑り）</td><td>全程用同一條刃，左右來回往下滑，像落葉飄下來。</td></tr><tr><td><a href="#j-turn">J turn（J 彎）</a></td><td>J-turn</td><td>Jターン</td><td>從直滑開始，往一邊轉到停，路線像英文字母 J。</td></tr><tr><td><a href="#c-turn">C turn（C 彎）</a></td><td>C-turn</td><td>Cターン（多用在練刻滑）</td><td>從橫越雪道開始，換一次刃，轉到另一邊，路線像 C。</td></tr><tr><td><a href="#s-turn">S turn（連續換刃）</a></td><td>Linked turns／S-turn</td><td>連続ターン（S字）</td><td>把左右兩種彎接起來，中間不停，路線像 S。</td></tr><tr><td><a href="#carving">刻滑（刻雪）</a></td><td>Carving</td><td>カービングターン</td><td>用立起來的刃順著弧線走，板尾跟著板頭，雪上只留一條細線。</td></tr>
 </tbody></table></div>
 <h2>學會轉彎以後</h2>
-<p>想看平地上的跳、轉、壓板，可以接著看<a href="/snowboard-game/butter-tricks/" data-cta="next_guide" data-cta-type="article">滑雪平花招式圖解：18 招動畫</a>。想先玩一下，《眼睛看前方》是我做的 45 秒單板小遊戲，練的就是「不要低頭看腳」。</p>
-<p><a class="go" href="/snowboard-game/" data-cta="body_play" data-cta-type="game">玩滑雪小遊戲</a></p>
+<p>想看平地上的跳、轉、壓板，可以接著看平花招式圖解。想先玩一下，《眼睛看前方》是我做的 45 秒單板小遊戲，練的就是「不要低頭看腳」。</p>
+<p class="gos"><a class="go" href="/snowboard-game/butter-tricks/" data-cta="next_guide" data-cta-type="article">看平花 18 招動畫</a><a class="go" href="/snowboard-game/" data-cta="body_play" data-cta-type="game">玩滑雪小遊戲</a></p>
 <h2>常見問題</h2>
 <details data-q="order"><summary>單板基本功的練習順序是什麼？</summary><p>常見順序是推坡、落葉飄、J turn、C turn、S turn，最後才是刻滑。各家會有些不同：加拿大教練課程會先做一次 J turn，再練推坡和落葉飄，之後又回來練 J turn。請以你的教練為準。</p></details><details data-q="cturn"><summary>C turn 和 J turn 差在哪裡？</summary><p>J turn 從直滑開始，往一邊轉到停，不用換刃。C turn 從橫越雪道開始，中間要換一次刃。Burton 和 SnowProfessor 的 C turn 課程，也都是從一條刃換到另一條刃。</p></details><details data-q="upper"><summary>轉彎要用肩膀帶，還是用腳帶？</summary><p>資料說法不一。加拿大協會的手冊要求用髖、膝、踝這些下半身關節開始轉彎，SnowProfessor 也主張用腳、不靠手臂帶；Mount Shasta 的手冊和日本的ゲレナビ，則會請新手先用視線和肩膀帶方向。共同點是要看向你想去的地方。上課時照你教練的方法練就好。</p></details><details data-q="catch"><summary>為什麼會卡刃？</summary><p>靠山下那側的刃突然卡進雪裡，人就會往山下摔。常見原因是推坡時板子放得太平，或是換刃時太早用到靠山下的刃。</p></details><details data-q="carve"><summary>搓雪和刻滑差在哪裡？</summary><p>搓雪時，板尾會往外滑，留下寬寬的痕跡，也會減速。刻滑時，板尾跟著板頭走同一條線，痕跡很細，也比較不會減速。兩種都是需要的技術，搓雪不是滑錯。</p></details><details data-q="gear"><summary>練基本功要戴什麼護具？</summary><p>日本ゲレナビ建議護臀、護腕、護膝和安全帽，並選平緩、寬、人少的雪道練習。</p></details>
 <h2>這頁怎麼查證的</h2>
