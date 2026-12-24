@@ -2,7 +2,7 @@
 加一個結：1. knots.js 加路線並跑 _build/test.js  2. 下面 P 加一筆  3. ORDER 加上它  4. 重跑。
 外框（追蹤、廣告、頁尾、樣式）在 template.html；各資料夾的 index.html 都是產生的，不要直接改。"""
 import re,json,pathlib
-R=pathlib.Path(__file__).resolve().parent.parent;T=(R/'_build/template.html').read_text();SITE='https://games.knittinghiyori.com';IMG=SITE+'/assets/og-chinese-knot.jpg'
+R=pathlib.Path(__file__).resolve().parent.parent;T=(R/'_build/template.html').read_text();SITE='https://games.knittinghiyori.com';IMG=lambda k:f'{SITE}/assets/og-knot-{k}.jpg'
 V=dict(cord=6,cord3=1,knots=9,draw=1,game=12,hub=1)
 L=lambda u,t:f'<a href="{u}" target="_blank" rel="noopener" data-cta="source_link" data-cta-type="other">{t}</a>'
 G=lambda u,t,c='knot_link':f'<a href="{u}" data-cta="{c}" data-cta-type="game">{t}</a>'
@@ -19,13 +19,13 @@ SHARE_CXE='https://www.cxe.com.tw/tutorials/'
 CORD='<ul><li>第一次練習用 4 號韓國絲（粗約 3mm），比較好看清楚；熟了再換 5 號（粗約 2mm）。</li><li>剪刀。</li>%s</ul>'
 FOLD='先把線對折，折起來的地方朝上。左邊那段叫 b，右邊那段叫 a。'
 TRIED='我照著這頁，用真的線打過。頁面還沒有中國結老師審訂，發現錯誤請寫信到 '+MAIL+'。'
-DRAFT='步驟對照過下面的教學。我還沒用真的線打過這一頁，也還沒有中國結老師審訂，發現錯誤請寫信到 '+MAIL+'。'
+DRAFT='步驟對照過下面的教學。頁面還沒有中國結老師審訂，發現錯誤請寫信到 '+MAIL+'。'
 CORDSRC='<li>線材和收尾：'+L('https://www.cxe.com.tw/articles/chinese-knot-cord-guide/','承薪的線材對照')+'、'+L('https://www.cxe.com.tw/articles/chinese-knot-beginner-tools/','新手工具清單')+'</li>'
 SHOPEE='https://s.shopee.tw/907nMiwrcH'  # 中國結可以用的線（Alison 的蝦皮聯盟短網址）
 GEAR=f'''<aside class="gear" aria-label="中國結的線">
-<p><b>還沒有線？</b></p>
-<p>這是中國結可以用的線。下單前先看商品頁的粗細和顏色，再對照這一頁的建議。</p>
-<a href="{SHOPEE}" target="_blank" rel="sponsored nofollow noopener" data-cta="material_card" data-cta-type="shopee">看中國結的線（蝦皮）→</a>
+<p><b>想做細緻的小吊飾、手鍊？</b></p>
+<p>這款是 72 號玉線，粗 0.8mm，一捲 50 公尺，有大紅、酒紅等顏色。它很細，適合打熟以後用；第一次練習，請先買粗約 3mm 的線。</p>
+<a href="{SHOPEE}" target="_blank" rel="sponsored nofollow noopener" data-cta="material_card" data-cta-type="shopee">看 72 號玉線（蝦皮）→</a>
 <p class="disc">這是蝦皮聯盟連結。透過連結購買，本站會獲得分潤，你付的價格不變。</p>
 </aside>
 '''
@@ -76,7 +76,7 @@ def write(path,main,page,scripts,d,name,img_alt,body='',crumb=None):
     url=SITE+path;t=T
     s=''.join(f'<script src="{"/lib/hy-cord" if n.startswith("cord") else "/chinese-knot"}/{n}.js?v={V[n]}"></script>\n' for n in scripts[:-1])+f'<script>window.KNOT_PAGE={json.dumps(page,ensure_ascii=False)}</script>\n<script src="/chinese-knot/{scripts[-1]}.js?v={V[scripts[-1]]}"></script>'
     c='' if not crumb else '<script type="application/ld+json">\n'+json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":n+1,"name":a,"item":b} for n,(a,b) in enumerate(crumb)]},ensure_ascii=False)+'\n</script>\n'
-    for a,b in dict(TITLE=d['title'],DESC=d['desc'],H1=d['h1'],OGD=d['ogd'],ALT=img_alt,URL=url,IMG=IMG,NAME=name,CRUMB=c,BODY=body,MAIN=main,SCRIPTS=s).items():t=t.replace('{{'+a+'}}',b)
+    for a,b in dict(TITLE=d['title'],DESC=d['desc'],H1=d['h1'],OGD=d['ogd'],ALT=img_alt,URL=url,IMG=IMG(page.get('id') or 'hub'),NAME=name,CRUMB=c,BODY=body,MAIN=main,SCRIPTS=s).items():t=t.replace('{{'+a+'}}',b)
     assert '{{' not in t; f=R/path.replace('/chinese-knot/','',1)/'index.html';f.parent.mkdir(exist_ok=True);f.write_text(t);print(path,len(t))
 def ul(x):return '<ul>'+''.join('<li>'+e+'</li>' for e in x)+'</ul>'
 for k in ORDER+['charm']:
@@ -126,7 +126,7 @@ for k in ORDER+['charm']:
 <p>{d['check']}</p>
 <ul><li>{d['name']}：{src}</li>{d.get('srcnote','')}{CORDSRC}</ul>
 '''
-    write(page['path'],main,page,['cord','cord3','knots','draw','game'],d,d['name'],'編織日和：用中國結的雙錢結和雙聯結做成的新年小吊飾',crumb=[('編織日和小遊戲',SITE+'/'),('中國結教室',SITE+'/chinese-knot/'),(d['name'],SITE+page['path'])])
+    write(page['path'],main,page,['cord','cord3','knots','draw','game'],d,d['name'],f'編織日和：中國結{d["name"]}的完成圖',crumb=[('編織日和小遊戲',SITE+'/'),('中國結教室',SITE+'/chinese-knot/'),(d['name'],SITE+page['path'])])
 H=dict(title='新年中國結教學｜看動畫學打法，做春節吊飾',h1='中國結教室：過年自己打一個',
  desc='新年中國結怎麼打？看動畫學雙錢結、雙聯結、鈕扣結和酢漿草結，自己拖線選「壓」或「挑」，選錯會告訴你為什麼。學會就能做春節吊飾、裝飾紅包，也介紹中國結的來歷和用途。免費，手機也能玩。',ogd='看動畫、自己拉線，從第一個結學到過年的小吊飾。')
 main=f'''<h1 id="top">{H['h1']}</h1>
@@ -149,7 +149,7 @@ main=f'''<h1 id="top">{H['h1']}</h1>
 <tr><td>髮圈、書籤</td><td>{G('/chinese-knot/clover/','酢漿草結')}</td></tr>
 <tr><td>衣服的布鈕扣、手環扣頭</td><td>{G('/chinese-knot/button/','鈕扣結')}</td></tr>
 <tr><td>固定珠子和其他的結</td><td>{G('/chinese-knot/link/','雙聯結')}</td></tr></tbody></table>
-{GEAR.replace('再對照這一頁的建議','第一次練習建議用粗約 3mm 的，比較好看清楚')}<h2 id="story">中國結的來歷</h2>
+{GEAR}<h2 id="story">中國結的來歷</h2>
 <p><b>以前是身邊用品的裝飾。</b>扇子的墜子、床帳的掛鉤、刀劍的握把，還有衣服上，都看得到裝飾用的繩結。清朝帽子頂上的「紅絨結頂」，就是從鈕扣結變化來的。</p>
 <p><b>「中國結」這個名字其實很新。</b>1981 年，陳夏生和漢聲出版社在台灣出版《中國結》，把打法整理成書，這個名字才變成大家熟悉的說法。陳夏生最早學會的兩個結，其中一個就是鈕扣結。</p>
 <p><b>為什麼過年會想到它？</b>紅色在節慶裡代表喜氣，所以紅色的中國結很適合當新年裝飾。雙錢結像兩枚銅錢，過年打它也很應景。</p>
@@ -158,4 +158,4 @@ main=f'''<h1 id="top">{H['h1']}</h1>
 <ul><li>來歷：{L('https://www.ctee.com.tw/news/20230220700312-430907','工商時報〈中國結之母 陳夏生的半生緣〉')}、{L('https://chineseknotting.org/about.html','Chinese Knotting 的歷史介紹')}</li><li>紅色和喜慶：{L('https://chineseknot.net/zh-hant/culture/','chineseknot.net 文化與寓意')}</li><li>每個結的步驟來源，寫在各自的頁面。</li></ul>
 <p>發現錯誤請寫信到 {MAIL}。</p>
 '''
-write('/chinese-knot/',main,dict(path='/chinese-knot/',share='過年自己打一個中國結：看動畫、選壓或挑，學會兩個結就能做吊飾 '),['cord','cord3','knots','draw','hub'],H,'入口','編織日和：用中國結的雙錢結和雙聯結做成的新年小吊飾',body=' class="wide-page"')
+write('/chinese-knot/',main,dict(path='/chinese-knot/',share='過年自己打一個中國結：看動畫、選壓或挑，學會兩個結就能做吊飾 '),['cord','cord3','knots','draw','hub'],H,'入口','編織日和中國結教室：新年小吊飾、鈕扣結和酢漿草結',body=' class="wide-page"')
