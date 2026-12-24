@@ -21,6 +21,14 @@ FOLD='先把線對折，折起來的地方朝上。左邊那段叫 b，右邊那
 TRIED='我照著這頁，用真的線打過。頁面還沒有中國結老師審訂，發現錯誤請寫信到 '+MAIL+'。'
 DRAFT='步驟對照過下面的教學。我還沒用真的線打過這一頁，也還沒有中國結老師審訂，發現錯誤請寫信到 '+MAIL+'。'
 CORDSRC='<li>線材和收尾：'+L('https://www.cxe.com.tw/articles/chinese-knot-cord-guide/','承薪的線材對照')+'、'+L('https://www.cxe.com.tw/articles/chinese-knot-beginner-tools/','新手工具清單')+'</li>'
+SHOPEE='https://s.shopee.tw/907nMiwrcH'  # 中國結可以用的線（Alison 的蝦皮聯盟短網址）
+GEAR=f'''<aside class="gear" aria-label="中國結的線">
+<p><b>還沒有線？</b></p>
+<p>這是中國結可以用的線。下單前先看商品頁的粗細和顏色，再對照這一頁的建議。</p>
+<a href="{SHOPEE}" target="_blank" rel="sponsored nofollow noopener" data-cta="material_card" data-cta-type="shopee">看中國結的線（蝦皮）→</a>
+<p class="disc">這是蝦皮聯盟連結。透過連結購買，本站會獲得分潤，你付的價格不變。</p>
+</aside>
+'''
 ORDER=['coin','link','button','clover']
 P={
 'coin':dict(name='雙錢結',lv='入門・從這個開始',card='像兩枚銅錢疊在一起',en='Double coin knot',ja='淡路結び（あわじむすび）',
@@ -86,7 +94,7 @@ for k in ORDER+['charm']:
 <ol class="steps" id="steps"></ol>
 <h2>要準備什麼</h2>
 <ul><li>5 號韓國絲（粗約 2mm），適合小吊飾；第一次練習可以改用 4 號（粗約 3mm），比較好看清楚。</li><li>剪刀。</li><li>打火機，或中國結用縫針。</li></ul>
-<h2>線頭怎麼收尾</h2>
+{GEAR}<h2>線頭怎麼收尾</h2>
 <ol><li>確認兩個雙聯結都拉緊了，線尾留一小段，剪齊。</li><li>用打火機在剪口旁邊輕輕烤一下，線頭熔掉一點就不會散開。只適用合成纖維的線。</li><li>不想用火，可以用縫針把線頭穿回結裡藏起來。</li></ol>
 <p class="note">用火請由大人來做，離紙和布遠一點。剛烤過的線頭很燙，等涼了再摸。</p>
 <h2>過年可以怎麼用</h2>
@@ -109,7 +117,7 @@ for k in ORDER+['charm']:
 <p>{d['use']}</p>
 {after}<h2>要準備什麼</h2>
 {d['prep']}
-<h2>常見錯誤</h2>
+{GEAR}<h2>常見錯誤</h2>
 {ul(d['err'])}
 <h2>中文、英文、日文名稱</h2>
 <table class="names"><thead><tr><th scope="col">中文</th><th scope="col">英文</th><th scope="col">日文</th></tr></thead><tbody>
@@ -141,7 +149,7 @@ main=f'''<h1 id="top">{H['h1']}</h1>
 <tr><td>髮圈、書籤</td><td>{G('/chinese-knot/clover/','酢漿草結')}</td></tr>
 <tr><td>衣服的布鈕扣、手環扣頭</td><td>{G('/chinese-knot/button/','鈕扣結')}</td></tr>
 <tr><td>固定珠子和其他的結</td><td>{G('/chinese-knot/link/','雙聯結')}</td></tr></tbody></table>
-<h2 id="story">中國結的來歷</h2>
+{GEAR.replace('再對照這一頁的建議','第一次練習建議用粗約 3mm 的，比較好看清楚')}<h2 id="story">中國結的來歷</h2>
 <p><b>以前是身邊用品的裝飾。</b>扇子的墜子、床帳的掛鉤、刀劍的握把，還有衣服上，都看得到裝飾用的繩結。清朝帽子頂上的「紅絨結頂」，就是從鈕扣結變化來的。</p>
 <p><b>「中國結」這個名字其實很新。</b>1981 年，陳夏生和漢聲出版社在台灣出版《中國結》，把打法整理成書，這個名字才變成大家熟悉的說法。陳夏生最早學會的兩個結，其中一個就是鈕扣結。</p>
 <p><b>為什麼過年會想到它？</b>紅色在節慶裡代表喜氣，所以紅色的中國結很適合當新年裝飾。雙錢結像兩枚銅錢，過年打它也很應景。</p>
