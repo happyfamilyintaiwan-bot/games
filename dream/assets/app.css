@@ -1,0 +1,128 @@
+/* 解夢日和｜全部頁面共用 */
+:root{color-scheme:light;--wall:#bcd0c8;--tile:#aec5bc;--ink:#22313a;--soft:#4d5c62;--paper:#fffefa;--sheet:#f3f5ef;--lamp:#ffd27a;--iron:#2f5d52;--act:#a63c25;--act-d:#872e1b;--line:#c9d3cc;--edge:#74868a;
+--title:"Huninn","jf-openhuninn-2.0","PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:var(--title);font-weight:400;line-height:1.35;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,46px)}h1.sm{font-size:28px}h2{font-size:clamp(24px,4vw,30px)}h3{font-size:20px}
+p,ul{margin:0;max-width:38em}
+a{color:var(--act);text-underline-offset:4px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+#app{outline:0}
+.in{max-width:1040px;margin:auto}
+.band{padding:clamp(24px,4vw,44px) max(5vw,16px)}
+.stack{display:grid;gap:16px;align-content:start}
+.narrow{max-width:640px;margin-inline:auto}
+.muted{color:var(--soft);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.row.ends{justify-content:space-between}.row.mid{justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;border:2px solid var(--act);background:var(--act);color:#fff;border-radius:24px;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--act-d)}
+.btn.alt{background:transparent;color:var(--act)}.btn.alt:hover{background:var(--sheet)}
+.btn:disabled{opacity:.45;cursor:default}
+.link{background:none;border:0;min-height:44px;padding:8px 0;color:var(--act);text-decoration:underline;text-underline-offset:4px}
+
+.kh-brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1040px;margin:0 auto;padding:4px 16px}
+.kh-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;font-size:14.4px;font-weight:700;white-space:nowrap}
+.kh-brand img{width:40px;height:40px;border-radius:8px}
+.kh-brand-row .bk{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+@media(max-width:400px){.kh-brand-sub{display:none}}
+
+#nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
+#nav button{border:0;background:none;min-height:60px;font-weight:600;border-top:4px solid transparent}
+#nav [aria-current=page]{border-top-color:var(--act)}
+@media(min-width:760px){
+body{padding-bottom:0}
+#nav{position:sticky;inset:0 auto auto;border-top:0;border-bottom:1px solid var(--line);padding-inline:max(16px,calc(50vw - 520px))}
+#nav button{min-height:54px;border-top:0;border-bottom:4px solid transparent}
+#nav [aria-current=page]{border-bottom-color:var(--act)}
+}
+
+/* 老公寓外牆：小口磚、鐵窗花 */
+.wall{background-color:var(--wall);background-image:repeating-linear-gradient(0deg,var(--tile) 0 1px,transparent 1px 18px),repeating-linear-gradient(90deg,var(--tile) 0 1px,transparent 1px 38px)}
+.wins{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 28px;margin-top:28px;padding:0 8px;list-style:none;max-width:none}
+@media(min-width:760px){.wins{grid-template-columns:repeat(4,1fr);gap:34px 40px}}
+.win{display:block;width:100%;border:0;background:none;padding:0;text-align:center}
+.pane{position:relative;display:block;aspect-ratio:30/38;border:7px solid #f4f1e6;outline:2px solid var(--ink);background:#dfe8e8;overflow:hidden}
+.sill{display:block;height:12px;margin:2px -8px 0;background:#f4f1e6;border:2px solid var(--ink)}
+.pane>svg,.pane>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gr{fill:none;stroke:var(--iron);stroke-width:5}
+.fog{position:absolute;inset:0;background:linear-gradient(165deg,rgba(241,245,244,.9),rgba(207,220,220,.86))}
+.win.on .fog{display:none}
+.win.on .gr,.dream .gr{opacity:.35}
+.win.on .pane{box-shadow:0 0 34px 8px var(--lamp)}
+.win b{display:inline-block;margin-top:10px;padding:1px 14px;background:var(--paper);border-radius:16px;font:400 19px/1.7 var(--title)}
+.win:hover .pane{outline-width:4px}
+
+/* 擦霧 */
+.glass{width:min(100%,380px,max(230px,calc((100svh - 450px)*.79)));margin-inline:auto}
+@media(min-width:760px){.glass{width:min(100%,380px,max(230px,calc((100svh - 500px)*.79)))}}
+.care+.glass{width:min(100%,380px,max(230px,calc((100svh - 540px)*.79)))}
+.glass .pane{outline-width:3px;border-width:9px}
+.glass canvas{touch-action:none;cursor:grab;transition:opacity .7s}
+.glass canvas.off{opacity:0;pointer-events:none}
+.tag{position:absolute;transform:translate(-50%,-50%);background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:0 12px;font-weight:600;font-size:15px;white-space:nowrap;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;list-style:none;padding:0;margin-inline:auto}
+.chips li{padding:3px 14px;border:2px dashed var(--edge);border-radius:18px;font-size:15px}
+.chips li.got{border:2px solid var(--iron);background:var(--iron);color:#fff}
+
+/* 分一分 */
+.say{background:var(--sheet);border-radius:18px 18px 18px 3px;padding:22px 24px;font:400 clamp(22px,4.6vw,27px)/1.6 var(--title);text-wrap:pretty}
+.kinds{display:grid;gap:10px}
+@media(min-width:640px){.kinds{grid-template-columns:repeat(3,1fr)}}
+.kinds button{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;text-align:left;min-height:64px;padding:8px 14px;border:2px solid var(--ink);border-radius:14px;background:var(--paper)}
+.kinds button:hover:not(:disabled){background:var(--sheet)}
+.kinds b,.kinds small{display:block;line-height:1.45}
+.kinds small{font-size:14px;color:var(--soft)}
+.kinds svg{width:40px;height:40px}
+.kinds button:disabled{cursor:default;opacity:.55}
+.kinds button.yes{opacity:1;border-color:var(--iron);background:#dcebe4}
+.kinds button.no{opacity:1;border-style:dashed;border-color:var(--act)}
+.why{border-top:2px solid var(--ink);padding-top:14px;scroll-margin-bottom:80px}
+.myth{background:#fff3d3;padding:20px 24px;border-radius:14px}
+.ask{font:400 21px/1.7 var(--title)}
+.lit{gap:20px;flex-wrap:nowrap}.lit .win{width:108px;flex:none}
+
+/* 記夢 */
+label,.lb{display:grid;gap:6px;font-weight:600}
+label small,.lb small{font-weight:400;color:var(--soft);font-size:15px}
+input[type=text],input[type=date],textarea{width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--edge);border-radius:10px;background:#fff;font-weight:400;font-size:17px}
+textarea{min-height:120px;line-height:1.7;resize:vertical}
+.feel{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
+.feel legend{font-weight:600;padding:0 0 8px}
+.feel label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border:2px solid var(--edge);border-radius:22px;font-weight:400;cursor:pointer}
+.feel input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.feel label:has(:checked){background:var(--ink);border-color:var(--ink);color:#fff}
+.feel label:has(:focus-visible){outline:3px solid var(--act);outline-offset:3px}
+.pair{display:grid;grid-template-columns:2fr 3fr;gap:10px}
+details{border-top:1px solid var(--line);padding:6px 0}
+summary{min-height:44px;padding:8px 0;font-weight:600;cursor:pointer}
+details>.stack{padding:8px 0 18px}
+
+/* 夢帖 */
+.dict{display:grid;margin:0}
+.dict>div{display:grid;grid-template-columns:minmax(84px,1fr) 3fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.dict dt{font:400 21px/1.5 var(--title);overflow-wrap:anywhere}
+.dict dd{margin:0;overflow-wrap:anywhere}
+.dict time{color:var(--soft);font-size:14px;margin-left:8px}
+.note p{white-space:pre-wrap;overflow-wrap:anywhere}
+.care{background:var(--sheet);padding:14px 18px;border-radius:12px;font-size:16px}
+
+/* 八種常見的夢 */
+.old{font-weight:600;color:var(--iron)}.sci{font-weight:600;color:#355f8c}
+.dream{display:grid;gap:20px;padding:36px 0;border-top:1px solid var(--line)}
+.dream:first-child{border-top:0}
+.dream .pane{width:180px}
+@media(min-width:760px){.dream{grid-template-columns:220px 1fr;gap:40px}.dream .pane{width:220px}}
+.dream.one{display:block}
+
+.share-row{display:flex;flex-wrap:wrap;gap:10px}
+footer{background:var(--sheet)}
+footer p{font-size:15px;margin-bottom:10px}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);width:max-content;max-width:90vw;background:var(--ink);color:#fff;padding:10px 20px;border-radius:22px;z-index:9}
+#toast:empty{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

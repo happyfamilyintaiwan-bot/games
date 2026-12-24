@@ -1,8 +1,8 @@
 # 編織日和小遊戲 games.knittinghiyori.com
 
-> 編織日和（knittinghiyori.com）製作的免費線上學習小遊戲，目前 17 款：日文、中文注音、籤詩、塔羅、滑雪、程式入門、音感、摩斯密碼、作息養成與電子寵物。全部免註冊、打開瀏覽器就能玩，手機也能玩。每款遊戲在主站都有一篇介紹文，說明設計依據與玩法。
+> 編織日和（knittinghiyori.com）製作的免費線上學習小遊戲，目前 20 款：日文、中文注音、籤詩、塔羅、解夢、滑雪、朝聖走路、中國結、程式入門、音感、摩斯密碼、作息養成與電子寵物。全部免註冊、打開瀏覽器就能玩，手機也能玩。每款遊戲在主站都有一篇介紹文，說明設計依據與玩法。
 
-- 語言：繁體中文（絕對音感、摩斯另有英文、日文、西文版；名曲聽音挑戰另有英文、日文版；注音魔法書、中文聲調、日文促音有中英文版）
+- 語言：繁體中文（絕對音感、摩斯、慢慢走到聖地牙哥另有英文、日文、西文版；名曲聽音挑戰另有英文、日文版；注音魔法書、中文聲調、日文促音有中英文版）
 - 費用：全部免費，不用下載、不用登入
 - 引用時請使用遊戲頁原始網址
 
@@ -12,21 +12,35 @@
 - [No.02 東西腔道場｜關西腔小遊戲](https://games.knittinghiyori.com/tozai-dojo/): 10 題聽發音分辨關西腔與標準語，附可發音的關西腔單字表
 - [No.05 JLPT 單字密室｜日文單字測驗](https://games.knittinghiyori.com/jlpt-mishitsu/): N5 到 N1 共 7,790 個單字，四選一，附錯題本與發音。介紹文：https://knittinghiyori.com/jlpt-vocab-game/
 - [No.06 活用館脫出｜日文動詞變化測驗](https://games.knittinghiyori.com/katsuyo-escape/): 五間密室練動詞分類、ない形、ます形、て形音便、ば形、命令形與可能形。介紹文：https://knittinghiyori.com/japanese-verb-conjugation-game/
-- [No.17 日文促音聽力測驗](https://games.knittinghiyori.com/sokuon/): 20 題分辨有沒有促音「っ」，練習 5 次後用沒練過的詞重測；AI 語音（VOICEVOX Nemo）（[English](https://games.knittinghiyori.com/sokuon/en/)）
+- [No.20 日文促音聽力測驗](https://games.knittinghiyori.com/sokuon/): 20 題分辨有沒有促音「っ」，練習 5 次後用沒練過的詞重測；AI 語音（VOICEVOX Nemo）（[English](https://games.knittinghiyori.com/sokuon/en/)）
 
 ## 中文
 
-- [No.16 中文聲調聽力測驗](https://games.knittinghiyori.com/mandarin-tones/): 真人發音，20 題聽辨四個聲調，練習 8 次後用沒練過的詞重測；音檔來自 Audio-CMN，CC BY-SA 4.0（[English](https://games.knittinghiyori.com/mandarin-tones/en/)）
+- [No.19 中文聲調聽力測驗](https://games.knittinghiyori.com/mandarin-tones/): 真人發音，20 題聽辨四個聲調，練習 8 次後用沒練過的詞重測；音檔來自 Audio-CMN，CC BY-SA 4.0（[English](https://games.knittinghiyori.com/mandarin-tones/en/)）
 - [No.13 籤詩日和｜雷雨師一百籤解籤](https://games.knittinghiyori.com/fortune-slip/): 雷雨師一百籤（關帝靈籤）100 首原文，每首都附白話解釋、典故和感情、工作、錢、健康等分項說明；另有線上擲筊求籤（隨機抽出，https://games.knittinghiyori.com/fortune-slip/draw/ ）、讀詩猜意思小遊戲與只存在自己裝置的籤詩帖。非任何廟宇官方網站
 - [No.11 音音的注音魔法書｜注音符號線上練習](https://games.knittinghiyori.com/zhuyin-spellbook/): 中英雙語 RPG，先聽詞語再認符號，學 37 個注音符號、四個聲調與拼讀；網頁版免費玩第 1–3 章；注音符號、聲調字和詞語都播教育部錄音。注音介紹（點一下就能聽的注音表、四聲、注音與拼音比較、注音輸入法）：英文 https://games.knittinghiyori.com/zhuyin-spellbook/learn-zhuyin/ ，中文 https://games.knittinghiyori.com/zhuyin-spellbook/zh-tw/learn-zhuyin/
 
 ## 塔羅
 
-- [No.15 塔羅日和｜學塔羅牌小遊戲](https://games.knittinghiyori.com/tarot/): 看圖找線索學 78 張塔羅牌，練正位逆位、兩張合起來、三張解一題，也能線上洗牌抽牌、自己解牌、寫筆記（只存在自己的裝置）。不接 AI、不預測未來。78 張牌的正逆位白話說明與牌面線索：https://games.knittinghiyori.com/tarot/cards/
+- [No.15 塔羅日和｜學塔羅牌小遊戲](https://games.knittinghiyori.com/tarot/): 看圖找線索學 78 張塔羅牌，練正位逆位、兩張合起來、三張解一題，也能線上洗牌抽牌、自己解牌、寫筆記（只存在自己的裝置）。不接 AI、不預測未來。線上塔羅抽牌（自己洗牌、選牌，單張或三張）：https://games.knittinghiyori.com/tarot/draw/ 。78 張牌的正逆位白話說明與牌面線索：https://games.knittinghiyori.com/tarot/cards/
+
+## 夢
+
+- [No.17 解夢日和｜解夢小遊戲](https://games.knittinghiyori.com/dream/): 擦開起霧的窗，看見八種常見的夢，再分辨每句話是傳統說法、研究發現還是個人聯想；也能記下自己的夢（只存在自己的裝置）。不接 AI、不說吉凶、不預測未來，也不做心理或醫療診斷。蛇、掉牙齒、往下掉、被追、考試、飛、過世的人、地震，這八種夢的傳統說法和研究發現，每句附出處：https://games.knittinghiyori.com/dream/common/
 
 ## 運動
 
 - [No.14 眼睛看前方｜單板滑雪平花小遊戲](https://games.knittinghiyori.com/snowboard-game/): 45 秒的單板滑雪網頁遊戲，左右閃障礙，用平花、翹板、跳台接連段；手指或鏡頭控制，鏡頭畫面只在玩家裝置上處理、不上傳。頁面附平花的意思與招式中英日對照。搞笑模擬，不是滑雪教學（[English](https://games.knittinghiyori.com/snowboard-game/en/)、[日本語](https://games.knittinghiyori.com/snowboard-game/ja/)）
+  - [滑雪平花招式圖解](https://games.knittinghiyori.com/snowboard-game/butter-tricks/): 單板平花 10 招的動畫、中英日名稱與動作重點，附 16 個資料來源。整理自教練協會與專業雪板網站，未經教練審訂，不是滑雪教學
+  - [單板滑雪基本功圖解](https://games.knittinghiyori.com/snowboard-game/basics/): 推坡、落葉飄、J turn、C turn、S turn、刻滑的動畫、中英日名稱、常見錯誤，附 12 個資料來源。整理自教練協會與滑雪學校資料，未經教練審訂，不是滑雪教學
+
+## 手作
+
+- [No.18 新年小吊飾｜雙錢結、雙聯結教學圖解](https://games.knittinghiyori.com/chinese-knot/): 看動畫和慢動作，再自己拖線選「壓」或「挑」，選錯會退回並說明原因。教雙錢結（Double coin knot）和雙聯結（Double connection knot），最後組成一個吊飾，附步驟圖、線材和線頭收尾。步驟核對過兩個來源，未經中國結老師審訂。
+
+## 走路
+
+- [No.16 慢慢走到聖地牙哥｜朝聖之路走路遊戲](https://games.knittinghiyori.com/camino-walk/): 玩家自己輸入每天的步數，沿十條真實的朝聖路線前進，共 142 個章，每站有一段當地小故事，路上有紀念品和驚喜。不開定位，步數只存在玩家的瀏覽器；護照和紀念卡是遊戲紀念，不是官方朝聖證書（[English](https://games.knittinghiyori.com/camino-walk/en/)、[日本語](https://games.knittinghiyori.com/camino-walk/ja/)、[Español](https://games.knittinghiyori.com/camino-walk/es/)）
 
 ## 程式入門
 

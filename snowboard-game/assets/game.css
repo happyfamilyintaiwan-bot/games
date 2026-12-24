@@ -16,12 +16,15 @@
 #g #pad button:active,#g #pad .hit{background:#ffc62b}
 #g #pad small{display:block;margin:2px 0 0;font-weight:500;font-size:13px}
 #g .p{position:absolute;inset:auto 0 0;background:#fff;padding:18px 18px 20px;border-radius:22px 22px 0 0;max-height:92%;overflow:auto}
-#g h1,#g h2{margin:0;font-weight:900;font-size:34px;line-height:1.1}
-#g h2{color:#c93f0b}
+#g h1,#g .nm{margin:0;font-weight:900;font-size:34px;line-height:1.1}
+#g .nm{color:#c93f0b}
 #g p{margin:6px 0 10px}
+#g p.nm{margin:0}
+#g .chal{background:#ffc62b;border-radius:12px;padding:9px 13px;font-weight:900}
+#g .cam-note{margin:6px 0 12px}
+#g #got{font-weight:900;margin:8px 0}
 #g small{font-size:13px;display:block;margin-top:10px}
 #g fieldset{border:0;padding:0;margin:0 0 10px;display:grid;gap:7px}
-#g #fm{grid-template-columns:repeat(2,minmax(0,1fr))}
 #g #fw{grid-template-columns:repeat(5,minmax(0,1fr))}
 #g legend{padding:0 0 4px;font-weight:900}
 #g label{position:relative;display:grid;place-items:center;min-height:44px;border:2px solid var(--ink);border-radius:12px;font-weight:900;font-size:15px;cursor:pointer;text-align:center}
@@ -45,8 +48,8 @@
 #g #msg{color:#b8330a;font-weight:900}
 #g #msg:empty{display:none}
 #g #log{font-size:13px}
-#g #snd{background:#fff3cc;border-radius:12px;padding:10px 12px;margin:0 0 10px}
-#g #snd p{margin:0 0 8px}
+#g #sndT{background:#fff3cc;border-radius:12px;padding:9px 13px}
+#g #snd{margin:0 0 10px}
 #g #snd div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #g #snd button{margin:0;min-height:44px}
 #g.playing canvas{touch-action:none}
