@@ -1,0 +1,40 @@
+:root{--ink:#1d2a3d;--soft:#53607a;--paper:#fffefa;--line:#d9dde0;--act:#24426b;--gold:#ffd27a;--title:"Huninn","PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{margin:0;overscroll-behavior:none;background:#111d33;color:var(--ink);font:17px/1.7 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+#app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.sky{position:relative;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;outline:0}
+.place{position:absolute;left:max(16px,env(safe-area-inset-left));top:12px;margin:0;color:#eef2fa;font-family:var(--title);font-size:16px;pointer-events:none;text-shadow:0 1px 4px #0b1424}
+.zoom{position:absolute;right:12px;top:12px;display:grid;gap:8px}
+.zoom button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff66;background:#111d33b3;color:#fff;font-size:20px;line-height:1}
+.panel{background:var(--paper);padding:18px max(20px,env(safe-area-inset-left)) calc(18px + env(safe-area-inset-bottom));max-height:58vh;max-height:58dvh;overflow:auto;display:grid;gap:12px;align-content:start;min-height:290px}
+h1,h2{font-family:var(--title);font-weight:400;line-height:1.35;margin:0;text-wrap:balance}
+h1{font-size:30px}h2{font-size:22px}
+p{margin:0;max-width:34em}
+.muted{color:var(--soft);font-size:15px}
+.say{background:#eef1f4;border-radius:10px;padding:10px 14px;font-size:16px}
+.got{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none;font-size:16px;color:var(--soft)}
+.got li::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--soft);margin-right:7px;vertical-align:-1px}
+.got li.on{color:var(--ink);font-weight:600}.got li.on::before{background:var(--gold);border-color:#a87411}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:48px;padding:8px 22px;border-radius:24px;border:2px solid var(--act);background:var(--act);color:#fff;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
+.btn.alt{background:transparent;color:var(--act)}
+.text{border:0;background:none;color:var(--act);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 6px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}dt{color:var(--soft)}dd{margin:0}
+.card{width:100%;max-width:300px;border-radius:10px;display:block;border:1px solid var(--line)}
+:focus-visible{outline:3px solid #d98a1e;outline-offset:2px}
+canvas:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+@media(min-width:900px){#app{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 400px}.kh-brand-row{grid-column:1/-1}.panel{max-height:none;height:auto;padding:40px 32px;gap:16px}h1{font-size:36px}h2{font-size:26px}}
+@media(max-height:520px) and (min-width:600px){#app{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 300px}.kh-brand-row{grid-column:1/-1}.panel{max-height:none;height:auto;min-height:0}}
+.kh-brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--paper);padding:max(2px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 2px max(14px,env(safe-area-inset-left))}
+.kh-brand{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:var(--ink);text-decoration:none;font-size:14.4px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.kh-brand img{width:32px;height:32px;border-radius:7px}
+#night{min-height:44px;padding:0 14px;border:1.5px solid var(--act);border-radius:22px;background:none;color:var(--act);font-size:15px;font-weight:600;white-space:nowrap}
+.kh-legal{font-size:12px;line-height:1.8;color:var(--soft)}.kh-legal a{color:inherit}
+/* 夜間紅光：戶外用，深底加整頁紅色，保護眼睛對黑暗的適應 */
+.night{--ink:#e8e8e8;--soft:#c4c4c4;--paper:#0c0c0c;--line:#444;--act:#e8e8e8}
+.night .say{background:#242424}.night .btn:not(.alt){background:#e8e8e8;color:#0c0c0c}
+.night #app::after{content:"";position:fixed;inset:0;background:#d92a17;mix-blend-mode:multiply;pointer-events:none;z-index:9}
+.night .kh-brand img,.night .card{filter:grayscale(1) brightness(.6)}
