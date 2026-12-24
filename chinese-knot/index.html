@@ -7,7 +7,7 @@
 <!-- 試玩版：還沒放 GA4、廣告、分享圖；上線前補，並拿掉 noindex -->
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/icons/favicon.ico?v=2" sizes="any">
-<title>雙錢結試玩版｜中國結動畫教學</title>
+<title>新年小吊飾試玩版｜中國結動畫教學</title>
 <style>
 :root{--ink:#3a2a26;--red:#b3261e;--line:#e6d9c8;--bg:#fbf6ee;--soft:#f3e9da}
 html,body{margin:0;background:#fff;color:var(--ink)}
@@ -20,7 +20,7 @@ button{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:1.5p
 button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #2f7fb5;outline-offset:2px}
 button:disabled{opacity:.42;cursor:default}
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 8px}.modes button{padding:6px 4px}
+.knots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.knots button{padding:6px 4px;font-size:16px}.knots button[aria-pressed=true]{background:var(--red);border-color:var(--red)}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 8px}.modes button{padding:6px 4px}
 .stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
 canvas{display:block;width:100%}#cv{height:min(430px,54vh);min-height:340px}#cv.play{touch-action:none;cursor:grab}
 .cap{min-height:3.4em;margin:0;padding:8px 14px;background:var(--soft);font-weight:700;font-size:17px;line-height:1.7;display:flex;align-items:center}
@@ -30,35 +30,44 @@ canvas{display:block;width:100%}#cv{height:min(430px,54vh);min-height:340px}#cv.
 .pick.on button{border-color:var(--red);background:#fff4f2}
 .more{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}[hidden]{display:none!important}
 .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0;list-style:none}.steps li{border:1px solid var(--line);border-radius:14px;overflow:hidden}.steps canvas{height:190px;background:var(--bg)}.steps p{margin:0;padding:6px 10px 10px;font-size:15px;line-height:1.55}
-.basics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.basics figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}.basics canvas{height:120px;background:var(--bg)}.basics figcaption{padding:6px 8px 10px;font-size:14px;line-height:1.5}.basics b{display:block;font-size:18px}
+.basics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.basics figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}.basics canvas{height:120px;background:var(--bg)}.basics figcaption{padding:6px 8px 10px;font-size:14px;line-height:1.5}.basics b{display:block;font-size:18px}
 .note{border-left:4px solid var(--red);padding:2px 12px;font-size:15px}
-@media(min-width:720px){#cv{height:470px}.steps{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:720px){#cv{height:470px}.steps{grid-template-columns:repeat(3,1fr)}.basics{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 <div class="kh-brand-row"><a class="kh-brand" href="https://games.knittinghiyori.com/"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt="">編織日和・小遊戲</a></div>
 <main>
-<h1>雙錢結：看一次，換你拉線</h1>
-<p>兩條線一上一下，就會變成兩枚相疊的銅錢。<a href="#basics">第一次打？先看基本功</a></p>
+<h1 id="top">新年小吊飾：換你打中國結</h1>
+<div class="knots" role="group" aria-label="選一個結"><button type="button" data-knot="coin">1 雙錢結</button><button type="button" data-knot="link">2 雙聯結</button><button type="button" data-knot="charm">3 組成吊飾</button></div>
+<p><span id="intro"></span><a href="#basics">第一次打？先看基本功</a></p>
 <div class="modes" role="group" aria-label="玩法"><button type="button" data-mode="watch">看動畫</button><button type="button" data-mode="slow">慢動作</button><button type="button" data-mode="play">換你拉線</button></div>
-<div class="stage"><canvas id="cv" role="img" aria-label="雙錢結：a、b 兩段線交叉八次，打成兩枚相疊的銅錢"></canvas><p class="cap" id="cap" aria-live="polite"></p></div>
+<div class="stage"><canvas id="cv" role="img" aria-label=""></canvas><p class="cap" id="cap" aria-live="polite"></p></div>
 <div class="row" id="ctl"><button type="button" id="pp">暫停</button><input type="range" id="bar" min="0" max="1" step="0.001" value="0" aria-label="動畫進度"></div>
 <div id="play" hidden>
 <div class="pick" id="pick"><button type="button" data-pick="1">壓<small>從上面過</small></button><button type="button" data-pick="0">挑<small>從下面過</small></button></div>
 <div class="more"><button type="button" id="walk">幫我走到交叉口</button><button type="button" id="pull">拉緊</button><button type="button" id="again">重來</button></div>
 </div>
-<h2 id="basics">先會這三個基本功</h2>
+<h2 id="basics">先會這四個基本功</h2>
 <div class="basics" id="blist"></div>
 <div class="more"><button type="button" id="bpp">暫停</button></div>
-<h2>拿真的線，照著打一次</h2>
-<p>先把線對折。左邊那段叫 b，右邊那段叫 a。</p>
+<h2>拿真的線，照著打一次：<span id="sname"></span></h2>
+<p data-for="coin link">先把線對折，折起來的地方朝上。左邊那段叫 b，右邊那段叫 a。</p>
+<p data-for="charm">真的做的時候，只用一條線對折，所以整個吊飾是同一個顏色。</p>
 <ol class="steps" id="steps"></ol>
-<p class="note">「壓」是從別條線上面過，「挑」是從下面過。線先放鬆，八個交叉都對了再拉緊。</p>
+<p class="note" data-for="coin link">「壓」是從別條線上面過，「挑」是從下面過。線先放鬆，交叉都對了再拉緊。</p>
+<div data-for="charm">
+<h2>要準備什麼</h2>
+<ul><li>5 號韓國絲（粗約 2mm），適合小吊飾；第一次練習可以改用 4 號（粗約 3mm），比較好看清楚。</li><li>剪刀。</li><li>打火機，或中國結用縫針。</li></ul>
+<h2>線頭怎麼收尾</h2>
+<ol><li>確認兩個雙聯結都拉緊了，線尾留一小段，剪齊。</li><li>用打火機在剪口旁邊輕輕烤一下，線頭熔掉一點就不會散開。只適用合成纖維的線。</li><li>不想用火，可以用縫針把線頭穿回結裡藏起來。</li></ol>
+<p class="note">用火請由大人來做，離紙和布遠一點。剛烤過的線頭很燙，等涼了再摸。</p>
+</div>
 <h2>這頁怎麼查證的</h2>
-<p>上下順序核對過<a href="https://www.cxe.com.tw/tutorials/diy-5/" target="_blank" rel="noopener">承薪串珠中國結的雙錢結圖解</a>和 <a href="https://chineseknotting.org/coin/howto2/" target="_blank" rel="noopener">Chinese Knotting</a>。動畫是自己畫的示意，還沒有老師審訂。</p>
+<p>上下順序核對過<a href="https://www.cxe.com.tw/tutorials/diy-5/" target="_blank" rel="noopener">承薪串珠中國結的雙錢結圖解</a>和 <a href="https://chineseknotting.org/coin/howto2/" target="_blank" rel="noopener">Chinese Knotting</a>；雙聯結核對過<a href="https://www.cxe.com.tw/tutorials/diy-3/" target="_blank" rel="noopener">承薪的雙聯結圖解</a>和 <a href="https://chineseknotting.org/connection/howto2x2/" target="_blank" rel="noopener">Chinese Knotting</a>。線材和收尾參考<a href="https://www.cxe.com.tw/articles/chinese-knot-beginner-tools/" target="_blank" rel="noopener">承薪的新手工具清單</a>。動畫是自己畫的示意，還沒有老師審訂。</p>
 </main>
-<script src="/lib/hy-cord/cord.js?v=3"></script>
-<script src="knots.js?v=3"></script>
-<script src="game.js?v=4"></script>
+<script src="/lib/hy-cord/cord.js?v=4"></script>
+<script src="knots.js?v=5"></script>
+<script src="game.js?v=6"></script>
 </body>
 </html>
