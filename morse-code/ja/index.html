@@ -973,6 +973,13 @@ window.MORSE_LINKS = { eluanbi: 'https://klook.tpk.ro/6eB8W3S8', fuguijiao: 'htt
 <script src="../game.js"></script>
 <script src="/lib/hy-fav.js" defer></script>
 <script src="/lib/hy-next.js" defer></script>
+<script>/* 2027-01-01（訪客當地時間）起，把其他 4 處早鳥文字和 FAQ JSON-LD 換成原價。文案同 PR #49；#49 合併後找不到舊文字就不做事，可以刪掉這段 */
+(function(){if(Date.now()<new Date(2027,0,1).getTime())return;
+var R=[["<b>早割 ¥800（12 月 31 日まで）<\/b>、その後 ¥3,000。", "<b>¥3,000<\/b>、サブスクはありません。"], ["早割 <b>¥800<\/b>（2026 年 12 月 31 日まで）<br>2027 年 1 月 1 日から通常価格 <b>¥3,000<\/b>", "<b>¥3,000<\/b>（買い切り）"], ["<b>早割 ¥800 は 12 月 31 日まで<\/b>、2027 年 1 月 1 日から ¥3,000。", "完全版は <b>¥3,000<\/b>。"], ["完全版は早割 ¥800（2026 年 12 月 31 日まで）、2027 年 1 月 1 日から ¥3,000 です。", "完全版は買い切りで ¥3,000 です。"]];
+function sw(t){R.forEach(function(r){t=t.split(r[0]).join(r[1]);});return t;}
+document.querySelectorAll('#appNudge p,#compare td,#compare p').forEach(function(e){var h=e.innerHTML,n=sw(h);if(n!==h)e.innerHTML=n;});
+document.querySelectorAll('.kh-app-card dd').forEach(function(e){var c=e.firstChild;if(c&&c.nodeType===3)c.nodeValue=sw(c.nodeValue);});
+document.querySelectorAll('script[type="application/ld+json"]').forEach(function(e){var t=e.textContent,n=sw(t);if(n!==t)e.textContent=n;});})();</script>
 <script>/* App 早鳥卡：倒數天數；2027-01-01（訪客當地時間）起換成原價文字 */
 (function(){var b=document.getElementById('aeBadge'),d=document.getElementById('aeDays'),p=document.getElementById('aePrice');if(!b||!p)return;
 var end=new Date(2027,0,1).getTime(),now=Date.now();
