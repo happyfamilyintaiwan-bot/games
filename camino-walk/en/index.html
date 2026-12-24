@@ -2,6 +2,8 @@
 <!-- 這個檔案由 camino-walk/_build/build.py 產生，要改文字請改 _build/pages.py 再重跑 -->
 <html lang="en">
 <head>
+<script>/* iPhone 捷徑把步數放在 # 後面。一定要排在統計和廣告前面：先收起來、從網址拿掉，別的程式就讀不到 */
+(function(){var m=/^#steps=(.*)$/.exec(location.hash);if(m){window.CWALK_IN=m[1];history.replaceState(null,'',location.pathname+location.search)}})();</script>
 <!-- Travelpayouts Drive（放在 head 最前面） -->
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
@@ -58,7 +60,7 @@
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@900">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700">
-<link rel="stylesheet" href="/camino-walk/assets/game.css?v=1">
+<link rel="stylesheet" href="/camino-walk/assets/game.css?v=2">
 </head>
 <body>
 <div class="kh-brand-row"><a class="kh-brand" href="https://games.knittinghiyori.com/" data-cta="brand_hub" data-cta-type="game"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt=""><span>編織日和<span class="kh-brand-sub"> · Games</span></span></a><nav class="langs" aria-label="Language"><a href="https://games.knittinghiyori.com/camino-walk/" hreflang="zh-Hant" lang="zh-Hant" data-lang-link="zh">中文</a><a href="https://games.knittinghiyori.com/camino-walk/en/" hreflang="en" lang="en" data-lang-link="en" aria-current="page">EN</a><a href="https://games.knittinghiyori.com/camino-walk/ja/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a><a href="https://games.knittinghiyori.com/camino-walk/es/" hreflang="es" lang="es" data-lang-link="es">ES</a></nav></div>
@@ -227,11 +229,11 @@ var HY_GAME_LANG = function(){ return 'en'; };  /* 多語遊戲改成回傳目�
 document.querySelectorAll('.about details').forEach(function(d){ d.addEventListener('toggle', function(){ if (d.open) hyGame.event('faq_open', { option: d.dataset.q }); }); });
 window.CWALK_LANG = 'en';
 </script>
-<script src="/camino-walk/assets/routes.js?v=1"></script>
-<script src="/camino-walk/assets/engine.js?v=1"></script>
-<script src="/camino-walk/assets/text.en.js?v=1"></script>
-<script src="/camino-walk/assets/art.js?v=1"></script>
-<script src="/camino-walk/assets/ui.js?v=1"></script>
+<script src="/camino-walk/assets/routes.js?v=2"></script>
+<script src="/camino-walk/assets/engine.js?v=2"></script>
+<script src="/camino-walk/assets/text.en.js?v=2"></script>
+<script src="/camino-walk/assets/art.js?v=2"></script>
+<script src="/camino-walk/assets/ui.js?v=2"></script>
 <script src="/lib/hy-fav.js" defer></script>
 <script src="/lib/hy-next.js" defer></script>
 </body>

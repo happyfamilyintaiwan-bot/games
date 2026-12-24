@@ -77,6 +77,30 @@
     return { got: sync(S, k, date), before: before, after: kmOf(S, k), day: km, spare: r1(km - other - give), was: mine };
   }
 
+  /* iPhone 捷徑帶來的步數，格式「1224_6543-1223_8000」（月日_步數）。只傳月日，手機用民國或日本年號也不會錯 */
+  function parseSteps(t, today) {
+    var o = {};
+    try { t = decodeURIComponent(t); } catch (e) { return o; }
+    String(t).split('-').forEach(function (x) {
+      var m = /^(\d{4})_(\d[\d.,'\s]*)$/.exec(x.trim()); if (!m) return;
+      var n = Number(m[2].replace(/[.,'\s](?=\d{3}(\D|$))/g, '').replace(',', '.')); if (!(n >= 0 && n <= MAX)) return;
+      for (var i = 0; i <= BACK; i++) { var d = shift(today, -i); if (d.slice(5).replace('-', '') === m[1]) o[d] = Math.max(o[d] || 0, Math.floor(n)); }
+    });
+    return o;
+  }
+  /* 從第一次出發那天起，由舊到新登記；只會補多，不會把手動登記的數字改少。走完一條路就停，剩下的等選好下一條路再接 */
+  function importSteps(S, days, today) {
+    var R = { n: 0, km: 0, got: [], wait: false }, from = Object.keys(S.trips).map(function (k) { return S.trips[k].from; }).sort()[0];
+    if (!S.active) { R.wait = true; return R; }
+    Object.keys(days).sort().forEach(function (d) {
+      if (d < from || R.wait) return;
+      if (S.trips[S.active].done) { R.wait = true; return; }
+      var r = setSteps(S, d, Math.max(days[d], S.days[d] ? S.days[d].n : 0), today); if (r.err) return;
+      R.n++; R.km += r.after - r.before; R.got = R.got.concat(r.got); if (r.spare > 0 && S.trips[S.active].done) R.wait = true;
+    });
+    R.km = r1(R.km); return R;
+  }
+
   /* 收藏總覽 */
   function book(S) {
     var items = {}, shells = {}, stamps = 0, km = 0;
@@ -113,6 +137,6 @@
   function b64(s) { return typeof btoa === 'function' ? btoa(s) : Buffer.from(s, 'binary').toString('base64'); }
   function unb64(s) { return typeof atob === 'function' ? atob(s) : Buffer.from(s, 'base64').toString('binary'); }
 
-  var E = { DATA: D, route: route, key: key, variants: variants, plan: plan, fresh: fresh, kmOf: kmOf, start: start, setSteps: setSteps, book: book, pack: pack, unpack: unpack, shift: shift, MAX: MAX, BACK: BACK };
+  var E = { DATA: D, route: route, key: key, variants: variants, plan: plan, fresh: fresh, kmOf: kmOf, start: start, setSteps: setSteps, parseSteps: parseSteps, importSteps: importSteps, book: book, pack: pack, unpack: unpack, shift: shift, MAX: MAX, BACK: BACK };
   if (typeof module !== 'undefined') module.exports = E; else root.ENGINE = E;
 })(this);

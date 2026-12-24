@@ -54,6 +54,15 @@ ok('匯出再匯入，進度一樣；壞掉的內容不會匯入', () => { const
   const R = E.unpack(E.pack(S)); assert.deepStrictEqual(R, S);
   for (const x of ['', 'hello', 'CW1.xxxx', E.pack(S).slice(0, 80), null]) assert.strictEqual(E.unpack(x), null);
   const bad = JSON.parse(JSON.stringify(S)); bad.name = '<img src=x onerror=alert(1)>'; bad.trips['evil:full'] = { from: 'x' }; bad.active = 'evil:full'; const B = E.unpack(E.pack(bad)); assert(!B.trips['evil:full'] && B.active === null && B.name.length <= 20); });
+ok('捷徑步數：讀得懂月日、千分位；跨年對到正確的年；亂填和太舊的丟掉', () => {
+  assert.deepStrictEqual(E.parseSteps('0102_6543-1231_8%2C000-1230_7.250', '2027-01-02'), { '2027-01-02': 6543, '2026-12-31': 8000, '2026-12-30': 7250 });
+  for (const x of ['', 'abc', '0102_', '0102_-5', '0102_999999', '1201_5000', '%E0%A4%A', '<img>']) assert.deepStrictEqual(E.parseSteps(x, '2027-01-02'), {}); });
+ok('捷徑步數：出發前的日子不算；同一批再帶一次不會重複；不會改少手動的數字', () => { const S = E.fresh(), d = E.shift(T0, 1), old = E.shift(T0, -1); E.start(S, 'frances', 'short', T0); E.setSteps(S, T0, 9000, T0);
+  const b = { [old]: 20000, [T0]: 5000, [d]: 4000 }; const r = E.importSteps(S, b, d); assert.strictEqual(r.n, 2); assert(!S.days[old]); assert.strictEqual(S.days[T0].n, 9000); near(E.kmOf(S, 'frances:short'), 8.45, .06);
+  const a = JSON.stringify(S), r2 = E.importSteps(S, b, d); assert.strictEqual(JSON.stringify(S), a); assert.strictEqual(r2.got.length, 0); near(r2.km, 0, 0); });
+ok('捷徑步數：中途走完會停下來，選下一條路後接著算，不會漏', () => { const S = E.fresh(), b = {}; let d = T0; E.start(S, 'arousa', 'full', T0); const e = E.shift(T0, 3); for (let i = 0; i < 4; i++) b[E.shift(T0, i)] = 60000;
+  assert(E.importSteps(S, b, e).wait); assert(S.trips['arousa:full'].done); E.start(S, 'frances', 'full', e); assert(!E.importSteps(S, b, e).wait); near(E.kmOf(S, 'arousa:full') + E.kmOf(S, 'frances:full'), 156, .2); });
+ok('捷徑步數：還沒選路線就先等著', () => { const S = E.fresh(); assert(E.importSteps(S, { [T0]: 100 }, T0).wait); assert.deepStrictEqual(S, E.fresh()); });
 console.log(`\n${n} 項全部通過`);
 /* 文字檔：每種語言都不能缺字 */
 const fs = require('fs');

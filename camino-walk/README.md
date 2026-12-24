@@ -33,6 +33,13 @@
 - 一局＝走完一條路線，會跨很多天，所以離開頁面**不送** `result=quit`（games.md §3-3 的例外）。以上除了 `game_start`，每台裝置各送一次。
 - 要不要做 App（上線 6 週後看）：200 人 `round_start`、20% `cwalk_return` 7、5% `round_end`、10% `cwalk_app_want`。
 
+## iPhone 捷徑（測試中）
+
+- 捷徑讀「健康」最近 8 天的每日步數，打開 `/camino-walk/#steps=1224_6543-1223_8000`（月日_步數）。`#` 後面不會送到伺服器；`<head>` 最前面的小程式先收走並從網址拿掉，統計和廣告讀不到。**那一段一定要排在 Drive 和 GA4 前面**
+- 只算第一次出發那天以後的日子；只會補多，不會把手動登記的數字改少；重複執行不會重複加
+- 產生捷徑檔：`python3 camino-walk/_build/shortcut.py <網址> <名稱> <輸出檔>`（要在登入 iCloud 的 Mac 上簽署）
+- 手機測試：`serve.py --lan`，手機和電腦在同一個網路，開 `http://<電腦 IP>:8847/t`。測完就關
+
 ## 存檔
 
 - `hy_cwalk_v1`：進度（可用備份碼匯出、匯入）；`hy_cwalk_sent_v1`：哪些統計送過了

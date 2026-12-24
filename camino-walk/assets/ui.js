@@ -39,7 +39,7 @@
   function vMap() {
     const b = E.book(S);
     return `<header class="hero"><h2>${U.title}</h2><p>${U.tag}</p></header>${A.map(E.DATA.ROUTES, state, stn('santiago').split(' ')[0])}
-    <div class="ph"><h2>${U.mapH}</h2><p>${U.mapP}</p></div><div class="rl">${E.DATA.ROUTES.map(r => { const s = state(r.id), P = E.plan(E.key(r.id, r.short ? 'short' : 'full')), F = E.plan(E.key(r.id, 'full'));
+    ${msg && tab === 'map' ? `<p class="ph msg ${bad ? 'bad' : ''}" role="status">${msg}</p>` : ''}<div class="ph"><h2>${U.mapH}</h2><p>${U.mapP}</p></div><div class="rl">${E.DATA.ROUTES.map(r => { const s = state(r.id), P = E.plan(E.key(r.id, r.short ? 'short' : 'full')), F = E.plan(E.key(r.id, 'full'));
       return `<button type="button" data-r="${r.id}">${A.shell(s.shell, r.c)}<span><b>${T.routes[r.id][0]}</b><span class="sm">${t('km', { n: Math.round(P.len) })}${r.short ? '<br>' + U.full + U.sep + t('km', { n: Math.round(F.len) }) : ''}</span></span><span class="tag">${s.now ? U.now : s.shell ? U[s.shell] : !b.routes && !S.active && r.id === 'frances' ? U.newbie : ''}</span></button>`; }).join('')}</div>`;
   }
   function vRoute() {
@@ -162,6 +162,23 @@
 
   function reveal(got, k) { queue = got.map(g => ({ ...g, k })); if (queue.length) show(); else draw(); }
 
+  /* ---- iPhone 捷徑：步數放在網址 # 後面（不會送到伺服器），head 最前面先收進 CWALK_IN 並從網址拿掉 ---- */
+  let pend = null;
+  function bring(got0) {
+    const td = today(), r = E.importSteps(S, pend, td), k = S.active; tab = k ? 'walk' : 'map'; pick = null; theDay = null; bad = false;
+    if (!r.wait) pend = null;
+    msg = !k ? U.scWait : (r.n ? t('scIn', { d: r.n, n: kmf(r.km) }) : U.same) + (r.wait ? ' ' + U.scNext : '');
+    if (k) { save(); track(); } draw(true); reveal((got0 || []).concat(r.got), k);
+  }
+  function fromShortcut() {
+    const m = /^#steps=(.*)$/.exec(location.hash), v = m ? m[1] : window.CWALK_IN; window.CWALK_IN = undefined;
+    if (m) history.replaceState(null, '', location.pathname + location.search);
+    if (v === undefined || v === null) return false;
+    const d = E.parseSteps(v, today()); if (Object.keys(d).length) { pend = d; if (!openDlg) bring(); return true; }
+    tab = S.active ? 'walk' : 'map'; pick = null; msg = U.scBad; bad = true; draw(); return true;
+  }
+  addEventListener('hashchange', fromShortcut);
+
   function log(n) {
     const td = today(), d = theDay || td, r = E.setSteps(S, d, n, td); bad = !!r.err;
     if (r.err) { msg = r.err === 'max' ? U.eMax : r.err === 'date' ? U.eDate : r.err === 'other' ? t('eOther', { km: kmf(r.km), min: nf(r.min) }) : U.eNan; const m = $('msg'); if (m) { m.textContent = msg; m.className = 'msg bad'; $('steps').focus(); } return; }
@@ -175,7 +192,7 @@
     if (d.tab) { tab = d.tab; pick = null; msg = ''; bad = false; theDay = null; draw(true); }
     else if (d.r) { pick = d.r; const r = E.route(pick), a = S.active && S.active.startsWith(pick + ':') ? S.active.split(':')[1] : null; pickV = a || (r.short ? 'short' : 'full'); draw(true); $('top').focus({ preventScroll: true }); }
     else if (d.mate) { const i = +d.mate; if (pick) { pickMate = i; } else { S.mate = i; save(); } const y = scrollY; draw(); scrollTo(0, y); document.querySelector(`[data-mate="${i}"]`).focus({ preventScroll: true }); }
-    else if (d.go) { if (!S.active) S.mate = pickMate; const isNew = !S.trips[E.key(pick, pickV)], got = E.start(S, pick, pickV, today()); save(); if (isNew) once('s' + S.active, 'round_start', { option: opt(S.active) }); track(); tab = 'walk'; pick = null; msg = ''; bad = false; theDay = null; draw(true); reveal(got, S.active); }
+    else if (d.go) { if (!S.active) S.mate = pickMate; const isNew = !S.trips[E.key(pick, pickV)], got = E.start(S, pick, pickV, today()); save(); if (isNew) once('s' + S.active, 'round_start', { option: opt(S.active) }); track(); tab = 'walk'; pick = null; msg = ''; bad = false; theDay = null; if (pend) bring(got); else { draw(true); reveal(got, S.active); } }
     else if (d.next) { queue.shift(); show(); }
     else if (d.all) { const last = queue.find((q, i) => i && q.type === 'done'); queue = last ? [last] : []; show(); }
     else if (d.ev) { const q = queue[0]; q.pick = d.ev; S.diary[q.id] = Object.assign({ a: false, b: false }, S.diary[q.id], { [d.ev]: true }); save(); show(); }
@@ -208,5 +225,5 @@
   const entry = /[?&]ref=share/.test(location.search) ? 'shared' : S.active ? 'saved' : 'direct';
   /* 掛在 window，才會比共用追蹤碼先送出正確的 entry_point */
   ['click', 'input', 'keydown'].forEach(n => addEventListener(n, e => { if (e.target.closest && e.target.closest('#app')) try { window.hyGame.start(entry); } catch (x) {} }, true));
-  draw();
+  if (!fromShortcut()) draw();
 }

@@ -3,7 +3,7 @@
 改 assets 裡的 js／css 後，把 V 加 1 再跑一次，瀏覽器才會抓新檔。"""
 import json, subprocess, html, re, pathlib
 from pages import P
-V = 1
+V = 2
 HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parent; BASE = 'https://games.knittinghiyori.com/camino-walk/'
 tpl = (ROOT.parent / '_template/index.html').read_text()
 cut = lambda a, b, s=tpl: s[s.index(a):s.index(b, s.index(a)) + len(b)]
@@ -28,6 +28,8 @@ for L, p in P.items():
 <!-- 這個檔案由 camino-walk/_build/build.py 產生，要改文字請改 _build/pages.py 再重跑 -->
 <html lang="{p['html']}">
 <head>
+<script>/* iPhone 捷徑把步數放在 # 後面。一定要排在統計和廣告前面：先收起來、從網址拿掉，別的程式就讀不到 */
+(function(){{var m=/^#steps=(.*)$/.exec(location.hash);if(m){{window.CWALK_IN=m[1];history.replaceState(null,'',location.pathname+location.search)}}}})();</script>
 <!-- Travelpayouts Drive（放在 head 最前面） -->
 {drive}
 <meta charset="utf-8">
