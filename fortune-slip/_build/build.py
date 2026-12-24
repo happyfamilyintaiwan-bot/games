@@ -60,6 +60,12 @@ def gz(n):
     return S[(n - 1) // 10] + S[(n - 1) % 10]
 
 
+def lot_og(n):
+    """單籤頁的分享圖，由 og_lots.py 產生"""
+    assert (R / 'og' / f'{n}.jpg').exists(), f'缺分享圖：python3 fortune-slip/_build/og_lots.py {n}'
+    return f'{URL}og/{n}.jpg'
+
+
 def page(kind, path, title, desc, body, gt, ld=None, n=None):
     """kind：home／lot／draw／book。draw、book 會寫下私人內容：不放 Drive、AdSense；book 另加 noindex。全遊戲都不放 Clarity。"""
     private = kind == 'book'
@@ -87,10 +93,10 @@ def page(kind, path, title, desc, body, gt, ld=None, n=None):
         '<meta property="og:locale" content="zh_TW">',
         f'<meta property="og:title" content="{e(title)}">',
         f'<meta property="og:description" content="{e(desc)}">',
-        f'<meta property="og:image" content="{OG}">',
+        f'<meta property="og:image" content="{lot_og(n) if n else OG}">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
-        '<meta property="og:image:alt" content="編織日和小遊戲：籤詩日和，關帝靈籤 100 首白話解籤">',
+        f'<meta property="og:image:alt" content="{e(f"雷雨師一百籤第{cn(n)}首：" + "，".join(P[n - 1])) if n else "編織日和小遊戲：籤詩日和，關帝靈籤 100 首白話解籤"}">',
         '<meta name="twitter:card" content="summary_large_image">',
         '<meta name="theme-color" content="#c23a22">',
         '<link rel="icon" href="/icons/favicon.ico?v=2" sizes="any">',
@@ -227,7 +233,7 @@ def build_lots():
 <h2>今天可以做的一件事</h2><p>{a['act']}</p>
 <div class="tie"><h2>這是你求到的籤嗎？</h2><p>把問的事寫進籤詩帖，過一陣子再回來看走到哪了。</p><a class="go" href="/fortune-slip/book/#n={n}">記下這首籤</a><p class="away">還想問別的事？<a href="/fortune-slip/draw/">線上擲筊求籤</a><br>要到廟裡求籤，先看<a href="https://knittinghiyori.com/hsing-tian-kong-fortune-slip-guide/">行天宮求籤流程與時間</a></p></div></article></div>'''
         ld = {'@context': 'https://schema.org', '@graph': [
-            {'@type': 'Article', 'headline': f'雷雨師第 {n} 籤解籤：{p[0]}', 'description': desc, 'url': u, 'mainEntityOfPage': u, 'image': OG, 'inLanguage': 'zh-Hant',
+            {'@type': 'Article', 'headline': f'雷雨師第 {n} 籤解籤：{p[0]}', 'description': desc, 'url': u, 'mainEntityOfPage': u, 'image': lot_og(n), 'inLanguage': 'zh-Hant',
              'datePublished': DATE, 'dateModified': MOD, 'author': PUB, 'publisher': PUB}, crumbs((f'第 {n} 首', u))]}
         page('lot', f'guandi/{n}/', f'雷雨師第 {n} 籤解籤：{p[0]}｜關帝靈籤白話與典故', desc, body, f'關帝第{n}籤', ld, n)
     return ids
