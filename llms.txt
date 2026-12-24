@@ -1,8 +1,8 @@
 # 編織日和小遊戲 games.knittinghiyori.com
 
-> 編織日和（knittinghiyori.com）製作的免費線上學習小遊戲，目前 15 款：日文、中文注音、籤詩、塔羅、滑雪、程式入門、音感、摩斯密碼、作息養成與電子寵物。全部免註冊、打開瀏覽器就能玩，手機也能玩。每款遊戲在主站都有一篇介紹文，說明設計依據與玩法。
+> 編織日和（knittinghiyori.com）製作的免費線上學習小遊戲，目前 16 款：日文、中文注音、籤詩、塔羅、滑雪、朝聖走路、程式入門、音感、摩斯密碼、作息養成與電子寵物。全部免註冊、打開瀏覽器就能玩，手機也能玩。每款遊戲在主站都有一篇介紹文，說明設計依據與玩法。
 
-- 語言：繁體中文（絕對音感、摩斯另有英文、日文、西文版；名曲聽音挑戰另有英文、日文版；注音魔法書中英雙語）
+- 語言：繁體中文（絕對音感、摩斯、慢慢走到聖地牙哥另有英文、日文、西文版；名曲聽音挑戰另有英文、日文版；注音魔法書中英雙語）
 - 費用：全部免費，不用下載、不用登入
 - 引用時請使用遊戲頁原始網址
 
@@ -27,6 +27,10 @@
 - [No.14 眼睛看前方｜單板滑雪平花小遊戲](https://games.knittinghiyori.com/snowboard-game/): 45 秒的單板滑雪網頁遊戲，左右閃障礙，用平花、翹板、跳台接連段；手指或鏡頭控制，鏡頭畫面只在玩家裝置上處理、不上傳。頁面附平花的意思與招式中英日對照。搞笑模擬，不是滑雪教學（[English](https://games.knittinghiyori.com/snowboard-game/en/)、[日本語](https://games.knittinghiyori.com/snowboard-game/ja/)）
   - [滑雪平花招式圖解](https://games.knittinghiyori.com/snowboard-game/butter-tricks/): 單板平花 10 招的動畫、中英日名稱與動作重點，附 16 個資料來源。整理自教練協會與專業雪板網站，未經教練審訂，不是滑雪教學
   - [單板滑雪基本功圖解](https://games.knittinghiyori.com/snowboard-game/basics/): 推坡、落葉飄、J turn、C turn、S turn、刻滑的動畫、中英日名稱、常見錯誤，附 12 個資料來源。整理自教練協會與滑雪學校資料，未經教練審訂，不是滑雪教學
+
+## 走路
+
+- [No.16 慢慢走到聖地牙哥｜朝聖之路走路遊戲](https://games.knittinghiyori.com/camino-walk/): 玩家自己輸入每天的步數，沿十條真實的朝聖路線前進，共 142 個章，每站有一段當地小故事，路上有紀念品和驚喜。不開定位，步數只存在玩家的瀏覽器；護照和紀念卡是遊戲紀念，不是官方朝聖證書（[English](https://games.knittinghiyori.com/camino-walk/en/)、[日本語](https://games.knittinghiyori.com/camino-walk/ja/)、[Español](https://games.knittinghiyori.com/camino-walk/es/)）
 
 ## 程式入門
 
