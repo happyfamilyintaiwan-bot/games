@@ -37,12 +37,19 @@
  function cap(s,c=''){s=s.replace('從 自己','從自己');if(s+c===capNow)return;capNow=s+c;$('cap').textContent=s;$('cap').className='cap '+c}
  /* 換你拉線：move 拖線、gate 等玩家選、go 穿過去、bad 選錯退回、show 慢動作示範、pull 拉緊、done 完成 */
  const stop=k=>Math.max(k?X0[k-1].l2+.05:0,X0[k].l2-.42);
- function fresh(hint=true){P={ph:'move',h:.6,k:0,errs:{},miss:0,q:0,overs:K.overs.slice(),hint,auto:false,flash:0};drag=null}
+ /* GA4：一局＝自己拉線打完一個結；option＝coin／link，level＝l01 有提示、l02 不看提示。看動畫不算一局 */
+ const HG=()=>window.hyGame,KEY='hy_knot_v1',SHARED=new URLSearchParams(location.search).get('ref')==='share';let open=false,done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(_){}
+ const hadSave=Object.keys(done).length>0;addEventListener('pointerdown',begin,true);addEventListener('keydown',begin,true);
+ function begin(e){if(e.target.closest&&e.target.closest('#game')&&HG())HG().start(SHARED?'shared':hadSave?'saved':'direct')}
+ function roundOn(){if(open||mode!=='play'||P.ph==='done')return;open=true;if(HG())HG().roundStart({option:knot,level:P.hint?'l01':'l02'})}
+ function quit(){if(open&&HG())HG().roundEnd({result:'quit'});open=false}
+ function marks(){document.querySelectorAll('[data-knot]').forEach(b=>b.classList.toggle('ok',!!done[b.dataset.knot]))}
+ function fresh(hint=true){quit();P={ph:'move',h:.6,k:0,errs:{},miss:0,q:0,overs:K.overs.slice(),hint,auto:false,flash:0};drag=null}
  const label=v=>v?'壓：從上面過':'挑：從下面過',other=k=>{const s=C.strandAt(R0,X0[k].l1);return s===C.strandAt(R0,X0[k].l2)?'自己':K.letters[s]+' 線'};
- function pick(v){if(P.ph!=='gate')return P.ph==='move'&&cap('先把線拖到交叉口，再選壓或挑');
+ function pick(v){roundOn();if(P.ph!=='gate')return P.ph==='move'&&cap('先把線拖到交叉口，再選壓或挑');
   P.v=v;if(v===K.overs[P.k]){P.ph='go';P.overs=K.overs.slice()}
   else{P.overs=K.overs.slice();P.overs[P.k]=v;P.ph='bad';P.w=0;if(!P.errs[P.k])P.miss++;P.errs[P.k]=(P.errs[P.k]||0)+1}}
- function finish(){P.ph='done';P.q=1;cap(P.miss?`打好了！這次有 ${P.miss} 個交叉重來。`:`打好了！${NUM[N]}個交叉一次都對。`,'good')}
+ function finish(){P.ph='done';P.q=1;if(open&&HG())HG().roundEnd({result:'complete',item_count:N,correct_count:N-P.miss});open=false;done[knot]=1;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(_){}marks();cap(P.miss?`打好了！這次有 ${P.miss} 個交叉重來。`:`打好了！${NUM[N]}個交叉一次都對。`,'good')}
  function play(dt){const s=C.strandAt(R0,P.h+1e-4),e=R0.E[s].l1;
   if(P.ph==='move'){const lim=P.k<N&&X0[P.k].l2<e?stop(P.k):e;
    if(P.auto)P.h=Math.min(lim,P.h+dt*4);
@@ -56,7 +63,7 @@
   else if(P.ph==='show'){P.w+=dt;const b=stop(P.k),l=X0[P.k].l2+.45;P.h=b+(l-b)*Math.min(1,P.w/2);cap('看一次慢動作：'+label(K.overs[P.k]));if(P.w>2.8){P.h=b;P.ph='gate'}}
   else if(P.ph==='pull'){P.h=END;if(P.auto)P.q=Math.min(1,P.q+dt/1.8);cap('手指往下拉，慢慢拉緊');if(P.q>=1){P.auto=false;finish()}}}
  /* 拖線：不用按在線頭上，手指往哪移，線頭就跟著走，才不會被手指擋住 */
- let drag=null;cv.addEventListener('pointerdown',e=>{if(mode!=='play')return;drag={x:e.clientX,y:e.clientY,id:e.pointerId};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+ let drag=null;cv.addEventListener('pointerdown',e=>{if(mode!=='play')return;roundOn();drag={x:e.clientX,y:e.clientY,id:e.pointerId};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
  const up=()=>{drag=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  cv.addEventListener('pointermove',e=>{if(mode!=='play'||!e.buttons&&e.pointerType==='mouse'||!V)return;if(!drag)drag={x:e.clientX,y:e.clientY,off:0};
   const dx=(e.clientX-drag.x)/V.u,dy=(e.clientY-drag.y)/V.u;
@@ -68,15 +75,15 @@
   if(best>P.h){P.h=best;const q=C.point(R0,best,s);
    /* 手指偏離一點沒關係，只留小小的差距 */const rx=v[0]-q[0],ry=v[1]-q[1],m=Math.min(1,.35/(Math.hypot(rx,ry)||1));drag={x:e.clientX-rx*m*V.u,y:e.clientY-ry*m*V.u,off:0}}
   else if(Math.hypot(dx,dy)>.6){P.flash=1.6;drag={x:e.clientX,y:e.clientY,off:0}}});
- function setMode(m){mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));$('ctl').hidden=m==='play';$('play').hidden=m!=='play';cv.classList.toggle('play',m==='play');if(m==='play')fresh();else{on=!calm;t=0}dirty=true}
+ function setMode(m){quit();mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));$('ctl').hidden=m==='play';$('play').hidden=m!=='play';cv.classList.toggle('play',m==='play');if(m==='play')fresh();else{on=!calm;t=0}dirty=true}
  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>pick(+b.dataset.pick));
  $('pp').onclick=()=>{if(!on&&t>=TT)t=0;on=!on;dirty=true};$('bar').oninput=()=>{t=$('bar').value*TT;on=false;dirty=true};
- $('walk').onclick=()=>{if(P.ph==='move')P.auto=true};$('again').onclick=()=>fresh(P.ph!=='done');
+ $('walk').onclick=()=>{roundOn();if(P.ph==='move')P.auto=true};$('again').onclick=()=>fresh(P.ph!=='done');
  $('pull').onclick=()=>{if(P.ph==='pull')P.auto=true;else if(P.ph!=='done'){early=2.2}};
  let early=0,last=0,dirty=true,vis=true;new IntersectionObserver(a=>{vis=a[0].isIntersecting}).observe(cv);addEventListener('resize',()=>{dirty=true;stills();basics()});
  function tick(dt){if(mode==='play'){play(dt);if(early>0){early-=dt;cap(`還有 ${N-P.k} 個交叉沒穿，現在拉會散掉`,'bad')}
    V=scene(cv,g,P.h,P.q,{overs:P.overs,guide:P.hint&&P.ph!=='pull'&&P.ph!=='done',gate:P.ph==='gate'?P.k:null});$('pick').classList.toggle('on',P.ph==='gate');
-   $('pick').hidden=P.ph==='pull'||P.ph==='done';$('walk').hidden=P.ph==='pull'||P.ph==='done';$('pull').hidden=P.ph==='done';$('again').textContent=P.ph==='done'?'不看提示，再打一次':'重來';return}
+   $('pick').hidden=P.ph==='pull'||P.ph==='done';$('walk').hidden=P.ph==='pull'||P.ph==='done';$('pull').hidden=P.ph==='done';$('next').hidden=P.ph!=='done';$('again').textContent=P.ph==='done'?'不看提示，再打一次':'重來';return}
   if(on)t+=dt*(mode==='slow'?.5:1);if(t>TT){t=on?0:TT}if(!on&&!dirty)return;dirty=false;const[h,q]=at(t);if(charm){V=charmScene(cv,g,[h,q]);const i=ends.findIndex((e,i)=>h<=e[0]+1e-6&&q<=e[1]+1e-6);cap(t>=TT-1.2?'完成！'+K.done:`第 ${i+1} 步：${K.parts[i][1]}`);$('bar').value=t/TT;$('pp').textContent=on?'暫停':'播放';return}V=scene(cv,g,h,q);const st=stepOf(h);cap(h>=END-1e-6?(q>=1?'完成！'+K.done:'拉緊：'+K.pull):`第 ${st+1} 步：${K.steps[st].cap}`);$('bar').value=t/TT;$('pp').textContent=on?'暫停':'播放'}
  function buildList(){$('steps').replaceChildren();list=(charm?K.parts.map((p,i)=>[ends[i],0,p[1]]):[...K.steps.map((s,i)=>[stepEnd[i],0,s.cap]),[END,1,'拉緊：'+K.pull]]).map(([h,q,c],i)=>{const li=document.createElement('li'),c2=document.createElement('canvas'),p=document.createElement('p');c2.setAttribute('role','img');c2.setAttribute('aria-label','第 '+(i+1)+' 步：'+c);p.textContent=`${i+1}. ${c}`;li.append(c2,p);$('steps').append(li);return[c2,h,q]})}
  function stills(){list.forEach(([c,h,q])=>(charm?charmScene:scene)(c,c.getContext('2d'),h,q))}
@@ -86,10 +93,15 @@
  $('bpp').onclick=()=>{bon=!bon;$('bpp').textContent=bon?'暫停':'播放'};if(calm){bt=2.4;$('bpp').textContent='播放'}
  new IntersectionObserver(a=>{bvis=a[0].isIntersecting;if(bvis)basics()}).observe($('blist'));
  /* 換一個結：資料、文字和步驟圖一起換 */
- function setKnot(id){knot=id;load(id);buildList();$('intro').textContent=K.intro;$('sname').textContent=K.name;cv.setAttribute('aria-label',K.name+'：'+K.intro);
+ function setKnot(id){quit();knot=id;load(id);buildList();$('intro').textContent=K.intro;$('next').textContent=id==='coin'?'下一個：雙聯結':'把它們組成吊飾';$('sname').textContent=K.name;cv.setAttribute('aria-label',K.name+'：'+K.intro);
   document.querySelectorAll('[data-knot]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.knot===id));document.querySelectorAll('[data-for]').forEach(e=>{e.hidden=!e.dataset.for.split(' ').includes(id)});
   document.querySelector('[data-mode=play]').disabled=charm;setMode(charm?'watch':mode);stills()}
  document.querySelectorAll('[data-knot]').forEach(b=>b.onclick=()=>setKnot(b.dataset.knot));
- setKnot('coin');
+ $('next').onclick=()=>{setKnot(knot==='coin'?'link':'charm');$('top').scrollIntoView()};
+ document.querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{const m=b.dataset.share,q=encodeURIComponent,u='https://games.knittinghiyori.com/chinese-knot/?ref=share',w='過年前來打中國結：看動畫、選壓或挑，做一個新年小吊飾 ',o=b.textContent;let ok=true;
+  if(m==='copy_link'){try{await navigator.clipboard.writeText(w+u);b.textContent='已複製'}catch(_){ok=false;b.textContent='複製失敗'}setTimeout(()=>{b.textContent=o},1600)}
+  else window.open(m==='line'?'https://social-plugins.line.me/lineit/share?url='+q(u)+'&text='+q(w):'https://www.threads.net/intent/post?text='+q(w+u),'_blank','noopener');
+  if(ok&&HG())HG().share(m,Object.keys(done).length?'result':'game')});
+ marks();setKnot('coin');
  (function frame(n){const dt=Math.min(.05,(n-last)/1000||0);last=n;if(vis)tick(dt);if(bvis&&bon){bt=(bt+dt)%3.6;basics()}requestAnimationFrame(frame)})(0);
  window.__t={get P(){return P},get K(){return K},get X0(){return X0},get TT(){return TT},tick,setMode,setKnot,pick,seek:x=>{t=x;on=false;dirty=true}}})();
