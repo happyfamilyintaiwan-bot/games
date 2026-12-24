@@ -16,3 +16,4 @@
 - `basics/`：單板基本功圖解（說明頁）。動畫在 `basics.js`，和平花頁各自獨立；每招寫板頭朝向、前進方向、速度和立刃，板痕自動算出來
 - `basics/en/`、`basics/ja/`：英文、日文版，共用 `basics.js`，文字放在頁內 `window.BASICS_TX`。改 `basics.js` 要把三頁的 `?v=` 一起加 1；字幕句數要和中文版相同
 - 打勾進度存在 localStorage `sg_basics`（三語共用）；英日頁不放蝦皮聯盟
+- `butter-tricks/` 共 18 招：卡片的 `data-lv` 是難度（1 入門、2 初級、3 中級），`yaw` 是橫滑招式的鏡頭角度。真人影片連回原作者的 YouTube，清單參考らくスノ，頁面要保留出處
