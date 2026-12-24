@@ -60,6 +60,12 @@ def gz(n):
     return S[(n - 1) // 10] + S[(n - 1) % 10]
 
 
+def lot_og(n):
+    """單籤頁的分享圖，由 og_lots.py 產生"""
+    assert (R / 'og' / f'{n}.jpg').exists(), f'缺分享圖：python3 fortune-slip/_build/og_lots.py {n}'
+    return f'{URL}og/{n}.jpg'
+
+
 def page(kind, path, title, desc, body, gt, ld=None, n=None):
     """kind：home／lot／draw／book。draw、book 會寫下私人內容：不放 Drive、AdSense；book 另加 noindex。全遊戲都不放 Clarity。"""
     private = kind == 'book'
@@ -87,10 +93,10 @@ def page(kind, path, title, desc, body, gt, ld=None, n=None):
         '<meta property="og:locale" content="zh_TW">',
         f'<meta property="og:title" content="{e(title)}">',
         f'<meta property="og:description" content="{e(desc)}">',
-        f'<meta property="og:image" content="{OG}">',
+        f'<meta property="og:image" content="{lot_og(n) if n else OG}">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
-        '<meta property="og:image:alt" content="編織日和小遊戲：籤詩日和，關帝靈籤 100 首白話解籤">',
+        f'<meta property="og:image:alt" content="{e(f"雷雨師一百籤第{cn(n)}首：" + "，".join(P[n - 1])) if n else "編織日和小遊戲：籤詩日和，關帝靈籤 100 首白話解籤"}">',
         '<meta name="twitter:card" content="summary_large_image">',
         '<meta name="theme-color" content="#c23a22">',
         '<link rel="icon" href="/icons/favicon.ico?v=2" sizes="any">',
@@ -191,7 +197,8 @@ def build_home():
 </div>
 <section class="about"><h2>這裡查的是哪一種籤？</h2><p>是雷雨師一百籤，也叫關帝靈籤、關聖帝君一百籤，台灣許多主祀關聖帝君的廟都用這一套，行天宮的籤詩也是。各廟用字可能不同，請以你手上的籤紙為準。</p>
 <h2>「讀詩猜意思」是線上求籤嗎？</h2><p>不是。它是認識籤詩的小遊戲，開到哪一格是隨機的，和你的運勢沒有關係。拉環和朱印的顏色只記錄你讀過哪些，不分好籤壞籤。想抽籤問事情，可以到<a href="/fortune-slip/draw/">線上擲筊求籤</a>，或到廟裡好好說給神明聽。</p>
-<h2>求到的籤可以記下來嗎？</h2><p>可以。<a href="/fortune-slip/book/">我的籤詩帖</a>可以寫下當時問的事，約好一個日子回來看。內容只存在你的裝置裡。</p></section>
+<h2>求到的籤可以記下來嗎？</h2><p>可以。<a href="/fortune-slip/book/">我的籤詩帖</a>可以寫下當時問的事，約好一個日子回來看。內容只存在你的裝置裡。</p>
+<h2>第一次到行天宮求籤，要注意什麼？</h2><p>先稟告、擲到聖筊再抽籤，抽到後再擲筊確認。台北本宮農曆初一、十五暫停求籤，2027 年的暫停日期整理在<a href="https://knittinghiyori.com/hsing-tian-kong-fortune-slip-guide/">行天宮求籤流程與時間</a>。</p></section>
 <section class="all"><h2>雷雨師一百籤 100 首原文</h2><p>100 首都有白話解釋和典故，點籤號就能看。</p><ol>{''.join(poems)}</ol></section>
 <script type="application/json" id="gist">{gist}</script>'''
     ld = {'@context': 'https://schema.org', '@graph': [
@@ -224,9 +231,9 @@ def build_lots():
 <h2>你問的是</h2><div class="ask" role="tablist" aria-label="你問的是" hidden></div><div class="ans">{ask}</div>
 <h2>典故：{a['storyT']}</h2><p>{a['story']}</p>
 <h2>今天可以做的一件事</h2><p>{a['act']}</p>
-<div class="tie"><h2>這是你求到的籤嗎？</h2><p>把問的事寫進籤詩帖，過一陣子再回來看走到哪了。</p><a class="go" href="/fortune-slip/book/#n={n}">記下這首籤</a></div></article></div>'''
+<div class="tie"><h2>這是你求到的籤嗎？</h2><p>把問的事寫進籤詩帖，過一陣子再回來看走到哪了。</p><a class="go" href="/fortune-slip/book/#n={n}">記下這首籤</a><p class="away">還想問別的事？<a href="/fortune-slip/draw/">線上擲筊求籤</a><br>要到廟裡求籤，先看<a href="https://knittinghiyori.com/hsing-tian-kong-fortune-slip-guide/">行天宮求籤流程與時間</a></p></div></article></div>'''
         ld = {'@context': 'https://schema.org', '@graph': [
-            {'@type': 'Article', 'headline': f'雷雨師第 {n} 籤解籤：{p[0]}', 'description': desc, 'url': u, 'mainEntityOfPage': u, 'image': OG, 'inLanguage': 'zh-Hant',
+            {'@type': 'Article', 'headline': f'雷雨師第 {n} 籤解籤：{p[0]}', 'description': desc, 'url': u, 'mainEntityOfPage': u, 'image': lot_og(n), 'inLanguage': 'zh-Hant',
              'datePublished': DATE, 'dateModified': MOD, 'author': PUB, 'publisher': PUB}, crumbs((f'第 {n} 首', u))]}
         page('lot', f'guandi/{n}/', f'雷雨師第 {n} 籤解籤：{p[0]}｜關帝靈籤白話與典故', desc, body, f'關帝第{n}籤', ld, n)
     return ids
