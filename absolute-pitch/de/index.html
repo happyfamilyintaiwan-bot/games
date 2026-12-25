@@ -715,7 +715,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
       <div>
         <h3>Letzte 8 Wochen</h3>
         <div class="heatwrap">
-          <div class="wk" aria-hidden="true"><span>M</span><span></span><span>W</span><span></span><span>F</span><span></span><span>S</span></div>
+          <div class="wk" aria-hidden="true"><span>M</span><span></span><span>M</span><span></span><span>F</span><span></span><span>S</span></div>
           <div class="heat" id="heat" aria-label="Antworten pro Tag in den letzten 8 Wochen"></div>
         </div>
         <div class="legend">Weniger <i style="background:#eef0f3"></i><i style="background:#cdd0d8"></i><i style="background:#8b8f9c"></i><i style="background:#16161a"></i> Mehr (100+)</div>
@@ -1546,9 +1546,9 @@ function drawChart(){
   if(TS.length>1)s+='<path d="'+path+'" fill="none" stroke="#16161a" stroke-width="1.8" stroke-linejoin="round"/>';
   TS.forEach(function(t,i){var lastPt=i===TS.length-1;s+='<circle cx="'+X(i)+'" cy="'+Y(t.acc)+'" r="'+(lastPt?4:2.6)+'" fill="'+(lastPt?'#16161a':'#ffffff')+'" stroke="#16161a" stroke-width="1.5"/>'});
   var lt=TS[TS.length-1],lx=X(TS.length-1),ly=Y(lt.acc);
-  s+='<text class="lab" x="'+(TS.length===1?lx+8:lx-8)+'" y="'+(ly<Tp+14?ly+16:ly-9)+'" text-anchor="'+(TS.length===1?'start':'end')+'">'+lt.acc+'%</text>';
-  s+='<text x="'+L+'" y="'+(H-4)+'">'+TS[0].d.slice(5).replace('-','/')+'</text>';
-  if(TS.length>1)s+='<text x="'+(W-Rm)+'" y="'+(H-4)+'" text-anchor="end">'+lt.d.slice(5).replace('-','/')+'</text>';
+  s+='<text class="lab" x="'+(TS.length===1?lx+8:lx-8)+'" y="'+(ly<Tp+14?ly+16:ly-9)+'" text-anchor="'+(TS.length===1?'start':'end')+'">'+String(lt.acc).replace('.',',')+'\u00a0%</text>';
+  s+='<text x="'+L+'" y="'+(H-4)+'">'+TS[0].d.slice(8)+'.'+TS[0].d.slice(5,7)+'.'+'</text>';
+  if(TS.length>1)s+='<text x="'+(W-Rm)+'" y="'+(H-4)+'" text-anchor="end">'+lt.d.slice(8)+'.'+lt.d.slice(5,7)+'.'+'</text>';
   box.innerHTML=s+'</svg>';
 }
 
