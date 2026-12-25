@@ -167,9 +167,21 @@ body{padding:8px 12px 32px;font-family:"Noto Sans",system-ui,sans-serif;line-hei
 @media(max-width:400px){.langs a{padding:0 6px}.kh-brand{font-size:13px;letter-spacing:0;gap:7px}.kh-brand-row{gap:4px}}
 @media(min-width:720px){.bt .two canvas{height:330px}}
 </style>
+<style>
+/* 兩頁圖解互相切換：現在這頁是深色，另一頁是橘色大按鈕 */
+.gs{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:760px;margin:10px auto 0}
+.gs>*{display:grid;place-items:center;min-height:50px;box-sizing:border-box;border-radius:14px;padding:6px 8px;font-size:17px;line-height:1.25;font-weight:900;text-align:center}
+.gs b{border:2px solid #10303f;color:#10303f;background:#fff}
+.gs a{background:#f4581c;color:#10212a;text-decoration:none}
+.gs a:hover,.bt .go:hover{background:#ff7038}
+.gs a:focus-visible{outline:3px solid #1d6c93;outline-offset:2px}
+.bt .gos{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:480px){.bt .gos .go{flex:1 1 100%;box-sizing:border-box;text-align:center}}
+</style>
 </head>
 <body>
 <div class="kh-brand-row"><a class="kh-brand" href="https://games.knittinghiyori.com/" data-cta="brand_hub" data-cta-type="game"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt="">編織日和<span class="kh-brand-sub"> · Games</span></a><nav class="langs" aria-label="Language"><a href="https://games.knittinghiyori.com/snowboard-game/basics/" hreflang="zh-Hant" lang="zh-Hant" data-lang-link="zh">中文</a><a href="https://games.knittinghiyori.com/snowboard-game/basics/en/" hreflang="en" lang="en" data-lang-link="en" aria-current="page">EN</a><a href="https://games.knittinghiyori.com/snowboard-game/basics/ja/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a></nav></div>
+<nav class="gs" aria-label="Animated guides"><b aria-current="page">The basics</b><a href="/snowboard-game/butter-tricks/en/" data-cta="guide_tab" data-cta-type="article">18 butter tricks →</a></nav>
 <main class="bt">
 <h1><span>Snowboard basics,</span> <span>animated:</span> <span>falling leaf to carving</span></h1>
 <p class="lead">Which edge are you on, and where is the board going? Pause any move and look.</p>
@@ -190,7 +202,7 @@ body{padding:8px 12px 32px;font-family:"Noto Sans",system-ui,sans-serif;line-hei
 <p class="vid"><a href="https://www.youtube.com/watch?v=PRyQXSZfO0A" rel="noopener" target="_blank" data-cta="video_link" data-cta-type="other">Watch a real rider: SnowProfessor, Starting, Stopping &amp; Getting Up (YouTube)</a></p>
 <p class="meta"><span>Control stage in CASI’s Level 1 course</span><span class="ref">Sources <a href="#s1">1</a>, <a href="#s2">2</a>, <a href="#s3">3</a></span><span><a href="mailto:newsletters@knittinghiyori.com?subject=Snowboard%20basics%20feedback%3A%20Sideslip" data-cta="feedback_email" data-cta-type="other">Something off? Tell me</a></span></p>
 </section>
-<details class="how"><summary>How to read the animations</summary><p>You’re standing downhill, looking up as the rider comes toward you. The yellow end is the nose. The label at top left shows the working edge. The small map shows the whole track: <b style="color:#1d6c93">blue is heelside</b>, <b style="color:#d3410d">orange is toeside</b>, gray is a flat board.</p></details><p class="prog" id="prog" role="status" data-next="/snowboard-game/en/" data-next-name="Play Eyes Up!"></p>
+<details class="how"><summary>How to read the animations</summary><p>You’re standing downhill, looking up as the rider comes toward you. The yellow end is the nose. The label at top left shows the working edge. The small map shows the whole track: <b style="color:#1d6c93">blue is heelside</b>, <b style="color:#d3410d">orange is toeside</b>, gray is a flat board.</p></details><p class="prog" id="prog" role="status" data-next="/snowboard-game/butter-tricks/en/" data-next-name="18 butter tricks, animated"></p>
 <section class="card" id="catch-edge" data-move="okH" data-two="cxH">
 <h2 style="margin-top:0">Why you catch an edge</h2>
 <p>Same slope, same slide. Let the board go too flat and the downhill edge can dig in.</p>
@@ -285,9 +297,9 @@ body{padding:8px 12px 32px;font-family:"Noto Sans",system-ui,sans-serif;line-hei
 <p>Your first turns will be skidded, and that’s fine. Skidding is how you control your speed. <span class="ref">Sources <a href="#s7">7</a>, <a href="#s5">5</a>, <a href="#s13">13</a>, <a href="#s8">8</a></span></p>
 <div class="tw"><table><thead><tr><th></th><th>Skidded turn</th><th>Carved turn</th></tr></thead><tbody>
 <tr><td>Tail</td><td>Slides out wider than the nose</td><td>Follows the nose</td></tr><tr><td>Track</td><td>Wide smear</td><td>Thin line</td></tr><tr><td>Speed</td><td>Slows you as you turn</td><td>Keeps most of your speed</td></tr></tbody></table></div>
-<h2>Take a break</h2>
-<p>Eyes Up! is a 45-second snowboard game I made after a first lesson spent staring at my feet.</p>
-<p><a class="go" href="/snowboard-game/en/" data-cta="body_play" data-cta-type="game">Play Eyes Up!</a></p>
+<h2>Turning already? Here’s what’s next</h2>
+<p>Presses, 180s and butters are the next thing to play with on a mellow run. Or take a break: Eyes Up! is a 45-second snowboard game I made after a first lesson spent staring at my feet.</p>
+<p class="gos"><a class="go" href="/snowboard-game/butter-tricks/en/" data-cta="next_guide" data-cta-type="article">See 18 butter tricks</a><a class="go" href="/snowboard-game/en/" data-cta="body_play" data-cta-type="game">Play Eyes Up!</a></p>
 <h2>Questions</h2>
 <details data-q="order"><summary>What order should I learn snowboard basics in?</summary><p>A common order is sideslip, falling leaf, J-turn, C-turn, linked turns, then carving. Programs differ. CASI’s course does a J-turn early, goes back to sideslipping and the pendulum, then returns to J-turns. Follow your instructor.</p></details><details data-q="upper"><summary>Should I turn with my shoulders or my feet?</summary><p>The sources disagree. CASI starts turns with the hips, knees and ankles, and SnowProfessor says to skip the arms and use your feet. Mount Shasta’s manual has beginners lead with their eyes and shoulders. They do agree that you should look where you want to go.</p></details><details data-q="catch"><summary>Why do I keep catching an edge?</summary><p>The downhill edge digs into the snow and throws you downhill. It usually happens when the board is too flat in a sideslip, or when you go for the new edge too early in a turn.</p></details><details data-q="gear"><summary>What protection should a beginner wear?</summary><p>Burton lists a properly fitted helmet as basic gear. It also suggests impact shorts, with wrist guards and knee pads as extras.</p></details>
 <h2>Where this comes from</h2>
