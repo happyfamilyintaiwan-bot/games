@@ -13,6 +13,10 @@
 <link rel="alternate" hreflang="ja" href="https://games.knittinghiyori.com/absolute-pitch/ja/">
 <link rel="alternate" hreflang="ko" href="https://games.knittinghiyori.com/absolute-pitch/ko/">
 <link rel="alternate" hreflang="es" href="https://games.knittinghiyori.com/absolute-pitch/es/">
+<link rel="alternate" hreflang="de" href="https://games.knittinghiyori.com/absolute-pitch/de/">
+<link rel="alternate" hreflang="fr" href="https://games.knittinghiyori.com/absolute-pitch/fr/">
+<link rel="alternate" hreflang="pt-BR" href="https://games.knittinghiyori.com/absolute-pitch/pt/">
+<link rel="alternate" hreflang="it" href="https://games.knittinghiyori.com/absolute-pitch/it/">
 <link rel="alternate" hreflang="x-default" href="https://games.knittinghiyori.com/absolute-pitch/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="編織日和小遊戲">
@@ -20,10 +24,14 @@
 <meta property="og:description" content="照研究的方法練：一次一個音、噪音遮蔽、12 音驗收。每天 10 分鐘，看自己能解鎖幾個音。">
 <meta property="og:url" content="https://games.knittinghiyori.com/absolute-pitch/">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="it_IT">
 <meta property="og:image" content="https://games.knittinghiyori.com/absolute-pitch/og-2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,10 +89,19 @@ p{margin:0}
 @media(max-width:400px){.kh-brand-sub{display:none}}
 .mark{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:1.05rem}
 .mark svg{flex:none}
-.langs{display:flex;align-items:center;gap:2px;font-size:.85rem;flex-shrink:0;white-space:nowrap}
-.langs a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--ink-2);text-decoration:none;border-radius:999px}
-.langs a:hover{color:var(--ink);background:var(--well)}
-.langs a[aria-current="page"]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+/* 語言選單（🌐）與最上面的一行邀請：程式在 /lib/hy-lang.js（2026-12-26） */
+.langs{position:relative;font-size:.88rem;flex-shrink:0}
+.lang-menu>summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:999px;cursor:pointer;list-style:none;color:var(--ink);font-weight:700;white-space:nowrap}
+.lang-menu>summary::-webkit-details-marker{display:none}
+.lang-menu>summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(45deg);margin-left:2px}
+.lang-menu>summary:hover,.langs a:hover{background:var(--well)}
+.lang-list{position:absolute;right:0;top:100%;z-index:30;display:grid;grid-template-columns:repeat(2,minmax(8em,1fr));gap:2px;padding:8px;background:var(--paper);border:1px solid var(--rule);border-radius:16px;box-shadow:0 8px 28px rgba(22,22,26,.14)}
+.langs a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink-2);text-decoration:none;border-radius:10px;white-space:nowrap}
+.langs a[aria-current="page"]{color:var(--ink);font-weight:700;background:var(--well)}
+.lang-invite{display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 8px 4px 16px;background:var(--well);color:var(--ink);font-size:.92rem;line-height:1.5}
+.lang-invite p{margin:0}
+.lang-invite a{color:inherit;font-weight:700;text-underline-offset:4px;display:inline-block;padding:8px 2px}
+.lang-invite button{flex:none;width:44px;height:44px;border:0;background:none;color:inherit;font-size:1rem;cursor:pointer}
 
 /* 首屏 */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-areas:"intro room" "stats room";grid-template-rows:1fr 1fr;column-gap:56px;row-gap:30px;padding-block:52px 80px}
@@ -569,7 +586,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
   <header class="top">
     <div class="kh-brand-row">
       <a class="kh-brand" href="https://games.knittinghiyori.com/" data-cta="brand_hub" data-cta-type="game"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt=""><span>編織日和<span class="kh-brand-sub">・小遊戲</span></span></a>
-      <nav class="langs" aria-label="語言"><a href="https://games.knittinghiyori.com/absolute-pitch/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang-link="zh" aria-current="page">中文</a><a href="https://games.knittinghiyori.com/absolute-pitch/en/" hreflang="en" lang="en" data-lang-link="en">EN</a><a href="https://games.knittinghiyori.com/absolute-pitch/ja/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a><a href="https://games.knittinghiyori.com/absolute-pitch/ko/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a><a href="https://games.knittinghiyori.com/absolute-pitch/es/" hreflang="es" lang="es" data-lang-link="es">ES</a></nav>
+      <nav class="langs" aria-label="語言"><details class="lang-menu"><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg><span>繁體中文</span></summary><div class="lang-list"><a href="https://games.knittinghiyori.com/absolute-pitch/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang-link="zh" aria-current="page">繁體中文</a><a href="https://games.knittinghiyori.com/absolute-pitch/en/" hreflang="en" lang="en" data-lang-link="en">English</a><a href="https://games.knittinghiyori.com/absolute-pitch/ja/" hreflang="ja" lang="ja" data-lang-link="ja">日本語</a><a href="https://games.knittinghiyori.com/absolute-pitch/ko/" hreflang="ko" lang="ko" data-lang-link="ko">한국어</a><a href="https://games.knittinghiyori.com/absolute-pitch/es/" hreflang="es" lang="es" data-lang-link="es">Español</a><a href="https://games.knittinghiyori.com/absolute-pitch/de/" hreflang="de" lang="de" data-lang-link="de">Deutsch</a><a href="https://games.knittinghiyori.com/absolute-pitch/fr/" hreflang="fr" lang="fr" data-lang-link="fr">Français</a><a href="https://games.knittinghiyori.com/absolute-pitch/pt/" hreflang="pt-BR" lang="pt-BR" data-lang-link="pt">Português</a><a href="https://games.knittinghiyori.com/absolute-pitch/it/" hreflang="it" lang="it" data-lang-link="it">Italiano</a></div></details></nav>
     </div>
     <div class="mark">
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#16161a" stroke-width="1.6"/><circle cx="13" cy="2" r="2.2" fill="#C34F4B"/><circle cx="22.5" cy="18.5" r="2.2" fill="#33903C"/><circle cx="3.5" cy="18.5" r="2.2" fill="#4E75D2"/></svg>
@@ -1699,6 +1716,7 @@ paintWheel();render();sizeScope();
 })();
 </script>
 
+<script src="/lib/hy-lang.js" defer></script>
 <script src="/lib/hy-fav.js" defer></script>
 <script src="/lib/hy-next.js" defer></script>
 </body>
