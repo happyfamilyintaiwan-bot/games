@@ -133,7 +133,9 @@ if(typeof document!=='undefined'&&!window.SG_NOAUTO){
  /* 打勾進度：只存在這台裝置的 localStorage（sg_basics） */
  const KEY='sg_basics',box=[...document.querySelectorAll('[data-done]')],st=document.getElementById('prog');let done=[];try{done=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}if(!Array.isArray(done))done=[];
  const P=TX.prog||{none:'練會一個，就在那張卡片打勾。進度只存在這台裝置。',some:'已打勾 {n}／{t}，下一個：',all:'{t} 個動作都打勾了！換平花試試：'};
- const prog=()=>{const n=box.filter(b=>b.checked).length,nx=box.find(b=>!b.checked);box.forEach(b=>{const a=document.querySelector('.toc a[href="#'+b.dataset.done+'"]');if(a)a.classList.toggle('did',b.checked)});
+ const up=document.querySelector('.up'),tc=document.getElementById('moves');
+ if(up&&tc&&window.IntersectionObserver)new IntersectionObserver(e=>up.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)).observe(tc);
+ const prog=()=>{const n=box.filter(b=>b.checked).length,nx=box.find(b=>!b.checked);box.forEach(b=>{(b.dataset.done==='fall'?['fall','fall-forward','get-up']:[b.dataset.done]).forEach(d=>{const a=document.querySelector('.toc a[href="#'+d+'"]');if(a)a.classList.toggle('did',b.checked)})});
   st.textContent=(n===0?P.none:nx?P.some:P.all).replace('{n}',n).replace('{t}',box.length);if(n){const a=document.createElement('a');if(nx){a.href='#'+nx.dataset.done;a.textContent=nx.dataset.name}else{a.href=st.dataset.next;a.textContent=st.dataset.nextName;a.dataset.cta='progress_next';a.dataset.ctaType='article'}st.append(a)}};
  if(st){box.forEach(b=>{b.checked=done.includes(b.dataset.done);b.onchange=()=>{try{localStorage.setItem(KEY,JSON.stringify(box.filter(x=>x.checked).map(x=>x.dataset.done)))}catch(e){}prog();ev('game_settings',{option:(b.checked?'done_':'undo_')+b.dataset.done.replace(/-/g,'_')})}});prog()}
  document.querySelectorAll('[data-lang-link]').forEach(a=>a.addEventListener('click',()=>ev('lang_switch',{source:'header',from_lang:TX.lang||'zh-Hant'})));
