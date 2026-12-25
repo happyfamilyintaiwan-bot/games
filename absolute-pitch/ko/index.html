@@ -461,7 +461,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
    },
    {
     "@type": "Offer",
-    "name": "한 번 결제 (12음 전체)",
+    "name": "1회 결제 (12음 전체)",
     "price": "19.99",
     "priceCurrency": "USD"
    }
@@ -487,7 +487,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
     "name": "절대음감이란 무엇인가요?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "절대음감은 기준음 없이 음의 이름을 맞히는 능력이에요. 예를 들어 소리를 듣는 순간 F♯(파♯)인지 아는 거예요. 흔히 1만 명 중 1명 정도로 추정하고, 음악 전공자 중에는 더 많아요."
+     "text": "절대음감은 기준음 없이 음의 이름을 맞히는 능력이에요. 예를 들어 소리를 듣는 순간 파♯(F♯)인지 아는 거예요. 흔히 1만 명 중 1명 정도로 추정하고, 음악 전공자 중에는 더 많아요."
     }
    },
    {
@@ -572,7 +572,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
     <div class="intro">
       <h1 class="kicker">절대음감 테스트: 12음을 모두 맞힐 수 있나요?</h1>
       <p class="display"><span>한 음을 듣고</span><span>이름을 맞혀요.</span></p>
-      <p class="lede">기준음 없이 귀로만 C(도)와 F♯(파♯)을 구별해요. 연구에 따르면 <b>일부 성인은 20여 시간의 체계적인 훈련만으로</b> 타고난 절대음감과 비슷한 수준에 도달했어요. 이 게임도 같은 방법으로, 한 음씩 훈련해요.</p>
+      <p class="lede">기준음 없이 귀로만 도(C)와 파♯(F♯)을 구별해요. 연구에 따르면 <b>일부 성인은 20여 시간의 체계적인 훈련만으로</b> 타고난 절대음감과 비슷한 수준에 도달했어요. 이 게임도 같은 방법으로, 한 음씩 훈련해요.</p>
       <!-- 2026-12-16 Alison：開頭主力推下載 App（遊戲區照舊）；cta_id app_download_top，ct=webpage-pitch-top；Android 由 appLine() 改連 Google Play -->
       <p class="ap-top" id="apTop"><span>📱 <b>앱 버전</b>: 매일 알림, 오프라인 사용, 브라우저에 지워지지 않는 기록. 12음 테스트는 앱에서도 무료예요.</span><a class="ap-top__btn os-noandroid" id="apTopLink" href="https://apps.apple.com/kr/app/apple-store/id6822936709?pt=129119700&amp;ct=webpage-pitch-top&amp;mt=8" target="_blank" rel="noopener" data-cta="app_download_top" data-cta-type="other">App Store에서 받기 →</a><a class="ap-top__btn os-noios" href="https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&amp;hl=ko&amp;referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch%26utm_content%3Dko%26utm_campaign%3Dtop" target="_blank" rel="noopener" data-cta="android_download" data-cta-type="other">Google Play에서 받기 →</a></p>
     </div>
@@ -590,12 +590,12 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
     <div class="room" id="room">
       <div class="room-head">
         <span class="mode" id="modeLabel">훈련</span>
-        <span class="room-sub" id="roomSub">들리는 음의 이름을 누르세요. 아직 열리지 않은 음이면 ‘기타’를 누르세요.</span>
+        <span class="room-sub" id="roomSub">들리는 음의 이름을 누르세요. 아직 열리지 않은 음이면 ‘다른 음’을 누르세요.</span>
       </div>
 
       <div class="newbie" id="newbie" hidden>
         <p class="nb-t">처음이신가요? 이렇게 시작하세요</p>
-        <ol><li>이어폰을 끼고 음량을 절반 정도로 맞춰요</li><li>먼저 ‘절대음감 테스트’로 지금 실력을 확인해요 (36문제, 약 3분)</li><li>그다음 ‘훈련 시작’을 누르면 첫 음 C(도)부터 배워요. C가 아닌 음이 들리면 ‘기타’를 누르세요</li></ol>
+        <ol><li>이어폰을 끼고 음량을 절반 정도로 맞춰요</li><li>먼저 ‘절대음감 테스트’로 지금 실력을 확인해요 (36문제, 약 3분)</li><li>그다음 ‘훈련 시작’을 누르면 첫 음 도(C)부터 배워요. 도가 아닌 음이 들리면 ‘다른 음’을 누르세요</li></ol>
         <div class="nb-btns"><button class="btn" type="button" data-nb="test">절대음감 테스트</button><button class="btn line" type="button" data-nb="train">훈련 시작</button></div>
       </div>
 
@@ -603,7 +603,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
         <svg class="ring draw" id="ring" viewBox="0 0 100 100" aria-hidden="true"></svg>
         <canvas id="scope" aria-hidden="true"></canvas>
         <div class="fb" id="fb" aria-hidden="true"></div>
-        <button class="other" id="otherBtn" type="button">기타</button>
+        <button class="other" id="otherBtn" type="button">다른 음</button>
       </div>
       <p class="status" id="status" aria-live="polite">이어폰을 끼고 ‘훈련 시작’을 누르세요</p>
 
@@ -611,7 +611,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
 
       <div class="meters" id="meters">
         <div id="mAcc"><b>—</b>최근 20문제 정답률</div>
-        <div id="mRt"><b>—</b>반응 시간 중앙값</div>
+        <div id="mRt"><b>—</b>보통 반응 시간</div>
         <div class="next" id="mNext"><b>G</b>다음에 열릴 음</div>
       </div>
 
@@ -633,6 +633,12 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
             <option value="sine">순음</option>
           </select>
         </label>
+        <label id="nameOptWrap">음이름
+          <select id="nameOpt">
+            <option value="hangul">도 레 미</option>
+            <option value="letter">C D E</option>
+          </select>
+        </label>
       </div>
       <p class="sound-tip">소리를 켜 주세요. 이어폰을 쓰면 가장 잘 들려요. iPhone은 무음 모드를 꺼 주세요.</p>
 
@@ -650,7 +656,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
   <aside class="ap-early" id="apEarly" aria-labelledby="apEarlyT">
     <p class="ae-t" id="apEarlyT">📱 기록 걱정 없이 매일 연습하려면 앱으로 (iPhone, Android)</p>
     <dl class="ae-cmp"><div><dt>웹 (지금 이 페이지)</dt><dd>12음 모두 무료<br>기록은 브라우저에 저장되어 지워질 수 있어요. 광고 있음</dd></div><div><dt>앱 (iPhone, iPad, Mac, Android)</dt><dd>매일 알림, 오프라인 사용<br><span class="os-apple">iCloud 백업, </span>광고 없음</dd></div></dl>
-    <div class="ae-price ae-plans"><div class="ae-plan"><span class="ae-n">무료</span><span class="ae-p">₩0</span><ul><li>처음 3음</li><li>웹 기록 가져오기</li></ul></div><div class="ae-plan ae-plan--best"><span class="ae-n">한 번 결제</span><span class="ae-p">₩33,000<small>1회</small></span><ul><li>12음 전체, 계속 사용</li><li>구독 없음, 자동 결제 없음</li></ul></div></div>
+    <div class="ae-price ae-plans"><div class="ae-plan"><span class="ae-n">무료</span><span class="ae-p">₩0</span><ul><li>처음 3음</li><li>웹 기록 가져오기</li></ul></div><div class="ae-plan ae-plan--best"><span class="ae-n">정식 버전</span><span class="ae-p">₩33,000<small>1회 결제</small></span><ul><li>12음 전체, 계속 사용</li><li>구독 없음, 자동 결제 없음</li></ul></div></div>
     <p class="ae-price ae-fine">Van Hedger, Wong 등의 성인 훈련 연구를 바탕으로 만들었어요. 실제 가격은 App Store나 Google Play에서 확인하세요.</p>
     <div class="ae-btns"><a class="btn os-noandroid" href="https://apps.apple.com/kr/app/apple-store/id6822936709?pt=129119700&amp;ct=webpage-pitch-card&amp;mt=8" target="_blank" rel="noopener" data-cta="app_download_game" data-cta-type="other" id="apLineLink">App Store에서 받기 →</a><a class="btn os-noios" href="https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&amp;hl=ko&amp;referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch%26utm_content%3Dko%26utm_campaign%3Dcard" target="_blank" rel="noopener" data-cta="android_download" data-cta-type="other">Google Play에서 받기 →</a><a class="inl" href="#compare">자세히 비교하기</a><a class="inl" href="https://knittinghiyori.com/ko/apps/absolute-pitch/" target="_blank" rel="noopener" data-cta="app_intro" data-cta-type="article">앱 소개</a></div>
   </aside>
@@ -734,7 +740,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
       <div>
         <h3>연구에서 가져온 7가지 방법</h3>
         <ul class="methods">
-          <li><b>한 음씩 늘리기</b><span>한 음으로 시작하고 나머지는 모두 ‘기타’로 답해요. 20문제 정답률 90%와 충분히 빠른 반응을 채워야 새 음이 열려요.</span></li>
+          <li><b>한 음씩 늘리기</b><span>한 음으로 시작하고 나머지는 모두 ‘다른 음’으로 답해요. 20문제 정답률 90%와 충분히 빠른 반응을 채워야 새 음이 열려요.</span></li>
           <li><b>건반이 아니라 음이름 익히기</b><span>같은 음이 세 옥타브에서 무작위로 나와요. 그래서 높낮이가 아니라 음 고유의 색깔을 기억하게 돼요.</span></li>
           <li><b>상대음감으로 풀지 못하게 하기</b><span>음 사이에 1초쯤 잡음을 넣어서 앞의 음과 비교해 답을 추측하지 못하게 해요.</span></li>
           <li><b>한 번만 듣기</b><span>다시 듣기 없이 듣는 순간 답해요. 연구에서 쓰는 절대음감 테스트도 다시 들려주지 않아요. 틀렸을 때만 내가 누른 음과 정답을 이어서 들려드려요. 음을 먼저 익히고 싶다면 시작 전에 ‘먼저 들어 보기’를 누르세요. 점수는 매기지 않아요.</span></li>
@@ -762,7 +768,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
       <div class="tablebox cmp">
         <table>
           <thead><tr><th scope="col">기능</th><th scope="col">웹</th><th scope="col">앱 (무료)</th><th scope="col">앱 (정식 버전)</th></tr></thead>
-          <tbody><tr><td>가격</td><td>무료</td><td>무료 다운로드</td><td>한 번 결제, 구독 없음</td></tr><tr><td>훈련할 수 있는 음</td><td>12음 전체</td><td>처음 3음 (C, G, E)</td><td>12음 전체</td></tr><tr><td>12음 절대음감 테스트</td><td>✓</td><td>✓ 무제한</td><td>✓ 무제한</td></tr><tr><td>먼저 들어 보기 (열린 음 듣기)</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>12음 도감 (모든 음 듣기)</td><td>—</td><td>—</td><td>✓</td></tr><tr><td>오답 복습</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>매일 알림</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>12음 로드맵과 오늘의 목표 링</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>오프라인 사용, 무음 모드에서도 소리</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>기기에 기록 저장 (iCloud 백업)</td><td>브라우저에만 저장, 지워질 수 있음</td><td>✓</td><td>✓</td></tr><tr><td>광고</td><td>있음</td><td>없음</td><td>없음</td></tr><tr><td>웹 기록 가져오기</td><td>—</td><td>6음까지</td><td>전부</td></tr><tr><td>기기</td><td>모든 브라우저</td><td>iPhone, iPad, Mac, Android</td><td>iPhone, iPad, Mac, Android</td></tr></tbody>
+          <tbody><tr><td>가격</td><td>무료</td><td>무료 다운로드</td><td>1회 결제, 구독 없음</td></tr><tr><td>훈련할 수 있는 음</td><td>12음 전체</td><td>처음 3음 (도, 솔, 미)</td><td>12음 전체</td></tr><tr><td>12음 절대음감 테스트</td><td>✓</td><td>✓ 무제한</td><td>✓ 무제한</td></tr><tr><td>먼저 들어 보기 (열린 음 듣기)</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>12음 도감 (모든 음 듣기)</td><td>—</td><td>—</td><td>✓</td></tr><tr><td>오답 복습</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>매일 알림</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>12음 로드맵과 오늘의 목표 링</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>오프라인 사용, 무음 모드에서도 소리</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td>기기에 기록 저장 (iCloud 백업)</td><td>브라우저에만 저장, 지워질 수 있음</td><td>✓</td><td>✓</td></tr><tr><td>광고</td><td>있음</td><td>없음</td><td>없음</td></tr><tr><td>웹 기록 가져오기</td><td>—</td><td>6음까지</td><td>전부</td></tr><tr><td>기기</td><td>모든 브라우저</td><td>iPhone, iPad, Mac, Android</td><td>iPhone, iPad, Mac, Android</td></tr></tbody>
         </table>
       </div>
       <div class="cmp-go">
@@ -780,7 +786,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
     </div>
     <div class="sec-body">
       <dl class="faq">
-        <div><dt>절대음감이란 무엇인가요?</dt><dd>절대음감은 기준음 없이 음의 이름을 맞히는 능력이에요. 예를 들어 소리를 듣는 순간 F♯(파♯)인지 아는 거예요. 흔히 1만 명 중 1명 정도로 추정하고, 음악 전공자 중에는 더 많아요.</dd></div>
+        <div><dt>절대음감이란 무엇인가요?</dt><dd>절대음감은 기준음 없이 음의 이름을 맞히는 능력이에요. 예를 들어 소리를 듣는 순간 파♯(F♯)인지 아는 거예요. 흔히 1만 명 중 1명 정도로 추정하고, 음악 전공자 중에는 더 많아요.</dd></div>
         <div><dt>절대음감과 상대음감은 무엇이 다른가요?</dt><dd>상대음감은 기준이 되는 음을 알고 그 거리로 다른 음을 알아내요. 절대음감은 기준 없이 바로 음이름을 알아요. 음악을 배운 사람은 대부분 상대음감이 있지만 절대음감은 훨씬 드물어요.</dd></div>
         <div><dt>이 무료 절대음감 테스트는 어떻게 하나요?</dt><dd>설치 없이 이 페이지에서 휴대폰이나 컴퓨터로 바로 할 수 있어요. 이어폰을 끼고 ‘절대음감 테스트’를 누르세요. 12음이 여러 옥타브와 음색으로 3번씩, 모두 36문제 나와요. 정답은 알려 주지 않고 음 사이에 잡음이 있으니 첫 느낌대로 누르세요. 끝나면 12음 정답률, 반응 시간, 음별 정답률을 볼 수 있어요.</dd></div>
         <div><dt>몇 점이면 절대음감인가요?</dt><dd>연구 기준은 12음 정답률 약 90%, 2초 이내 응답이에요. 찍으면 약 8%가 나와요. ‘반음 이내’는 높은데 정답률이 낮다면, 대략적인 위치는 잡았고 정확도만 더 높이면 돼요.</dd></div>
@@ -954,12 +960,14 @@ var HY_GAME_LANG = function(){ return 'ko'; };  /* 多語遊戲改成回傳目�
 <script>
 (function(){
 var NAMES=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+/* 韓文版音名：預設「도 레 미」，可切回 C D E（2026-12-25）。App 由 window.apNames 決定，這裡不動 */
+if(!window.apNameSet){try{if(localStorage.getItem('ap-ko-names')!=='letter')throw 0}catch(e){NAMES=['도','도♯','레','레♯','미','파','파♯','솔','솔♯','라','라♯','시']}}
 var CODES=['c','cs','d','ds','e','f','fs','g','gs','a','as','b'];
 var COLORS=['#C34F4B','#BB5D00','#A27000','#798300','#33903C','#009575','#0091A4','#0085C5','#4E75D2','#8264C8','#A557AA','#BB4E7F'];
 var ORDER=[0,7,4,9,2,5,11,6,1,8,3,10]; /* 解鎖順序：先白鍵，相鄰音盡量分開 */
 var KEY='ap-dojo-v1', GOAL=100, BLOCK=20, RT_MAX=2500, MILES=[100,1000,5000,15327];
 var MILESTONE_EVENTS=[1,10,50,100,500,1000,5000,15327];
-var T={"lockedTap": "<b>{0}</b> 음은 아직 잠겨 있어요. 계속 훈련하면 열려요", "atlasAll": "12음을 모두 들어 보고 싶다면?", "atlasNow": "{0} 음을 지금 들어 보고 싶다면?", "atlasBody": " 앱의 <b>12음 도감</b>에서는 어떤 음이든 눌러서 들을 수 있어요 (정식 버전, 한 번만 결제)", "listenBtn": "먼저 들어 보기", "listenEnd": "다 들었어요", "modeListen": "먼저 들어 보기", "subListen": "열린 음을 눌러 몇 번이든 들어 보세요. 여기서는 점수를 매기지 않아요.", "listenTip": "음이름을 누르면 소리가 나요", "heard": "<b>{0}</b> · {1} Hz", "listenDone": "준비됐나요? 훈련 시작", "intro": "첫 번째 음을 만나 보세요. 이 소리가 <b>C</b>(도)예요", "introGo": "이제 직접 해 보세요. C가 들리면 C, 다른 음이면 ‘기타’를 누르세요", "qWarm": "워밍업 {0}/{1}: 어떤 음일까요? (점수 없음)", "mask": "공정한 테스트를 위해 먼저 {0}초 동안 잡음을 들려드려요. 방금 들은 음을 지우는 과정이에요", "noteAria": "음 ", "other": "기타", "bankEmptyHas": "지금은 복습할 음이 없어요. 틀린 음이 여기에 모이고, 가장 자주 헷갈리는 음이 맨 위에 나와요.", "bankEmptyNew": "틀린 음이 자동으로 여기에 모여요. 조금 연습하면 가장 자주 헷갈리는 음이 맨 위에 나와요.", "fixedN": "지금까지 {0}쌍을 바로잡았어요.", "pair": "{0}<span class=\"as\">→ 이렇게 들음</span>{1}", "worst": "전체에서 가장 자주 틀린 음: ", "sep": ", ", "reviewBtn20": "오답 복습 (20문제)", "bankFoot": "복습할 쌍 {0}개{1}. 맞힐 때마다 횟수가 하나씩 줄어요.", "bankFootFixed": ", 바로잡은 쌍 {0}개", "noise": "잡음 구간", "qTest": "36문제 중 <b class=\"num\">{0}</b>번째", "qReview": "복습: {1}문제 중 <b class=\"num\">{0}</b>번째", "qTrain": "어떤 음일까요?", "hit": "<b>정답</b> · {0}, <span class=\"num\">{1}</span> Hz, <span class=\"num\">{2}</span>초", "contrast": "{0}먼저 내가 누른 {1}, 그다음 정답 {2}<b>{3}</b>", "miss": "<b>아쉬워요</b> · 정답은 {0}{1}. 다시 들어 보세요", "missOther": " (아직 잠긴 음이라 ‘기타’)", "unlockTitle": "새로운 음이 열렸어요: {0}", "unlockText": "이제부터 이 음은 ‘기타’가 아니에요. 앞으로 몇 문제 동안 어떤 소리인지 잘 들어 보세요.", "allTitle": "12음을 모두 통과했어요", "allText": "절대음감 테스트로 연구에서 쓰는 기준에 도달했는지 확인해 보세요.", "modeTrain": "훈련", "subTrain": "들리는 음의 이름을 누르세요. 아직 열리지 않은 음이면 ‘기타’를 누르세요.", "modeTest": "절대음감 테스트", "subTest": "12음이 무작위 순서로, 여러 옥타브와 음색으로 나와요. 정답은 알려 주지 않아요. 첫 느낌대로 누르세요.", "modeReview": "복습", "subReview": "가장 자주 헷갈리는 음에 집중해요. 틀리면 내가 누른 음과 정답을 이어서 들려드려요.", "start": "훈련 시작", "cont": "훈련 이어서 하기", "paused": "일시정지했어요. 오늘 기록은 저장됐어요", "v90": "연구에서 쓰는 절대음감 기준에 도달했어요. 몇 주 뒤에 다시 테스트해서 유지되는지 확인해 보세요.", "v50": "음을 기억하는 힘이 자리 잡고 있어요. 찍어서 맞히는 수준보다 훨씬 높아요. 매일 목표를 이어 가세요.", "v20": "벌써 몇몇 음은 알아듣고 있어요. 대부분 이 단계를 거쳐 가니 계속 연습해 보세요.", "v0": "찍어서 맞히는 수준과 비슷해요. 자연스러운 출발점이고, 연구 참가자들도 여기서 시작했어요.", "rAcc": "12음 정답률", "rRt": "초 (반응 시간 중앙값)", "rNear": "반음 이내", "barsAria": "음별 정답률", "rNote": "‘반음 이내’는 높은데 정답률이 낮다면, 대략적인 위치는 잡았고 정확도만 더 높이면 돼요. 다음 테스트: {0}.", "shareResult": "테스트 결과 공유하기: 12음 정답률 {0}%", "testDone": "테스트가 끝났어요. 아래에서 결과를 확인하세요", "revTitle": "복습 완료", "revBody": "{1}문제 중 {0}문제를 맞혔어요{2}. {3}", "revFixed": " (바로잡은 쌍 {0}개)", "revLeft": "오답 노트에 {0}쌍이 남았어요. 내일 한 번 더 해 봐요.", "revClear": "오답 노트를 모두 비웠어요. 다시 훈련으로 돌아가요.", "revDone": "복습 완료", "nFirst": "처음이신가요? 먼저 <strong>절대음감 테스트</strong>(36문제, 약 3분)로 지금 실력을 확인한 다음, <strong>C</strong>부터 훈련을 시작하세요.", "nRemain": "오늘 목표까지 <strong>{0}문제</strong> 남았어요{1}.", "nStreak": ". 오늘도 하면 {0}일 연속 기록이 이어져요", "nDone": "오늘 목표를 달성했어요. <strong>내일도 오면</strong> {0}일 연속이에요.", "nTest": " 이번 주 테스트를 볼 수 있어요.", "nBank": " 오답 노트에 <strong>{0}쌍</strong>이 있어요.", "mAccN": "최근 {0}문제 정답률", "mAcc0": "최근 20문제 정답률", "mRt": "초 (반응 시간 중앙값)", "mRt0": "반응 시간 중앙값", "mNext": "다음에 열릴 음", "mAll": "<b>전체</b> 열림", "heatTip": "{0}: {1}", "trackTip": "{0}문제 풀이", "chartEmpty": "아직 테스트 점수가 없어요. 지금 한 번 해서 출발점으로 삼고, 매주 비교해 보세요.", "chartAria": "테스트 정답률 변화", "shareGame": "절대음감 훈련 중! 12음 중 {0}음을 열었어요. 어른도 절대음감을 키울 수 있을까요? 직접 해 보세요:", "shareRes": "내 절대음감 테스트 결과: {1} (12음 정답률 {0}%). 당신은 절대음감일까요? 테스트해 보세요:", "copied": "복사했어요", "testAbort": "테스트를 중단했어요. 이번 기록은 저장되지 않아요", "resetArm": "한 번 더 누르면 삭제돼요. 되돌릴 수 없어요", "resetDone": "삭제했어요", "resetStatus": "기록을 삭제했어요. C부터 다시 시작해요", "trainSub": "매일 연습, 한 음씩 차근차근", "testSub": "일주일에 한 번, 12음 전체", "fbAns": "정답", "nAfterTest": "테스트 완료! 이제 <strong>C</strong> 한 음부터 연습해 보세요. 하루 10분, 한 음씩이면 돼요.", "ansYes": "절대음감일 가능성이 매우 높아요", "ansPart": "절대음감의 특징이 조금 보여요", "ansSome": "아직 절대음감은 아니지만, 몇몇 음은 벌써 알아들어요", "ansNo": "지금은 절대음감이 아니에요 (대부분이 그래요)", "ansK": "절대음감 테스트 결과", "ansBench": "찍으면 약 8%가 나와요. 연구 기준은 12음 정답률 90%, 2초 이내 응답이에요. 한 번의 결과는 참고용이니 며칠 뒤에 다시 해 보면 더 정확해요.", "ansTrain": "도전해 볼까요? C부터 훈련 시작", "ansTrainCont": "훈련 이어서 하기", "testFirstSub": "36문제, 약 3분: 지금 실력 확인"},LANG='ko',LOC='ko-KR',PAGE_URL='https://games.knittinghiyori.com/absolute-pitch/ko/';
+var T={"lockedTap": "<b>{0}</b> 음은 아직 잠겨 있어요. 계속 훈련하면 열려요", "atlasAll": "12음을 모두 들어 보고 싶다면?", "atlasNow": "{0} 음을 지금 들어 보고 싶다면?", "atlasBody": " 앱의 <b>12음 도감</b>에서는 어떤 음이든 눌러서 들을 수 있어요 (정식 버전, 한 번만 결제)", "listenBtn": "먼저 들어 보기", "listenEnd": "다 들었어요", "modeListen": "먼저 들어 보기", "subListen": "열린 음을 눌러 몇 번이든 들어 보세요. 여기서는 점수를 매기지 않아요.", "listenTip": "음이름을 누르면 소리가 나요", "heard": "<b>{0}</b> · {1} Hz", "listenDone": "준비됐나요? 훈련 시작", "intro": "첫 번째 음을 만나 보세요. 이 소리가 <b>도</b>(C)예요", "introGo": "이제 직접 해 보세요. 도(C)가 들리면 ‘도’, 아니면 ‘다른 음’을 누르세요", "qWarm": "워밍업 {0}/{1}: 어떤 음일까요? (점수 없음)", "mask": "공정한 테스트를 위해 먼저 {0}초 동안 잡음을 들려드려요. 방금 들은 음을 지우는 과정이에요", "noteAria": "음 ", "other": "다른 음", "bankEmptyHas": "지금은 복습할 음이 없어요. 틀린 음이 여기에 모이고, 가장 자주 헷갈리는 음이 맨 위에 나와요.", "bankEmptyNew": "틀린 음이 자동으로 여기에 모여요. 조금 연습하면 가장 자주 헷갈리는 음이 맨 위에 나와요.", "fixedN": "이제 {0}쌍은 헷갈리지 않아요.", "pair": "{0}<span class=\"as\">→ 이렇게 들음</span>{1}", "worst": "전체에서 가장 자주 틀린 음: ", "sep": ", ", "reviewBtn20": "오답 복습 (20문제)", "bankFoot": "복습할 쌍 {0}개{1}. 맞힐 때마다 횟수가 하나씩 줄어요.", "bankFootFixed": ", 이제 구별하는 음 {0}쌍", "noise": "잡음 구간", "qTest": "36문제 중 <b class=\"num\">{0}</b>번째", "qReview": "복습: {1}문제 중 <b class=\"num\">{0}</b>번째", "qTrain": "어떤 음일까요?", "hit": "<b>정답</b> · {0}, <span class=\"num\">{1}</span> Hz, <span class=\"num\">{2}</span>초", "contrast": "{0}먼저 내가 누른 {1}, 그다음 정답 {2}<b>{3}</b>", "miss": "<b>아쉬워요</b> · 정답은 {0}{1}. 다시 들어 보세요", "missOther": " (아직 잠긴 음이라 ‘다른 음’)", "unlockTitle": "새로운 음이 열렸어요: {0}", "unlockText": "이제부터 이 음은 ‘다른 음’이 아니에요. 앞으로 몇 문제 동안 어떤 소리인지 잘 들어 보세요.", "allTitle": "12음을 모두 통과했어요", "allText": "절대음감 테스트로 연구에서 쓰는 기준에 도달했는지 확인해 보세요.", "modeTrain": "훈련", "subTrain": "들리는 음의 이름을 누르세요. 아직 열리지 않은 음이면 ‘다른 음’을 누르세요.", "modeTest": "절대음감 테스트", "subTest": "12음이 무작위 순서로, 여러 옥타브와 음색으로 나와요. 정답은 알려 주지 않아요. 첫 느낌대로 누르세요.", "modeReview": "복습", "subReview": "가장 자주 헷갈리는 음에 집중해요. 틀리면 내가 누른 음과 정답을 이어서 들려드려요.", "start": "훈련 시작", "cont": "훈련 이어서 하기", "paused": "일시정지했어요. 오늘 기록은 저장됐어요", "v90": "연구에서 쓰는 절대음감 기준에 도달했어요. 몇 주 뒤에 다시 테스트해서 유지되는지 확인해 보세요.", "v50": "음을 기억하는 힘이 자리 잡고 있어요. 찍어서 맞히는 수준보다 훨씬 높아요. 매일 목표를 이어 가세요.", "v20": "벌써 몇몇 음은 알아듣고 있어요. 대부분 이 단계를 거쳐 가니 계속 연습해 보세요.", "v0": "찍어서 맞히는 수준과 비슷해요. 자연스러운 출발점이고, 연구 참가자들도 여기서 시작했어요.", "rAcc": "12음 정답률", "rRt": "초 (보통 반응 시간)", "rNear": "반음 이내", "barsAria": "음별 정답률", "rNote": "‘반음 이내’는 높은데 정답률이 낮다면, 대략적인 위치는 잡았고 정확도만 더 높이면 돼요. 다음 테스트: {0}.", "shareResult": "테스트 결과 공유하기: 12음 정답률 {0}%", "testDone": "테스트가 끝났어요. 아래에서 결과를 확인하세요", "revTitle": "복습 완료", "revBody": "{1}문제 중 {0}문제를 맞혔어요{2}. {3}", "revFixed": " (새로 구별하게 된 음 {0}쌍)", "revLeft": "오답 노트에 {0}쌍이 남았어요. 내일 한 번 더 해 봐요.", "revClear": "오답 노트를 모두 비웠어요. 다시 훈련으로 돌아가요.", "revDone": "복습 완료", "nFirst": "처음이신가요? 먼저 <strong>절대음감 테스트</strong>(36문제, 약 3분)로 지금 실력을 확인한 다음, <strong>도(C)</strong>부터 훈련을 시작하세요.", "nRemain": "오늘 목표까지 <strong>{0}문제</strong> 남았어요{1}.", "nStreak": ". 오늘도 하면 {0}일 연속 기록이 이어져요", "nDone": "오늘 목표를 달성했어요. <strong>내일도 오면</strong> {0}일 연속이에요.", "nTest": " 이번 주 테스트를 볼 수 있어요.", "nBank": " 오답 노트에 <strong>{0}쌍</strong>이 있어요.", "mAccN": "최근 {0}문제 정답률", "mAcc0": "최근 20문제 정답률", "mRt": "초 (보통 반응 시간)", "mRt0": "보통 반응 시간", "mNext": "다음에 열릴 음", "mAll": "<b>전체</b> 열림", "heatTip": "{0}: {1}", "trackTip": "{0}문제 풀이", "chartEmpty": "아직 테스트 점수가 없어요. 지금 한 번 해서 출발점으로 삼고, 매주 비교해 보세요.", "chartAria": "테스트 정답률 변화", "shareGame": "절대음감 훈련 중! 12음 중 {0}음을 열었어요. 어른도 절대음감을 키울 수 있을까요? 직접 해 보세요:", "shareRes": "내 절대음감 테스트 결과: {1} (12음 정답률 {0}%). 나도 절대음감일까? 직접 테스트해 보세요:", "copied": "복사했어요", "testAbort": "테스트를 중단했어요. 이번 기록은 저장되지 않아요", "resetArm": "한 번 더 누르면 삭제돼요. 되돌릴 수 없어요", "resetDone": "삭제했어요", "resetStatus": "기록을 삭제했어요. 도(C)부터 다시 시작해요", "trainSub": "매일 연습, 한 음씩 차근차근", "testSub": "일주일에 한 번, 12음 전체", "fbAns": "정답", "nAfterTest": "테스트 완료! 이제 <strong>도(C)</strong> 한 음부터 연습해 보세요. 하루 10분, 한 음씩이면 돼요.", "ansYes": "절대음감일 가능성이 매우 높아요", "ansPart": "절대음감의 특징이 조금 보여요", "ansSome": "아직 절대음감은 아니지만, 몇몇 음은 벌써 알아들어요", "ansNo": "지금은 절대음감이 아니에요 (대부분이 그래요)", "ansK": "절대음감 테스트 결과", "ansBench": "찍으면 약 8%가 나와요. 연구 기준은 12음 정답률 90%, 2초 이내 응답이에요. 한 번의 결과는 참고용이니 며칠 뒤에 다시 해 보면 더 정확해요.", "ansTrain": "도전해 볼까요? 도(C)부터 훈련 시작", "ansTrainCont": "훈련 이어서 하기", "testFirstSub": "36문제, 약 3분: 지금 실력 확인"},LANG='ko',LOC='ko-KR',PAGE_URL='https://games.knittinghiyori.com/absolute-pitch/ko/';
 function F(s){var a=arguments;return String(s).replace(/\{(\d)\}/g,function(m,i){return a[+i+1]})}
 var INK='#16161a', IDLE='#c9ccd5';
 
@@ -1300,7 +1308,7 @@ function start(m){
   $('newbie').hidden=true;
   endListen();audio();clearTimeout(timer);hush(maskOut);maskOut=null;mode=m;$('listenBtn').hidden=true;$('result').hidden=true;$('banner').hidden=true;
   $('trainBtn').hidden=true;$('testBtn').hidden=true;$('reviewBtn').hidden=true;$('stopBtn').hidden=false;$('stopBtn').disabled=false;
-  $('noiseOpt').disabled=m==='test';
+  $('noiseOpt').disabled=m==='test';if($('nameOpt'))$('nameOpt').disabled=true;
   if(m==='test'){
     queue=[];for(var r=0;r<3;r++)for(var p=0;p<12;p++)queue.push(p);
     for(var i=queue.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=queue[i];queue[i]=queue[j];queue[j]=tmp}
@@ -1334,7 +1342,7 @@ function paintMainBtn(){
 }
 function idle(msg){focus=null;
   mode=null;waiting=false;clearTimeout(timer);endListen();hush(maskOut);maskOut=null;paintWheel();paintListen();
-  $('trainBtn').hidden=false;$('testBtn').hidden=false;$('reviewBtn').hidden=!bank().length;$('stopBtn').hidden=true;$('noiseOpt').disabled=false;
+  $('trainBtn').hidden=false;$('testBtn').hidden=false;$('reviewBtn').hidden=!bank().length;$('stopBtn').hidden=true;$('noiseOpt').disabled=false;if($('nameOpt'))$('nameOpt').disabled=false;
   $('trainLbl').textContent=trained()?T.cont:T.start;paintMainBtn();
   $('modeLabel').textContent=T.modeTrain;$('roomSub').textContent=T.subTrain;$('meters').hidden=false;
   status(msg||T.paused);render();
@@ -1661,6 +1669,9 @@ $('stopBtn').addEventListener('click',function(){stop(mode==='test'?T.testAbort:
 $('noiseOpt').checked=S.noise;
 $('noiseOpt').addEventListener('change',function(e){S.noise=e.target.checked;save();ev('game_settings',{setting:S.noise?'noise_on':'noise_off'})});
 $('timbreOpt').value=S.timbre;
+if(window.apNameSet)$('nameOptWrap').remove(); /* App 的音名切換在「앱 설정」 */
+else{$('nameOpt').value=NAMES[0]==='C'?'letter':'hangul';
+  $('nameOpt').addEventListener('change',function(e){var v=e.target.value;try{localStorage.setItem('ap-ko-names',v)}catch(x){}ev('game_settings',{setting:'names_'+v});setTimeout(function(){location.reload()},150)})}
 $('timbreOpt').addEventListener('change',function(e){S.timbre=e.target.value;save();ev('game_settings',{setting:'timbre_'+S.timbre})});
 var armed=false;
 $('resetBtn').addEventListener('click',function(){
