@@ -31,7 +31,7 @@ const saved=(ok,from)=>{if(ok)ga('event','tarot_save',{option:from});return ok};
 const pack=()=>JSON.stringify({app:'tarot-hiyori',v:1,site:'https://games.knittinghiyori.com/tarot/',...S},null,1);
 const backup=()=>{ga('event','export',{method:'copy_text'});clip(pack(),'複製好了，貼到備忘錄存起來')};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));canSave=true}catch(e){canSave=false}return canSave};
-let tt;const toast=(m,act,fn)=>{const b=$('#toast');b.innerHTML=`<div class="toast">${esc(m)}${act?`<button>${esc(act)}</button>`:''}</div>`;if(act)$('button',b).onclick=()=>{b.innerHTML='';fn()};clearTimeout(tt);tt=setTimeout(()=>b.innerHTML='',act?7000:2800)};
+let tt;const toast=(m,act,fn)=>{const b=$('#toast');b.innerHTML=`<div class="toast">${esc(m)}${act?`<button>${esc(act)}</button>`:''}</div>`;if(act)$('button',b).onclick=()=>{b.innerHTML='';fn()};clearTimeout(tt);tt=setTimeout(()=>b.innerHTML='',act?12000:2800)};
 
 const src=(id,bw,sm)=>'/tarot/img/'+(sm?'s/':'')+id+(bw?'b':'')+'.webp?v='+VER;
 /* on＝彩色；both＝黑白和彩色都載入，給「上色」動畫用；都沒有＝黑白 */
@@ -43,6 +43,21 @@ const ga=(f,...a)=>{try{hyGame[f](...a)}catch(e){}};
 const begin=o=>ga('roundStart',{option:o}), end=(n,ok)=>ga('roundEnd',{result:'complete',item_count:n,correct_count:ok}), quit=()=>ga('roundEnd',{result:'quit'});
 const ori=r=>r==='r'?'逆位':'正位';
 const cname=c=>by[c[0]].name+'（'+ori(c[1])+'）';
+/* 先載入下一題的牌圖，換題時才不會空白 */
+const warm=ids=>ids.forEach(i=>{new Image().src=src(i)});
+/* 只用鍵盤也能點牌：方向鍵移動準星，Enter 點下去。reversed＝牌是倒的；done()＝已經不用找位置 */
+const aim=(el,reversed,done)=>{let x=.5,y=.5;el.tabIndex=0;el.setAttribute('role','application');el.setAttribute('aria-label','牌面。用方向鍵移動準星，按 Enter 選擇');
+ el.insertAdjacentHTML('beforebegin','<p class="muted kbd">用方向鍵移動準星，按 Enter 選擇。</p>');
+ const cross=()=>{let c=$('.cross',el);if(!c){el.insertAdjacentHTML('beforeend','<i class="cross"></i>');c=$('.cross',el)}c.style.left=(reversed?1-x:x)*100+'%';c.style.top=(reversed?1-y:y)*100+'%'};
+ el.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key],go=e.key==='Enter'||e.key===' ';if(!d&&!go)return;
+  if(done&&done()){if(go){e.preventDefault();el.click()}return}e.preventDefault();if(d){const s=e.shiftKey?.1:.04;x=Math.max(.02,Math.min(.98,x+d[0]*s));y=Math.max(.02,Math.min(.98,y+d[1]*s*.6));return cross()}
+  cross();const r=el.getBoundingClientRect();el.dispatchEvent(new MouseEvent('click',{clientX:r.left+x*r.width,clientY:r.top+y*r.height,bubbles:true}))});
+ const off=()=>$('.cross',el)?.remove();el.addEventListener('blur',off);el.addEventListener('pointerdown',off)};
+/* 點牌放大：先看圖和線索，意思收起來，想看再打開 */
+const zoom=(id,r)=>{const c=by[id],d=document.createElement('dialog');d.className='zoom';d.setAttribute('aria-label',c.name);
+ d.innerHTML=`<div class="stack"><div class="row" style="justify-content:space-between"><h2>${c.name}，${ori(r)}</h2><button class="btn alt" id="zx">關閉</button></div>${pic(id,{on:1,r:r==='r'})}<h3>牌上的線索</h3><ul class="clues">${c.clues.map(k=>`<li><b>${k.name}</b>${k.tell}</li>`).join('')}</ul><details><summary class="link">看正位和逆位的意思</summary><p><b>正位</b>　${c.up.join('、')}。${c.upText}</p><p style="margin-top:8px"><b>逆位</b>　${c.rev.join('、')}。${c.revText}</p></details></div>`;
+ document.body.append(d);$('#zx',d).onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};d.onclose=()=>d.remove();d.showModal()};
+const zbtn=(c,o)=>`<button class="zm" data-z="${c[0]}" data-zr="${c[1]}" aria-label="放大看${by[c[0]].name}，${ori(c[1])}">${pic(c[0],{...o,on:1,r:c[1]==='r',hide:1})}</button>`;
 let cur='';
 const show=(h,tab)=>{app.innerHTML=h;$$('#nav button').forEach(b=>b.dataset.go===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.body.dataset.v=tab;delete document.body.dataset.start;scrollTo(0,cur?app.offsetTop-(innerWidth>=760?$('#nav').offsetHeight:0):0);if(cur)app.focus({preventScroll:true});cur=tab};
 /* 抽牌在 /tarot/draw/，其他都在 /tarot/ */
@@ -52,10 +67,10 @@ const go=h=>{if(ON)h==='draw'?route():location.href='/tarot/#'+h;else if(h==='dr
 /* 牌桌 */
 let group='m',tableY=0;
 const vTable=()=>{const got=g=>g.cards.filter(c=>S.learned.includes(c.id)).length,n=S.learned.length,G=GROUPS.find(g=>g.k===group);
- show(`<section class="band field"><div class="in"><div class="head"><div class="stack" style="gap:6px"><h1>塔羅日和</h1><p>點一張牌，找出三個線索，它就會變成彩色。</p></div><div class="count">${n===CARDS.length?'78 張都上色了':`已上色 ${n} / ${CARDS.length}`}</div></div>
+ show(`<section class="band field"><div class="in"><div class="head"><div class="stack" style="gap:6px"><h1>塔羅日和</h1><p>點一張牌，找出三個線索，它就會變成彩色。</p></div><div><div class="count">${n===CARDS.length?'78 張都上色了':`已上色 ${n} / ${CARDS.length}`}</div>${n<5?`<p>${n?`再 ${5-n} 張`:'先學會 5 張'}，就可以去練習看看。</p>`:''}</div></div>
  <div class="tabs" role="group" aria-label="選一組牌">${GROUPS.map(g=>`<button data-g="${g.k}" aria-pressed="${g.k===group}">${g.name}<small>${got(g)}/${g.cards.length}</small></button>`).join('')}</div>
  <p class="gnote">${G.note}</p>
- <div class="table">${G.cards.map(c=>`<button data-c="${c.id}" aria-label="${c.name}${S.learned.includes(c.id)?'，已學會':'，還沒上色'}">${pic(c.id,{on:S.learned.includes(c.id),hide:1,lazy:1,sm:1})}${c.name}</button>`).join('')}</div></div></section>
+ <div class="table">${G.cards.map(c=>`<button data-c="${c.id}" aria-label="${c.name}${S.learned.includes(c.id)?'，已學會':'，還沒上色'}">${pic(c.id,{on:S.learned.includes(c.id),hide:1,lazy:1,sm:1})}${!n&&c.id==='00'?'<span class="tip">從這張開始</span>':''}${c.name}</button>`).join('')}</div></div></section>
  <section class="band"><div class="in row" style="justify-content:space-between"><div><h2>${n?reviewText()[0]:'不想從頭開始？'}</h2><p>${n?reviewText()[1]:'練習和抽牌都可以直接玩，不用先解鎖。'}</p></div><div class="row">${n?'<button class="btn" data-go="review">去複習</button>':''}<button class="btn ${n?'alt':''}" data-go="play">去練習</button><button class="btn alt" data-go="draw">去抽牌</button></div></div></section>`,'table');
  $$('[data-c]').forEach(b=>b.onclick=()=>{tableY=scrollY;go('card-'+b.dataset.c)});if(tableY){scrollTo(0,tableY);tableY=0}
  $$('[data-g]').forEach(b=>b.onclick=()=>{group=b.dataset.g;const y=scrollY;vTable();scrollTo(0,y);$(`[data-g="${group}"]`).focus({preventScroll:true})})};
@@ -64,32 +79,32 @@ const vTable=()=>{const got=g=>g.cards.filter(c=>S.learned.includes(c.id)).lengt
 const vCard=id=>{const c=by[id],[L,T,R,B]=c.crop,mates=GROUPS.find(g=>g.k===c.g).cards;group=c.g;let step=S.learned.includes(id)?3:0,miss=0,rev=false,self=0,playing=false;
  const pos=b=>[(b[0]-L)/(R-L),(b[1]-T)/(B-T),(b[2]-L)/(R-L),(b[3]-T)/(B-T)].map(v=>Math.max(0,Math.min(1,v)));
  const mark=(b,k='')=>{const p=pos(b);return `<i class="mark ${k}" style="left:${p[0]*100}%;top:${p[1]*100}%;width:${(p[2]-p[0])*100}%;height:${(p[3]-p[1])*100}%"></i>`};
- show(`<section class="band"><div class="in"><button class="link" data-go="table">回牌桌</button><div class="look"><div id="pic">${pic(id,{on:step>2,both:1})}</div><div class="stack" id="side"></div></div></div></section>`,'table');
- const card=$('#pic .card'),side=$('#side');
+ show(`<section class="band tight"><div class="in"><div class="row top2"><button class="link" data-go="table">回牌桌</button><button class="link" id="tell">直接告訴我</button></div><div class="look"><div id="pic">${pic(id,{on:step>2,both:1})}</div><div class="stack" id="side"></div></div><p class="sr" id="live" aria-live="polite"></p></div></section>`,'table');
+ const card=$('#pic .card'),side=$('#side'),tell=$('#tell');tell.onclick=()=>found(1);aim(card,false,()=>step>2);
  const clues=n=>`<ul class="clues">${c.clues.slice(0,n).map(k=>`<li><b>${k.name}</b>${k.tell}</li>`).join('')}</ul>`;
- const draw=()=>{
-  if(step<3){const k=c.clues[step];
-   side.innerHTML=`<div class="stack ask" style="gap:8px"><div class="row" style="gap:2px 14px;align-items:baseline"><h1>${c.name}</h1><p class="muted">線索 ${step+1} / 3，直接點牌上的位置</p></div>${step?`<p class="got"><b>${c.clues[step-1].name}</b>：${c.clues[step-1].tell}</p>`:''}<p class="big" aria-live="polite">${k.ask}</p><p id="hint">${miss?'不是這裡。提示：'+k.hint+'。':''}</p></div><div><button class="btn alt" id="tell">直接告訴我</button></div>`;
-   $('#tell').onclick=()=>found(1)}
+ const draw=()=>{const fid=side.contains(document.activeElement)?document.activeElement.id:'';tell.hidden=step>2;
+  if(step<3){const k=c.clues[step],was=step?c.clues[step-1]:0;$('#live').textContent=miss?'不是這裡。提示：'+k.hint:(was?'找到'+was.name+'。'+was.tell+' ':'')+k.ask;
+   side.innerHTML=`<div class="stack ask" style="gap:8px"><div class="row" style="gap:2px 14px;align-items:baseline"><h1>${c.name}</h1><p class="muted">線索 ${step+1} / 3，直接點牌上的位置</p></div><p class="big">${k.ask}</p></div><p class="got" id="hint">${miss?'不是這裡。提示：'+k.hint+'。':was?`<b>${was.name}</b>：${was.tell}`:'點到以後，這裡會說它代表什麼。'}</p>`}
   else{const nx=[...mates.slice(mates.indexOf(c)+1),...mates,...CARDS].find(x=>!S.learned.includes(x.id));
-   card.classList.toggle('r',rev);
-   side.innerHTML=`<h1>${c.name}</h1><div class="seg" role="group" aria-label="切換正逆位"><button aria-pressed="${!rev}" id="u">正位</button><button aria-pressed="${rev}" id="r">逆位</button></div>
-   <div class="say"><ul class="keys">${(rev?c.rev:c.up).map(k=>`<li>${k}</li>`).join('')}</ul><p>${rev?c.revText:c.upText}</p></div>
-   <h3>牌上的線索</h3>${clues(3)}<div class="row">${nx?`<button class="btn" id="nx">下一張：${nx.name}</button>`:'<button class="btn" data-go="play">78 張都學完了，去練習</button>'}<button class="btn alt" id="again">再找一次線索</button></div>`;
+   card.classList.toggle('r',rev);card.setAttribute('role','button');card.setAttribute('aria-label','放大看'+c.name);$('#live').textContent=c.name+'，'+(rev?'逆位：'+c.rev.join('、'):'正位：'+c.up.join('、'));
+   side.innerHTML=`<div class="sum"><h1>${c.name}</h1><div class="seg" role="group" aria-label="切換正逆位"><button aria-pressed="${!rev}" id="u">正位</button><button aria-pressed="${rev}" id="r">逆位</button></div><ul class="keys">${(rev?c.rev:c.up).map(k=>`<li>${k}</li>`).join('')}</ul></div>
+   <div class="rest stack"><p class="say">${rev?c.revText:c.upText}</p><div>${nx?`<button class="btn" id="nx">下一張：${nx.name}</button>`:'<button class="btn" data-go="play">78 張都學完了，去練習</button>'}</div>
+   <h3>牌上的線索</h3>${clues(3)}<div class="row"><button class="btn alt" id="again">再找一次線索</button></div></div>`;if(nx){warm([nx.id]);new Image().src=src(nx.id,1)}
    $('#u').onclick=()=>{rev=false;draw()};$('#r').onclick=()=>{rev=true;draw()};if(nx)$('#nx').onclick=()=>go('card-'+nx.id);
-   $('#again').onclick=()=>{step=0;miss=0;rev=false;card.classList.remove('on','r');$$('.mark',card).forEach(m=>m.remove());draw();scrollTo(0,0)}}};
- const found=told=>{if(!playing){playing=true;begin('look')}if(!told&&miss<2)self++;$$('.help',card).forEach(m=>m.remove());card.insertAdjacentHTML('beforeend',c.clues[step].box.map(b=>mark(b)).join(''));step++;miss=0;
-  if(step===3){end(3,self);playing=false;self=0;if(!S.learned.includes(id)){S.learned.push(id);save();const k=S.learned.length;if([1,10,22,40,78].includes(k))ga('event','game_unlock',{unlock_id:'tarot_'+String(k).padStart(2,'0')})}setTimeout(()=>{$$('.mark',card).forEach(m=>m.remove());card.classList.add('on')},500);toast(c.name+'上色了')}draw();if(innerWidth<=700)scrollTo(0,app.offsetTop)};
- card.onclick=e=>{if(step>2)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,k=c.clues[step];
+   $('#again').onclick=()=>{step=0;miss=0;rev=false;card.classList.remove('on','r');$$('.mark',card).forEach(m=>m.remove());card.setAttribute('role','application');card.setAttribute('aria-label','牌面。用方向鍵移動準星，按 Enter 選擇');draw();scrollTo(0,0)}}
+  if(fid)$('#'+fid)?.focus({preventScroll:true})};
+ const found=told=>{const fresh=!S.learned.includes(id);if(!playing){playing=true;begin('look')}if(!told&&miss<2)self++;$$('.help',card).forEach(m=>m.remove());card.insertAdjacentHTML('beforeend',c.clues[step].box.map(b=>mark(b)).join(''));step++;miss=0;
+  if(step===3){end(3,self);playing=false;self=0;if(!S.learned.includes(id)){S.learned.push(id);save();const k=S.learned.length;if([1,10,22,40,78].includes(k))ga('event','game_unlock',{unlock_id:'tarot_'+String(k).padStart(2,'0')})}setTimeout(()=>{$$('.mark',card).forEach(m=>m.remove());card.classList.add('on')},500);S.learned.length===5&&fresh?toast('學會 5 張了，可以去練習看看','去練習',()=>go('play')):toast(c.name+'上色了')}draw();if(step===3&&document.activeElement===card)$('#nx')?.focus({preventScroll:true});if(innerWidth<=700)scrollTo(0,app.offsetTop)};
+ card.onclick=e=>{if(step>2)return zoom(id,rev?'r':'u');const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,k=c.clues[step];
   /* 小東西（蝸牛、兔子）也至少有 48px 的可點範圍 */
   if(k.box.some(b=>{const p=pos(b),ex=Math.max(8,24-(p[2]-p[0])*r.width/2)/r.width,ey=Math.max(8,24-(p[3]-p[1])*r.height/2)/r.height;return x>=p[0]-ex&&x<=p[2]+ex&&y>=p[1]-ey&&y<=p[3]+ey}))return found();
   if(!playing){playing=true;begin('look')}miss++;card.insertAdjacentHTML('beforeend',`<i class="miss" style="left:${x*100}%;top:${y*100}%"></i>`);setTimeout(()=>$('.miss',card)?.remove(),750);
-  if(miss===2)card.insertAdjacentHTML('beforeend',k.box.map(b=>mark(b,'help')).join(''));draw()};
+  if(miss===2)card.insertAdjacentHTML('beforeend',k.box.map(b=>mark(b,'help')).join(''));draw();$('#hint').scrollIntoView({block:'nearest'})};
  draw()};
 
 /* 練習選單 */
-const vPlay=()=>{const G=[['review',...reviewText(),[['14','u']]],['suit','這件事像哪一組','權杖、聖杯、寶劍、星幣，先分清楚四組在說什麼。',[['w01','u'],['c01','u']]],['rev','正位還是逆位','看一個生活情境，選出比較像的那一邊。',[['18','u'],['18','r']]],['pair','兩張合起來','兩張牌放在一起，挑出比較合理的說法。',[['16','u'],['17','u']]],['three','三張解一題','先寫自己的解讀，再看參考想法。',[['09','u'],['18','u'],['01','u']]]];
- show(`<section class="band"><div class="in"><h1>練習解牌</h1><p>第一次接觸小牌？先看 <button class="link" data-go="minor">56 張小牌怎麼記</button></p><div class="games">${G.map(g=>`<button data-go="${g[0]}"><span class="mini">${g[3].map(c=>pic(c[0],{on:1,r:c[1]==='r',hide:1})).join('')}</span><span><h3>${g[1]}</h3><span>${g[2]}</span></span><span class="go">開始</span></button>`).join('')}</div>
+const vPlay=()=>{const RV=['review',...reviewText(),[['14','u']]],G=[['suit','這件事像哪一組','權杖、聖杯、寶劍、星幣，先分清楚四組在說什麼。',[['w01','u'],['c01','u']]],['rev','正位還是逆位','看一個生活情境，選出比較像的那一邊。',[['18','u'],['18','r']]],['pair','兩張合起來','兩張牌放在一起，挑出比較合理的說法。',[['16','u'],['17','u']]],['three','三張解一題','先寫自己的解讀，再看參考想法。',[['09','u'],['18','u'],['01','u']]]];pool().length?G.unshift(RV):G.push(RV);
+ show(`<section class="band"><div class="in"><h1>練習解牌</h1><p>第一次接觸小牌？先看 <button class="link" data-go="minor">56 張小牌怎麼記</button></p><div class="games">${G.map(g=>`<button data-go="${g[0]}"><span class="mini">${g[3].map(c=>pic(c[0],{on:1,r:c[1]==='r',hide:1,sm:1})).join('')}</span><span><h3>${g[1]}</h3><span>${g[2]}</span></span><span class="go">開始</span></button>`).join('')}</div>
  <div class="stack" style="margin-top:36px"><h2>解牌前，記得這幾件事</h2><ul style="margin:0;padding-left:1.3em"><li>問「我可以怎麼做」，少問「會不會」。</li><li>不替不在場的人下定論。</li><li>死神和高塔說的是改變，不是預告壞事。</li><li>同一題不要一直重抽。</li></ul></div></div></section>`,'play')};
 
 /* 小牌怎麼記：四組 × 數字 × 人物 */
@@ -102,18 +117,18 @@ const vMinor=()=>show(`<section class="band field"><div class="in q stack"><butt
 
 const done=(t,score,total,wrong,again,lab='再玩一次',tip='')=>{end(total,score);show(`<section class="band field"><div class="in q stack"><h1>${t}</h1><p class="big">${total} 題裡，有 ${score} 題和參考想法一樣。</p><p>${score===total?'線索抓得很準。換一種練習看看。':'不一樣的地方，回去看看那張牌的線索。'+tip}</p></div></section>
  <section class="band"><div class="in q stack">${wrong.length?`<h2>可以再看一次的牌</h2><div class="row">${[...new Set(wrong)].map(i=>`<button class="btn alt" data-go="card-${i}">${by[i].name}</button>`).join('')}</div>`:''}<div class="row"><button class="btn" id="again">${lab}</button><button class="btn alt" data-go="play">換一種練習</button></div></div></section>`,'play');$('#again').onclick=again};
-const qhead=(i,n)=>`<div class="bar" role="progressbar" aria-label="進度" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i}"><i style="width:${i/n*100}%"></i></div>`;
+const qhead=(i,n)=>`<div class="qh"><button class="link" data-go="play">離開</button><div class="bar" role="progressbar" aria-label="進度" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i}"><i style="width:${i/n*100}%"></i></div><span>第 ${i+1}／${n} 題</span></div>`;
 
 const vSuit=()=>{begin('suit');const Q=mix(SUIT).slice(0,6),N=GROUPS.slice(1);let i=0,sc=0,wr=[];
  const next=()=>{if(i===Q.length)return done('四組練習完成',sc,Q.length,wr,vSuit);const q=Q[i],nm=N.find(g=>g.k===q.a).name;
-  show(`<section class="band"><div class="in q stack">${qhead(i,Q.length)}<p class="muted">第 ${i+1} 題，這件事比較像哪一組？</p><p class="big">${q.s}</p><div class="four">${N.map(g=>`<button data-o="${g.k}">${pic(g.k+'01',{on:1,hide:1,sm:1})}${g.name}</button>`).join('')}</div><div id="ans" aria-live="polite"></div></div></section>`,'play');
+  show(`<section class="band"><div class="in q stack">${qhead(i,Q.length)}<p class="muted">這件事比較像哪一組？</p><p class="big">${q.s}</p><div class="four">${N.map(g=>`<button data-o="${g.k}">${pic(g.k+'01',{on:1,hide:1,sm:1})}${g.name}</button>`).join('')}</div><div id="ans" aria-live="polite"></div></div></section>`,'play');
   $$('[data-o]').forEach(b=>b.onclick=()=>{const ok=b.dataset.o===q.a;if(ok)sc++;else wr.push(q.a+'01');i++;$$('[data-o]').forEach(x=>{x.disabled=true;x.classList.toggle('pick',x.dataset.o===q.a)});
    $('#ans').innerHTML=`<div class="stack say"><h3>${ok?'對，是':'參考想法是'}${nm}</h3><p>${q.why}</p><div><button class="btn" id="n">${i<Q.length?'下一題':'看結果'}</button></div></div>`;$('#n').onclick=next;$('#n').focus({preventScroll:true});$('#ans').scrollIntoView({block:'nearest'})})};next()};
 
 const keysOf=ids=>`<details class="kw"><summary class="link">不熟${ids.length>1?'這兩張':'這張'}牌？看關鍵字</summary>${ids.map(i=>`<p><b>${by[i].name}</b>　正位：${by[i].up.join('、')}。逆位：${by[i].rev.join('、')}。</p>`).join('')}</details>`;
 const vRev=()=>{begin('reverse');const Q=mix(REV).slice(0,5);let i=0,sc=0,wr=[];
- const next=()=>{if(i===Q.length)return done('正逆位練習完成',sc,Q.length,wr,vRev);const q=Q[i],c=by[q.c];
-  show(`<section class="band"><div class="in q stack">${qhead(i,Q.length)}<p class="muted">第 ${i+1} 題，哪一邊的「${c.name}」比較像？</p><p class="big">${q.s}</p><div class="duo">${['u','r'].map(o=>`<button data-o="${o}">${pic(q.c,{on:1,r:o==='r',hide:1})}${ori(o)}</button>`).join('')}</div>${keysOf([q.c])}<div id="ans" aria-live="polite"></div></div></section>`,'play');
+ const next=()=>{if(i===Q.length)return done('正逆位練習完成',sc,Q.length,wr,vRev);const q=Q[i],c=by[q.c];if(Q[i+1])warm([Q[i+1].c]);
+  show(`<section class="band"><div class="in q stack">${qhead(i,Q.length)}<p class="muted">哪一邊的「${c.name}」比較像？</p><p class="big">${q.s}</p><div class="duo">${['u','r'].map(o=>`<button data-o="${o}">${pic(q.c,{on:1,r:o==='r',hide:1})}${ori(o)}</button>`).join('')}</div>${keysOf([q.c])}<div id="ans" aria-live="polite"></div></div></section>`,'play');
   $$('[data-o]').forEach(b=>b.onclick=()=>{const ok=b.dataset.o===q.a;if(ok)sc++;else{wr.push(q.c);missed([q.c])}i++;$$('[data-o]').forEach(x=>{x.disabled=true;x.classList.toggle('pick',x.dataset.o===q.a)});
    $('#ans').innerHTML=`<div class="stack say"><h3>${ok?'對，比較像':'參考想法是'}${ori(q.a)}${q.kind?'：'+q.kind:''}</h3><p>${q.why}</p>${q.kind?'<p class="muted">逆位常見四種讀法：受阻、過頭、往內、鬆開。不是單純變成相反。</p>':''}<div><button class="btn" id="n">${i<Q.length?'下一題':'看結果'}</button></div></div>`;$('#n').onclick=next;$('#n').focus({preventScroll:true});$('#ans').scrollIntoView({block:'nearest'})})};next()};
 
@@ -125,10 +140,10 @@ const vReview=all=>{const Q=pool(all===true).slice(0,5);
   if(more)$('#more').onclick=()=>vReview(true);return}
  begin('review');let i=0,sc=0,wr=[];
  const next=()=>{if(i===Q.length)return done('複習完成',sc,Q.length,wr,()=>vReview(true),'再複習幾張','答錯的牌，下次會先出現。');
-  const c=by[Q[i]],o=Math.random()<.5?'r':'u',K=(x,s)=>s==='r'?x.rev:x.up,mine=pairs2([...c.up,...c.rev]);
+  if(Q[i+1])warm([Q[i+1]]);const c=by[Q[i]],o=Math.random()<.5?'r':'u',K=(x,s)=>s==='r'?x.rev:x.up,mine=pairs2([...c.up,...c.rev]);
   const x=mix(CARDS).find(x=>x.g!==c.g&&![...pairs2(K(x,o))].some(p=>mine.has(p)));
   const O=mix([{c,o,ok:1},{c,o:o==='r'?'u':'r'},{c:x,o}]);
-  show(`<section class="band"><div class="in q stack">${qhead(i,Q.length)}<p class="big">第 ${i+1} 題，${ori(o)}的「${c.name}」在說什麼？</p><div class="solo" style="max-width:150px"><figure>${pic(c.id,{on:1,r:o==='r'})}</figure></div><div class="opts">${O.map((q,k)=>`<button data-k="${k}">${K(q.c,q.o).join('、')}</button>`).join('')}</div><div id="ans" aria-live="polite"></div></div></section>`,'play');
+  show(`<section class="band"><div class="in q stack">${qhead(i,Q.length)}<p class="big">${ori(o)}的「${c.name}」在說什麼？</p><div class="solo" style="max-width:150px"><figure>${pic(c.id,{on:1,r:o==='r'})}</figure></div><div class="opts">${O.map((q,k)=>`<button data-k="${k}">${K(q.c,q.o).join('、')}</button>`).join('')}</div><div id="ans" aria-live="polite"></div></div></section>`,'play');
   $$('[data-k]').forEach(b=>b.onclick=()=>{const ok=!!O[b.dataset.k].ok,was=S.rev[c.id]||[0,''],k=mix(c.clues)[0];
    S.rev[c.id]=[ok?(due(c.id)?Math.min(was[0]+1,GAP.length-1):was[0]):0,today()];save();if(ok)sc++;else wr.push(c.id);i++;
    $$('[data-k]').forEach(y=>{const q=O[y.dataset.k];y.disabled=true;if(q.ok)y.className='ok';else{y.className='no';y.insertAdjacentHTML('beforeend',`<small>這是${ori(q.o)}的「${q.c.name}」。</small>`)}});
@@ -136,15 +151,15 @@ const vReview=all=>{const Q=pool(all===true).slice(0,5);
 
 const vPair=()=>{begin('pair');const Q=mix(PAIR).slice(0,5);let i=0,sc=0,wr=[];
  const next=()=>{if(i===Q.length)return done('合牌練習完成',sc,Q.length,wr,vPair);const q=Q[i],O=mix(q.o);
-  show(`<section class="band"><div class="in q stack">${qhead(i,Q.length)}<p class="big">「${by[q.c[0]].name}」接著「${by[q.c[1]].name}」，哪一句比較合理？</p><div class="duo">${q.c.map(c=>`<div>${pic(c,{on:1})}</div>`).join('')}</div>${keysOf(q.c)}<div class="opts">${O.map((o,k)=>`<button data-k="${k}">${o.t}</button>`).join('')}</div><div id="ans" aria-live="polite"></div></div></section>`,'play');
+  show(`<section class="band"><div class="in q stack">${qhead(i,Q.length)}<p class="big">「${by[q.c[0]].name}」接著「${by[q.c[1]].name}」，哪一句比較合理？</p><div class="duo sm">${q.c.map(c=>`<div>${zbtn([c,'u'],{sm:1})}</div>`).join('')}</div><div class="opts">${O.map((o,k)=>`<button data-k="${k}">${o.t}</button>`).join('')}</div>${keysOf(q.c)}<div id="ans" aria-live="polite"></div></div></section>`,'play');
   $$('[data-k]').forEach(b=>b.onclick=()=>{const ok=!!O[b.dataset.k].ok;if(ok)sc++;else{wr.push(...q.c);missed(q.c)}i++;
    $$('[data-k]').forEach(x=>{const o=O[x.dataset.k];x.disabled=true;if(o.ok)x.className='ok';else{x.className='no';x.insertAdjacentHTML('beforeend',`<small>${o.no}</small>`)}});
    $('#ans').innerHTML=`<div class="stack say"><h3>${ok?'抓到了，':'這兩張是'}${ok?'這兩張是':''}${q.rel}</h3><p>${q.why}</p><div><button class="btn" id="n">${i<Q.length?'下一題':'看結果'}</button></div></div>`;$('#n').onclick=next;$('#n').focus({preventScroll:true});$('#ans').scrollIntoView({block:'nearest'})})};next()};
 
-const tri=cs=>`<div class="${cs.length>1?'tri':'solo'}">${cs.map(c=>`<figure>${pic(c[0],{on:1,r:c[1]==='r'})}<figcaption>${by[c[0]].name}，${ori(c[1])}<small>${esc(c[2])}</small></figcaption></figure>`).join('')}</div>`;
+const tri=cs=>`<div class="${cs.length>1?'tri':'solo'}">${cs.map(c=>`<figure>${zbtn(c)}<figcaption>${by[c[0]].name}，${ori(c[1])}<small>${esc(c[2])}</small></figcaption></figure>`).join('')}</div>`;
 const CHECK=['每張牌都用到了','說出牌和牌的關係','沒有替別人下定論','最後有一件自己能做的事'];
-const vThree=()=>{const T3=mix(THREE);let i=0;const next=()=>{begin('spread');const q=T3[i%T3.length];
- show(`<section class="band"><div class="in q stack"><p class="muted">${q.who}</p><h1>${q.q}</h1>${tri(q.c)}<p id="keys" class="muted" hidden>${q.c.map(c=>cname(c)+'：'+(c[1]==='r'?by[c[0]].rev:by[c[0]].up).join('、')).join('<br>')}</p><div><button class="btn alt" id="kw">想不起來，給我關鍵字</button></div>
+const vThree=()=>{const T3=mix(THREE);let i=0;const next=()=>{begin('spread');const q=T3[i%T3.length];warm(T3[(i+1)%T3.length].c.map(c=>c[0]));
+ show(`<section class="band"><div class="in q stack"><p class="muted">${q.who}</p><h1>${q.q}</h1>${tri(q.c)}<p class="muted" style="text-align:center">點牌可以放大</p><p id="keys" class="muted" hidden>${q.c.map(c=>cname(c)+'：'+(c[1]==='r'?by[c[0]].rev:by[c[0]].up).join('、')).join('<br>')}</p><div><button class="btn alt" id="kw">想不起來，給我關鍵字</button></div>
  <label for="w">你會怎麼說給對方聽？<small>兩三句就好，沒有標準答案。</small><textarea id="w"></textarea></label><div class="row"><button class="btn" id="ref" disabled>寫好了，看參考想法</button><button class="link" id="skip">先看參考</button></div><div id="ans" aria-live="polite"></div></div></section>`,'play');
  $('#kw').onclick=e=>{$('#keys').hidden=false;e.target.hidden=true};$('#w').oninput=e=>$('#ref').disabled=e.target.value.trim().length<5;
  const open=()=>{end(3);$('#ref').hidden=$('#skip').hidden=true;$('#ans').innerHTML=`<div class="stack"><div class="say stack"><h3>參考想法，不是正確答案</h3><p>${q.ref}</p><p>${q.how}</p></div><fieldset class="check" style="border:0;padding:0;margin:0"><legend><h3>回頭看自己寫的</h3></legend>${CHECK.map((t,k)=>`<label><input type="checkbox" id="k${k}">${t}</label>`).join('')}</fieldset><div class="row"><button class="btn" id="sv">存進筆記</button><button class="btn alt" id="n">下一題</button></div></div>`;
@@ -215,8 +230,8 @@ const WIP='hy_tarot_wip';
 const wip={get(){try{const d=cleanNote(JSON.parse(sessionStorage.getItem(WIP)));return d&&d.cards.length?d:null}catch(e){return null}},set(d){try{sessionStorage.setItem(WIP,JSON.stringify(d))}catch(e){}},clear(){try{sessionStorage.removeItem(WIP)}catch(e){}}};
 const vDraw=()=>{let n=3,q='',D=[],full=false;const DECK=()=>full?CARDS:GROUPS[0].cards;const P=()=>n===1?['給我的提醒']:['現在的樣子','卡住的地方','可以試試看'];
  const stage=(h,p,body)=>show(`<section class="band field desk"><div class="in q stack"><div class="stack" style="gap:4px"><h1>${h}</h1><p id="say" aria-live="polite">${p}</p></div>${body}</div></section>`,'draw');
- const start=()=>{show(`<section class="band field"><div class="in q stack"><h1>線上塔羅抽牌</h1><p>自己洗牌、切牌、選牌。這裡會給提示，不會替你下結論，也不接 AI。</p></div></section><section class="band"><div class="in q stack"><label for="q">你想問什麼？<small>試試看用「我可以怎麼做」來問。</small><input type="text" id="q" maxlength="300" placeholder="例如：面對新工作，我可以怎麼準備？" autocomplete="off"></label><div class="seg" role="group" aria-label="張數"><button data-n="1">一張</button><button data-n="3">三張</button></div><p id="why" class="muted"></p><div class="seg" role="group" aria-label="用哪些牌"><button data-d="0">22 張大牌</button><button data-d="1">全部 78 張</button></div><p id="why2" class="muted"></p><div class="row"><button class="btn" id="go">開始洗牌</button><button class="link" id="fast">不洗牌，直接抽</button></div></div></section>`,'draw');document.body.dataset.start='1';
-  const p=()=>{$$('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));$('#why').textContent=n===1?'一張適合每天的小提醒。':'三張依序是：現在的樣子、卡住的地方、可以試試看。'};$$('[data-n]').forEach(b=>b.onclick=()=>{n=+b.dataset.n;p()});p();
+ const start=()=>{show(`<section class="band field slim"><div class="in q stack" style="gap:6px"><h1>線上塔羅抽牌</h1><p>自己洗牌、選牌、解牌。有提示，不接 AI。</p></div></section><section class="band slim"><div class="in q stack" style="gap:12px"><label for="q">你想問什麼？<small>試試看用「我可以怎麼做」來問。</small><input type="text" id="q" maxlength="300" placeholder="例如：面對新工作，我可以怎麼準備？" autocomplete="off"></label><div class="seg" role="group" aria-label="張數"><button data-n="1">一張</button><button data-n="3">三張</button></div><p id="why" class="muted"></p><div class="seg" role="group" aria-label="用哪些牌"><button data-d="0">22 張大牌</button><button data-d="1">全部 78 張</button></div><p id="why2" class="muted"></p><div class="row"><button class="btn" id="go">開始洗牌</button><button class="link" id="fast">不洗牌，直接抽</button></div></div></section>`,'draw');document.body.dataset.start='1';
+  const p=()=>{$$('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));$('#why').textContent=n===1?'一張適合每天的小提醒。':'依序看：現在的樣子、卡住的地方、可以試試看。'};$$('[data-n]').forEach(b=>b.onclick=()=>{n=+b.dataset.n;p()});p();
   const p2=()=>{$$('[data-d]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.d==='1')===full));$('#why2').textContent=full?'大牌加小牌，會抽到更多日常小事。':'張數少，比較好上手。'};$$('[data-d]').forEach(b=>b.onclick=()=>{full=b.dataset.d==='1';p2()});p2();
   $('#q').value=q;const keep=f=>()=>{q=$('#q').value.trim();begin('draw');f()};$('#go').onclick=keep(wash);
   $('#fast').onclick=keep(()=>{D=mix(DECK()).map(c=>({id:c.id,r:Math.random()<.5}));flip(D.slice(0,n))})};
@@ -256,18 +271,18 @@ const vDraw=()=>{let n=3,q='',D=[],full=false;const DECK=()=>full?CARDS:GROUPS[0
  const first=cs=>{const seen=[];let i=0;
   const step=()=>{if(i===cs.length)return after(cs,seen);const c=cs[i];let hit=null;const up=c[1]!=='r';
    show(`<section class="band"><div class="in"><div class="look"><div><div class="card on eye ${up?'':'r'}" id="eye"><img src="${src(c[0])}" alt="牌面，${up?'正':'倒'}著"><i class="cover"></i></div></div><div class="stack"><p class="muted">${esc(c[2])}${n>1?`，第 ${i+1} 張`:''}</p><h1>你第一眼看到哪裡？</h1><p id="how">先不管這張牌叫什麼，點一下最先吸引你的地方。</p><div id="ask" class="stack" aria-live="polite"></div><div><button class="link" id="skip">跳過這張</button></div></div></div></div></section>`,'draw');
-   const e=$('#eye'),nx=()=>{i++;step()};$('#skip').onclick=()=>{seen.push('');nx()};
+   const e=$('#eye'),nx=()=>{i++;step()};aim(e,!up);if(cs[i+1])warm([cs[i+1][0]]);$('#skip').onclick=()=>{seen.push('');nx()};
    e.onclick=ev=>{const r=e.getBoundingClientRect();let x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;if(!up){x=1-x;y=1-y}if(y>.925)return;const old=$('#say1')?.value||'';hit=inClue(c[0],x,y);$('.dot',e)?.remove();$('#how').hidden=true;e.insertAdjacentHTML('beforeend',`<i class="dot" style="left:${x*100}%;top:${y*100}%"></i>`);
     $('#ask').innerHTML=`<label for="say1"><span class="big">${hit?`是「${hit.name}」。在你的問題裡，它像誰，或像什麼？`:'這裡讓你想到什麼？'}</span><input type="text" id="say1" maxlength="200" autocomplete="off" placeholder="想到什麼就寫什麼"></label><div><button class="btn" id="n1">${i+1<cs.length?'下一張':'開始解牌'}</button></div>`;$('#say1').value=old;
     $('#n1').onclick=()=>{const t=$('#say1').value.trim();seen.push(hit||t?`${by[c[0]].name}：${hit?'第一眼看到'+hit.name:'第一眼的感覺'}${t?'，'+t:''}`:'');nx()};if(innerWidth<=700)$('#ask').scrollIntoView({block:'nearest'})}};step()};
 
- const after=(cs,seen,old)=>{if(!old)end(cs.length);let h=0;const H=[['看圖上的線索',cs.map(c=>`<b>${by[c[0]].name}</b>：${by[c[0]].clues.map(k=>k.name).join('、')}。剛才漏看了哪一個？`)],['看關鍵字',cs.map(c=>`<b>${cname(c)}</b>：${(c[1]==='r'?by[c[0]].rev:by[c[0]].up).join('、')}`)],[n>1?'合起來看':'放回問題裡',n>1?relate(cs):['把關鍵字放進你的問題，唸唸看哪一個最有感覺。','想一件今天就能做的小事。']]];
-  show(`<section class="band"><div class="in q stack"><h1 style="font-size:clamp(25px,4vw,34px)">${esc(q)||'自己解解看'}</h1>${tri(cs)}<div id="after" class="stack"><div id="hs" class="stack" aria-live="polite"></div><div><button class="btn alt" id="hb">給我提示：看圖上的線索</button></div>${form(old||{mine:seen.filter(Boolean).join('\n')+(seen.some(Boolean)?'\n\n合起來，我覺得：':'')})}<div class="row"><button class="btn" id="sv">存進筆記</button><button class="btn alt" id="cp">複製問題和牌</button><button class="link" id="re">換一個問題</button></div><div class="say stack" id="bk" hidden><p id="bkt">這則筆記只在這台裝置。太久沒打開，iPhone 的 Safari 可能會把它清掉。想留久一點，可以複製起來貼到備忘錄。</p><div class="row"><button class="btn alt" id="bkb">複製備份文字</button><button class="link" data-go="notes">看我的筆記</button></div></div><p class="muted">「複製問題和牌」可以拿去貼給你自己用的 AI，再把對話貼回來。這個網頁不會連到任何 AI。</p><div class="say stack" id="pic1"><h3>想給朋友看牌？</h3><p>圖上只有牌、牌名和日期，沒有你的問題、解讀和筆記。</p><div><button class="btn alt" id="mk">做分享圖</button></div></div></div></div></section>`,'draw');
+ const after=(cs,seen,old)=>{if(!old)end(cs.length);let h=0,kept=false;const H=[['看圖上的線索',cs.map(c=>`<b>${by[c[0]].name}</b>：${by[c[0]].clues.map(k=>k.name).join('、')}。剛才漏看了哪一個？`)],['看關鍵字',cs.map(c=>`<b>${cname(c)}</b>：${(c[1]==='r'?by[c[0]].rev:by[c[0]].up).join('、')}`)],[n>1?'合起來看':'放回問題裡',n>1?relate(cs):['把關鍵字放進你的問題，唸唸看哪一個最有感覺。','想一件今天就能做的小事。']]];
+  show(`<section class="band"><div class="in q stack"><h1 style="font-size:clamp(25px,4vw,34px)">${esc(q)||'自己解解看'}</h1>${tri(cs)}<p class="muted" style="text-align:center">點牌可以放大，看線索和意思</p><div id="after" class="stack"><div id="hs" class="stack" aria-live="polite"></div><div><button class="btn alt" id="hb">給我提示：看圖上的線索</button></div>${form(old||{mine:seen.filter(Boolean).join('\n')+(seen.some(Boolean)?'\n\n合起來，我覺得：':'')})}<div class="row"><button class="btn" id="sv">存進筆記</button><button class="btn alt" id="cp">複製問題和牌</button><button class="link" id="re">換一個問題</button></div><div class="say stack" id="bk" hidden><p id="bkt">這則筆記只在這台裝置。太久沒打開，iPhone 的 Safari 可能會把它清掉。想留久一點，可以複製起來貼到備忘錄。</p><div class="row"><button class="btn alt" id="bkb">複製備份文字</button><button class="link" data-go="notes">看我的筆記</button></div></div><p class="muted">「複製問題和牌」可以拿去貼給你自己用的 AI，再把對話貼回來。這個網頁不會連到任何 AI。</p><div class="say stack" id="pic1"><h3>想給朋友看牌？</h3><p>圖上只有牌、牌名和日期，沒有你的問題、解讀和筆記。</p><div><button class="btn alt" id="mk">做分享圖</button></div></div></div></div></section>`,'draw');
   const keep=()=>wip.set({q,cards:cs,...read($('#after'))});keep();$('#after').oninput=keep;
   $('#hb').onclick=e=>{const x=H[h++];$('#hs').insertAdjacentHTML('beforeend',`<div class="say"><h3>${x[0]}</h3>${x[1].map(t=>`<p>${t}</p>`).join('')}</div>`);if(h<H.length)e.target.textContent='下一個提示：'+H[h][0];else e.target.hidden=true};
-  $('#sv').onclick=e=>{const f=read($('#after'));S.notes.unshift(cleanNote({q:q||'沒有寫下問題',cards:cs,...f}));const ok=saved(save(),'draw');e.target.disabled=true;$('#after').oninput=null;$('#bk').hidden=false;$('#bkb').onclick=backup;if(ok){wip.clear();toast('存好了','看筆記',()=>go('notes'))}else{$('#bkt').textContent='這個瀏覽器不能存筆記，離開這一頁就會不見。請先複製起來，貼到備忘錄。';$('#bk [data-go]').hidden=true;toast('這個瀏覽器不能存')}};
+  $('#sv').onclick=e=>{const f=read($('#after'));S.notes.unshift(cleanNote({q:q||'沒有寫下問題',cards:cs,...f}));const ok=saved(save(),'draw');e.target.disabled=true;$('#after').oninput=null;$('#bk').hidden=false;$('#bkb').onclick=backup;if(ok){kept=true;wip.clear();toast('存好了','看筆記',()=>go('notes'))}else{$('#bkt').textContent='這個瀏覽器不能存筆記，離開這一頁就會不見。請先複製起來，貼到備忘錄。';$('#bk [data-go]').hidden=true;toast('這個瀏覽器不能存')}};
   shareBox($('#pic1'),cs);
-  $('#cp').onclick=()=>copy({q,cards:cs,mine:$('[name=mine]',$('#after')).value});$('#re').onclick=()=>{wip.clear();q='';start()}};
+  $('#cp').onclick=()=>copy({q,cards:cs,mine:$('[name=mine]',$('#after')).value});$('#re').onclick=()=>{const w={q,cards:cs,...read($('#after'))},lost=!kept&&(w.mine||w.ai||w.other||'').trim();wip.clear();q='';start();if(lost)toast('剛才的解讀還沒存','復原',()=>{quit();q=w.q;n=cs.length;after(cs,[],w)})}};
  const w=wip.get();if(w){q=w.q;n=w.cards.length;after(w.cards,[],w);toast('接著上次解到一半的牌')}else start()};
 const copy=async n=>{const t=`我在練習自己解塔羅牌。\n問題：${n.q||'（沒有寫）'}\n${n.cards.map(c=>(c[2]?c[2]+'：':'')+cname(c)).join('\n')}${n.mine?.trim()?'\n我的解讀：'+n.mine.trim():''}\n請不要直接告訴我結論，先問我問題，幫我把自己的解讀想得更完整。`;
  clip(t,'複製好了')};
@@ -295,7 +310,7 @@ const vNotes=()=>{const opt=GROUPS.map(g=>`<optgroup label="${g.name}">${g.cards
 
 const V={table:vTable,play:vPlay,review:vReview,suit:vSuit,minor:vMinor,rev:vRev,pair:vPair,three:vThree,notes:vNotes};
 const route=()=>{if(ON)return vDraw();const h=location.hash.slice(1);if(h==='draw')return location.replace('/tarot/draw/'+location.search);if(h.startsWith('card-')&&by[h.slice(5)])return vCard(h.slice(5));(V[h]||vTable)()};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);const z=e.target.closest('[data-z]');if(z)zoom(z.dataset.z,z.dataset.zr)});
 addEventListener('pageshow',e=>{if(e.persisted){reload();if(cur==='notes'||cur==='table'||cur==='play')route()}});
 addEventListener('storage',e=>{if(e.key===KEY)reload()});
 addEventListener('hashchange',()=>{if(ON)return;$('#toast').innerHTML='';quit();route()});route();
