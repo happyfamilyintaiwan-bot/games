@@ -18,7 +18,7 @@ ROOT = R.parent
 SITE = 'https://games.knittinghiyori.com/'
 URL = SITE + 'tarot/'
 OG = SITE + 'assets/og-tarot.jpg'
-V = '6'
+V = '7'
 SPEC = 'core-v1.14/games-v1.11.5'
 W, H = 560, 980   # 裁到黑框後的統一大小，彩色和黑白才會對齊
 
@@ -199,7 +199,7 @@ def page(path, title, desc, gt, body, ld, main):
              '本站使用 Cookie 進行流量分析（Google Analytics），部分連結為聯盟連結。')
     right = '<a class="bk" href="/tarot/cards/">78 張牌意思</a>' if main else '<a class="bk" href="/tarot/">回塔羅日和</a>'
     end = '<section class="band more"><div class="in"><div class="share-row" aria-label="分享"><button type="button" class="btn alt" data-share="native">分享</button><button type="button" class="btn alt" data-share="line">LINE</button><button type="button" class="btn alt" data-share="copy_link">複製連結</button></div><section data-hy-next hidden></section><p><a class="btn alt" href="https://games.knittinghiyori.com/" data-cta="about_hub" data-cta-type="game">探索更多互動遊戲 →</a></p></div></section>' if main else '<section class="band"><div class="in"><p class="row"><a class="btn" href="/tarot/">回去玩找線索</a><a class="btn alt" href="/tarot/draw/">線上塔羅抽牌</a><a class="btn alt" href="https://games.knittinghiyori.com/" data-cta="about_hub" data-cta-type="game">探索更多互動遊戲 →</a></p></div></section>'
-    scripts = (f'<script src="/tarot/assets/content.js?v={V}"></script>\n<script src="/tarot/assets/app.js?v={V}"></script>\n<script src="/lib/hy-fav.js" defer></script>\n' if main else '') + '<script src="/lib/hy-next.js" defer></script>'
+    scripts = (f'<script src="/tarot/assets/content.js?v={V}"></script>\n<script src="/tarot/assets/app.js?v={V}"></script>\n<script src="/lib/hy-fav.js" defer></script>\n' if main else f'<script src="/tarot/assets/cards.js?v={V}" defer></script>\n') + '<script src="/lib/hy-next.js" defer></script>'
     h = f'''<!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
@@ -252,7 +252,7 @@ DFAQ = [
     ('我寫的問題，別人看得到嗎？', '看不到。問題和解讀只存在你這台裝置的瀏覽器，不會傳給我們。做成分享圖時，圖上也只有牌、牌名和日期。'),
 ]
 desc = '免費線上塔羅抽牌：用手指洗牌、切牌、自己選牌，單張或三張都可以，22 張大牌或全部 78 張。翻牌後先看圖，再看提示，自己解牌、寫筆記。免註冊，不接 AI。'
-body = NAV.replace('"draw"', '"draw" aria-current="page"') + '''<main id="app" tabindex="-1" style="outline:0"><section class="band field"><div class="in q stack"><h1>線上塔羅抽牌</h1><p>自己洗牌、切牌、選牌。這裡會給提示，不會替你下結論，也不接 AI。</p><noscript><p>抽牌要開啟 JavaScript。你也可以拿實體牌抽，再來看<a href="/tarot/cards/">78 張牌的意思</a>。</p></noscript></div></section></main>
+body = NAV.replace('"draw"', '"draw" aria-current="page"') + '''<main id="app" tabindex="-1" style="outline:0"><section class="band field"><div class="in q stack"><h1>線上塔羅抽牌</h1><p>自己洗牌、選牌、解牌。有提示，不接 AI。</p><noscript><p>抽牌要開啟 JavaScript。你也可以拿實體牌抽，再來看<a href="/tarot/cards/">78 張牌的意思</a>。</p></noscript></div></section></main>
 <section class="band more"><div class="in q"><h2>怎麼抽？</h2><ol><li><b>洗牌</b>：心裡想著問題，用手指把牌攪開。</li><li><b>切牌</b>：分成三疊，選一疊放到最上面。</li><li><b>選牌</b>：左右滑動，挑有感覺的那幾張。</li><li><b>翻牌</b>：先不看牌名，點一下你第一眼看到的地方。</li><li><b>解牌</b>：寫下自己的想法，卡住時再看提示。</li></ol>
 <h2>怎麼問比較好解？</h2><p>試著用「我可以怎麼做」來問。例如把「他會不會回來」換成「我可以怎麼照顧現在的自己」。牌沒辦法告訴你別人在想什麼，但可以陪你想自己的下一步。</p>
 <h2>抽到的牌看不懂？</h2><p>先看圖上的人在做什麼，再查<a href="/tarot/cards/">78 張塔羅牌的正位和逆位意思</a>。想慢慢學，可以從<a href="/tarot/">看圖找線索的小遊戲</a>開始。</p>
@@ -275,8 +275,8 @@ def art(c):
 
 G = D['GROUPS']
 full = lambda g: g['name'] if g['k'] == 'm' else g['name'] + '牌'
-body = ('<main><section class="band field"><div class="in stack"><h1>78 張塔羅牌意思一覽</h1><p>每張牌先看圖上的線索，再看正位和逆位。關鍵字只是起點，放進你的問題裡，意思會不太一樣。</p><nav class="jump" aria-label="跳到哪一組">'
-        + ''.join(f'<a href="#g-{g["k"]}">{full(g)}</a>' for g in G) + '</nav></div></section>'
+body = ('<main><section class="band field"><div class="in stack"><h1>78 張塔羅牌意思一覽</h1><p>每張牌先看圖上的線索，再看正位和逆位。關鍵字只是起點，放進你的問題裡，意思會不太一樣。</p></div></section><div class="find field"><div class="in"><div id="fs" hidden><label for="fq"><span class="sr">找一張牌</span><input type="search" id="fq" placeholder="找牌名或一個詞，例如：聖杯五、休息" autocomplete="off" enterkeyhint="search"></label><p id="fm" role="status" hidden></p></div><nav class="jump" aria-label="跳到哪一組">'
+        + ''.join(f'<a href="#g-{g["k"]}">{full(g)}</a>' for g in G) + '</nav></div></div>'
         + ''.join(f'<section class="band" id="g-{g["k"]}"><div class="in"><h2>{full(g)}</h2><p>{e(g["note"])}</p><div class="dict">{"".join(art(c) for c in g["cards"])}</div></div></section>' for g in G)
         + '</main>')
 page('cards/', '塔羅牌意思一覽：78 張正位、逆位與牌面線索｜塔羅日和', desc, '78張牌意思', body, {'@context': 'https://schema.org', '@graph': [
