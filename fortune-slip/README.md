@@ -39,4 +39,4 @@
 - 求籤頁、籤詩帖都不放 AdSense、Drive。籤詩帖的頁面最前面先把還原連結的 `#` 內容從網址拿掉，再載入 GA4。
 - 單籤頁的「我的籤紙字不一樣？」連到 Google 表單（`build.py` 的 `REPORT`），網址帶籤號。照片存在表單擁有者的雲端硬碟，核對完刪除；玩家寫在籤詩帖的內容不會帶過去。
 - 整款都不放 Clarity。首頁不放 AdSense，單籤頁最下面 1 個。
-- 存檔：localStorage `hy_slip_v1`＝`{seen, won, book, last}`。求籤頁帶到籤詩帖的籤號和問題走 sessionStorage `hy_slip_draw`，讀完就刪，不進網址。
+- 存檔：localStorage `hy_slip_v1`＝`{seen, won, book, last}`。求籤頁帶到籤詩帖的籤號和問題走 sessionStorage `hy_slip_draw`，讀完就刪，不進網址。求籤頁按返回時用 sessionStorage `hy_slip_view` 放回剛才那一支，同樣只留在這個分頁。

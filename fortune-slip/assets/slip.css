@@ -30,11 +30,11 @@ main{max-width:1080px;margin:0 auto;padding:0 20px 40px}
 .cab ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
 .dr{width:100%;height:68px;border-radius:1px;padding:5px 0 0;background:repeating-linear-gradient(91deg,rgba(150,105,40,.08) 0 1px,transparent 1px 7px),var(--hinoki);display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-family:var(--serif);font-size:13px;line-height:1.12;color:var(--sumi);text-decoration:none;transition:transform .16s,background-color .16s}
 .dr span{writing-mode:vertical-rl;letter-spacing:.02em;height:44px;display:flex;align-items:center}
-.dr i,.key i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5d4522;margin-bottom:7px}
+.dr i,.key i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid #5d4522;margin-bottom:6px}
 .dr:hover,.dr.pull{background-color:var(--hinoki-l);transform:translateY(5px)}
 .dr.raw{background:#e2cfa9;color:#594824}.dr.raw i{visibility:hidden}
-.dr.seen i,.key .seen{background:var(--shu)}
-.dr.won i,.key .won{width:15px;height:15px;border-radius:2px;background:var(--shu);margin-bottom:4px;transform:rotate(-4deg);display:grid;place-items:center}
+.dr.seen i,.key .seen{background:var(--shu);border-color:var(--shu)}
+.dr.won i,.key .won{border:0;width:15px;height:15px;border-radius:2px;background:var(--shu);margin-bottom:4px;transform:rotate(-4deg);display:grid;place-items:center}
 .dr.won i::after,.key .won::after{content:"讀";font:600 10px/1 var(--serif);color:#fff}
 .key{max-width:760px;margin:12px auto 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:2px 20px;font-size:14px;color:var(--sumi2)}
 .key li{display:flex;align-items:center;gap:7px}.key i{margin:0!important}.key .raw{background:#e2cfa9;border-radius:1px;width:13px;height:13px}
@@ -101,6 +101,9 @@ dialog::backdrop{background:rgba(36,33,30,.55)}
 .ans h3{font-size:18px}.js .ans h3{display:none}.js .ans{min-height:4em}
 .tie{border:1px solid var(--line);border-top:4px solid var(--matsu);background:#fffefb;padding:18px 22px 22px;margin:40px 0 0;max-width:36em}.tie h2{margin:0 0 4px!important}
 
+.slipw .gist{margin:4px 0 0;max-width:300px;font-family:var(--serif);font-size:19px;line-height:1.65;text-align:center;text-wrap:balance}
+.read .rep{margin:28px 0 8px;text-align:left}
+
 /* 共用頁尾 */
 .share-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:44px auto 0;max-width:760px}.share-row button{min-height:44px;padding:6px 16px;background:#fff;border:1px solid #a9aca6;border-radius:3px;font-size:15px}
 .hub{text-align:center;margin:32px 0 0}
@@ -121,7 +124,8 @@ dialog::backdrop{background:rgba(36,33,30,.55)}
 .page b{display:block;font-size:18px;margin-bottom:4px}.page em{font-style:normal;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.page em+em{color:var(--sumi2);margin-top:12px;font-size:14px}
 .page .dn{position:absolute;right:10px;top:12px;width:30px;height:30px;background:var(--shu);color:#fff;border-radius:3px;font-size:12px;line-height:1.05;writing-mode:vertical-rl;display:grid;place-items:center;transform:rotate(-4deg)}
 .rec{border-top:1px solid var(--line);margin-top:26px;padding-top:20px;max-width:620px}.rec textarea{width:100%;height:96px;border:1px solid #a9aca6;border-radius:3px;padding:10px 12px;background:#fff}
-.rec dt{color:var(--sumi2);font-size:15px}.rec dd{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}.rec .act{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px}
+.mine{border-left:3px solid var(--matsu);padding:2px 0 0 14px;margin:0 0 16px}.mine p{margin:0;line-height:1.75}.mine .v{font-family:var(--serif);font-size:18px}.mine a{display:inline-flex;align-items:center;min-height:44px}
+.rec dl{margin:0}.rec dt{color:var(--sumi2);font-size:15px}.rec dd{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}.rec .act{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px}
 
 @media(min-width:860px){.lot{grid-template-columns:320px 1fr;gap:64px;padding-top:30px}.slipw{position:sticky;top:24px;align-self:start}.dr{height:78px;font-size:15px}.dr span{height:52px}.cab{padding:10px}}
 @media(max-width:400px){.kh-brand-sub{display:none}}
