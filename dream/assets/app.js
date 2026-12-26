@@ -36,11 +36,12 @@ try {
 /* 別的分頁存了東西，這邊先跟上，才不會用舊資料蓋掉新的夢 */
 window.addEventListener('storage', e => { if (e.key !== KEY && e.key !== null) return; try { S = norm(JSON.parse(localStorage.getItem(KEY) || '{}') || {}); } catch (x) {} });
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; } catch (e) { canSave = false; } return canSave; };
+/* 寫到一半的夢：存在 localStorage，關掉分頁再回來還在；存好或清掉就刪除 */
 const wip = {
-  get(id) { try { const w = JSON.parse(sessionStorage.getItem(WIP + (id || '')) || 'null'); return w && typeof w === 'object' ? w : null; } catch (e) { return null; } },
-  set(v, id) { try { sessionStorage.setItem(WIP + (id || ''), JSON.stringify(v)); } catch (e) {} },
-  clear(id) { try { sessionStorage.removeItem(WIP + (id || '')); } catch (e) {} },
-  clearAll() { try { Object.keys(sessionStorage).filter(k => k.startsWith(WIP)).forEach(k => sessionStorage.removeItem(k)); } catch (e) {} }
+  get(id) { try { const w = JSON.parse(localStorage.getItem(WIP + (id || '')) || 'null'); return w && typeof w === 'object' ? w : null; } catch (e) { return null; } },
+  set(v, id) { try { localStorage.setItem(WIP + (id || ''), JSON.stringify(v)); } catch (e) {} },
+  clear(id) { try { localStorage.removeItem(WIP + (id || '')); } catch (e) {} },
+  clearAll() { try { Object.keys(localStorage).filter(k => k.startsWith(WIP)).forEach(k => localStorage.removeItem(k)); } catch (e) {} }
 };
 let tt;
 const toast = t => { $('#toast').textContent = t; clearTimeout(tt); tt = setTimeout(() => { $('#toast').textContent = ''; }, 3200); };
@@ -52,8 +53,9 @@ const guard = () => { if (guarded) return; try { window.dreamPush({ dream: 1 }, 
 const goHome = () => { quit(); if (guarded && !atHome) history.back(); else home(); };
 window.dreamBack = e => { guarded = !!(e.state && e.state.dream); if (!atHome) { quit(); home(); } };
 
-function show(h, nav, wins) {
+function show(h, nav, wins, scr) {
   app.innerHTML = h;
+  document.body.dataset.scr = wins ? 'home' : scr || nav;
   $$('#nav button').forEach(b => b.dataset.go === nav ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   $('#about').hidden = !wins;
   atHome = !!wins; if (!atHome) guard();
@@ -74,21 +76,43 @@ const links = s => arr(s).map(k => `<a href="${esc(SRC[k][1])}" target="_blank" 
 /* ---------- 窗邊 ---------- */
 function home() {
   const n = S.lit.length;
-  const line = n === D.length ? '八扇窗都亮了。換你記下自己的夢。' : n ? `亮了 ${n} 扇，還有 ${D.length - n} 扇起著霧。` : '天剛亮，窗戶還起著霧。選一扇擦開，看看是什麼夢。';
+  const line = n === D.length ? '八扇窗都亮了，點進去可以看答案。換你記下自己的夢。' : n ? `亮了 ${n} 扇，還有 ${D.length - n} 扇起著霧。亮的窗可以看答案。` : '天剛亮，窗戶還起著霧。選一扇擦開，看看是什麼夢。';
   show(`<section class="wall band"><div class="in"><h1>解夢日和</h1><p>${line}</p>
-<ul class="wins">${D.map(d => { const on = S.lit.includes(d.id); return `<li><button class="win${on ? ' on' : ''}" data-w="${d.id}" aria-label="夢到${esc(d.name)}${on ? '，已亮燈' : ''}"><span class="pane">${d.svg}<span class="fog"></span>${d.gr}</span><span class="sill"></span><b>${esc(d.name)}</b></button></li>`; }).join('')}</ul></div></section>`, 'home', true);
-  $$('[data-w]').forEach(b => { b.onclick = () => wipe(by[b.dataset.w]); });
+<ul class="wins">${D.map(d => { const on = S.lit.includes(d.id); return `<li><button class="win${on ? ' on' : ''}" data-w="${d.id}" aria-label="夢到${esc(d.name)}${on ? '，已亮燈，看答案' : ''}"><span class="pane">${d.svg}<span class="fog"></span>${d.gr}</span><span class="sill"></span><b>${esc(d.name)}</b></button></li>`; }).join('')}</ul></div></section>`, 'home', true);
+  $$('[data-w]').forEach(b => { b.onclick = () => { const d = by[b.dataset.w]; S.lit.includes(d.id) ? seen(d) : play(d); }; });
+}
+
+/* 分到一半離開，這次打開網頁期間回來可以接著分。只記在記憶體，不存也不送 */
+const half = {};
+function play(d) {
+  quit(); playing = true; ga('roundStart', { option: 'window' });
+  half[d.id] ? sort(d) : wipe(d);
+}
+
+/* 四句答案。pick 是玩家這次選的；看已經亮的窗時沒有 pick */
+const answers = (cs, pick) => `<ul class="ans">${cs.map((q, i) => { const y = !pick || pick[i] === q.k;
+  return `<li><p class="q">${esc(q.t)}</p><p><b>${KIND[q.k][0]}</b>${pick ? `<span class="${y ? 'ok' : 'miss'}">${y ? '分對了' : '你選的是' + KIND[pick[i]][0]}</span>` : ''}</p><p>${esc(q.why)}</p>${q.s ? `<p class="muted">出處：${links(q.s)}</p>` : ''}</li>`; }).join('')}</ul>`;
+const myth = d => `<div class="myth stack"><p class="muted">常聽到，但要小心的一句</p><h2>「${esc(d.myth[0])}」</h2><p>${esc(d.myth[1])}</p>${d.ms ? `<p class="muted">出處：${links(d.ms)}</p>` : ''}</div>`;
+
+/* 已經亮的窗：直接看答案，不用重擦 */
+function seen(d) {
+  quit();
+  show(`<section class="band"><div class="in narrow stack">
+<div class="row ends"><button class="link" id="bk">回到窗邊</button><span class="muted">這扇窗已經亮了</span></div>
+<div class="row lit"><span class="win on"><span class="pane">${d.svg}</span></span><div class="stack"><h1 class="sm">夢到「${esc(d.name)}」</h1><div><button class="btn alt" id="again">${half[d.id] ? '接著玩' : '再玩一次'}</button></div></div></div>
+<h2>四句答案</h2>${answers(d.cards)}${myth(d)}
+<div class="row"><button class="btn" id="mine">記下我的夢</button></div></div></section>`, 'home', false, 'end');
+  $('#bk').onclick = goHome; $('#again').onclick = () => play(d); $('#mine').onclick = () => write(null, d.id);
 }
 
 /* ---------- 第 1 步：擦霧 ---------- */
 function wipe(d) {
-  quit(); playing = true; ga('roundStart', { option: 'window' });
   show(`<section class="band"><div class="in narrow stack" style="text-align:center">
 <div class="row ends"><button class="link" id="bk">回到窗邊</button><span class="muted">第 1 步，共 2 步</span></div>
 <h1 class="sm">把霧擦開，找出三樣東西</h1>${d.care ? `<p class="care">${esc(d.care)}</p>` : ''}
 <div class="glass"><span class="pane">${d.svg}<canvas role="img" aria-label="起霧的玻璃。不方便擦的話，用下面的按鈕也可以"></canvas></span></div>
 <ul class="chips" aria-live="polite">${d.frag.map(() => '<li>？</li>').join('')}</ul>
-<div class="row mid"><button class="btn alt" id="help">幫我擦一塊</button><button class="btn" id="nx" hidden>看看大家怎麼說</button></div></div></section>`, 'home');
+<div class="row mid"><button class="btn alt" id="help">幫我擦一塊</button><button class="btn" id="nx" hidden>看看大家怎麼說</button></div></div></section>`, 'home', false, 'play');
   $('#bk').onclick = goHome;
   const cv = $('canvas', app), pane = $('.pane', app), W = 300, H = 380, U = 5, GX = W / U, GY = H / U;
   const mask = new Uint8Array(GX * GY), got = new Set(), c = cv.getContext('2d');
@@ -109,10 +133,10 @@ function wipe(d) {
     cells(x, y, r * .8, k => { mask[k] = 1; });
   };
   const check = () => {
-    d.frag.forEach(([t, px, py], k) => {
+    d.frag.forEach(([t, px, py, more], k) => {
       if (got.has(k)) return;
-      let a = 0, b = 0; cells(px * 3, py * 3.8, 30, m => { b++; a += mask[m]; });
-      if (a / b < .6) return;
+      /* more 是別的看得出來的部位，例如蛇頭；有一處擦開快一半就算找到 */
+      if (![[px, py], ...arr(more)].some(([x, y]) => { let a = 0, b = 0; cells(x * 3, y * 3.8, 30, m => { b++; a += mask[m]; }); return a / b >= .45; })) return;
       got.add(k);
       const li = $$('.chips li', app)[k]; li.textContent = t; li.className = 'got';
       const s = document.createElement('span'); s.className = 'tag'; s.textContent = t;
@@ -140,31 +164,34 @@ function wipe(d) {
 
 /* ---------- 第 2 步：分一分 ---------- */
 function sort(d) {
-  const cs = d.cards.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
-  let i = 0, ok = 0;
+  const back = !!half[d.id], h = half[d.id] = half[d.id] || { cs: d.cards.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]), pick: [] };
+  const cs = h.cs;
   const step = () => {
-    const q = cs[i];
+    const i = h.pick.length, q = cs[i];
+    if (!q) return end(d, h);
     show(`<section class="band"><div class="in narrow stack">
 <div class="row ends"><button class="link" id="bk">回到窗邊</button><span class="muted">第 ${i + 1} 句，共 ${cs.length} 句</span></div>
 <p class="muted">夢到「${esc(d.name)}」，有人這樣說：</p><p class="say">${esc(q.t)}</p><h1 class="sm">這句話是哪一種？</h1>
 <div class="kinds">${Object.keys(KIND).map(k => `<button data-k="${k}">${ICON[k]}<span><b>${KIND[k][0]}</b><small>${KIND[k][1]}</small></span></button>`).join('')}</div>
-<div class="why stack" id="why" aria-live="polite" hidden></div></div></section>`, 'home');
+<div class="why stack" id="why" aria-live="polite" hidden></div></div></section>`, 'home', false, 'play');
     $('#bk').onclick = goHome;
     $$('.kinds button').forEach(b => { b.onclick = () => {
-      const yes = b.dataset.k === q.k, w = $('#why'); if (yes) ok++;
+      const yes = b.dataset.k === q.k, w = $('#why'); h.pick.push(b.dataset.k);
       $$('.kinds button').forEach(x => { x.disabled = true; if (x.dataset.k === q.k) x.classList.add('yes'); });
       if (!yes) b.classList.add('no');
       w.hidden = false;
-      w.innerHTML = `<h2>${yes ? '對，是' : '這句是'}${KIND[q.k][0]}</h2><p>${esc(q.why)}</p>${q.s ? `<p class="muted">出處：${links(q.s)}</p>` : ''}<div><button class="btn" id="nx">${i < cs.length - 1 ? '下一句' : '看最後一句'}</button></div>`;
-      $('#nx').onclick = () => { i++; if (i < cs.length) step(); else end(d, ok, cs.length); };
+      w.innerHTML = `<h2>${yes ? '對，是' : '這句是'}${KIND[q.k][0]}</h2><p>${esc(q.why)}</p>${q.s ? `<p class="muted">出處：${links(q.s)}</p>` : ''}<div><button class="btn" id="nx">${i < cs.length - 1 ? '下一句' : '點亮這扇窗'}</button></div>`;
+      $('#nx').onclick = step;
       $('#nx').focus({ preventScroll: true }); w.scrollIntoView({ block: 'nearest' });
     }; });
   };
-  step();
+  step(); if (back && h.pick.length < cs.length) toast('接著上次的地方');
 }
 
 /* ---------- 亮燈 ---------- */
-function end(d, ok, n) {
+function end(d, h) {
+  const n = h.cs.length, ok = h.cs.filter((q, i) => q.k === h.pick[i]).length;
+  delete half[d.id];
   if (!S.lit.includes(d.id)) {
     S.lit.push(d.id); save();
     const m = { 1: 'dream_01', 4: 'dream_04', 8: 'dream_08' }[S.lit.length];
@@ -173,12 +200,14 @@ function end(d, ok, n) {
   playing = false; ga('roundEnd', { result: 'complete', item_count: n, correct_count: ok });
   const nxt = D.find(x => !S.lit.includes(x.id));
   show(`<section class="band"><div class="in narrow stack">
-<div class="row lit"><span class="win on"><span class="pane">${d.svg}</span></span><div><h1 class="sm">這扇窗亮了</h1><p>${n} 句裡，你分對 ${ok} 句。</p></div></div>
-<div class="myth stack"><p class="muted">常聽到，但要小心的一句</p><h2>「${esc(d.myth[0])}」</h2><p>${esc(d.myth[1])}</p>${d.ms ? `<p class="muted">出處：${links(d.ms)}</p>` : ''}</div>
+<div class="row lit"><span class="win on"><span class="pane">${d.svg}</span></span><div><h1 class="sm">這扇窗亮了</h1><p>${n} 句裡，你分對 ${ok} 句。</p><button class="link" id="sa" aria-expanded="false" aria-controls="ans">看四句答案</button></div></div>
+<div id="ans" hidden>${answers(h.cs, h.pick)}</div>
+${myth(d)}
 <div class="stack"><h2>如果你也夢過</h2><p class="ask">${esc(d.ask)}</p><p class="muted">這題沒有標準答案，想到什麼就是什麼。</p></div>
-<div class="row"><button class="btn" id="mine">記下我的夢</button>${nxt ? `<button class="btn alt" id="nx">擦下一扇：${esc(nxt.name)}</button>` : ''}<button class="link" id="bk">回到窗邊</button></div></div></section>`, 'home');
-  $('#mine').onclick = () => write();
-  if (nxt) $('#nx').onclick = () => wipe(nxt);
+<div class="row">${nxt ? `<button class="btn" id="nx">擦下一扇：${esc(nxt.name)}</button>` : ''}<button class="btn${nxt ? ' alt' : ''}" id="mine">記下我的夢</button><button class="link" id="bk">回到窗邊</button></div></div></section>`, 'home', false, 'end');
+  $('#sa').onclick = e => { const a = $('#ans'), o = a.hidden; a.hidden = !o; e.currentTarget.setAttribute('aria-expanded', o); e.currentTarget.textContent = o ? '收起答案' : '看四句答案'; };
+  $('#mine').onclick = () => write(null, d.id);
+  if (nxt) $('#nx').onclick = () => play(nxt);
   $('#bk').onclick = goHome;
 }
 
@@ -201,27 +230,46 @@ function read(r) {
   return { date: v('date'), what: v('what'), feel: $$('[name=feel]:checked', r).map(x => x.value), things: [0, 1, 2].map(i => [v('k' + i), v('v' + i)]), recent: v('recent'), end: v('end'), others: v('others'), later: v('later') };
 }
 const byDate = (a, b) => b.date.localeCompare(a.date);
-function write(id) {
+function write(id, from) {
   const old = id ? S.notes.find(n => n.id === id) : null, blank = { date: today(), what: '', feel: [], things: [], recent: '', end: '', others: '', later: '' };
-  const key = old ? old.id : '', w = wip.get(key), base = old || blank, n = w ? { ...base, ...w, feel: arr(w.feel), things: arr(w.things) } : base;
-  show(`<section class="band"><form class="in narrow stack" style="gap:24px"><div class="stack" style="gap:6px"><h1>${old ? '修改這個夢' : '趁還記得，寫下來'}</h1><p class="muted">只存在這台裝置，不會傳給我們。</p>${canSave ? '' : '<p class="care">這個瀏覽器現在不能存東西。寫完請到「夢帖」複製備份文字。</p>'}</div>${form(n)}
+  const key = old ? old.id : '', w = wip.get(key), d = old ? null : by[from] || (w && typeof w.from === 'string' && Object.hasOwn(by, w.from) ? by[w.from] : null);
+  /* 從某一扇窗過來的新夢，先把那樣東西填進夢詞典。有草稿就不動草稿 */
+  const pre = d && !w ? d.name : '', base = old || { ...blank, things: pre ? [[pre, '']] : [] }, n = w ? { ...base, ...w, feel: arr(w.feel), things: arr(w.things) } : base;
+  show(`<section class="band"><form class="in narrow stack" style="gap:24px"><div class="stack" style="gap:6px"><h1>${old ? '修改這個夢' : '趁還記得，寫下來'}</h1><p class="muted">只存在這台裝置，不會傳給我們。</p>${canSave ? '' : '<p class="care">這個瀏覽器現在不能存東西。寫完請到「夢帖」複製備份文字。</p>'}</div>
+${w ? `<div class="care row ends"><span>${old ? '上次改到一半的還在。' : '上次寫到一半的還在。'}</span><button class="link" type="button" id="wc">${old ? '回到原本的' : '清掉重寫'}</button></div>` : ''}${d ? `<div class="myth"><p class="muted">可以想想看</p><p class="ask">${esc(d.ask)}</p></div>` : ''}${form(n)}
 <div class="row"><button class="btn" type="submit">存進夢帖</button>${old ? '<button class="link" type="button" id="cx">不改了</button>' : ''}</div>
 <p class="care">惡夢常常出現，讓你不敢睡，或白天很累的話，可以找睡眠門診或身心科聊聊。</p></form></section>`, old ? 'book' : 'write');
   const f = $('form', app);
-  f.oninput = () => wip.set(read(f), key);
-  if (old) $('#cx').onclick = () => { wip.clear(key); book(); };
+  const vals = () => { const v = read(f); if (d) v.from = d.id; return v; };
+  /* 只剩先幫忙填的那個詞，不算有寫 */
+  const wrote = v => [v.what, v.recent, v.end, v.others, v.later].some(x => x.trim()) || v.feel.length || v.things.some(([k, t], i) => t.trim() || (k.trim() && !(i === 0 && d && k === d.name)));
+  f.oninput = () => { const v = vals(); wrote(v) ? wip.set(v, key) : wip.clear(key); };
+  if (w) $('#wc').onclick = e => twice(e.currentTarget, '再按一次就清掉', () => { wip.clear(key); write(id, d && d.id); });
+  if (old) $('#cx').onclick = () => { wip.clear(key); book(old.id); };
   f.onsubmit = e => {
     e.preventDefault();
-    const c = clean({ ...read(f), id: old ? old.id : newId() });
-    if (!c) { toast('先寫幾個字再存'); $('[name=what]', f).focus(); return; }
+    const v = read(f), c = clean({ ...v, id: old ? old.id : newId() });
+    if (!c || !wrote(v)) { toast('先寫幾個字再存'); $('[name=what]', f).focus(); return; }
     S.notes = [c, ...S.notes.filter(x => x.id !== c.id)];
     S.notes.sort(byDate);
     const ok = save();
     wip.clear(key);
     if (!old) ga('event', 'dream_save');
-    book(); toast(ok ? '存好了' : '這個瀏覽器不能存，請馬上複製備份文字');
+    book(c.id); toast(ok ? '存好了' : '這個瀏覽器不能存，請馬上複製備份文字');
   };
 }
+
+/* 會清掉東西的按鈕要按兩次；5 秒沒按，或按「不要了」，就恢復原狀 */
+function twice(b, warn, f) {
+  if (b.dataset.ok) return f();
+  const old = b.textContent, no = document.createElement('button');
+  b.dataset.ok = '1'; b.textContent = warn;
+  no.type = 'button'; no.className = 'link'; no.textContent = '先不要'; b.after(no);
+  const reset = focus => { clearTimeout(t); if (!b.isConnected) return; const had = focus || document.activeElement === no; delete b.dataset.ok; b.textContent = old; no.remove(); if (had) b.focus({ preventScroll: true }); };
+  const t = setTimeout(reset, 5000, false);
+  no.onclick = () => reset(true);
+}
+const GONE = '再按一次就刪除，刪了找不回來';
 
 /* ---------- 夢帖 ---------- */
 const pack = () => JSON.stringify({ app: 'dream-hiyori', v: 1, lit: S.lit, notes: S.notes });
@@ -230,30 +278,29 @@ function dict() {
   S.notes.forEach(n => n.things.forEach(([k, v]) => { if (!k) return; if (!m.has(k)) m.set(k, []); m.get(k).push([v, n.date]); }));
   return [...m].sort((a, b) => b[1].length - a[1].length);
 }
-function noteHtml(n) {
+function noteHtml(n, open) {
   const more = [['最近很像的事', 'recent'], ['換一個結局', 'end'], ['別人或 AI 怎麼說', 'others'], ['後來想到的事', 'later']].filter(x => n[x[1]]);
   const head = (n.what.trim() || n.things.map(t => t[0] || t[1]).join('、') || '沒有標題').slice(0, 18);
-  return `<details class="note" data-id="${n.id}"><summary>${esc(n.date)}　${esc(head)}</summary><div class="stack">${n.what ? `<p>${esc(n.what)}</p>` : ''}${n.feel.length ? `<p>醒來的感覺：${n.feel.join('、')}</p>` : ''}${n.things.map(t => `<p>${esc(t[0] || '沒寫是什麼')}，讓我想到：${esc(t[1] || '還沒寫')}</p>`).join('')}${more.map(x => `<div><b>${x[0]}</b><p>${esc(n[x[1]])}</p></div>`).join('')}<div class="row"><button class="btn alt" data-a="ed">修改</button><button class="link" data-a="rm">刪除這則</button></div></div></details>`;
+  return `<details class="note" data-id="${n.id}"${open ? ' open' : ''}><summary>${esc(n.date)}　${esc(head)}</summary><div class="stack">${n.what ? `<p>${esc(n.what)}</p>` : ''}${n.feel.length ? `<p>醒來的感覺：${n.feel.join('、')}</p>` : ''}${n.things.map(t => `<p>${esc(t[0] || '沒寫是什麼')}，讓我想到：${esc(t[1] || '還沒寫')}</p>`).join('')}${more.map(x => `<div><b>${x[0]}</b><p>${esc(n[x[1]])}</p></div>`).join('')}<div class="row"><button class="btn alt" data-a="ed">修改</button><button class="link" data-a="rm">刪除這則</button></div></div></details>`;
 }
-function book() {
+function book(id) {
   const w = dict(), has = S.notes.length, none = has || S.lit.length ? '' : ' disabled';
   show(`<section class="band"><div class="in narrow stack" style="gap:30px"><div class="stack" style="gap:6px"><h1>夢帖</h1><p>只存在這台裝置的瀏覽器。${has ? '太久沒打開，手機可能會清掉，重要的記得備份。' : ''}</p></div>
 ${has ? '' : '<div class="stack"><p>還沒有記下任何夢。寫一個片段就可以開始。</p><div><button class="btn" id="new">記下我的夢</button></div></div>'}
 ${w.length ? `<div class="stack"><h2>我的夢詞典</h2><p class="muted">同一樣東西，每次讓你想到的都排在一起。</p><dl class="dict">${w.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v.map(x => `<div>${esc(x[0] || '還沒寫')}<time>${esc(x[1])}</time></div>`).join('')}</dd></div>`).join('')}</dl></div>` : ''}
-${has ? `<div><h2>我的夢，${has} 則</h2>${S.notes.map(noteHtml).join('')}</div>` : ''}
+${has ? `<div><h2>我的夢，${has} 則</h2>${S.notes.map(n => noteHtml(n, n.id === id)).join('')}</div>` : ''}
 <div class="stack"><h2>備份和找回</h2><div class="row"><button class="btn alt" id="ex"${none}>下載備份</button><button class="btn alt" id="cb"${none}>複製備份文字</button></div>
 <p class="muted">備份裡有你寫的夢，存在自己信任的地方就好。</p>
 <details><summary>匯入備份</summary><div class="stack"><label>把備份文字貼在這裡<textarea id="bt"></textarea></label><div class="row"><button class="btn" id="bi">匯入</button><button class="btn alt" id="bf">選備份檔</button><input type="file" id="fi" accept=".json,application/json" hidden></div></div></details>
-${has ? '<div><button class="link" id="all">刪除全部的夢</button></div>' : ''}</div></div></section>`, 'book');
+${has ? '<div class="row"><button class="link" id="all">刪除全部的夢</button></div>' : ''}</div></div></section>`, 'book');
   const on = (s, f) => { const e = $(s, app); if (e) e.onclick = () => f(e); };
-  const twice = (b, f) => { if (b.dataset.ok) return f(); b.dataset.ok = '1'; b.textContent = '再按一次就刪除，刪了找不回來'; };
   on('#new', () => write());
-  $$('.note button', app).forEach(b => { b.onclick = () => {
+  $$('.note [data-a]', app).forEach(b => { b.onclick = () => {
     const id = b.closest('.note').dataset.id;
     if (b.dataset.a === 'ed') return write(id);
-    twice(b, () => { S.notes = S.notes.filter(n => n.id !== id); wip.clear(id); const ok = save(); book(); toast(ok ? '刪掉了' : '這個瀏覽器不能存，重新整理後可能還在'); });
+    twice(b, GONE, () => { S.notes = S.notes.filter(n => n.id !== id); wip.clear(id); const ok = save(); book(); toast(ok ? '刪掉了' : '這個瀏覽器不能存，重新整理後可能還在'); });
   }; });
-  on('#all', b => twice(b, () => { S.notes = []; const ok = save(); wip.clearAll(); book(); toast(ok ? '全部刪掉了' : '這個瀏覽器不能存，重新整理後可能還在'); }));
+  on('#all', b => twice(b, GONE, () => { S.notes = []; const ok = save(); wip.clearAll(); book(); toast(ok ? '全部刪掉了' : '這個瀏覽器不能存，重新整理後可能還在'); }));
   on('#cb', () => {
     const t = pack(), no = () => { const a = $('#bt'); a.closest('details').open = true; a.value = t; a.select(); toast('請手動複製框裡的文字'); };
     if (!navigator.clipboard) return no();
@@ -273,11 +320,13 @@ ${has ? '<div><button class="link" id="all">刪除全部的夢</button></div>' :
   };
   on('#bi', () => load($('#bt').value));
   on('#bf', () => $('#fi').click());
+  const cur = id && $$('.note', app).find(x => x.dataset.id === id);
+  if (cur) { $('summary', cur).focus({ preventScroll: true }); cur.scrollIntoView({ block: 'nearest' }); }
   $('#fi').onchange = e => { const f = e.target.files[0]; if (f) f.text().then(load, () => toast('讀不到這個檔案')); };
 }
 
 /* ---------- 選單、分享 ---------- */
-$$('#nav button').forEach(b => { b.onclick = () => { if (b.dataset.go !== 'home') quit(); ({ home: goHome, write: () => write(), book })[b.dataset.go](); }; });
+$$('#nav button').forEach(b => { b.onclick = () => { if (b.dataset.go !== 'home') quit(); ({ home: goHome, write: () => write(), book: () => book() })[b.dataset.go](); }; });
 try {
   const u = 'https://games.knittinghiyori.com/dream/?ref=share', t = '解夢日和：擦開起霧的窗，分清楚哪句是古書、哪句是研究';
   $$('[data-share]').forEach(b => {
