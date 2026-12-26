@@ -16,7 +16,7 @@ function level(){return 'l'+pad(S.lv+1)}
 window.addEventListener('click',function(e){if(Object.keys(S.log).length&&e.target.closest&&e.target.closest('#room')){var h=hg();if(h)h.start('saved')}},true);
 try{if(/[?&]ref=share/.test(location.search)&&hg())hg().start('shared')}catch(e){}
 
-/* ---------- 聲音：合成的拉弦音色。偏高偏低只改頻率，音量和音色完全一樣，不能靠別的線索猜 ---------- */
+/* ---------- 聲音：合成的拉弦聲。偏高偏低只改頻率，音量和音色完全一樣，不能靠別的線索猜 ---------- */
 var ctx=null,master=null,wave=null,live=[];
 function audio(){
   if(!ctx){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
@@ -27,8 +27,45 @@ function audio(){
 function keep(node,g){live.push([node,g]);node.onended=function(){live=live.filter(function(x){return x[0]!==node})}}
 function base(){return S.inst==='low'?220:440}
 function hz(c){return base()*Math.pow(2,c/1200)}
-function tone(f,at,dur,peak){
-  var c=audio(),t=c.currentTime+.04+at,o=c.createOscillator(),g=c.createGain();peak=peak||.24;
+/* 拉弦聲（2026-12-27 Alison 真機試聽選定）：先算好整段波形再播。
+   泛音大小照「標準 A」的位置算，題目偏高偏低時音色和音量都一樣，不會變成線索；
+   音高只有 ±2 音分以內的自然晃動，而且扣掉平均，整段的平均音高就是目標音高。 */
+function bow(sr,f,nominal,sec){
+  var n=Math.floor(sr*sec),out=new Float32Array(n),low=nominal<330,TAU=Math.PI*2,i,h,k;
+  var body=low?[[98,14,2.2],[185,22,2.4],[230,30,1.5],[420,90,1.1],[700,160,.8],[1500,600,1],[2300,700,.5]]
+             :[[275,22,1.6],[460,40,2.1],[560,45,1.7],[900,140,.9],[1250,260,.9],[2500,750,1.5],[3400,900,.6]];
+  function res(x){var s=.32;for(k=0;k<body.length;k++){var b=body[k],d=(x-b[0])/b[1];s+=b[2]/(1+d*d)}return s/(1+Math.pow(x/3000,4))}
+  function walk(step){var m=Math.ceil(n/step)+3,a=new Float32Array(m),s=0,j;for(j=0;j<m;j++){s=s*.9+(Math.random()*2-1)*.44;a[j]=s}
+    return function(t){var p=t/step,q=p|0,u=p-q;u=u*u*(3-2*u);return a[q]*(1-u)+a[q+1]*u}}
+  var w=walk(sr*.035),dev=new Float32Array(n),mean=0,ph=new Float32Array(n),p=0;
+  for(i=0;i<n;i++){dev[i]=Math.max(-2,Math.min(2,w(i)*1.2));mean+=dev[i]}mean/=n;
+  for(i=0;i<n;i++){p+=f*Math.pow(2,(dev[i]-mean)/1200)/sr;if(p>=1)p-=1;ph[i]=p}
+  var H=Math.min(low?46:30,Math.floor(sr*.45/(f*1.05)));
+  for(h=1;h<=H;h++){
+    var A=Math.abs(Math.sin(Math.PI*h*.16))/(h*Math.sin(Math.PI*.16))*res(h*nominal);if(A<.0015)continue;
+    var fl=walk(sr*.05),dk=Math.exp(-2.2/(sr*(.045+.012*Math.min(h,12)))),e=1,dep=.07*(1+h*.12),off=h&1?0:Math.PI;
+    for(i=0;i<n;i++){out[i]+=A*(1-e)*(1+dep*fl(i))*Math.sin(TAU*h*ph[i]+off);e*=dk}}
+  /* 弓毛擦弦的雜音 */
+  var x1=0,x2=0,y1=0,y2=0,W=TAU*(low?1300:2600)/sr,al=Math.sin(W)/1.8,a0=1+al,b0=al/a0,a1=-2*Math.cos(W)/a0,a2=(1-al)/a0;
+  for(i=0;i<n;i++){var x=Math.random()*2-1,y=b0*x-b0*x2-a1*y1-a2*y2,t=i/sr;x2=x1;x1=x;y2=y1;y1=y;
+    out[i]+=y*(.45+.55*Math.pow(1-ph[i],3))*.28*(1+2.6*Math.exp(-t/.05))*(1-Math.exp(-t/.012))}
+  /* 廳堂殘響：延遲跟著音高等比例縮放，不然偏高偏低時明暗不同，會洩漏答案 */
+  var wet=new Float32Array(n);
+  [[.0297,.76],[.0371,.74],[.0411,.72],[.0437,.7]].forEach(function(c){var L=Math.round(c[0]*sr*nominal/f),b=new Float32Array(L),z=0,s=0;
+    for(i=0;i<n;i++){var v=b[z];s=v*.65+s*.35;b[z]=out[i]+s*c[1];z=(z+1)%L;wet[i]+=v}});
+  var L2=Math.round(.0053*sr*nominal/f),b2=new Float32Array(L2),z2=0;
+  for(i=0;i<n;i++){var v2=b2[z2],v1=wet[i]*.25,v3=v2-.6*v1;b2[z2]=v1+.6*v3;z2=(z2+1)%L2;out[i]+=v3*.55}
+  /* 音量統一、頭尾漸進 */
+  var s2=0,a=Math.floor(n*.25),z=Math.floor(n*.8);for(i=a;i<z;i++)s2+=out[i]*out[i];
+  var g=.15/Math.sqrt(s2/(z-a)),at=.13*sr,rel=.2*sr;
+  for(i=0;i<n;i++){var u=Math.min(1,i/at),r=Math.min(1,(n-1-i)/rel);out[i]*=g*u*u*(3-2*u)*r*r*(3-2*r)}
+  return out}
+function tone(f,at,dur){
+  var c=audio(),x=bow(c.sampleRate,f,base(),dur),b=c.createBuffer(1,x.length,c.sampleRate),s=c.createBufferSource(),g=c.createGain();
+  b.getChannelData(0).set(x);s.buffer=b;s.connect(g);g.connect(master);s.start(c.currentTime+.04+at);keep(s,g)}
+/* 干擾用的短音 */
+function blip(f,at,dur,peak){
+  var c=audio(),t=c.currentTime+.04+at,o=c.createOscillator(),g=c.createGain();
   o.setPeriodicWave(wave);o.frequency.value=f;o.connect(g);g.connect(master);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+.09);g.gain.setValueAtTime(peak,t+dur-.18);g.gain.exponentialRampToValueAtTime(.0005,t+dur);
   o.start(t);o.stop(t+dur+.03);keep(o,g)}
@@ -38,7 +75,7 @@ function noise(at,sec){
   s.buffer=b;s.connect(g);g.connect(master);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.06,t+.05);g.gain.setValueAtTime(.06,t+sec-.08);g.gain.exponentialRampToValueAtTime(.0001,t+sec);
   s.start(t);keep(s,g)}
 function mask(){ /* 四個離 A 至少 1.5 個半音、又不落在十二平均律上的音，再加雜音；回傳秒數 */
-  for(var i=0;i<4;i++){var k=(1.5+Math.random()*5)*(Math.random()<.5?-1:1);tone(base()*Math.pow(2,k/12),i*.2,.19,.13)}
+  for(var i=0;i<4;i++){var k=(1.5+Math.random()*5)*(Math.random()<.5?-1:1);blip(base()*Math.pow(2,k/12),i*.2,.19,.13)}
   noise(.85,.9);return 2}
 function hush(){live.forEach(function(x){try{x[1].gain.cancelScheduledValues(0);x[1].gain.setTargetAtTime(0,ctx.currentTime,.02);x[0].stop(ctx.currentTime+.12)}catch(e){}});live=[]}
 
