@@ -12,6 +12,14 @@ var N = '一二三四五六七八九十';
 function cn(n){ return n === 100 ? '一百' : (n > 9 ? (n > 19 ? N[(n / 10 | 0) - 1] : '') + '十' : '') + (n % 10 ? N[n % 10 - 1] : ''); }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
 function track(f){ try { if (window.hyGame) f(window.hyGame); } catch(e) {} }
+/* 籤號：收數字、全形數字和籤紙上的國字（七十五、第七十五首、廿五、一百），看不懂回 0 */
+function num(v){
+  v = String(v).replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[\s第首籤號]/g, '');
+  if (/^\d+$/.test(v)) return +v;
+  v = v.replace('廿', '二十').replace('卅', '三十').replace(/^一十/, '十').replace(/^百$/, '一百');
+  for (var i = 1; i <= 100; i++) if (cn(i) === v) return i;
+  return /^[一二三四五六七八九][〇零一二三四五六七八九]$/.test(v) ? (N.indexOf(v[0]) + 1) * 10 + (N.indexOf(v[1]) + 1) : 0;
+}
 function okN(n){ return typeof n === 'number' && n % 1 === 0 && n >= 1 && n <= 100; }
 
 /* 存檔 */
@@ -170,9 +178,8 @@ function home(){
   });
   $('.find').onsubmit = function(e){
     e.preventDefault();
-    var v = $('#n').value.trim().replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 65248); });
-    var n = /^\d+$/.test(v) ? +v : 0;
-    if (!okN(n)) { $('.err').textContent = '請輸入 1 到 100 的數字，籤紙上會寫第幾首。'; return; }
+    var n = num($('#n').value);
+    if (!okN(n)) { $('.err').textContent = '請輸入 1 到 100，例如 75 或七十五，籤紙上會寫第幾首。'; return; }
     $('.err').textContent = '';
     track(function(g){ g.start(ENTRY); g.event('slip_lookup', { result: GIST[n] ? 'full' : 'poem_only' }); });
     pull(n, function(){ if (GIST[n]) location.href = 'guandi/' + n + '/'; else peek(n); });
@@ -294,6 +301,7 @@ function drawLot(){
     if (live) {
       live = false;
       s.last = { d: iso(new Date()), q: t, n: n }; save();
+      try { sessionStorage.setItem('hy_slip_view', JSON.stringify({ n: n, q: t })); } catch(e) {}
       track(function(g){ g.roundEnd({ result: 'complete', item_count: throws }); });
     }
     step = 'done';
@@ -309,11 +317,20 @@ function drawLot(){
       try { sessionStorage.setItem('hy_slip_draw', JSON.stringify({ n: n, q: t })); } catch(e) {}
       location.href = '/fortune-slip/book/';
     };
-    $('#more').onclick = function(){ q.value = ''; reset(); q.focus(); };
+    $('#more').onclick = function(){ unview(); q.value = ''; reset(); q.focus(); };
     $('.res h1').focus({ preventScroll: true });
     out.scrollIntoView({ block: 'start' });
   }
 
+  function unview(){ try { sessionStorage.removeItem('hy_slip_view'); } catch(e) {} }
+  /* 看完解籤按返回：瀏覽器重新載入這一頁時，直接放回剛才那一支 */
+  function back(){
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0], v = null;
+    if (!nav || nav.type !== 'back_forward') return unview();
+    try { v = JSON.parse(sessionStorage.getItem('hy_slip_view')); } catch(e) {}
+    if (!v || !okN(v.n)) return;
+    q.value = String(v.q || '').slice(0, 300); n = v.n; show();
+  }
   act.onclick = function(){
     if (busy) return;
     if (mode === 'cup') only();
@@ -330,11 +347,13 @@ function drawLot(){
   q.addEventListener('input', function(){ if (step === 'again') { step = 'ask'; say('', ''); button('想好了，搖籤筒'); } });
   $$('[data-m]').forEach(function(b){ b.onclick = function(){ if (!busy && b.dataset.m !== mode) reset(b.dataset.m); }; });
   reset();
+  back();
 }
 
 /* ===== 籤詩帖 ===== */
 function book(){
   var h = window.__slipHash || '', box = $('#book'), s = load(), cur = null, msg = '', pre = '', preQ = '', online = 0, adding = false, m;
+  var LOTS = JSON.parse($('#lots').textContent);
   function zh(t){ var p = t.split('-'); return +p[0] + ' 年 ' + (+p[1]) + ' 月 ' + (+p[2]) + ' 日'; }
   function bytes(t){ return new TextEncoder().encode(t); }
   function enc(x){
@@ -396,7 +415,7 @@ function book(){
 
   function formHTML(){
     return '<form class="memo" id="new" novalidate><div class="sp" aria-hidden="true"><span>籤詩帖</span></div><div class="fc"><h2>記下一首籤</h2>' +
-      '<label for="bn">第幾首？</label><input id="bn" inputmode="numeric" maxlength="3" autocomplete="off" value="' + pre + '">' +
+      '<label for="bn">第幾首？</label><input id="bn" inputmode="numeric" maxlength="6" autocomplete="off" value="' + pre + '">' +
       '<label for="q">你問了什麼？</label><textarea id="q" maxlength="300">' + esc(preQ) + '</textarea>' +
       '<label for="w">什麼時候回來看？</label><select id="w"><option value="1">1 個月後</option><option value="3" selected>3 個月後</option><option value="6">半年後</option></select>' +
       '<button class="go">收進籤詩帖</button><p class="err" role="alert"></p></div></form>';
@@ -405,8 +424,12 @@ function book(){
     return '<button type="button" class="page" data-id="' + y.id + '" aria-expanded="' + (y.id === cur) + '"><b>第' + cn(y.n) + '首</b><em>' + esc(y.q) + '</em><em>' +
       (y.o ? '已回顧' : zh(y.r) + '見') + '</em>' + (y.o ? '<span class="dn" aria-hidden="true">回顧</span>' : '') + '</button>';
   }
+  function lotHTML(k){
+    var l = LOTS[k - 1], p = l[0].map(esc);
+    return '<div class="mine"><p class="v">' + p[0] + '，' + p[1] + '。<br>' + p[2] + '，' + p[3] + '。</p><p>這首在說：' + esc(l[1]) + '。</p><a href="/fortune-slip/guandi/' + k + '/">看白話解籤</a></div>';
+  }
   function recHTML(x){
-    return '<form class="rec" id="rec"><dl><dt>第' + cn(x.n) + '首，' + zh(x.d) + (x.s ? '線上抽的' : '記下') + '</dt><dd>' + esc(x.q) + '</dd><dt>約好回來看的日子</dt><dd>' + zh(x.r) + '</dd></dl>' +
+    return '<form class="rec" id="rec"><dl><dt>第' + cn(x.n) + '首，' + zh(x.d) + (x.s ? '線上抽的' : '記下') + '</dt><dd>' + esc(x.q) + '</dd></dl>' + lotHTML(x.n) + '<dl><dt>約好回來看的日子</dt><dd>' + zh(x.r) + '</dd></dl>' +
       '<button type="button" class="go alt" id="cal">加入行事曆</button><small>iPhone 的 Safari 可能會清掉 7 天以上沒開的紀錄，其他瀏覽器也可能清掉。加入行事曆後，點裡面的連結就能把這一頁找回來。連結裡有你寫的內容，請不要放進和別人共用的行事曆。</small>' +
       '<label for="o">後來怎麼了？</label><textarea id="o" maxlength="1000">' + esc(x.o) + '</textarea>' +
       '<div class="act"><button class="go">存起來</button><button type="button" class="txt" id="del">刪掉這一頁</button></div></form>';
@@ -437,8 +460,8 @@ function book(){
   }
   function create(e){
     e.preventDefault();
-    var v = $('#bn').value.trim(), n = /^\d+$/.test(v) ? +v : 0, q = $('#q').value.trim(), er = $('#new .err');
-    if (!okN(n)) { er.textContent = '籤號請輸入 1 到 100。'; $('#bn').focus(); return; }
+    var n = num($('#bn').value), q = $('#q').value.trim(), er = $('#new .err');
+    if (!okN(n)) { er.textContent = '籤號請輸入 1 到 100，例如 75 或七十五。'; $('#bn').focus(); return; }
     if (!q) { er.textContent = '寫一句你問的事就好。'; $('#q').focus(); return; }
     var t = new Date(), k = +$('#w').value, max = new Date(t.getFullYear(), t.getMonth() + k + 1, 0).getDate();
     var y = { id: +t, n: n, q: q, d: iso(t), r: iso(new Date(t.getFullYear(), t.getMonth() + k, Math.min(t.getDate(), max))), o: '', s: n === online ? 1 : 0 };

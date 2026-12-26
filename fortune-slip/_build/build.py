@@ -24,8 +24,8 @@ SITE = 'https://games.knittinghiyori.com/'
 URL = SITE + 'fortune-slip/'
 OG = SITE + 'assets/og-fortune-slip.jpg'
 DATE = '2026-12-23'
-MOD = '2026-12-24'  # 內容最近一次大改
-V = '4'
+MOD = '2026-12-26'  # 內容最近一次大改
+V = '5'
 SPEC = 'core-v1.14/games-v1.11.5'
 
 
@@ -188,7 +188,7 @@ def build_home():
     body = f'''<div id="game">
 <section class="hero"><div class="temple">{TEMPLE}<h1>籤詩日和</h1></div>
 <p class="lead">在廟裡求到籤了嗎？輸入第幾首，看籤詩的原文、白話解籤和典故。</p>
-<form class="find" novalidate><label for="n">第</label><input id="n" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="75"><span>首</span><button class="go">看這首籤</button></form><p class="err" role="alert"></p><p class="away">人不在廟裡？<a href="/fortune-slip/draw/">線上擲筊求籤</a></p></section>
+<form class="find" novalidate><label for="n">第</label><input id="n" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="75"><span>首</span><button class="go">看這首籤</button></form><p class="err" role="alert"></p><p class="away">人不在廟裡？<a href="/fortune-slip/draw/">線上擲筊求籤</a></p></section>
 <section class="play"><div><h2>讀詩猜意思</h2><p>抽屜會隨機開一格，讀完四句詩，猜猜它在說什麼。猜對就蓋一枚朱印。</p></div><button type="button" class="go" id="playb">開一格來猜</button></section>
 <div class="prog"><b id="rank">還沒蓋朱印</b>　<span id="cnt">看過 0／{len(L)} 首，朱印 0 枚</span><div class="pb"><i></i></div></div>
 <div class="cab"><ol>{''.join(drawers)}</ol></div>
@@ -227,15 +227,16 @@ def build_lots():
         ask = ''.join(f'<section><h3>{x}</h3><p>{y}</p></section>' for x, y in a['ask'])
         body = f'''<nav class="crumb" aria-label="目前位置"><a href="/">小遊戲</a> › <a href="/fortune-slip/">籤詩日和</a> › 第 {n} 首</nav>
 <div class="lot" id="game"><div class="slipw"><div class="slip"><div class="in"><div class="seal" aria-hidden="true">日和</div><div class="no">第{cn(n)}首</div><div class="sub">{sub}</div><hr><div class="poem">{poem}</div></div></div>
-<p class="src">{src}</p><p class="src rep"><a href="{REPORT}{n}" target="_blank" rel="noopener" data-cta="slip_report" data-cta-type="other">我的籤紙字不一樣？拍給我們看</a><br>需登入 Google，會記錄帳號姓名和 Email。照片只用來核對，不公開，核對完刪除。</p><nav class="nav" aria-label="其他籤">{prev}<a href="/fortune-slip/">回籤櫃</a>{nxt}</nav></div>
+<p class="gist">這首在說：{G[n]}。</p><p class="src">{src}</p></div>
 <article class="read"><h1 class="lot-h">第{cn(n)}首（第 {n} 籤）{p[0]}</h1>
-<p class="gist">雷雨師一百籤（關帝靈籤）的第 {n} 籤在說：{G[n]}。</p>
+<p>這是雷雨師一百籤（關帝靈籤）的第 {n} 籤。</p>
 <h2>先看這三句</h2><ul class="three">{three}</ul>{note}
 <h2>這首詩在說什麼</h2><p>{a['mean']}</p>
 <h2>你問的是</h2><div class="ask" role="tablist" aria-label="你問的是" hidden></div><div class="ans">{ask}</div>
 <h2>典故：{a['storyT']}</h2><p>{a['story']}</p>
 <h2>今天可以做的一件事</h2><p>{a['act']}</p>
-<div class="tie"><h2>這是你求到的籤嗎？</h2><p>把問的事寫進籤詩帖，過一陣子再回來看走到哪了。</p><a class="go" href="/fortune-slip/book/#n={n}">記下這首籤</a><p class="away">還想問別的事？<a href="/fortune-slip/draw/">線上擲筊求籤</a><br>要到廟裡求籤，先看<a href="https://knittinghiyori.com/hsing-tian-kong-fortune-slip-guide/">行天宮求籤流程與時間</a></p></div></article></div>'''
+<div class="tie"><h2>這是你求到的籤嗎？</h2><p>把問的事寫進籤詩帖，過一陣子再回來看走到哪了。</p><a class="go" href="/fortune-slip/book/#n={n}">記下這首籤</a><p class="away">還想問別的事？<a href="/fortune-slip/draw/">線上擲筊求籤</a><br>要到廟裡求籤，先看<a href="https://knittinghiyori.com/hsing-tian-kong-fortune-slip-guide/">行天宮求籤流程與時間</a></p></div>
+<p class="src rep"><a href="{REPORT}{n}" target="_blank" rel="noopener" data-cta="slip_report" data-cta-type="other">我的籤紙字不一樣？拍給我們看</a><br>需登入 Google，會記錄帳號姓名和 Email。照片只用來核對，不公開，核對完刪除。</p><nav class="nav" aria-label="其他籤">{prev}<a href="/fortune-slip/">回籤櫃</a>{nxt}</nav></article></div>'''
         ld = {'@context': 'https://schema.org', '@graph': [
             {'@type': 'Article', 'headline': f'雷雨師第 {n} 籤解籤：{p[0]}', 'description': desc, 'url': u, 'mainEntityOfPage': u, 'image': lot_og(n), 'inLanguage': 'zh-Hant',
              'datePublished': DATE, 'dateModified': MOD, 'author': PUB, 'publisher': PUB}, crumbs((f'第 {n} 首', u))]}
@@ -243,10 +244,12 @@ def build_lots():
     return ids
 
 
+LOTS = json.dumps([[P[n - 1], G.get(n, '')] for n in range(1, 101)], ensure_ascii=False, separators=(',', ':'))
+
+
 def build_draw():
-    lots = json.dumps([[P[n - 1], G.get(n, '')] for n in range(1, 101)], ensure_ascii=False, separators=(',', ':'))
     body = (B / 'draw.html').read_text('utf-8').strip()
-    for k, v in (('__CUP__', (B / 'cup.svg').read_text('utf-8').strip()), ('__LOTS__', lots), ('__DONE__', str(len(L)))):
+    for k, v in (('__CUP__', (B / 'cup.svg').read_text('utf-8').strip()), ('__LOTS__', LOTS), ('__DONE__', str(len(L)))):
         body = body.replace(k, v)
     u = URL + 'draw/'
     desc = '免費線上求籤：想好一件事，搖籤筒抽一支雷雨師一百籤（關帝靈籤），再線上擲筊確認。附籤詩原文與白話解籤，也可以只擲筊。不用註冊，寫下的問題只留在你的裝置。'
@@ -268,6 +271,7 @@ done = build_lots()
 build_draw()
 page('book', 'book/', '我的籤詩帖｜籤詩日和', '寫下求籤時問的事，約好一個日子回來看。內容只存在你的裝置。',
      '<div class="book" id="game"><h1>我的籤詩帖</h1><p>寫下當時問的事，約好一個日子回來看。內容只存在這台裝置的瀏覽器，我們看不到。</p>'
-     '<div id="book"></div><noscript><p>這一頁需要開啟 JavaScript 才能記錄。</p></noscript></div>', '我的籤詩帖')
+     '<div id="book"></div><noscript><p>這一頁需要開啟 JavaScript 才能記錄。</p></noscript></div>'
+     f'<script type="application/json" id="lots">{LOTS}</script>', '我的籤詩帖')
 build_sitemap(done)
 print('OK：首頁、求籤頁、籤詩帖、單籤頁', len(done), '首')
