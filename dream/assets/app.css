@@ -85,12 +85,20 @@ body{padding-bottom:0}
 .why{border-top:2px solid var(--ink);padding-top:14px;scroll-margin-bottom:80px}
 .myth{background:#fff3d3;padding:20px 24px;border-radius:14px}
 .ask{font:400 21px/1.7 var(--title)}
+/* 四句答案 */
+.ans{list-style:none;padding:0;max-width:none;display:grid;gap:18px}
+.ans li{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:4px}
+.ans .q{font:400 20px/1.6 var(--title)}
+.ans .ok,.ans .miss{margin-left:10px;font-size:15px}.ans .ok{color:var(--iron)}.ans .miss{color:var(--act)}
 .lit{gap:20px;flex-wrap:nowrap}.lit .win{width:108px;flex:none}
 
 /* 記夢 */
 label,.lb{display:grid;gap:6px;font-weight:600}
 label small,.lb small{font-weight:400;color:var(--soft);font-size:15px}
 input[type=text],input[type=date],textarea{width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--edge);border-radius:10px;background:#fff;font-weight:400;font-size:17px}
+/* iPhone 的日期欄有自己的寬度，會超出畫面；拿掉才會跟別的欄位一樣寬 */
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 textarea{min-height:120px;line-height:1.7;resize:vertical}
 .feel{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
 .feel legend{font-weight:600;padding:0 0 8px}
@@ -109,6 +117,7 @@ details>.stack{padding:8px 0 18px}
 .dict dt{font:400 21px/1.5 var(--title);overflow-wrap:anywhere}
 .dict dd{margin:0;overflow-wrap:anywhere}
 .dict time{color:var(--soft);font-size:14px;margin-left:8px}
+.note{scroll-margin:80px 0 100px}
 .note p{white-space:pre-wrap;overflow-wrap:anywhere}
 .care{background:var(--sheet);padding:14px 18px;border-radius:12px;font-size:16px}
 
@@ -120,6 +129,8 @@ details>.stack{padding:8px 0 18px}
 @media(min-width:760px){.dream{grid-template-columns:220px 1fr;gap:40px}.dream .pane{width:220px}}
 .dream.one{display:block}
 
+/* 玩到一半、寫夢、看夢帖時，不放分享和下一款遊戲；過關只留分享 */
+body:is([data-scr=play],[data-scr=write],[data-scr=book]) .share-row,body[data-scr]:not([data-scr=home]) [data-hy-next]{display:none}
 .share-row{display:flex;flex-wrap:wrap;gap:10px}
 footer{background:var(--sheet)}
 footer p{font-size:15px;margin-bottom:10px}

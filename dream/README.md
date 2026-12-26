@@ -42,9 +42,13 @@ python3 dream/_build/build.py --preview 資料夾
 
 離開窗邊時放一格瀏覽紀錄，按返回先回到窗邊，在窗邊再按才離開。`build.py` 裡那段程式要放在 GA 前面，不然 GA 會多算瀏覽次數。
 
+## 擦霧判定
+
+`dreams.json` 的 `frag`：名稱、中心 x、中心 y（百分比），第四格可放別的看得出來的部位，例如蛇頭。任何一處擦開 45% 就算找到。
+
 ## 隱私
 
-- 夢只存在 `localStorage` 的 `hy_dream_v1`；寫到一半的草稿在 `sessionStorage` 的 `hy_dream_wip`。
+- 夢只存在 `localStorage` 的 `hy_dream_v1`；寫到一半的草稿在 `localStorage` 的 `hy_dream_wip`（改舊的夢是 `hy_dream_wip`＋那則的 id），關掉分頁還在，存好或清掉就刪除。
 - GA 不送夢的內容、感覺和夢詞典，自訂事件也不送選了哪一扇窗。
 - 這個遊戲會記私人內容，不放廣告和 Clarity。
 
