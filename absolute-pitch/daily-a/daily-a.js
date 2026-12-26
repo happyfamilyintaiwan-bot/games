@@ -50,7 +50,7 @@ function answers(a){$('answers').innerHTML=a.map(function(x){return '<button typ
 function lock(v){open=!v;[].forEach.call($('answers').children,function(b){b.disabled=v})}
 function dot(c){var d=$('dot');if(c===null){d.hidden=true;return}d.hidden=false;d.style.left=(50+c/60*50)+'%';d.className='da-dot'+(c?'':' on')}
 function face(t,on){$('face').textContent=t;$('disc').classList.toggle('on',!!on)}
-function show(run){$('idle').hidden=run;$('play').hidden=!run;$('result').hidden=true}
+function show(run){$('room').classList.remove('fin');$('idle').hidden=run;$('play').hidden=!run;$('result').hidden=true}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 var THREE=[['-1',T.low],['0',T.ok],['1',T.high]];
 
@@ -87,7 +87,7 @@ function finish(){
   if(old)prev=old;
   S.log[d]={n:(old?old.n:0)+N,c:(old?old.c:0)+right,lv:S.lv};save();
   var h=hg();if(h)h.roundEnd({result:'complete',item_count:N,correct_count:right});
-  show(false);$('result').hidden=false;
+  show(false);$('result').hidden=false;$('room').classList.add('fin');
   $('rScore').textContent=right+' / '+N;
   $('rLv').innerHTML=F(T.now,CENTS[S.lv])+(prev?' '+(S.lv>prev.lv?T.up:S.lv<prev.lv?T.down:T.same):'');
   $('rNote').textContent=S.lv>=CH_LV?T.noteFine:T.note;paint();$('result').focus()}
