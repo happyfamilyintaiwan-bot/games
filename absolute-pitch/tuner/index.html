@@ -205,6 +205,11 @@ select{font:inherit;font-size:16px;min-height:44px;padding:3px 8px;border:1px so
 .ap-appline a{font-weight:700;color:var(--ink);text-underline-offset:3px}
 .ap-appline .ap-appline__more{display:inline-block;margin-top:6px;font-weight:400;font-size:.88rem;color:var(--ink);min-height:24px}
 .ap-appline__sep{margin:0 6px;color:var(--ink-3)}
+.ap-more{font-style:normal}
+/* 2026-12-27 Alison 易用性：第一次來只看到「怎麼開始」；重複的按鈕、還沒有數字的欄位先收起來 */
+#newbie:not([hidden])~.controls :is(#trainBtn,#testBtn),#newbie:not([hidden])~:is(#meters,.toggles,#appCard),.room:has(#newbie:not([hidden])) .room-head{display:none}
+html:not([data-ap-names]) .hero:has(#newbie:not([hidden])) .side{display:none}
+@media(max-width:900px){html:not([data-ap-names]) .hero{display:flex;flex-direction:column;gap:16px;padding-top:18px}html:not([data-ap-names]) .intro{display:contents}html:not([data-ap-names]) .room{order:1}html:not([data-ap-names]) .lede{order:2}html:not([data-ap-names]) .side{order:3}html:not([data-ap-names]) .ap-top{margin:0;justify-content:space-between}html:not([data-ap-names]) .ap-more{display:none}html:not([data-ap-names]) .display{margin-top:-8px}}
 .ap-top{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:.95rem;line-height:1.6;color:var(--ink-2)}.ap-top b{color:var(--ink)}.ap-top__btn{display:inline-block;background:var(--ink);color:var(--paper);border-radius:999px;padding:9px 18px;font-weight:700;text-decoration:none;line-height:26px;white-space:nowrap}
 .ap-early{margin:14px 0 0;border:1.5px solid var(--rule);border-radius:20px;background:var(--well);padding:16px 18px;display:grid;gap:10px;text-align:left}.ap-early .ae-t{margin:0;font-weight:700;font-size:1.05rem;line-height:1.5;color:var(--ink)}.ae-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}.ae-cmp div{background:var(--paper);border-radius:12px;padding:10px 12px;font-size:.86rem;line-height:1.6;color:var(--ink-2)}.ae-cmp dt{font-weight:700;color:var(--ink);margin-bottom:2px}.ae-cmp dd{margin:0}.ap-early .ae-price{margin:0;font-size:.9rem;line-height:1.7;color:var(--ink-2)}.ap-early .ae-btns{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.ap-early .btn{text-decoration:none;display:inline-block;text-align:center;line-height:1.45}.ap-early .inl{font-size:.88rem;color:var(--ink);text-underline-offset:3px;min-height:24px;display:inline-flex;align-items:center}.ap-early [hidden]{display:none}@media (max-width:420px){.ae-cmp{grid-template-columns:1fr}}html[data-os=android] .os-apple,html[data-os=android] .os-noandroid{display:none!important}html:not([data-os=android]) .os-play{display:none!important}html[data-os=ios] .os-noios{display:none!important}.ae-plans{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0}.ae-plan{position:relative;background:var(--paper);border:1.5px solid var(--rule);border-radius:14px;padding:12px 10px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}.ae-plan--best{border:2px solid var(--ink)}.ae-plan .ae-tag{position:absolute;top:-10px;left:10px;background:var(--ink);color:var(--paper);font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}.ae-plan .ae-n{font-size:.82rem;font-weight:700;color:var(--ink-2)}.ae-plan .ae-p{font-size:1.35rem;font-weight:800;color:var(--ink);line-height:1.2;letter-spacing:-.01em}.ae-plan .ae-p small{font-size:.74rem;font-weight:500;color:var(--ink-3);margin-left:2px}.ae-plan ul{list-style:none;margin:6px 0 0;padding:6px 0 0;border-top:1px solid var(--rule);display:grid;gap:3px}.ae-plan li{font-size:.78rem;line-height:1.45;color:var(--ink-2);padding-left:1.1em;position:relative}.ae-plan li::before{content:"✓";position:absolute;left:0;font-weight:700;color:var(--ink)}.ap-early .ae-fine{margin:0;font-size:.76rem;line-height:1.6;color:var(--ink-3)}@media (max-width:420px){.ae-plan{padding:12px 8px 8px}.ae-plan .ae-p{font-size:1.1rem}.ae-plan .ae-p small{display:block;margin-left:0}.ae-plan li{font-size:.74rem}}
 .appcard{border:1.5px solid var(--ink);border-radius:18px;padding:14px 16px;display:grid;gap:10px}
@@ -384,26 +389,35 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
 .da h1{font-size:clamp(2.2rem,8vw,3.2rem);font-weight:900;line-height:1.15}
 .da .lede{margin:10px auto 0;max-width:32em;color:var(--ink-2)}
 .da-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:14px;font-size:.92rem;font-weight:700}
-.da-room{margin-top:20px;padding:24px 18px;border:1.5px solid var(--rule);border-radius:28px}
-.da-room>div{display:grid;gap:14px;justify-items:center}
-.da-room.fin{display:flex;flex-direction:column}.da-room.fin #idle{order:2;margin-top:20px}.da-room.fin :is(#idleMsg,#startBtn,#hearBtn,#idle label){display:none}
-.da-disc{width:148px;height:148px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--n9);color:var(--n9);font:900 4rem/1 var(--serif);transition:background .2s,color .2s}
-.da-disc.on{background:var(--n9);color:#fff}
+.da .lede{text-wrap:balance}
+.da-room{--dw-off:#dfe0e6;--dw-idle:#c9cbd3;margin-top:20px;padding:22px 18px;border-radius:32px;background:var(--well);display:grid;gap:14px;justify-items:center;scroll-margin-top:8px}
+.da-room>div{width:100%;display:grid;gap:14px;justify-items:center}.da-room>.wheel{display:block;width:min(340px,100%);margin:2px auto}
+.da-room.fin :is(#idleMsg,#startBtn,#hearBtn,#pick){display:none}
+.da-room .key{--c:var(--n9);user-select:none}
+.da-room .key.right,.da-room .key.wrong{color:#fff;transform:translate(-50%,-50%) scale(1.1)}.da-room .key.right{background:var(--ok);border-color:var(--ok)}.da-room .key.wrong{background:var(--ng);border-color:var(--ng)}.da-room .key:is(.right,.wrong)::after{background:#fff}
+.dw-face{position:absolute;left:50%;top:50%;width:36%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:2px;pointer-events:none}
+.dw-face b{font:800 clamp(3rem,15vw,4.4rem)/1 var(--num),serif}.dw-face.on b{color:var(--n9)}.dw-face span{min-height:1.4em;text-align:center;text-wrap:balance;font-size:.84rem;font-weight:700;line-height:1.35;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.da-room>.dw-pick{display:grid;justify-items:stretch;grid-template-columns:1fr 1fr;gap:4px;padding:4px;width:100%;max-width:400px;border-radius:22px;background:var(--paper)}
+body:has(#days:not(:has(.on))) #more>:not(.btn){display:none}
+.da-room>[hidden]{display:none}
+.dw-pick button{min-height:52px;padding:6px 8px;border:0;border-radius:18px;background:none;font-weight:700;line-height:1.35;color:var(--ink-2)}.dw-pick small{display:block;font-size:.76rem;font-weight:500}.dw-pick button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.dw-line{width:100%;max-width:360px}.dw-line .da-line{width:100%}.dw-line .da-line::before{background:#d3d5dd}
+.dw-go{min-height:56px;padding-inline:36px;font-size:1.08rem}#result:focus{outline:none}.dw-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:560px){.da{padding-top:16px}.da-room{gap:10px;margin-top:14px;padding:16px 14px;border-radius:24px}.da-room>div{gap:10px}.da-room>.wheel{width:min(290px,100%)}.da-room .key{font-size:1.08rem}}
+@media(max-height:720px){.da-room>.wheel{width:min(244px,100%)}.da-room .key{font-size:.98rem}.dw-face b{font-size:2.7rem}.dw-face span{font-size:.76rem}}
 .da-line{position:relative;width:min(100%,360px);height:34px}
 .da-line::before{content:"";position:absolute;left:0;right:0;top:16px;height:2px;background:var(--rule)}
 .da-line::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:22px;margin-left:-1.5px;border-radius:2px;background:var(--n9)}
 .da-dot{position:absolute;z-index:1;top:8px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--ink);transition:left .4s var(--ease)}
 .da-dot.on{background:var(--n9)}
-.da-count{font-size:.9rem;font-weight:700;color:var(--ink-3)}
-.da .status{min-height:3.5em;font-size:1rem}
+.da .status{min-height:3.2em;display:grid;place-content:center;font-size:1.02rem;line-height:1.5;color:var(--ink)}
 .da-answers{display:flex;gap:8px;width:100%}
 .da-a{flex:1 1 0;min-width:0;min-height:60px;padding:8px 4px;border:1.5px solid var(--ink);border-radius:16px;background:var(--paper);font-weight:700;overflow-wrap:anywhere}
 .da-a[disabled]{opacity:.45;cursor:default}
 .da-a.good,.da-a.bad{opacity:1;color:#fff}.da-a.good{background:#237a35;border-color:#237a35}.da-a.bad{background:#a83330;border-color:#a83330}
-.da-days{display:flex;justify-content:center;gap:5px}.da-days i{width:16px;height:16px;border-radius:5px;background:var(--rule)}.da-days i.on{background:var(--n9)}.da-days i.now{outline:2px solid var(--ink);outline-offset:1px}
+.da-days{display:flex;justify-content:center;gap:5px}.da-days i{width:16px;height:16px;border-radius:5px;background:#d9dbe2}.da-days i.on{background:var(--n9)}.da-days i.now{outline:2px solid var(--ink);outline-offset:1px}
 .da-cap{font-size:.88rem;color:var(--ink-3)}
 .da select{font:inherit;min-height:44px;padding:0 10px;border:1px solid #c7c9d1;border-radius:12px;background:var(--paper);color:var(--ink);max-width:100%}
-.da-score{font:900 3.2rem/1.1 var(--serif)}
 .da-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.da-links a.btn{text-decoration:none}
 .da-list{margin:0;padding-left:1.3em;display:grid;gap:10px}.da-body{display:grid;gap:14px}.da-body a{color:inherit}
 .da+.share{margin-top:8px}.da .btn{max-width:100%}
@@ -418,6 +432,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
 .tu-ends{display:flex;justify-content:space-between;font-size:.85rem;color:var(--ink-2)}
 .tu>div{width:100%}.tu-act{display:grid;gap:14px;justify-items:center}.tu-act .da-answers{max-width:400px}
 .tu-opt{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;font-size:.88rem;color:var(--ink-2)}.tu-opt label{display:grid;gap:2px}
+.tu-set{justify-self:center;text-align:center}.tu-set summary{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;cursor:pointer;font-weight:700;color:var(--ink-2);text-decoration:underline;text-underline-offset:4px;list-style:none}.tu-set summary::-webkit-details-marker{display:none}
 .tu-go{min-height:56px;padding-inline:44px;font-size:1.08rem}.tu-t table{min-width:0}.tu-t td,.tu-t th{padding-right:6px}#fin:focus{outline:none}
 </style>
 <!-- Google AdSense（只有手動廣告：不帶 ?client=，不跑自動廣告） -->
@@ -439,6 +454,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
 <div class="wrap">
   <header class="top">
     <div class="kh-brand-row"><a class="kh-brand" href="https://games.knittinghiyori.com/" data-cta="brand_hub" data-cta-type="game"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt=""><span>編織日和<span class="kh-brand-sub">・小遊戲</span></span></a></div>
+    <!-- 工具切換列 --><style>.ap-tools{display:flex;gap:4px;width:max-content;max-width:100%;margin:12px auto 0;padding:4px;border-radius:999px;background:var(--well)}.ap-tools a{display:grid;place-items:center;min-height:44px;padding:4px 18px;border-radius:999px;color:var(--ink-2);font-size:.95rem;font-weight:700;line-height:1.25;text-align:center;text-decoration:none}.ap-tools a[aria-current]{background:var(--ink);color:var(--paper)}@media(max-width:560px){.ap-tools{width:100%}.ap-tools a{flex:1 1 0;padding-inline:6px}}.top .mark{display:none}</style><nav class="ap-tools" aria-label="切換練習"><a href="https://games.knittinghiyori.com/absolute-pitch/" data-cta="pitch_nav_train" data-cta-type="game">12 音訓練</a><a href="https://games.knittinghiyori.com/absolute-pitch/daily-a/" data-cta="pitch_nav_daily" data-cta-type="game">今日 A 音</a><a href="https://games.knittinghiyori.com/absolute-pitch/tuner/" aria-current="page" data-cta="pitch_nav_tuner" data-cta-type="game">調音器</a></nav><!-- /工具切換列 -->
   </header>
   <main>
   <section class="da">
@@ -451,7 +467,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
       <div class="tu-line" id="line" hidden><div class="da-line" aria-hidden="true"><span class="da-dot" id="dot" hidden></span></div><div class="tu-ends"><span>偏低</span><span>偏高</span></div></div>
       <div class="tu-act" id="idle">
         <button class="btn tu-go" id="go" type="button">開始調音</button>
-        <div class="tu-opt"><label>標準 A<select id="a4"><option value="440">440 Hz</option><option value="442">442 Hz（合奏）</option></select></label><label>怎麼調<select id="mode"><option value="guess">先猜再看</option><option value="direct">直接看指針</option></select></label></div>
+        <details class="tu-set"><summary>設定</summary><div class="tu-opt"><label>標準 A<select id="a4"><option value="440">440 Hz</option><option value="442">442 Hz（合奏）</option></select></label><label>怎麼調<select id="mode"><option value="guess">先猜再看</option><option value="direct">直接看指針</option></select></label></div></details>
       </div>
       <div class="tu-act" id="play" hidden>
         <div class="da-answers" id="answers" hidden><button class="da-a" type="button" data-a="-1">偏低</button><button class="da-a" type="button" data-a="0">剛好</button><button class="da-a" type="button" data-a="1">偏高</button></div>
@@ -639,7 +655,7 @@ var HY_GAME_LANG = function(){ return 'zh'; };  /* 多語遊戲改成回傳目�
 /* ===== /GA4 統一追蹤 ===== */
 </script>
 <script>window.TU_TEXT={"ready": "選好樂器，按「開始調音」。\n點四條弦的音名，可以聽標準音。", "allow": "請允許使用麥克風", "first": "拉一條空弦，拉滿一秒", "next": "換下一條弦，拉滿一秒", "ref": "這是標準 {0}（{1} Hz）", "key": "聽標準 {0}", "keyOk": "{0} 弦已調準，再聽一次標準音", "ask": "這條 {0} 弦，你覺得準嗎？", "right": "猜對了！", "wrong": "差一點。", "wasLow": "偏低 {0} 音分，看著指針微調。", "wasHigh": "偏高 {0} 音分，看著指針微調。", "wasOk": "剛剛好。", "low": "{0} 弦偏低，轉緊一點", "high": "{0} 弦偏高，放鬆一點", "farLow": "{0} 弦低很多，慢慢轉緊", "farHigh": "{0} 弦高很多，先放鬆", "ok": "{0} 弦準了！", "already": "{0} 弦已經準了，換下一條", "cents": "{0} 音分", "allOk": "四條弦都準了，開始練琴吧。", "ear": "耳朵猜對 {0} / {1} 次。", "denied": "沒有麥克風權限。請到瀏覽器設定允許麥克風，再按一次。", "noMic": "找不到可以用的麥克風，請檢查後再按一次。", "noApi": "這個瀏覽器不能用麥克風，請改用 Safari 或 Chrome 打開。", "share": "先用耳朵猜，再看準不準：小提琴、中提琴、大提琴的免費線上調音器", "copied": "已複製", "copy": "複製這個連結", "url": "https://games.knittinghiyori.com/absolute-pitch/tuner/"};</script>
-<script src="/absolute-pitch/tuner/tuner.js?v=bce12a22"></script>
+<script src="/absolute-pitch/tuner/tuner.js?v=644e8102"></script>
 <script src="/lib/hy-fav.js" defer></script>
 <script src="/lib/hy-next.js" defer></script>
 </body>

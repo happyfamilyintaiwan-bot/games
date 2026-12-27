@@ -234,6 +234,11 @@ select{font:inherit;font-size:16px;min-height:44px;padding:3px 8px;border:1px so
 .ap-appline a{font-weight:700;color:var(--ink);text-underline-offset:3px}
 .ap-appline .ap-appline__more{display:inline-block;margin-top:6px;font-weight:400;font-size:.88rem;min-height:24px}
 .ap-appline__sep{margin:0 6px;color:var(--ink-3)}
+.ap-more{font-style:normal}
+/* 2026-12-27 Alison 易用性：第一次來只看到「怎麼開始」；重複的按鈕、還沒有數字的欄位先收起來 */
+#newbie:not([hidden])~.controls :is(#trainBtn,#testBtn),#newbie:not([hidden])~:is(#meters,.toggles,#appCard),.room:has(#newbie:not([hidden])) .room-head{display:none}
+html:not([data-ap-names]) .hero:has(#newbie:not([hidden])) .side{display:none}
+@media(max-width:900px){html:not([data-ap-names]) .hero{display:flex;flex-direction:column;gap:16px;padding-top:18px}html:not([data-ap-names]) .intro{display:contents}html:not([data-ap-names]) .room{order:1}html:not([data-ap-names]) .lede{order:2}html:not([data-ap-names]) .side{order:3}html:not([data-ap-names]) .ap-top{margin:0;justify-content:space-between}html:not([data-ap-names]) .ap-more{display:none}html:not([data-ap-names]) .display{margin-top:-8px}.ap-back:not([data-ap-names]) :is(.display,.room-sub){display:none}}
 .ap-top{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:.95rem;line-height:1.6;color:var(--ink-2)}.ap-top b{color:var(--ink)}.ap-top__btn{display:inline-block;background:var(--ink);color:var(--paper);border-radius:999px;padding:9px 18px;font-weight:700;text-decoration:none;line-height:26px;white-space:nowrap}
 .ap-early{margin:14px 0 0;border:1.5px solid var(--rule);border-radius:20px;background:var(--well);padding:16px 18px;display:grid;gap:10px;text-align:left}.ap-early .ae-t{margin:0;font-weight:700;font-size:1.05rem;line-height:1.5;color:var(--ink)}.ae-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}.ae-cmp div{background:var(--paper);border-radius:12px;padding:10px 12px;font-size:.86rem;line-height:1.6;color:var(--ink-2)}.ae-cmp dt{font-weight:700;color:var(--ink);margin-bottom:2px}.ae-cmp dd{margin:0}.ap-early .ae-price{margin:0;font-size:.9rem;line-height:1.7;color:var(--ink-2)}.ap-early .ae-btns{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.ap-early .btn{text-decoration:none;display:inline-block;text-align:center;line-height:1.45}.ap-early .inl{font-size:.88rem;color:var(--ink);text-underline-offset:3px;min-height:24px;display:inline-flex;align-items:center}.ap-early [hidden]{display:none}@media (max-width:420px){.ae-cmp{grid-template-columns:1fr}}html[data-os=android] .os-apple,html[data-os=android] .os-noandroid{display:none!important}html:not([data-os=android]) .os-play{display:none!important}html[data-os=ios] .os-noios{display:none!important}.ae-plans{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0}.ae-plan{position:relative;background:var(--paper);border:1.5px solid var(--rule);border-radius:14px;padding:12px 10px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}.ae-plan--best{border:2px solid var(--ink)}.ae-plan .ae-tag{position:absolute;top:-10px;left:10px;background:var(--ink);color:var(--paper);font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}.ae-plan .ae-n{font-size:.82rem;font-weight:700;color:var(--ink-2)}.ae-plan .ae-p{font-size:1.35rem;font-weight:800;color:var(--ink);line-height:1.2;letter-spacing:-.01em}.ae-plan .ae-p small{font-size:.74rem;font-weight:500;color:var(--ink-3);margin-left:2px}.ae-plan ul{list-style:none;margin:6px 0 0;padding:6px 0 0;border-top:1px solid var(--rule);display:grid;gap:3px}.ae-plan li{font-size:.78rem;line-height:1.45;color:var(--ink-2);padding-left:1.1em;position:relative}.ae-plan li::before{content:"✓";position:absolute;left:0;font-weight:700;color:var(--ink)}.ap-early .ae-fine{margin:0;font-size:.76rem;line-height:1.6;color:var(--ink-3)}@media (max-width:420px){.ae-plan{padding:12px 8px 8px}.ae-plan .ae-p{font-size:1.1rem}.ae-plan .ae-p small{display:block;margin-left:0}.ae-plan li{font-size:.74rem}}
 .verdict{font-family:var(--serif);font-weight:700;font-size:1.35rem;line-height:1.45}
@@ -585,6 +590,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#16161a" stroke-width="1.6"/><circle cx="13" cy="2" r="2.2" fill="#C34F4B"/><circle cx="22.5" cy="18.5" r="2.2" fill="#33903C"/><circle cx="3.5" cy="18.5" r="2.2" fill="#4E75D2"/></svg>
       Absolutes Gehör Trainer
     </div>
+    <!-- 工具切換列 --><style>.ap-tools{display:flex;gap:4px;width:max-content;max-width:100%;margin:12px auto 0;padding:4px;border-radius:999px;background:var(--well)}.ap-tools a{display:grid;place-items:center;min-height:44px;padding:4px 18px;border-radius:999px;color:var(--ink-2);font-size:.95rem;font-weight:700;line-height:1.25;text-align:center;text-decoration:none}.ap-tools a[aria-current]{background:var(--ink);color:var(--paper)}@media(max-width:560px){.ap-tools{width:100%}.ap-tools a{flex:1 1 0;padding-inline:6px}}.top .mark{display:none}</style><nav class="ap-tools" aria-label="Übung wechseln"><a href="https://games.knittinghiyori.com/absolute-pitch/de/" aria-current="page" data-cta="pitch_nav_train" data-cta-type="game">12 Töne</a><a href="https://games.knittinghiyori.com/absolute-pitch/de/daily-a/" data-cta="pitch_nav_daily" data-cta-type="game">A des Tages</a></nav><!-- /工具切換列 -->
   </header>
 
   <section class="hero">
@@ -593,7 +599,7 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
       <p class="display"><span>Hör einen Ton.</span><span>Benenne ihn.</span></p>
       <p class="lede">Kein Vergleichston, nur dein Ohr, das C von Fis unterscheidet. Studien zeigen: <b>Einige Erwachsene erreichen nach gut 20 Stunden strukturiertem Training</b> das Niveau von Menschen, die mit absolutem Gehör geboren wurden. Dieses Spiel folgt derselben Methode: ein Ton nach dem anderen.</p>
       <!-- 2026-12-16 Alison：開頭主力推下載 App（遊戲區照舊）；cta_id app_download_top，ct=webpage-pitch-top；Android 由 appLine() 改連 Google Play -->
-      <p class="ap-top" id="apTop"><span>📱 <b>Die App</b>: tägliche Erinnerung, funktioniert offline, und dein Browser kann deinen Fortschritt nicht löschen. Der 12-Töne-Test ist auch dort kostenlos.</span><a class="ap-top__btn os-noandroid" id="apTopLink" href="https://apps.apple.com/de/app/apple-store/id6822936709?pt=129119700&amp;ct=webpage-pitch-top&amp;mt=8" target="_blank" rel="noopener" data-cta="app_download_top" data-cta-type="other">Im App Store laden →</a><a class="ap-top__btn os-noios" href="https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&amp;hl=de&amp;referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch%26utm_content%3Dde%26utm_campaign%3Dtop" target="_blank" rel="noopener" data-cta="android_download" data-cta-type="other">Bei Google Play laden →</a></p>
+      <p class="ap-top" id="apTop"><span>📱 <b>Die App</b><i class="ap-more">: tägliche Erinnerung, funktioniert offline, und dein Browser kann deinen Fortschritt nicht löschen. Der 12-Töne-Test ist auch dort kostenlos.</i></span><a class="ap-top__btn os-noandroid" id="apTopLink" href="https://apps.apple.com/de/app/apple-store/id6822936709?pt=129119700&amp;ct=webpage-pitch-top&amp;mt=8" target="_blank" rel="noopener" data-cta="app_download_top" data-cta-type="other">Im App Store laden →</a><a class="ap-top__btn os-noios" href="https://play.google.com/store/apps/details?id=com.knittinghiyori.absolutepitch&amp;hl=de&amp;referrer=utm_source%3Dknittinghiyori%26utm_medium%3Dwebpage-pitch%26utm_content%3Dde%26utm_campaign%3Dtop" target="_blank" rel="noopener" data-cta="android_download" data-cta-type="other">Bei Google Play laden →</a></p>
     </div>
 
     <div class="side">
@@ -670,13 +676,6 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
       </div>
     </div>
   </section>
-
-  <!-- 今日 A 音小卡（2026-12-26 Alison）：由 app repo tools/daily_a/gen.py 產生 -->
-  <aside class="ap-early" aria-labelledby="daT">
-    <p class="ae-t" id="daT">Das A des Tages</p>
-    <p class="ae-price">Hörst du ohne Vergleichston, ob ein A stimmt?</p>
-    <div class="ae-btns"><a class="btn line" href="https://games.knittinghiyori.com/absolute-pitch/de/daily-a/" data-cta="daily_a_card" data-cta-type="game">Die 10 von heute starten →</a></div>
-  </aside>
 
   <!-- App 卡（2026-12-07 Alison）：取代原本那一行連結（app_download_game 一週 0 次點擊），照摩斯 12/02 早鳥卡的做法，網頁版／App 兩格比較＋方案＋下載鈕；cta_id 沿用 app_download_game，ct=webpage-pitch-card -->
   <aside class="ap-early" id="apEarly" aria-labelledby="apEarlyT">
@@ -1359,6 +1358,7 @@ function stop(msg){if(mode)roundClose('quit');idle(msg)}
 /* first visit (never trained or tested): the test is the main, glowing button */
 document.querySelectorAll('[data-nb]').forEach(function(b){b.addEventListener('click',function(){ev('ap_newbie_card',{choice:b.getAttribute('data-nb')});$(b.getAttribute('data-nb')==='test'?'testBtn':'trainBtn').click()})});
 function paintMainBtn(){
+  if(!window.apSeen){window.apSeen=1;if(S.total>=20)document.documentElement.classList.add('ap-back')} /* 玩過的人：手機上不用再滑過大標題 */
   var fresh=!S.total&&!S.tests.length,tb=$('testBtn'),rb=$('trainBtn');
   tb.classList.toggle('line',!fresh);tb.classList.toggle('first',fresh);
   rb.classList.toggle('line',fresh);rb.classList.toggle('first',false);

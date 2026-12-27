@@ -78,7 +78,7 @@ function noise(at,sec){
   s.start(t);keep(s,g)}
 function mask(){ /* 四個離 A 至少 1.5 個半音、又不落在十二平均律上的音，再加雜音；回傳秒數 */
   for(var i=0;i<4;i++){var k=(1.5+Math.random()*5)*(Math.random()<.5?-1:1);blip(base()*Math.pow(2,k/12),i*.2,.19,.13)}
-  noise(.85,.9);return 2}
+  noise(.85,.9);glow(0,1.75,1);return 2}
 function hush(){glowOff();live.forEach(function(x){try{x[1].gain.cancelScheduledValues(0);x[1].gain.setTargetAtTime(0,ctx.currentTime,.02);x[0].stop(ctx.currentTime+.12)}catch(e){}});live=[]}
 
 /* ---------- 流程 ---------- */
@@ -170,19 +170,19 @@ document.querySelectorAll('[data-share]').forEach(function(b){b.onclick=function
   var u={line:'https://line.me/R/share?text='+E(txt+' '+url),facebook:'https://www.facebook.com/sharer/sharer.php?u='+E(url),threads:'https://www.threads.net/intent/post?text='+E(txt+' '+url),x:'https://twitter.com/intent/tweet?text='+E(txt)+'&url='+E(url),telegram:'https://t.me/share/url?url='+E(url)+'&text='+E(txt)}[m];
   if(u)window.open(u,'_blank','noopener')}});
 
-/* ---------- 圓形聲波：固定畫 9 個週期、從波峰開始，形狀和轉動都不透露偏高偏低 ---------- */
-var cv=$('scope'),g2=cv.getContext?cv.getContext('2d'):null,wb=new Float32Array(4096),ends=0,frame=0,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-function glow(at,sec){if(!g2||calm)return;ends=Math.max(ends,performance.now()+(at+sec+.1)*1000);if(!frame)frame=requestAnimationFrame(loop)}
-function glowOff(){ends=0}
+/* ---------- 圓形聲波：形狀、大小、粗細和絕對音感養成所的類鋼琴聲波同一套公式。只跟標準 A 的頻率和音量走，看波形猜不出偏高偏低 ---------- */
+var cv=$('scope'),g2=cv.getContext?cv.getContext('2d'):null,wb=new Float32Array(2048),ends=0,grey=0,born=0,frame=0,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function glow(at,sec,mask){if(!g2)return;var e=performance.now()+(at+sec+.1)*1000;ends=Math.max(ends,e);if(mask)grey=e;else born=ctx.currentTime+at;if(!frame)frame=requestAnimationFrame(loop)}
+function glowOff(){ends=grey=0}
 function loop(){var on=performance.now()<ends;scope(on);frame=on?requestAnimationFrame(loop):0}
-function size(){if(!g2)return;var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));scope(false)}
+function size(){if(!g2)return;var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.dpr=d;cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));scope(false)}
 function scope(on){
-  var w=cv.width,h=cv.height,R=w*.38,M=360,i,k=0,o=0,len=1,css=getComputedStyle(cv);g2.clearRect(0,0,w,h);
-  if(on&&an){an.getFloatTimeDomainData(wb);var P=ctx.sampleRate/(q&&q.c&&mode==='daily'?hz(q.c):base()),s=0,m=-9;len=P*9;
-    for(i=0;i<P;i++)if(wb[i]>m){m=wb[i];o=i}
-    for(i=0;i<1024;i++)s+=wb[i]*wb[i];s=Math.sqrt(s/1024);k=s>.004?Math.min(6,.11/s):0}
-  g2.lineWidth=w/110;g2.lineJoin='round';g2.strokeStyle=css.getPropertyValue(k?'--n9':'--dw-off')||'#c9cbd3';g2.beginPath();
-  for(i=0;i<=M;i++){var u=i/M,th=u*Math.PI*2-Math.PI/2,v=k?wb[Math.min(4095,Math.floor(o+u*len))]*k*Math.min(1,u*14,(1-u)*14)*.6:0,r=R*(1+Math.max(-.24,Math.min(.24,v)));g2[i?'lineTo':'moveTo'](w/2+r*Math.cos(th),h/2+r*Math.sin(th))}
+  var w=cv.width,h=cv.height,R=Math.min(w,h)*.4,M=360,i,n,amp=0,raw=on&&performance.now()<grey,cyc=base()/440*8,ph=0,css=getComputedStyle(cv);g2.clearRect(0,0,w,h);
+  if(on&&an){an.getFloatTimeDomainData(wb);var s=0;for(i=0;i<2048;i++)s+=wb[i]*wb[i];amp=Math.min(.3,Math.sqrt(s/2048)*1.5);ph=calm?0:ctx.currentTime*base()%1;var age=calm?.12:.12+Math.abs(ctx.currentTime-born)*.25}
+  g2.lineWidth=(raw?1.5:2.2)*(cv.dpr||1);g2.lineJoin='round';g2.strokeStyle=css.getPropertyValue(on&&!raw&&amp>.01?'--n9':'--dw-idle').trim()||'#c9cbd3';g2.beginPath();
+  for(i=0;i<=M;i++){var u=i/M,th=u*Math.PI*2-Math.PI/2,v=0;
+    if(raw)v=wb[Math.floor(u*900)];else if(amp>.004)for(n=1;n<=6;n++)v+=amp*Math.sin(2*Math.PI*n*(cyc*u+ph)+2*Math.PI*.0004*n*n*n*base()*age)/Math.pow(n,1.6);
+    var r=R*(1+Math.max(-.3,Math.min(.3,v*.6)));g2[i?'lineTo':'moveTo'](w/2+r*Math.cos(th),h/2+r*Math.sin(th))}
   g2.stroke()}
 window.addEventListener('resize',size);
 window.__daTest={S:S,get q(){return q},get open(){return open},get pos(){return pos},CENTS:CENTS};
