@@ -1,6 +1,6 @@
 # 編織日和小遊戲 games.knittinghiyori.com
 
-> 編織日和（knittinghiyori.com）製作的免費線上學習小遊戲，目前 21 款：日文、中文注音、籤詩、塔羅、解夢、滑雪、朝聖走路、中國結、串珠、程式入門、音感、摩斯密碼、作息養成與電子寵物。全部免註冊、打開瀏覽器就能玩，手機也能玩。每款遊戲在主站都有一篇介紹文，說明設計依據與玩法。
+> 編織日和（knittinghiyori.com）製作的免費線上學習小遊戲，目前 22 款：日文、中文注音、籤詩、塔羅、解夢、滑雪、朝聖走路、中國結、串珠、程式入門、音感、摩斯密碼、作息養成、非慣用手練習與電子寵物。全部免註冊、打開瀏覽器就能玩，手機也能玩。每款遊戲在主站都有一篇介紹文，說明設計依據與玩法。
 
 - 語言：繁體中文（絕對音感、摩斯、慢慢走到聖地牙哥另有英文、日文、西文版；名曲聽音挑戰另有英文、日文版；注音魔法書、中文聲調、日文促音有中英文版）
 - 費用：全部免費，不用下載、不用登入
@@ -55,6 +55,7 @@
 - [弦樂調音器](https://games.knittinghiyori.com/absolute-pitch/tuner/): 小提琴、中提琴、大提琴的免費線上調音器，先用耳朵猜偏高偏低，再看差幾音分；可選 440／442 Hz，聲音只在裝置上計算（[English](https://games.knittinghiyori.com/absolute-pitch/en/tuner/)、[日本語](https://games.knittinghiyori.com/absolute-pitch/ja/tuner/)、[한국어](https://games.knittinghiyori.com/absolute-pitch/ko/tuner/)、[Español](https://games.knittinghiyori.com/absolute-pitch/es/tuner/)、[Deutsch](https://games.knittinghiyori.com/absolute-pitch/de/tuner/)、[Français](https://games.knittinghiyori.com/absolute-pitch/fr/tuner/)、[Português](https://games.knittinghiyori.com/absolute-pitch/pt/tuner/)、[Italiano](https://games.knittinghiyori.com/absolute-pitch/it/tuner/)）
 - [No.12 名曲聽音挑戰｜聽古典名曲猜原調](https://games.knittinghiyori.com/classical-key-quiz/): 聽 17 首古典名曲的開頭猜原調，每日一題最多猜 3 次，另有入門（是不是原調）、標準（選主音）、挑戰（主音加大小調）三種練習；聲音由瀏覽器即時合成，旋律依 Mutopia Project 的公版或 CC BY 曲譜輸入（[English](https://games.knittinghiyori.com/classical-key-quiz/en/)、[日本語](https://games.knittinghiyori.com/classical-key-quiz/ja/)）
 - [No.08 守燈人摩斯日誌｜摩斯密碼練習網站](https://games.knittinghiyori.com/morse-code/): 照 Koch 法只用耳朵聽聲音認字，41 個字元逐一解鎖（[English](https://games.knittinghiyori.com/morse-code/en/)、[日本語](https://games.knittinghiyori.com/morse-code/ja/)、[Español](https://games.knittinghiyori.com/morse-code/es/)）。介紹文：https://knittinghiyori.com/morse-code-training-game/
+- [No.22 線在散步｜非慣用手訓練小遊戲](https://games.knittinghiyori.com/non-dominant-hand/): 先用慣用手、再用另一隻手描同一條線，算出另一隻手追上幾成；記錄 10 天、可下載每日總結圖和第 1 天與第 10 天對照圖。頁面附非慣用手訓練的好處、生活換手任務、10 天練習表與研究來源；紀錄只存在自己的裝置，不是醫療檢查或復健
 - [No.09 固定作息燈塔｜作息打卡小遊戲](https://games.knittinghiyori.com/sleep-rhythm/): 記錄起床與就寢時間，打卡資料只存在自己的手機。介紹文：https://knittinghiyori.com/sleep-schedule-habit-game/
 
 ## 主站上的其他互動練習

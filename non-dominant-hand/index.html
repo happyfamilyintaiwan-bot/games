@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="spec-version" content="core-v1.14.1/games-v1.11.14">
+<!-- 網站 logo icon（檔案在 /icons/） -->
+<link rel="icon" href="/icons/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
+<!-- Travelpayouts Drive（放在 head 最前面） -->
+<script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+  (function () {
+      var script = document.createElement("script");
+      script.async = 1;
+      script.setAttribute("data-cmp-ab","2");
+      script.src = 'https://emrld.ltd/NTc4NjIz.js?t=578623';
+      document.head.appendChild(script);
+  })();
+</script>
+<!-- Google AdSense（只有手動廣告，不跑 Auto ads，不會有插頁式廣告） -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
+<script>/* 所有連結（含之後由程式產生的）加 vignette 標記，避免點連結跳插頁廣告 */(function(){function tag(r){r.querySelectorAll('a[href]').forEach(function(a){a.setAttribute('data-google-vignette','false')})}document.addEventListener('DOMContentLoaded',function(){tag(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches('a[href]'))n.setAttribute('data-google-vignette','false');tag(n)}})})}).observe(document.body,{childList:true,subtree:true})})})();</script>
+<style>
+.kh-ad{display:block;width:100%;max-width:728px;margin:48px auto;padding:0 16px;text-align:center;clear:both;box-sizing:border-box}
+.kh-ad--game{margin-top:150px}
+.kh-lift{position:relative;z-index:6}
+.kh-ad__label{display:block;font-size:12px;letter-spacing:.08em;opacity:.6;margin-bottom:6px;line-height:1.4}
+.kh-legal{display:block;max-width:640px;font-size:12px;line-height:1.8;opacity:.7;text-align:center;margin:16px auto 24px;padding:0 16px;box-sizing:border-box}
+.kh-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* 遊戲底下：回遊戲主頁 CTA */
+.kh-hub{display:block;max-width:560px;margin:36px auto 0;padding:0 16px;box-sizing:border-box}
+.kh-hub a{display:flex;align-items:center;gap:14px;text-decoration:none;color:#111111;background:#FFD23F;border:3px solid #111111;border-radius:20px;padding:16px 20px;box-shadow:0 6px 0 #111111;transition:transform .12s,box-shadow .12s}
+.kh-hub a:hover{transform:translateY(-2px);box-shadow:0 8px 0 #111111}
+.kh-hub a:active{transform:translateY(4px);box-shadow:0 2px 0 #111111}
+.kh-hub a:focus-visible{outline:3px solid #4CB8FF;outline-offset:3px}
+.kh-hub__icon{flex:none;width:52px;height:52px;border-radius:14px;background:#111111;display:grid;place-items:center}
+.kh-hub__txt{display:grid;gap:2px;flex:1;min-width:0}
+.kh-hub__kicker{font-size:13px;font-weight:700;letter-spacing:.06em}
+.kh-hub__title{font-size:20px;font-weight:900;line-height:1.35}
+.kh-hub__sub{font-size:14px;font-weight:500}
+.kh-hub__arrow{flex:none;font-size:26px;font-weight:900}
+</style>
+<title>非慣用手訓練小遊戲｜左手描線測試，免費線上玩｜線在散步</title>
+<meta name="description" content="非慣用手訓練從一條線開始：先用慣用手描一次，再換另一隻手，看它追上幾成。每天約 1 分鐘，附 10 天進度、每日總結圖和生活換手任務，手機打開就能玩。">
+<link rel="canonical" href="https://games.knittinghiyori.com/non-dominant-hand/">
+<meta property="og:url" content="https://games.knittinghiyori.com/non-dominant-hand/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="編織日和 Knitting Hiyori">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="線在散步：你的另一隻手，能追上幾成？">
+<meta property="og:description" content="用兩隻手描同一隻貓，每天 1 分鐘，看另一隻手 10 天後變多穩。">
+<meta property="og:image" content="https://games.knittinghiyori.com/assets/og-non-dominant-hand.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="編織日和：兩隻毛線貓，左邊是慣用手描的，右邊是另一隻手描的">
+<meta name="twitter:image" content="https://games.knittinghiyori.com/assets/og-non-dominant-hand.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#27437a">
+<!-- GA4（與部落格、工具共用資源 G-ZQZHTYTRMQ）｜規範：遊戲 GA4 統一追蹤 v1.0 -->
+<script>(function(c,l,a,r,i,t,y){if(!/(^|\.)knittinghiyori\.com$/.test(location.hostname))return;c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zwkk7wkdvq");</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQZHTYTRMQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('set', { content_group: 'game', game_id: 'non_dominant_hand', page_lang: 'zh-Hant', page_title: 'games|遊戲|線在散步|非慣用手訓練' });
+  gtag('config', 'G-ZQZHTYTRMQ');
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"線在散步：非慣用手訓練小遊戲","url":"https://games.knittinghiyori.com/non-dominant-hand/","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":"zh-Hant","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"image":"https://games.knittinghiyori.com/assets/og-non-dominant-hand.png","description":"非慣用手訓練從一條線開始：先用慣用手描一次，再換另一隻手，看它追上幾成。每天約 1 分鐘，附 10 天進度、每日總結圖和生活換手任務，手機打開就能玩。","publisher":{"@type":"Organization","name":"編織日和 Knitting Hiyori","url":"https://knittinghiyori.com/"}}
+</script>
+<style>
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{background:#fff;margin:0;color:#22304f}
+body{padding:8px 0 32px;font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+.kh-brand-row{padding-left:16px!important;padding-right:16px!important}
+#app{background:#27437a;color:#fff;padding:10px 16px 32px}
+#app>div,#app>section{max-width:560px;margin-left:auto;margin-right:auto}
+h1{font-size:20px;line-height:1.3;margin:0}
+#app p{margin:6px 0}
+button,.btn{font:inherit;font-weight:700;line-height:1.4;min-height:44px;padding:9px 16px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;text-decoration:none;display:inline-block;touch-action:manipulation}
+button.main,.btn.main{background:#ffb3a1;border-color:#ffb3a1;color:#1c2c50}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #e9a23b;outline-offset:3px}
+#now{font-size:18px;font-weight:700;margin:8px 0 0!important;line-height:1.35}
+#tip{font-size:15px;margin:2px 0 8px!important;min-height:26px}
+#stage{position:relative;width:min(100%,calc((100dvh - 258px)*1.03));min-width:min(100%,280px)}
+canvas{display:block;width:100%}
+#pad{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+#ask{position:absolute;inset:0;border-radius:18px;background:#1d3464;display:grid;align-content:center;justify-items:center;gap:12px;text-align:center;padding:16px}
+#ask b{font-size:22px;line-height:1.35}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+#ctl{min-height:48px}
+#board{scroll-margin-top:12px;padding-top:28px}
+#board h2{font-size:22px;line-height:1.3;margin:0}
+#bars10{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;align-items:end;margin:14px 0 6px;min-height:118px}
+#bars10>*{display:grid;justify-items:center;align-content:end;gap:3px;padding:4px 0;border:2px solid transparent;border-radius:8px;min-height:44px;font-size:14px;font-weight:700;line-height:1.3}
+#bars10 [aria-pressed=true]{border-color:#fff}
+#bars10 i{display:block;width:70%;background:#ffb3a1;border-radius:4px}
+#bars10 div{opacity:.65}#bars10 div i{height:6px;background:#fff;opacity:.5}
+#card{background:#1d3464;border-radius:20px;padding:20px 16px;margin-top:14px;text-align:center}
+#big{font-size:clamp(56px,18vw,84px);font-weight:800;line-height:1;margin:4px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+figure{margin:0}figcaption{font-size:14px;font-weight:700;margin-top:4px}
+#bars div{display:grid;grid-template-columns:2em 1fr 2.4em;gap:8px;align-items:center;margin:4px 0;text-align:left;font-size:15px}
+#bars i{display:block;height:10px;border-radius:5px;background:#ffb3a1}
+#bars span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#job{border-top:1px solid rgba(255,255,255,.3);margin-top:16px;padding-top:12px}
+#job label{display:flex;gap:10px;align-items:center;justify-content:center;min-height:44px;font-size:18px;font-weight:700;cursor:pointer}
+#job input{width:24px;height:24px;accent-color:#ffb3a1;flex:none}
+.plain{border:0;text-decoration:underline;text-underline-offset:4px;font-weight:500;padding:6px 8px}
+#shot{scroll-margin-top:12px;margin-top:20px;text-align:center}
+#shot img{display:block;width:min(100%,360px);height:auto;margin:0 auto;border-radius:14px}
+#settings{margin-top:24px;border-top:1px solid rgba(255,255,255,.3)}
+summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
+#testlog{overflow-x:auto;font-size:13px}
+article{padding:36px 16px 8px}
+article>*{max-width:640px;margin-left:auto;margin-right:auto}
+article h2{font-size:24px;line-height:1.35;margin-top:44px;margin-bottom:10px}
+article h2:first-child{margin-top:0}
+article h3{font-size:18px;line-height:1.4;margin-top:22px;margin-bottom:2px}
+article p,article li{font-size:17px;line-height:1.75}article p{margin-top:6px;margin-bottom:6px}
+article ul,article ol{padding-left:1.4em}
+article a{color:#a8321d}
+article .top{font-size:19px;font-weight:700}
+article table{border-collapse:collapse;width:100%;font-size:16px}
+article th,article td{text-align:left;vertical-align:top;border-bottom:1px solid #d5dbe8;padding:9px 10px 9px 0}
+article td:first-child{white-space:nowrap;font-weight:700}
+article button{background:#27437a;border-color:#27437a;color:#fff}
+.share{max-width:640px;margin:28px auto 0;padding:0 16px}
+.kh-hub a{background:#27437a!important;color:#fff!important}
+.page-foot{max-width:640px;margin:28px auto 0;padding:12px 16px 0;font-size:14px;color:#5b6478;border-top:1px solid #e7e7ea}
+[data-hy-next]{max-width:760px;margin-left:auto;margin-right:auto;padding:0 16px}
+</style>
+<style>
+/* 編織日和品牌列（所有遊戲頁共用寫法，同 absolute-pitch）；max-width 對齊遊戲本體寬度 */
+.kh-brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;padding:4px 0 8px;border-bottom:1px solid #e7e8ed;max-width:760px;margin:0 auto}
+.kh-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#16161a;text-decoration:none;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:14.4px;font-weight:700;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
+.kh-brand img{width:40px;height:40px;border-radius:8px;flex:none}
+.kh-brand:hover{text-decoration:underline;text-underline-offset:4px}
+</style>
+</head>
+<body>
+<!-- 編織日和品牌列（每款遊戲必有，點了回遊戲主頁；cta_click：brand_hub／game） -->
+<div class="kh-brand-row"><a class="kh-brand" href="https://games.knittinghiyori.com/" data-cta="brand_hub" data-cta-type="game"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt="">編織日和・小遊戲</a></div>
+<div id="app">
+<div><h1>線在散步：非慣用手訓練小遊戲</h1>
+<p id="now" role="status"></p><p id="tip"></p></div>
+<div id="stage"><canvas id="pad" aria-label="描線區，用手指沿著路線描出一隻貓"></canvas>
+<div id="ask"><b>你平常用哪隻手寫字？</b><small>兩手都會的話，選比較熟的那隻</small><div class="row"><button class="main" id="pickL">左手</button><button class="main" id="pickR">右手</button></div></div></div>
+<div class="row" id="ctl"><button class="main" id="next" hidden></button><button id="redo" hidden>重新描</button><button class="plain" id="swap" hidden>選錯手了，重選</button></div>
+<p id="warn" hidden>這個瀏覽器不能存紀錄（可能是無痕模式），請下載今天的總結圖。</p>
+<section id="board" hidden>
+<h2>我的 10 天</h2><div id="bars10" role="group" aria-label="每天追上幾成，點一天看總結"></div><p id="left"></p>
+<div id="card"><div id="title"></div><div id="big"></div><div id="say"></div>
+<div class="pair"><figure><canvas id="c1"></canvas><figcaption id="f1"></figcaption></figure><figure><canvas id="c2"></canvas><figcaption id="f2"></figcaption></figure></div>
+<div id="bars" aria-label="另一隻手的三項分數"></div>
+<div id="job"><small>今天的換手任務，做完打勾</small><label><input type="checkbox" id="did"><span id="task"></span></label><button class="plain" id="other">換一件</button></div></div>
+<div class="row"><button class="main" id="mkday"></button><button id="mkcmp" hidden></button></div>
+<div id="shot" hidden><img id="pic" alt=""><p id="shottip"></p><div class="row"><button class="main" id="sharepic" hidden>儲存或分享</button><a class="btn" id="dl" href="#">下載圖片</a></div></div>
+<details id="settings"><summary>重新開始</summary><p>會清除慣用手的標準和這 10 天的紀錄，清除後找不回來。想留的話，先下載總結圖。</p><div class="row"><button id="reset">重新開始</button></div>
+<div id="sure" hidden><p><b>真的要清除全部紀錄嗎？</b></p><div class="row"><button class="main" id="no">先不要</button><button id="yes">清除，重新開始</button></div></div></details>
+</section>
+<section id="test" hidden><p><b>計分測試</b>（網址有 ?test=1 才會出現）</p><button id="copytest">複製每次描線的數字</button><pre id="testlog"></pre></section>
+</div>
+<article>
+<h2>訓練非慣用手有什麼好處？</h2>
+<p class="top">最確定的好處是：練哪個動作，那隻手做那個動作就會越來越熟練。</p>
+<h3>1. 另一隻手會變穩、變靈活</h3>
+<p>一項研究請右撇子用左手描線，最多練 10 天，每天大約 18 分鐘。分析的 19 人裡，18 人描得更快，17 人描得更流暢。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4903896">［研究 1］</a></p>
+<h3>2. 連拿筷子都練得起來</h3>
+<p>另一項研究把 34 位右撇子分成兩組，一組用左手練筷子，每天 30 分鐘、每週 5 天、練 6 週，另一組不練。練習組的左手，最後接近右手的水準。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8536892">［研究 2］</a></p>
+<h3>3. 慣用手受傷或沒空時，有備案</h3>
+<p>手扭到、抱著小孩、提著東西時，平常練過的另一隻手比較不會手忙腳亂。</p>
+<h3>4. 讓習慣動作慢下來</h3>
+<p>有研究請看電影的人換手吃爆米花，結果他們比較會注意到味道，不新鮮的就吃得比較少。換手會打斷「自動駕駛」，讓你重新注意手上的事。<a href="https://today.usc.edu/habit-makes-bad-food-too-easy-to-swallow/">［研究 3］</a></p>
+
+<h2>用左手能開發右腦、變聰明嗎？</h2>
+<p>目前沒有足夠證據。練習時大腦會跟著學習，但不等於智力變高，也不能說可以預防失智。把它當成學一個新動作，比較實在。</p>
+
+<h2>左手刷牙有好處嗎？</h2>
+<p>有一點：刷久了，左手會越來越熟練，也可能讓你更留意自己怎麼刷。但沒有證據說左手刷得比較乾淨。剛開始容易漏刷，可以<strong>先用另一隻手刷，最後再用慣用手補一次</strong>。</p>
+
+<h2>非慣用手怎麼訓練？</h2>
+<p>從不怕失敗的小事開始，一次只換一件事。左撇子就反過來，練右手。</p>
+<table><tbody>
+<tr><td>輕鬆</td><td>嗶悠遊卡、按電梯、拿超商取貨的包裹、撕發票、開鐵門的鎖</td></tr>
+<tr><td>普通</td><td>刷牙、把吸管戳進手搖飲、擠牙膏、用夾子夾麵包、綁垃圾袋</td></tr>
+<tr><td>挑戰</td><td>夾一顆花生、用湯匙挖布丁、在便利貼寫自己的名字、摺小紙盒裝果皮、剝橘子</td></tr>
+</tbody></table>
+<p><strong>這些不要換手：</strong>刀具、熱湯、爐火、騎車、開車。手搖飲選冷的，杯子先放在桌上。</p>
+
+<h2>10 天非慣用手練習表</h2>
+<p>每天先用另一隻手描一次線，大約 1 分鐘，再做一件小事。遊戲會記下每天的成績，也能下載當天的總結圖。漏掉一天就接著做，不用重來。</p>
+<table><thead><tr><th>第幾天</th><th>描完線，換手做</th></tr></thead><tbody>
+<tr><td>第 1 天</td><td>按電梯。記下今天追上幾成</td></tr>
+<tr><td>第 2 天</td><td>嗶悠遊卡</td></tr>
+<tr><td>第 3 天</td><td>撕發票</td></tr>
+<tr><td>第 4 天</td><td>擠牙膏</td></tr>
+<tr><td>第 5 天</td><td>刷牙，最後用慣用手補刷</td></tr>
+<tr><td>第 6 天</td><td>用夾子夾麵包</td></tr>
+<tr><td>第 7 天</td><td>綁垃圾袋</td></tr>
+<tr><td>第 8 天</td><td>用湯匙挖布丁</td></tr>
+<tr><td>第 9 天</td><td>夾一顆花生</td></tr>
+<tr><td>第 10 天</td><td>寫自己的名字。下載第 1 天和第 10 天的對照圖</td></tr>
+</tbody></table>
+
+<h2>左手寫字怎麼開始練？</h2>
+<ol>
+<li>先描直線和大圓，不急著寫字。</li>
+<li>再寫筆畫少的字，例如一、十、大、中，字寫大一點。</li>
+<li>最後寫自己的名字，留下日期，過幾天再比較。</li>
+</ol>
+<p>筆畫順序照平常就好。目標是看得懂，不用寫得和慣用手一樣漂亮。想要格子紙，可以用<a href="https://knittinghiyori.com/catalog-handwriting-practice-worksheet-pdf-download/" data-cta="handwriting_catalog" data-cta-type="article">免費練字帖</a>。</p>
+
+<h2>這個遊戲怎麼算分？</h2>
+<ul>
+<li><strong>準：</strong>手指離路線有多遠，占一半。</li>
+<li><strong>順：</strong>中間有沒有抖動或停頓，占三成。</li>
+<li><strong>快：</strong>花了多少時間，占兩成。</li>
+</ul>
+<p>「追上幾成」是拿另一隻手和你自己的慣用手比，不和別人比。這是好玩的練習，不是醫療檢查，也不能判斷你是不是左撇子。</p>
+
+<h2>常見問題</h2>
+<h3>左撇子也可以玩嗎？</h3>
+<p>可以。開始時選「左手」，路線會自動左右相反。</p>
+<h3>每天要練多久？</h3>
+<p>先從 3 到 5 分鐘開始，手痠就停。研究裡的人每天練得更久，所以每個人進步的速度會不一樣。</p>
+<h3>多久會看到進步？</h3>
+<p>描線研究裡，大約練 5 次就看得到速度進步。那是用筆、每天約 18 分鐘的結果，用手指玩不一定相同。</p>
+<h3>停下來會退步嗎？</h3>
+<p>可能會退一些，但不一定歸零。描線研究在 6 個月後找回 14 人，有 10 人的流暢度還是比練習前好。</p>
+<h3>每次分數不同，正常嗎？</h3>
+<p>正常。姿勢、手指有沒有擋住線、手汗都有影響，看幾天下來的變化比較準。</p>
+<h3>紀錄會存在哪裡？</h3>
+<p>10 天紀錄只存在你現在用的瀏覽器裡，不會上傳。網站只用匿名統計了解大家怎麼玩，例如每次的分數。換手機、清除瀏覽資料或用無痕模式，紀錄就會不見，所以建議每天下載總結圖。</p>
+<h3>可以用滑鼠或觸控筆玩嗎？</h3>
+<p>可以，但 10 天都要用同一種方式，成績才能互相比較。</p>
+<h3>受傷或中風後可以用來復健嗎？</h3>
+<p>請先問醫師或職能治療師。這個遊戲不是復健工具；練習時手痛或發麻，就先停下來。</p>
+<p><button id="play">回到上面，描一次看看</button></p>
+
+<h2>參考資料</h2>
+<ol>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4903896">Philip 與 Frey，2016，左手描線訓練</a>。沒有「完全不練」的對照組。</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8536892">左手筷子訓練，2021</a>。有對照組，受試者是年輕的右撇子。</li>
+<li><a href="https://today.usc.edu/habit-makes-bad-food-too-easy-to-swallow/">南加州大學，2011，換手吃爆米花的實驗介紹</a>。</li>
+</ol>
+<p><small>整理：編織日和。更新：2026 年 12 月 27 日。</small></p>
+</article>
+<div class="row share"><button data-share="copy_link">複製連結</button></div>
+<section data-hy-next hidden></section>
+<!-- 遊戲底下：引導回遊戲主頁（GA4 cta_click：about_hub／game） -->
+<div class="kh-hub"><a href="https://games.knittinghiyori.com/" data-cta="about_hub" data-cta-type="game"><span class="kh-hub__txt"><span class="kh-hub__title">探索更多互動遊戲 →</span></span></a></div>
+<!-- Google AdSense 手動廣告單元 -->
+<div class="kh-ad kh-ad--game" aria-label="贊助內容">
+  <span class="kh-ad__label">贊助內容</span>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2022028565680247" data-ad-slot="5316670118" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<p class="kh-legal">本站使用 Cookie 以進行流量分析與顯示廣告。<a href="https://knittinghiyori.com/privacy-policy/">隱私權政策</a></p>
+<footer class="page-foot"><a href="/" style="color:inherit" data-cta="footer_hub" data-cta-type="game">← 更多小遊戲</a>｜© 編織日和 Knitting Hiyori｜<a href="https://knittinghiyori.com/" style="color:inherit" data-cta="footer_main" data-cta-type="article">回到部落格</a></footer>
+<script>
+/* ===== 編織日和遊戲｜GA4 統一追蹤 v1.0 =====
+   各遊戲完全相同，只改最上面三行。規範：games-ga4-guideline
+   注意：整段不含「和號」字元與雙斜線註解，新增程式時請維持 */
+var HY_GAME_ID = 'non_dominant_hand';  /* 遊戲登記表的 game_id */
+var HY_GAME_ROOT = '#app';  /* 遊戲本體的容器 */
+var HY_GAME_LANG = function(){ return 'zh'; };  /* 多語遊戲改成回傳目前語言變數 */
+
+(function(){
+  var LANG_MAP = { zh:'zh-Hant', 'zh-Hant':'zh-Hant', en:'en', ja:'ja' };
+  var DEBUG = /[?\x26]hy_debug=1/.test(location.search);
+  var sent = {};
+  var playMs = 0, visibleAt = 0;        /* 實際遊玩時間：只算分頁在前景的時間 */
+  var rounds = 0, roundAt = 0, roundOpen = null;
+
+  function lang(){ try { return LANG_MAP[HY_GAME_LANG()] || 'zh-Hant'; } catch(e){ return 'zh-Hant'; } }
+  function now(){ return Date.now(); }
+  function secs(ms){ return Math.round(ms / 1000); }
+
+  function send(name, params, beacon){
+    try {
+      var p = {}, k, v;
+      params = params || {};
+      for (k in params) {
+        v = params[k];
+        if (v === undefined || v === null || v === '') continue;
+        if (typeof v === 'boolean') v = v ? 'yes' : 'no';
+        if (typeof v === 'string') v = v.slice(0, 100);   /* GA4 參數值上限 100 字元 */
+        p[k] = v;
+      }
+      p.game_id = HY_GAME_ID;
+      p.page_lang = lang();
+      p.content_group = 'game';
+      if (beacon) p.transport_type = 'beacon';
+      if (DEBUG) { p.debug_mode = true; if (window.console) console.log('[hy-game]', name, p); }
+      if (typeof window.gtag === 'function') { window.gtag('event', name, p); return; }
+      window.dataLayer = window.dataLayer || [];
+      (function(){ window.dataLayer.push(arguments); })('event', name, p);
+    } catch(e) {}
+  }
+
+  function playedMs(){ return playMs + (visibleAt ? now() - visibleAt : 0); }
+
+  var api = window.hyGame = {
+    /* 任何事件 */
+    event: send,
+    /* 每次載入頁面只送一次 */
+    once: function(name, params){ if (sent[name]) return; sent[name] = 1; send(name, params); },
+    /* 開始玩：entry = direct／shared／saved */
+    start: function(entry){
+      if (sent.game_start) return;
+      if (!document.hidden) visibleAt = now();
+      api.once('game_start', { entry_point: entry || 'direct' });
+    },
+    /* 一局開始：option＝模式、level＝難度 */
+    roundStart: function(params){
+      api.start('direct');
+      if (roundOpen) api.roundEnd({ result: 'quit' });   /* 上一局沒結束就開新局 → 記為放棄 */
+      params = params || {};
+      roundAt = playedMs();   /* 局的秒數同樣只算前景 */
+      roundOpen = { option: params.option, level: params.level };
+      send('round_start', params);
+    },
+    /* 一局結束：result＝complete／fail／quit／timeout，另帶 score、item_count、correct_count */
+    roundEnd: function(params, beacon){
+      if (!roundOpen) return;
+      var p = {}, k;
+      params = params || {};
+      for (k in roundOpen) p[k] = roundOpen[k];
+      for (k in params) p[k] = params[k];
+      p.duration_sec = secs(playedMs() - roundAt);
+      p.result = p.result || 'complete';
+      if (p.result !== 'quit') rounds = rounds + 1;
+      p.round_count = rounds;
+      roundOpen = null;
+      send('round_end', p, beacon);
+    },
+    /* 分享：method 見值域表，type = result／game */
+    share: function(method, type, extra){
+      var p = {}, k; extra = extra || {};
+      for (k in extra) p[k] = extra[k];
+      p.method = method; p.content_type = type;
+      send('share', p);
+    },
+    /* 選填：遊戲可覆寫，替 cta_click 補參數 */
+    ctaExtra: null
+  };
+
+  function inRoot(t){ if (!t || !t.closest) return null; return t.closest(HY_GAME_ROOT); }
+
+  /* 第一次在遊戲區點擊、輸入或按鍵 → 自動 game_start（點 CTA 不算；只捲動不算） */
+  function autoStart(e){
+    if (sent.game_start) return;
+    var t = e.target;
+    if (!inRoot(t)) return;
+    if (t.closest('[data-cta]')) return;
+    api.start('direct');
+  }
+  document.addEventListener('click', autoStart, true);
+  document.addEventListener('input', autoStart, true);
+  document.addEventListener('keydown', autoStart, true);
+
+  /* 點任何 [data-cta] → cta_click（與故事、工具同一個事件） */
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('[data-cta]');
+    if (!a) return;
+    var p = {}, ex = {}, k;
+    try { if (typeof api.ctaExtra === 'function') ex = api.ctaExtra(a) || {}; } catch(err) {}
+    for (k in ex) p[k] = ex[k];
+    p.cta_id = a.getAttribute('data-cta');
+    p.cta_type = a.getAttribute('data-cta-type') || 'other';
+    p.link_url = a.href || '';
+    send('cta_click', p);
+  }, true);
+
+  /* 遊玩計時：切到背景暫停，回來繼續 */
+  document.addEventListener('visibilitychange', function(){
+    if (!sent.game_start) return;
+    if (document.hidden) {
+      if (visibleAt) { playMs = playMs + now() - visibleAt; visibleAt = 0; }
+    } else if (!sent.game_exit) {
+      visibleAt = now();
+    }
+  });
+
+  /* 離開頁面 → game_exit（每次載入只送一次；沒開始玩就不送） */
+  function exit(){
+    if (!sent.game_start || sent.game_exit) return;
+    if (roundOpen) api.roundEnd({ result: 'quit' }, true);
+    sent.game_exit = 1;
+    send('game_exit', { duration_sec: secs(playedMs()), round_count: rounds }, true);
+  }
+  window.addEventListener('pagehide', exit);
+})();
+/* ===== /GA4 統一追蹤 ===== */
+</script>
+<script src="trace.js?v=1"></script>
+<script src="game.js?v=1"></script>
+<script src="/lib/hy-fav.js" defer></script>
+<script src="/lib/hy-next.js" defer></script>
+</body>
+</html>
