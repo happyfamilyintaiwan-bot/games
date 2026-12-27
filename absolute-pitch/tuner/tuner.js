@@ -61,6 +61,7 @@ function bow(sr,f,nominal,sec){
 (function(){
 var T=window.TU_TEXT,KEY='ap-tuner-v1',$=function(i){return document.getElementById(i)};
 var COLORS=['#C34F4B','#BB5D00','#A27000','#798300','#33903C','#009575','#0091A4','#0085C5','#4E75D2','#8264C8','#A557AA','#BB4E7F'],NAMES=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+if(T.names)NAMES=T.names;   /* App：跟著音名顯示設定 */
 /* 音名編號、距離 A4 幾個半音（平均律） */
 var SET={vn:[[7,-14],[2,-7],[9,0],[4,7]],va:[[0,-21],[7,-14],[2,-7],[9,0]],vc:[[0,-33],[7,-26],[2,-19],[9,-12]]};
 var OK=4,JUST=5,FAR=60,S={inst:'vn',a4:440,mode:'guess'};
@@ -85,7 +86,7 @@ function draw(){
     b.className='key'+(!on?' locked':ok?' hit':i===cur?' playing':'');b.disabled=!on;
     if(ok)b.dataset.fb='✓';else delete b.dataset.fb;
     if(on)b.setAttribute('aria-label',F(ok?T.keyOk:T.key,NAMES[pc]));else b.setAttribute('aria-hidden','true');if(on)b.removeAttribute('aria-hidden');
-    segs[pc].style.stroke=on?COLORS[pc]:'#e3e4e9'})}
+    segs[pc].style.stroke=on?COLORS[pc]:'var(--dw-off,#e3e4e9)'})}
 function say(t){if($('status').textContent!==t)$('status').textContent=t}
 function face(n,c){$('face').textContent=n;$('cents').textContent=c||''}
 function needle(c){var d=$('dot');d.hidden=c===null;if(c===null){d.className='da-dot';return}
@@ -99,7 +100,7 @@ function petal(u){var s=strs().filter(function(x){return x.pc===refPc})[0],f=s?s
 function scope(){
   var w=cv.width,h=cv.height,R=w*.4,N=360,ref=performance.now()<refUntil,s=ref?out:an,live=!!s&&!calm,k=0,i;
   g2.clearRect(0,0,w,h);if(live){s.getFloatTimeDomainData(wbuf);var q=0;for(i=0;i<1024;i++)q+=wbuf[i]*wbuf[i];q=Math.sqrt(q/1024);k=q>.002?Math.min(8,.11/q):0}
-  g2.lineWidth=2.2*dpr;g2.lineJoin='round';g2.strokeStyle=k&&(cur>=0||ref)?COLORS[ref?refPc:strs()[cur].pc]:'#c9cbd3';g2.beginPath();
+  g2.lineWidth=2.2*dpr;g2.lineJoin='round';g2.strokeStyle=k&&(cur>=0||ref)?COLORS[ref?refPc:strs()[cur].pc]:getComputedStyle(cv).getPropertyValue('--dw-idle').trim()||'#c9cbd3';g2.beginPath();
   for(i=0;i<=N;i++){var u=i/N,th=u*Math.PI*2-Math.PI/2,v=!k?0:ref?petal(u):wbuf[Math.floor(u*1000)]*k*Math.min(1,u*14,(1-u)*14)*.6,r=R*(1+Math.max(-.24,Math.min(.24,v)));g2[i?'lineTo':'moveTo'](w/2+r*Math.cos(th),h/2+r*Math.sin(th))}
   g2.stroke()}
 function loop(){scope();raf=an||performance.now()<refUntil?requestAnimationFrame(loop):0;if(!raf)scope()}
@@ -152,7 +153,7 @@ function tick(){
   else{okSince=0;say(F(c<0?T.low:T.high,n))}}
 function tune(){phase='tune';hist=[];okSince=0;ask(false)}
 $('answers').onclick=function(e){var b=e.target.closest('button');if(!b||phase!=='ask')return;var w=Math.abs(cap)<=JUST?0:cap<0?-1:1,g=+b.dataset.a,n=Math.round(Math.abs(cap));asked++;if(g===w)hit++;
-  phase='show';[].forEach.call(this.children,function(x){if(+x.dataset.a===w)x.classList.add('good');else if(x===b)x.classList.add('bad')});needle(cap);say((g===w?T.right:T.wrong)+(w?F(w<0?T.wasLow:T.wasHigh,n):T.wasOk));var me=this;
+  phase='show';[].forEach.call(this.children,function(x){if(+x.dataset.a===w)x.classList.add('good');else if(x===b)x.classList.add('bad')});needle(cap);say((g===w?T.right:T.wrong)+(T.sep||'')+(w?F(w<0?T.wasLow:T.wasHigh,n):T.wasOk));var me=this;
   setTimeout(function(){[].forEach.call(me.children,function(x){x.classList.remove('good','bad')});if(phase==='show')tune()},2000)};
 function paintSet(){[].forEach.call($('inst').children,function(b){b.setAttribute('aria-pressed',b.dataset.v===S.inst)});$('a4').value=S.a4;$('mode').value=S.mode}
 $('inst').onclick=function(e){var b=e.target.closest('button');if(!b)return;S.inst=b.dataset.v;done=[];cur=-1;save();paintSet();draw();ev('game_settings',{setting:'tuner_'+S.inst})};
