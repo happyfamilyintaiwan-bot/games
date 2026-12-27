@@ -170,21 +170,36 @@ document.querySelectorAll('[data-share]').forEach(function(b){b.onclick=function
   var u={line:'https://line.me/R/share?text='+E(txt+' '+url),facebook:'https://www.facebook.com/sharer/sharer.php?u='+E(url),threads:'https://www.threads.net/intent/post?text='+E(txt+' '+url),x:'https://twitter.com/intent/tweet?text='+E(txt)+'&url='+E(url),telegram:'https://t.me/share/url?url='+E(url)+'&text='+E(txt)}[m];
   if(u)window.open(u,'_blank','noopener')}});
 
-/* ---------- 圓形聲波：形狀、大小、粗細和絕對音感養成所的類鋼琴聲波同一套公式。只跟標準 A 的頻率和音量走，看波形猜不出偏高偏低 ---------- */
-var cv=$('scope'),g2=cv.getContext?cv.getContext('2d'):null,wb=new Float32Array(2048),ends=0,grey=0,born=0,frame=0,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-function glow(at,sec,mask){if(!g2)return;var e=performance.now()+(at+sec+.1)*1000;ends=Math.max(ends,e);if(mask)grey=e;else born=ctx.currentTime+at;if(!frame)frame=requestAnimationFrame(loop)}
-function glowOff(){ends=grey=0}
+/* ---------- 圓形聲波：和絕對音感養成所的 tone()＋drawScope() 同一套訊號、同一套畫法（調音器的 gen.py 也從這裡拿） ---------- */
+/*WAVE*/
+function makeWave(c){
+  var an=c.createAnalyser(),z=c.createGain(),on=[];an.fftSize=2048;z.gain.value=0;an.connect(z);z.connect(c.destination); /* 只拿來畫，不出聲 */
+  function stop(){on.forEach(function(o){try{o.stop()}catch(e){}});on=[]}
+  function voice(f,at,dur){stop();var t=c.currentTime+.03+at,out=c.createGain(),k=['piano','triangle','sine'][Math.floor(Math.random()*3)],end=t+dur+.5;out.connect(an);
+    function osc(ty,q,v){var o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.value=q;g.gain.value=v;o.connect(g);g.connect(out);o.start(t);o.stop(end);on.push(o)}
+    out.gain.setValueAtTime(.0001,t);
+    if(k==='piano'){out.gain.exponentialRampToValueAtTime(.32,t+.01);out.gain.exponentialRampToValueAtTime(.14,t+dur);out.gain.exponentialRampToValueAtTime(.0008,t+dur+.4); /* 音比練 12 音長，衰減放慢，才不會後半段變平 */for(var n=1;n<=6;n++)osc('sine',f*n*(1+.0004*n*n),1/Math.pow(n,1.6))}
+    else{osc(k,f,1);if(f<350){osc('sine',f*2,.35);osc('sine',f*3,.2)}var p=k==='sine'?.3:.28;out.gain.exponentialRampToValueAtTime(p,t+.03);out.gain.setValueAtTime(p,t+dur-.15);out.gain.exponentialRampToValueAtTime(.0008,t+dur+.1)}}
+  function hold(f){if(hold.f===f&&on.length)return;stop();hold.f=f;var o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.value=.28;o.connect(g);g.connect(an);o.start();on.push(o)}
+  return{an:an,voice:voice,hold:hold,stop:stop}}
+function ringWave(g2,w,h,buf,k,lw,color){ /* buf＝null 是平靜的圓；k＝大小 */
+  var R=Math.min(w,h)*.4,N=360,i;g2.clearRect(0,0,w,h);g2.lineWidth=lw;g2.lineJoin='round';g2.strokeStyle=color;g2.beginPath();
+  for(i=0;i<=N;i++){var th=i/N*Math.PI*2-Math.PI/2,v=buf?buf[Math.floor(i/N*900)%buf.length]*.6*k:0,r=R*(1+Math.max(-.3,Math.min(.3,v)));g2[i?'lineTo':'moveTo'](w/2+r*Math.cos(th),h/2+r*Math.sin(th))}
+  g2.stroke()}
+/*END WAVE*/
+/* 題目的聲波一律用標準 A 的頻率畫，看波形猜不出偏高偏低 */
+var cv=$('scope'),g2=cv.getContext?cv.getContext('2d'):null,wb=new Float32Array(2048),ends=0,grey=0,frame=0,V=null,read=0,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function glow(at,sec,mask){if(!g2)return;var e=performance.now()+(at+sec+.1)*1000;ends=Math.max(ends,e);if(mask)grey=e;else if(ctx){V=V||makeWave(ctx);later(function(){V.voice(base(),0,sec-.3)},at)}if(!frame)frame=requestAnimationFrame(loop)}
+function glowOff(){ends=grey=0;if(V)V.stop()}
 function loop(){var on=performance.now()<ends;scope(on);frame=on?requestAnimationFrame(loop):0}
 function size(){if(!g2)return;var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.dpr=d;cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));scope(false)}
 function scope(on){
-  var w=cv.width,h=cv.height,R=Math.min(w,h)*.4,M=360,i,n,amp=0,raw=on&&performance.now()<grey,cyc=base()/440*8,ph=0,css=getComputedStyle(cv);g2.clearRect(0,0,w,h);
-  if(on&&an){an.getFloatTimeDomainData(wb);var s=0;for(i=0;i<2048;i++)s+=wb[i]*wb[i];amp=Math.min(.3,Math.sqrt(s/2048)*1.5);ph=calm?0:ctx.currentTime*base()%1;var age=calm?.12:.12+Math.abs(ctx.currentTime-born)*.25}
-  g2.lineWidth=(raw?1.5:2.2)*(cv.dpr||1);g2.lineJoin='round';g2.strokeStyle=css.getPropertyValue(on&&!raw&&amp>.01?'--n9':'--dw-idle').trim()||'#c9cbd3';g2.beginPath();
-  for(i=0;i<=M;i++){var u=i/M,th=u*Math.PI*2-Math.PI/2,v=0;
-    if(raw)v=wb[Math.floor(u*900)];else if(amp>.004)for(n=1;n<=6;n++)v+=amp*Math.sin(2*Math.PI*n*(cyc*u+ph)+2*Math.PI*.0004*n*n*n*base()*age)/Math.pow(n,1.6);
-    var r=R*(1+Math.max(-.3,Math.min(.3,v*.6)));g2[i?'lineTo':'moveTo'](w/2+r*Math.cos(th),h/2+r*Math.sin(th))}
-  g2.stroke()}
+  var t=performance.now(),raw=on&&t<grey,s=on?(raw?an:V&&V.an):null,css=getComputedStyle(cv);
+  if(s&&(!calm||t-read>900)){s.getFloatTimeDomainData(wb);read=t}
+  ringWave(g2,cv.width,cv.height,s?wb:null,1,(raw?1.5:2.2)*(cv.dpr||1),s&&!raw&&$('face').textContent!=='?'?'#8264C8':css.getPropertyValue(s&&!raw?'--ink':'--dw-idle').trim()||'#c9cbd3')}
 window.addEventListener('resize',size);
+/* iPhone 從背景回來，canvas 可能變成灰塊：換一個新的重畫（和練 12 音一樣） */
+document.addEventListener('visibilitychange',function(){if(document.hidden||!g2)return;setTimeout(function(){var n=cv.cloneNode(false);cv.parentNode.replaceChild(n,cv);cv=n;g2=cv.getContext('2d');size()},60)});
 window.__daTest={S:S,get q(){return q},get open(){return open},get pos(){return pos},CENTS:CENTS};
 paintPick();rest();paint();size();
 })();

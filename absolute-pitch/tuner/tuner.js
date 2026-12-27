@@ -57,6 +57,21 @@ function bow(sr,f,nominal,sec){
   var g=.15/Math.sqrt(s2/(z-a)),at=.13*sr,rel=.2*sr;
   for(i=0;i<n;i++){var u=Math.min(1,i/at),r=Math.min(1,(n-1-i)/rel);out[i]*=g*u*u*(3-2*u)*r*r*(3-2*r)}
   return out}
+/*WAVE*/
+function makeWave(c){
+  var an=c.createAnalyser(),z=c.createGain(),on=[];an.fftSize=2048;z.gain.value=0;an.connect(z);z.connect(c.destination); /* 只拿來畫，不出聲 */
+  function stop(){on.forEach(function(o){try{o.stop()}catch(e){}});on=[]}
+  function voice(f,at,dur){stop();var t=c.currentTime+.03+at,out=c.createGain(),k=['piano','triangle','sine'][Math.floor(Math.random()*3)],end=t+dur+.5;out.connect(an);
+    function osc(ty,q,v){var o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.value=q;g.gain.value=v;o.connect(g);g.connect(out);o.start(t);o.stop(end);on.push(o)}
+    out.gain.setValueAtTime(.0001,t);
+    if(k==='piano'){out.gain.exponentialRampToValueAtTime(.32,t+.01);out.gain.exponentialRampToValueAtTime(.14,t+dur);out.gain.exponentialRampToValueAtTime(.0008,t+dur+.4); /* 音比練 12 音長，衰減放慢，才不會後半段變平 */for(var n=1;n<=6;n++)osc('sine',f*n*(1+.0004*n*n),1/Math.pow(n,1.6))}
+    else{osc(k,f,1);if(f<350){osc('sine',f*2,.35);osc('sine',f*3,.2)}var p=k==='sine'?.3:.28;out.gain.exponentialRampToValueAtTime(p,t+.03);out.gain.setValueAtTime(p,t+dur-.15);out.gain.exponentialRampToValueAtTime(.0008,t+dur+.1)}}
+  function hold(f){if(hold.f===f&&on.length)return;stop();hold.f=f;var o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.value=.28;o.connect(g);g.connect(an);o.start();on.push(o)}
+  return{an:an,voice:voice,hold:hold,stop:stop}}
+function ringWave(g2,w,h,buf,k,lw,color){ /* buf＝null 是平靜的圓；k＝大小 */
+  var R=Math.min(w,h)*.4,N=360,i;g2.clearRect(0,0,w,h);g2.lineWidth=lw;g2.lineJoin='round';g2.strokeStyle=color;g2.beginPath();
+  for(i=0;i<=N;i++){var th=i/N*Math.PI*2-Math.PI/2,v=buf?buf[Math.floor(i/N*900)%buf.length]*.6*k:0,r=R*(1+Math.max(-.3,Math.min(.3,v)));g2[i?'lineTo':'moveTo'](w/2+r*Math.cos(th),h/2+r*Math.sin(th))}
+  g2.stroke()}
 /* 弦樂調音器（2026-12-27 Alison）。由 app repo tools/tuner/gen.py 產生：偵測＝detect.js，標準音＝今日 A 音的拉弦聲，畫面＝app.js。文字在 window.TU_TEXT */
 (function(){
 var T=window.TU_TEXT,KEY='ap-tuner-v1',$=function(i){return document.getElementById(i)};
@@ -70,10 +85,14 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function F(s){var a=arguments;return String(s).replace(/\{(\d)\}/g,function(m,i){return a[+i+1]})}
 function hg(){return window.hyGame||null}
 function ev(n,p){try{if(window.hyGame)window.hyGame.event(n,p)}catch(e){}}
-var ctx,out,an,stream,src,buf,wbuf=new Float32Array(2048),timer=0,mute=0,hist=[],cur=-1,phase='idle',cap=0,done=[],hit=0,asked=0,okSince=0,lost=0,track=makeTracker(),raf=0,refUntil=0,refTok=0,hot=0,keys=[];
+var micSrc=null,heard=false,V=null,dead=0,tries=0,job=0,lvl=0,read=0,ctx,out,an,stream,src,buf,wbuf=new Float32Array(2048),timer=0,mute=0,hist=[],cur=-1,phase='idle',cap=0,done=[],hit=0,asked=0,okSince=0,lost=0,track=makeTracker(),raf=0,refUntil=0,refTok=0,hot=0,keys=[];
 function strs(){return SET[S.inst].map(function(s){return{pc:s[0],n:NAMES[s[0]],f:S.a4*Math.pow(2,s[1]/12)}})}
 function count(){return done.filter(Boolean).length}
-function audio(){if(!ctx){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}ctx=new (window.AudioContext||window.webkitAudioContext)();out=ctx.createAnalyser();out.fftSize=2048;out.connect(ctx.destination)}if(ctx.state!=='running')ctx.resume();return ctx}
+/* 聲音類別：App 裡調音器在 iframe，外層也要一起切，不然 iPhone 會停在「只播放」，麥克風收不到 */
+function session(k){[window,window.parent].forEach(function(w){try{if(w.navigator.audioSession)w.navigator.audioSession.type=k}catch(e){}})}
+function audio(){if(!ctx||ctx.state==='closed'){ctx=new (window.AudioContext||window.webkitAudioContext)();out=ctx.createGain();out.connect(ctx.destination);V=makeWave(ctx)}if(ctx.state!=='running')ctx.resume().catch(function(){});return ctx}
+/* 切到背景、換功能、來電之後，舊的聲音引擎可能停在「中斷」叫不醒，所以每次都換新的 */
+function drop(){if(V)V.stop();if(ctx)try{ctx.close()}catch(e){}ctx=out=src=V=null;refUntil=0}
 
 /* ---------- 音圈：和 App 一樣的 12 個音名，只有這把琴的四條弦會亮 ---------- */
 (function(){var ns='http://www.w3.org/2000/svg',R=30.5;for(var i=0;i<12;i++){
@@ -95,22 +114,22 @@ function needle(c){var d=$('dot');d.hidden=c===null;if(c===null){d.className='da
 /* ---------- 圓形聲波 ---------- */
 var cv=$('scope'),g2=cv.getContext('2d'),dpr=1,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 function size(){dpr=Math.min(window.devicePixelRatio||1,2);var r=cv.getBoundingClientRect();cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(r.height*dpr));scope()}
-/* 標準音的波形：和絕對音感養成所的類鋼琴同一套公式 */
-function petal(u){var s=strs().filter(function(x){return x.pc===refPc})[0],f=s?s.f:440,v=0;for(var n=1;n<=6;n++)v+=Math.sin(2*Math.PI*n*(Math.max(2,Math.round(f/440*8))*u+ctx.currentTime*f%1)+.0025*n*n*n*f*(.12+Math.max(0,2.4-(refUntil-performance.now())/1000)*.25))/Math.pow(n,1.6);return v*.135}
+/* 形狀和絕對音感養成所一樣；拉弦時大小跟著麥克風收到的音量 */
 function scope(){
-  var w=cv.width,h=cv.height,R=w*.4,N=360,ref=performance.now()<refUntil,s=ref?out:an,live=!!s&&!calm,k=0,i;
-  g2.clearRect(0,0,w,h);if(live){s.getFloatTimeDomainData(wbuf);var q=0;for(i=0;i<1024;i++)q+=wbuf[i]*wbuf[i];q=Math.sqrt(q/1024);k=q>.002?Math.min(8,.11/q):0}
-  g2.lineWidth=2.2*dpr;g2.lineJoin='round';g2.strokeStyle=k&&(cur>=0||ref)?COLORS[ref?refPc:strs()[cur].pc]:getComputedStyle(cv).getPropertyValue('--dw-idle').trim()||'#c9cbd3';g2.beginPath();
-  for(i=0;i<=N;i++){var u=i/N,th=u*Math.PI*2-Math.PI/2,v=!k?0:ref?petal(u):wbuf[Math.floor(u*1000)]*k*Math.min(1,u*14,(1-u)*14)*.6,r=R*(1+Math.max(-.24,Math.min(.24,v)));g2[i?'lineTo':'moveTo'](w/2+r*Math.cos(th),h/2+r*Math.sin(th))}
-  g2.stroke()}
+  var ref=performance.now()<refUntil,hear=!!an&&!ref&&cur>=0,now=performance.now(),s=null,k=1,i,q=0;
+  if(V&&ref)s=V.an;
+  else if(V&&hear){an.getFloatTimeDomainData(wbuf);for(i=0;i<1024;i++)q+=wbuf[i]*wbuf[i];q=Math.sqrt(q/1024);lvl+=((q>.002?Math.min(1,q*14+.35):0)-lvl)*.25;k=lvl;if(k>.03){V.hold(strs()[cur].f);s=V.an}}
+  else lvl=0;
+  if(s&&(!calm||now-read>900)){s.getFloatTimeDomainData(wbuf);read=now}
+  ringWave(g2,cv.width,cv.height,s?wbuf:null,k,2.2*dpr,s?COLORS[ref?refPc:strs()[cur].pc]:getComputedStyle(cv).getPropertyValue('--dw-idle').trim()||'#c9cbd3')}
 function loop(){scope();raf=an||performance.now()<refUntil?requestAnimationFrame(loop):0;if(!raf)scope()}
 function kick(){if(!raf)raf=requestAnimationFrame(loop)}
 var refPc=9;
 
 /* ---------- 標準音：點一條弦就播 ---------- */
 $('wheel').addEventListener('click',function(e){var b=e.target.closest('.key');if(!b||b.disabled||phase==='ask'||phase==='wait')return;
-  var pc=+b.dataset.pc,s=strs().filter(function(x){return x.pc===pc})[0],c=audio(),x=bow(SR,s.f,s.f,2.2),bf=c.createBuffer(1,x.length,SR),n=c.createBufferSource(),t=++refTok;
-  if(src)try{src.stop()}catch(e){}src=n;bf.getChannelData(0).set(x);n.buffer=bf;n.connect(out);n.start();
+  var pc=+b.dataset.pc,s=strs().filter(function(x){return x.pc===pc})[0],c=(an||session('playback'),audio()),x=bow(SR,s.f,s.f,2.2),bf=c.createBuffer(1,x.length,SR),n=c.createBufferSource(),t=++refTok;
+  if(src)try{src.stop()}catch(e){}src=n;bf.getChannelData(0).set(x);n.buffer=bf;n.connect(out);n.start();V.voice(s.f,0,1.9);
   refPc=pc;refUntil=performance.now()+2400;mute=refUntil+250;hist=[];okSince=0;kick();b.classList.add('ringing');setTimeout(function(){b.classList.remove('ringing')},2300);
   ev('ap_tuner_ref',{option:S.inst});
   if(phase==='idle'||phase==='end'||phase==='listen'){say(F(T.ref,s.n,s.f.toFixed(1)));setTimeout(function(){if(t===refTok){if(phase==='listen')say(count()?T.next:T.first);else if(phase==='idle')say(T.ready)}},2700)}});
@@ -118,16 +137,35 @@ $('wheel').addEventListener('click',function(e){var b=e.target.closest('.key');i
 /* ---------- 麥克風 ---------- */
 function show(v){$('inst').hidden=v;$('idle').hidden=v;$('play').hidden=!v;$('fin').hidden=true;$('line').hidden=!v}
 function start(){
-  audio();if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say(T.noApi);return}
-  try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}
-  phase='wait';$('go').disabled=true;say(T.allow);
-  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(m){
-    stream=m;$('go').disabled=false;if(document.hidden){off();phase='idle';say(T.ready);return}
-    an=ctx.createAnalyser();an.fftSize=8192;buf=new Float32Array(8192);ctx.createMediaStreamSource(m).connect(an);
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say(T.noApi);return}
+  phase='wait';$('go').disabled=true;say(T.allow);tries=0;
+  open(function(){
     done=[];hit=asked=0;cur=-1;track=makeTracker();mute=0;show(true);$('room').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});listen();kick();timer=setInterval(tick,60);
     var h=hg();if(h)h.roundStart({option:'tuner_'+S.mode,level:S.inst});
-  }).catch(function(e){off();$('go').disabled=false;phase='idle';var no=e&&(e.name==='NotAllowedError'||e.name==='SecurityError');say(no?T.denied:T.noMic);ev('ap_tuner_mic_error',{reason:no?'denied':'other'})})}
-function off(){clearInterval(timer);timer=0;if(stream)stream.getTracks().forEach(function(t){t.stop()});stream=null;an=null;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}
+  },function(e){off();$('go').disabled=false;phase='idle';var no=e&&(e.name==='NotAllowedError'||e.name==='SecurityError');say(no?T.denied:T.noMic);ev('ap_tuner_mic_error',{reason:no?'denied':'other'})})}
+/* 打開麥克風。job：只認最後一次，途中離開就把麥克風關掉 */
+function open(yes,no){
+  var id=++job;drop();session('play-and-record');dead=performance.now();
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(m){got(m)}).catch(function(e){if(id===job)no(e)});
+  function got(m,late){
+    if(id===job&&document.hidden&&!late){setTimeout(function(){got(m,1)},800);return} /* 授權視窗剛關掉的瞬間不算離開 */
+    if(id!==job||document.hidden){m.getTracks().forEach(function(t){t.stop()});if(id===job){off();$('go').disabled=false;phase='idle';say(T.ready)}return}
+    stream=m;heard=false;$('go').disabled=false;audio();an=ctx.createAnalyser();an.fftSize=8192;buf=new Float32Array(8192);micSrc=ctx.createMediaStreamSource(m);micSrc.connect(an);dead=performance.now();
+    m.getTracks()[0].onended=function(){if(stream===m)again()};yes()}}
+/* 收不到聲音（一直完全是 0、引擎停住、麥克風被系統收走）就自動重接，最多 3 次；還是不行就回到開始畫面說明 */
+function again(){
+  function fail(){off();phase='idle';done=[];cur=-1;show(false);needle(null);face('♪');draw();say(T.noMic)}
+  if(tries>=3)return fail();
+  tries++;if(stream)stream.getTracks().forEach(function(t){t.onended=null;t.stop()});stream=null;an=null;hist=[];
+  open(kick,fail)}
+function alive(){
+  var n=performance.now(),run=ctx.state==='running',tr=stream&&stream.getAudioTracks()[0],m=0,i;
+  if(!heard){for(i=0;i<buf.length;i+=4)m=Math.max(m,Math.abs(buf[i]));if(m>1e-7&&run)heard=true}
+  if(heard&&run&&tr&&!tr.muted){dead=n;return true}
+  if(!run&&ctx.state!=='closed')ctx.resume().catch(function(){});
+  if(n-dead>1800)again();return false}
+function off(){job++;clearInterval(timer);timer=0;if(stream)stream.getTracks().forEach(function(t){t.onended=null;t.stop()});stream=null;an=null;micSrc=null;drop();session('auto');session('playback')}
+window.tunerOff=function(){if(an||phase==='wait')off()};
 function stop(){off();var h=hg();if(h)h.roundEnd({result:'quit',item_count:asked,correct_count:hit});phase='idle';done=[];cur=-1;show(false);needle(null);face('♪');draw();say(T.ready)}
 function finish(){off();phase='end';cur=-1;needle(null);face('♪');ask(false);$('play').hidden=true;$('fin').hidden=false;$('line').hidden=true;draw();say(T.allOk+(asked?'\n'+F(T.ear,hit,asked):''));$('fin').focus();var h=hg();if(h)h.roundEnd({result:'complete',item_count:asked,correct_count:hit})}
 function ask(v){$('answers').hidden=!v}
@@ -135,7 +173,7 @@ function listen(){phase='listen';hist=[];okSince=0;cur=-1;ask(false);needle(null
 function near(f){var b=0,d=1e9;strs().forEach(function(s,i){var c=1200*Math.log(f/s.f)/Math.LN2;if(Math.abs(c)<Math.abs(d)){d=c;b=i}});return{i:b,c:d}}
 function med(a){a=a.slice().sort(function(x,y){return x-y});return a[a.length>>1]}
 function tick(){
-  if(!an||performance.now()<mute)return;an.getFloatTimeDomainData(buf);
+  if(!an)return;an.getFloatTimeDomainData(buf);if(!alive()||performance.now()<mute)return;
   var all=strs(),r=detectPitch(buf,ctx.sampleRate,all[0].f*.75,all[3].f*1.35);r=track(r&&r.clarity>=.88?r:null);
   if(!r){lost++;if(lost>5){hist=[];okSince=0;if(phase==='tune')$('dot').hidden=true}return}
   lost=0;if(phase==='ask'||phase==='show'||phase==='pause')return;var k=near(r.f);
@@ -162,6 +200,8 @@ $('mode').onchange=function(){S.mode=this.value;save();ev('game_settings',{setti
 $('go').onclick=start;$('stopBtn').onclick=stop;$('again').onclick=function(){done=[];phase='idle';show(false);draw();say(T.ready)};
 document.addEventListener('visibilitychange',function(){if(document.hidden&&an)stop()});
 window.addEventListener('resize',size);
+/* iPhone 從背景回來，canvas 可能變成灰塊：換一個新的重畫 */
+document.addEventListener('visibilitychange',function(){if(document.hidden)return;setTimeout(function(){var n=cv.cloneNode(false);cv.parentNode.replaceChild(n,cv);cv=n;g2=cv.getContext('2d');size()},60)});
 document.querySelectorAll('[data-share]').forEach(function(b){b.onclick=function(){
   var m=b.dataset.share,url=T.url+'?ref=share',E=encodeURIComponent,h=hg();if(h)h.share(m,'game');
   if(m==='copy_link'){var ok=function(){var o=b.textContent;b.textContent=T.copied;setTimeout(function(){b.textContent=o},1800)};if(navigator.clipboard)navigator.clipboard.writeText(T.share+' '+url).then(ok,function(){prompt(T.copy,url)});else prompt(T.copy,url);return}
