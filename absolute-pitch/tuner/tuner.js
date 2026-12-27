@@ -94,11 +94,13 @@ function needle(c){var d=$('dot');d.hidden=c===null;if(c===null){d.className='da
 /* ---------- 圓形聲波 ---------- */
 var cv=$('scope'),g2=cv.getContext('2d'),dpr=1,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 function size(){dpr=Math.min(window.devicePixelRatio||1,2);var r=cv.getBoundingClientRect();cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(r.height*dpr));scope()}
+/* 標準音的波形：和絕對音感養成所的類鋼琴同一套公式 */
+function petal(u){var s=strs().filter(function(x){return x.pc===refPc})[0],f=s?s.f:440,v=0;for(var n=1;n<=6;n++)v+=Math.sin(2*Math.PI*n*(Math.max(2,Math.round(f/440*8))*u+ctx.currentTime*f%1)+.0025*n*n*n*f*(.12+Math.max(0,2.4-(refUntil-performance.now())/1000)*.25))/Math.pow(n,1.6);return v*.135}
 function scope(){
-  var w=cv.width,h=cv.height,R=w*.38,N=360,ref=performance.now()<refUntil,s=ref?out:an,live=!!s&&!calm,k=0,i;
+  var w=cv.width,h=cv.height,R=w*.4,N=360,ref=performance.now()<refUntil,s=ref?out:an,live=!!s&&!calm,k=0,i;
   g2.clearRect(0,0,w,h);if(live){s.getFloatTimeDomainData(wbuf);var q=0;for(i=0;i<1024;i++)q+=wbuf[i]*wbuf[i];q=Math.sqrt(q/1024);k=q>.002?Math.min(8,.11/q):0}
   g2.lineWidth=2.2*dpr;g2.lineJoin='round';g2.strokeStyle=k&&(cur>=0||ref)?COLORS[ref?refPc:strs()[cur].pc]:'#c9cbd3';g2.beginPath();
-  for(i=0;i<=N;i++){var u=i/N,th=u*Math.PI*2-Math.PI/2,v=k?wbuf[Math.floor(u*1000)]*k*Math.min(1,u*14,(1-u)*14)*.6:0,r=R*(1+Math.max(-.24,Math.min(.24,v)));g2[i?'lineTo':'moveTo'](w/2+r*Math.cos(th),h/2+r*Math.sin(th))}
+  for(i=0;i<=N;i++){var u=i/N,th=u*Math.PI*2-Math.PI/2,v=!k?0:ref?petal(u):wbuf[Math.floor(u*1000)]*k*Math.min(1,u*14,(1-u)*14)*.6,r=R*(1+Math.max(-.24,Math.min(.24,v)));g2[i?'lineTo':'moveTo'](w/2+r*Math.cos(th),h/2+r*Math.sin(th))}
   g2.stroke()}
 function loop(){scope();raf=an||performance.now()<refUntil?requestAnimationFrame(loop):0;if(!raf)scope()}
 function kick(){if(!raf)raf=requestAnimationFrame(loop)}
