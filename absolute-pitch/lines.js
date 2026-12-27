@@ -107,7 +107,7 @@ function fit(el,force){
     function at(i,end){var q=0,x;for(x=0;x<p.length;x++){var l=p[x][2]-p[x][1];if(i<q+l||end&&i===q+l||x===p.length-1)return[p[x][0],p[x][1]+Math.min(i-q,l)];q+=l}}
     function X(i,right){var g=document.createRange(),a;if(right){a=at(i-1);g.setStart(a[0],a[1]);g.setEnd(a[0],a[1]+1);return g.getBoundingClientRect().right}a=at(i);g.setStart(a[0],a[1]);g.setEnd(a[0],Math.min(a[1]+1,a[0].length));return g.getBoundingClientRect().left}
     var b=s.search(/\S/),e=s.replace(/\s+$/,'').length,c=costs(s),P=[{x0:X(b),x1:0,c:0}];
-    Object.keys(c).map(Number).sort(function(x,y){return x-y}).forEach(function(i){if(i<=b||i>=e)return;var q=i;while(/[ \n\t\u3000]/.test(s[q-1]))q--;P.push({x0:X(i)-(cjk&&/[「『（《〈【]/.test(s[i])&&/[。，、！？：；」』）》〉】]/.test(s[q-1])?half:0),x1:X(q,true),c:c[i],i:i})});
+    Object.keys(c).map(Number).sort(function(x,y){return x-y}).forEach(function(i){if(i<=b||i>=e)return;var q=i;while(/[ \n\t\u3000]/.test(s[q-1]))q--;P.push({x0:X(i)-(cjk&&/[「『（《〈【]/.test(s[i])&&/[。，、！？：；」』）》〉】]/.test(s[q-1])?half:0),x1:X(q,true)+(cjk&&/[「『（《〈【]/.test(s[i])&&/[。，、！？：；」』）》〉】]/.test(s[q-1])?half:0),c:c[i],i:i})});
     P.push({x0:0,x1:X(e,true),c:0});
     if(p===parts[0]&&lead)P[0].x0-=Math.max(0,P[0].x0-(box.getBoundingClientRect().left+parseFloat(cs.paddingLeft)+parseFloat(cs.borderLeftWidth)));
     var tot=P[P.length-1].x1-P[0].x0;if(tot<=avail)return;
