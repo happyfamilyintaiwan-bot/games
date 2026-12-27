@@ -394,26 +394,34 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
 .da h1{font-size:clamp(2.2rem,8vw,3.2rem);font-weight:900;line-height:1.15}
 .da .lede{margin:10px auto 0;max-width:32em;color:var(--ink-2)}
 .da-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:14px;font-size:.92rem;font-weight:700}
-.da-room{margin-top:20px;padding:24px 18px;border:1.5px solid var(--rule);border-radius:28px}
-.da-room>div{display:grid;gap:14px;justify-items:center}
-.da-room.fin{display:flex;flex-direction:column}.da-room.fin #idle{order:2;margin-top:20px}.da-room.fin :is(#idleMsg,#startBtn,#hearBtn,#idle label){display:none}
-.da-disc{width:148px;height:148px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--n9);color:var(--n9);font:900 4rem/1 var(--serif);transition:background .2s,color .2s}
-.da-disc.on{background:var(--n9);color:#fff}
+.da .lede{text-wrap:balance}
+.da-room{--dw-off:#dfe0e6;margin-top:20px;padding:22px 18px;border-radius:32px;background:var(--well);display:grid;gap:14px;justify-items:center;scroll-margin-top:8px}
+.da-room>div{width:100%;display:grid;gap:14px;justify-items:center}.da-room>.wheel{display:block;width:min(340px,100%);margin:2px auto}
+.da-room.fin :is(#idleMsg,#startBtn,#hearBtn,#pick){display:none}
+.da-room .key{--c:var(--n9);user-select:none}
+.da-room .key.right,.da-room .key.wrong{color:#fff;transform:translate(-50%,-50%) scale(1.1)}.da-room .key.right{background:var(--ok);border-color:var(--ok)}.da-room .key.wrong{background:var(--ng);border-color:var(--ng)}.da-room .key:is(.right,.wrong)::after{background:#fff}
+.dw-face{position:absolute;left:50%;top:50%;width:36%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:2px;pointer-events:none}
+.dw-face b{font:800 clamp(3rem,15vw,4.4rem)/1 var(--num),serif}.dw-face.on b{color:var(--n9)}.dw-face span{min-height:1.4em;text-align:center;text-wrap:balance;font-size:.84rem;font-weight:700;line-height:1.35;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.da-room>.dw-pick{display:grid;justify-items:stretch;grid-template-columns:1fr 1fr;gap:4px;padding:4px;width:100%;max-width:400px;border-radius:22px;background:var(--paper)}
+.da-room>[hidden]{display:none}
+.dw-pick button{min-height:52px;padding:6px 8px;border:0;border-radius:18px;background:none;font-weight:700;line-height:1.35;color:var(--ink-2)}.dw-pick small{display:block;font-size:.76rem;font-weight:500}.dw-pick button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.dw-line{width:100%;max-width:360px}.dw-line .da-line{width:100%}.dw-line .da-line::before{background:#d3d5dd}
+.dw-go{min-height:56px;padding-inline:36px;font-size:1.08rem}#result:focus{outline:none}.dw-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:560px){.da{padding-top:16px}.da-room{gap:10px;margin-top:14px;padding:16px 14px;border-radius:24px}.da-room>div{gap:10px}.da-room>.wheel{width:min(290px,100%)}.da-room .key{font-size:1.08rem}}
+@media(max-height:720px){.da-room>.wheel{width:min(244px,100%)}.da-room .key{font-size:.98rem}.dw-face b{font-size:2.7rem}.dw-face span{font-size:.76rem}}
 .da-line{position:relative;width:min(100%,360px);height:34px}
 .da-line::before{content:"";position:absolute;left:0;right:0;top:16px;height:2px;background:var(--rule)}
 .da-line::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:22px;margin-left:-1.5px;border-radius:2px;background:var(--n9)}
 .da-dot{position:absolute;z-index:1;top:8px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--ink);transition:left .4s var(--ease)}
 .da-dot.on{background:var(--n9)}
-.da-count{font-size:.9rem;font-weight:700;color:var(--ink-3)}
-.da .status{min-height:3.5em;font-size:1rem}
+.da .status{min-height:3.2em;display:grid;place-content:center;font-size:1.02rem;line-height:1.5;color:var(--ink)}
 .da-answers{display:flex;gap:8px;width:100%}
 .da-a{flex:1 1 0;min-width:0;min-height:60px;padding:8px 4px;border:1.5px solid var(--ink);border-radius:16px;background:var(--paper);font-weight:700;overflow-wrap:anywhere}
 .da-a[disabled]{opacity:.45;cursor:default}
 .da-a.good,.da-a.bad{opacity:1;color:#fff}.da-a.good{background:#237a35;border-color:#237a35}.da-a.bad{background:#a83330;border-color:#a83330}
-.da-days{display:flex;justify-content:center;gap:5px}.da-days i{width:16px;height:16px;border-radius:5px;background:var(--rule)}.da-days i.on{background:var(--n9)}.da-days i.now{outline:2px solid var(--ink);outline-offset:1px}
+.da-days{display:flex;justify-content:center;gap:5px}.da-days i{width:16px;height:16px;border-radius:5px;background:#d9dbe2}.da-days i.on{background:var(--n9)}.da-days i.now{outline:2px solid var(--ink);outline-offset:1px}
 .da-cap{font-size:.88rem;color:var(--ink-3)}
 .da select{font:inherit;min-height:44px;padding:0 10px;border:1px solid #c7c9d1;border-radius:12px;background:var(--paper);color:var(--ink);max-width:100%}
-.da-score{font:900 3.2rem/1.1 var(--serif)}
 .da-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.da-links a.btn{text-decoration:none}
 .da-list{margin:0;padding-left:1.3em;display:grid;gap:10px}.da-body{display:grid;gap:14px}.da-body a{color:inherit}
 .da+.share{margin-top:8px}.da .btn{max-width:100%}
@@ -444,29 +452,30 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
   <main>
   <section class="da">
     <h1>今日 A 音</h1>
-    <p class="lede">調音前，先把 A 聽進耳朵裡。每天 10 題，不給標準音，聽聽看這個 A 準不準。</p>
+    <p class="lede">調音前，先把 A 聽進耳朵裡。每天 10 題，不給標準音，聽聽看這個 A 準不準。不會樂器也能玩。</p>
     <div class="da-meta"><span id="streak"></span><span id="nowLv"></span></div>
     <div class="da-room" id="room">
+      <div class="wheel"><div aria-hidden="true"><svg class="ring" viewBox="0 0 100 100"><path d="M43.91 20.11 A30.5 30.5 0 0 1 56.09 20.11" stroke="var(--dw-off)"/><path d="M59.67 21.07 A30.5 30.5 0 0 1 70.22 27.16" stroke="var(--dw-off)"/><path d="M72.84 29.78 A30.5 30.5 0 0 1 78.93 40.33" stroke="var(--dw-off)"/><path d="M79.89 43.91 A30.5 30.5 0 0 1 79.89 56.09" stroke="var(--dw-off)"/><path d="M78.93 59.67 A30.5 30.5 0 0 1 72.84 70.22" stroke="var(--dw-off)"/><path d="M70.22 72.84 A30.5 30.5 0 0 1 59.67 78.93" stroke="var(--dw-off)"/><path d="M56.09 79.89 A30.5 30.5 0 0 1 43.91 79.89" stroke="var(--dw-off)"/><path d="M40.33 78.93 A30.5 30.5 0 0 1 29.78 72.84" stroke="var(--dw-off)"/><path d="M27.16 70.22 A30.5 30.5 0 0 1 21.07 59.67" stroke="var(--dw-off)"/><path d="M20.11 56.09 A30.5 30.5 0 0 1 20.11 43.91" stroke="var(--n9)"/><path d="M21.07 40.33 A30.5 30.5 0 0 1 27.16 29.78" stroke="var(--dw-off)"/><path d="M29.78 27.16 A30.5 30.5 0 0 1 40.33 21.07" stroke="var(--dw-off)"/></svg><canvas id="scope"></canvas><span class="key locked" style="left:50.00%;top:8.50%">C</span><span class="key locked" style="left:70.75%;top:14.06%">C♯</span><span class="key locked" style="left:85.94%;top:29.25%">D</span><span class="key locked" style="left:91.50%;top:50.00%">D♯</span><span class="key locked" style="left:85.94%;top:70.75%">E</span><span class="key locked" style="left:70.75%;top:85.94%">F</span><span class="key locked" style="left:50.00%;top:91.50%">F♯</span><span class="key locked" style="left:29.25%;top:85.94%">G</span><span class="key locked" style="left:14.06%;top:70.75%">G♯</span><span class="key" id="keyA" style="left:8.50%;top:50.00%">A</span><span class="key locked" style="left:14.06%;top:29.25%">A♯</span><span class="key locked" style="left:29.25%;top:14.06%">B</span></div><div class="dw-face"><b id="face" aria-hidden="true">A</b><span id="count"></span></div></div>
       <div id="idle">
         <p id="idleMsg" aria-live="polite">戴上耳機，音量開到一半，按「開始」</p>
-        <button class="btn" id="startBtn" type="button">開始今天的 10 題</button>
+        <button class="btn dw-go" id="startBtn" type="button">開始今天的 10 題</button>
         <button class="btn line" id="hearBtn" type="button">先聽標準 A</button>
-        <label class="da-cap">聽哪一個 A<br><select id="inst"><option value="high">小提琴、中提琴（440 Hz）</option><option value="low">大提琴（220 Hz）</option></select></label>
-        <button class="btn line" id="chBtn" type="button" hidden>挑戰：聽得出 440 和 442 嗎？</button>
-        <p class="da-cap">最近 14 天</p><div class="da-days" id="days"></div>
       </div>
+      <div class="dw-pick" id="pick" role="group" aria-label="聽哪一個 A"><button type="button" data-v="high" aria-pressed="true">高一點的 A<small>小提琴、中提琴</small></button><button type="button" data-v="low" aria-pressed="false">低一點的 A<small>大提琴</small></button></div>
       <div id="play" hidden>
-        <p class="da-count" id="count"></p>
-        <div class="da-disc" id="disc" aria-hidden="true"><span id="face">?</span></div>
-        <div class="da-line" aria-hidden="true"><span class="da-dot" id="dot" hidden></span></div>
         <p class="status" id="status" aria-live="polite"></p>
+        <div class="dw-line" id="line" aria-hidden="true"><div class="da-line"><span class="da-dot" id="dot" hidden></span></div></div>
         <div class="da-answers" id="answers"></div>
         <button class="btn line" id="stopBtn" type="button">停止</button>
       </div>
       <div id="result" tabindex="-1" hidden>
-        <p class="da-count">今天的結果</p><p class="da-score" id="rScore"></p><p><b id="rLv"></b></p><p class="da-cap" id="rNote"></p>
+        <p class="dw-sr">今天的結果 <span id="rScore"></span></p><p><b id="rLv"></b></p><p class="da-cap" id="rNote"></p>
         <div class="da-links"><button class="btn line" id="againBtn" type="button">再練 10 題</button><a class="btn" href="https://games.knittinghiyori.com/absolute-pitch/" data-cta="daily_a_train" data-cta-type="game">也練其他 11 個音 →</a></div>
         <p><a href="https://knittinghiyori.com/apps/absolute-pitch/" data-cta="daily_a_app" data-cta-type="other" style="color:inherit">看絕對音感 App →</a></p>
+      </div>
+      <div id="more">
+        <button class="btn line" id="chBtn" type="button" hidden>挑戰：聽得出 440 和 442 嗎？</button>
+        <p class="da-cap">最近 14 天</p><div class="da-days" id="days"></div>
       </div>
     </div>
     <p class="da-cap" style="margin-top:12px">iPhone 請關掉靜音模式。用耳機最清楚。</p>
@@ -646,7 +655,7 @@ var HY_GAME_LANG = function(){ return 'zh'; };  /* 多語遊戲改成回傳目�
 /* ===== /GA4 統一追蹤 ===== */
 </script>
 <script>window.DA_TEXT={"start": "開始今天的 10 題", "again": "再練 10 題", "hear": "先聽標準 A", "stop": "停止", "inst": "聽哪一個 A", "high": "偏高", "low_i": "大提琴（220 Hz）", "lowb": "偏低", "okb": "剛好", "highb": "偏高", "ready": "戴上耳機，音量開到一半，按「開始」", "warmN": "暖身 {0} / 2", "qN": "第 {0} / {1} 題", "warm": "暖身：先聽標準 A，再聽第二個音", "ask": "第二個音比 A 低、一樣，還是高？", "memFirst": "接下來不給標準音了。先用雜音洗掉剛才的記憶…", "mask": "雜音是故意的，洗掉剛才的音…", "askMem": "這個音是準的 A 嗎？", "right": "答對了。", "wrong": "差一點。", "wasLow": "這個音偏低 {0} 音分。", "wasOk": "這就是標準的 A。", "wasHigh": "這個音偏高 {0} 音分。", "stopped": "已停止。準備好再開始", "heard": "這是標準的 A（{0} Hz），記住它的感覺", "now": "目前難度：差 {0} 音分", "up": "比上次難了一點 👏", "down": "比上次簡單一點，明天再來。", "same": "和上次一樣。", "note": "連續答對 3 題會變難，答錯 2 題會變簡單。明天再練一次，看難度有沒有往前。", "noteFine": "你已經練到很細的差別了。試試看，聽不聽得出 440 和 442？", "streak": "連續 {0} 天", "days": "最近 14 天", "resH": "今天的結果", "ch": "挑戰：聽得出 440 和 442 嗎？", "chAsk": "哪一個是比較高的 442 Hz？", "first": "第一個", "second": "第二個", "chWas": "442 是{0}。", "chWin": "答對 {0} / {1}，你聽得出 440 和 442！", "chLose": "答對 {0} / {1}。兩個音只差約 8 音分，聽不出來很正常。", "share": "不給標準音，你聽得出 A 準不準嗎？", "shareDone": "我的 A 音已經練到差 {0} 音分，你呢？", "copied": "已複製", "copy": "複製這個網址", "lang": "zh-Hant-TW", "url": "https://games.knittinghiyori.com/absolute-pitch/daily-a/", "low": "偏低", "ok": "剛好"};</script>
-<script src="/absolute-pitch/daily-a/daily-a.js"></script>
+<script src="/absolute-pitch/daily-a/daily-a.js?v=24149a54"></script>
 <script src="/lib/hy-lang.js" defer></script>
 <script src="/lib/hy-fav.js" defer></script>
 <script src="/lib/hy-next.js" defer></script>
