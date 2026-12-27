@@ -85,7 +85,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function F(s){var a=arguments;return String(s).replace(/\{(\d)\}/g,function(m,i){return a[+i+1]})}
 function hg(){return window.hyGame||null}
 function ev(n,p){try{if(window.hyGame)window.hyGame.event(n,p)}catch(e){}}
-var micSrc=null,heard=false,V=null,dead=0,tries=0,job=0,lvl=0,read=0,ctx,out,an,stream,src,buf,wbuf=new Float32Array(2048),timer=0,mute=0,hist=[],cur=-1,phase='idle',cap=0,done=[],hit=0,asked=0,okSince=0,lost=0,track=makeTracker(),raf=0,refUntil=0,refTok=0,hot=0,keys=[];
+var quiet=0,awayAt=0,micSrc=null,heard=false,V=null,dead=0,tries=0,job=0,lvl=0,read=0,ctx,out,an,stream,src,buf,wbuf=new Float32Array(2048),timer=0,mute=0,hist=[],cur=-1,phase='idle',cap=0,done=[],hit=0,asked=0,okSince=0,lost=0,track=makeTracker(),raf=0,refUntil=0,refTok=0,hot=0,keys=[];
 function strs(){return SET[S.inst].map(function(s){return{pc:s[0],n:NAMES[s[0]],f:S.a4*Math.pow(2,s[1]/12)}})}
 function count(){return done.filter(Boolean).length}
 /* 聲音類別：App 裡調音器在 iframe，外層也要一起切，不然 iPhone 會停在「只播放」，麥克風收不到 */
@@ -149,6 +149,7 @@ function open(yes,no){
   navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(m){got(m)}).catch(function(e){if(id===job)no(e)});
   function got(m,late){
     if(id===job&&document.hidden&&!late){setTimeout(function(){got(m,1)},800);return} /* 授權視窗剛關掉的瞬間不算離開 */
+    if(id===job&&document.hidden&&phase==='away'){m.getTracks().forEach(function(t){t.stop()});job++;return} /* 又離開了，等下次回來 */
     if(id!==job||document.hidden){m.getTracks().forEach(function(t){t.stop()});if(id===job){off();$('go').disabled=false;phase='idle';say(T.ready)}return}
     stream=m;heard=false;$('go').disabled=false;audio();an=ctx.createAnalyser();an.fftSize=8192;buf=new Float32Array(8192);micSrc=ctx.createMediaStreamSource(m);micSrc.connect(an);dead=performance.now();
     m.getTracks()[0].onended=function(){if(stream===m)again()};yes()}}
@@ -169,14 +170,16 @@ window.tunerOff=function(){if(an||phase==='wait')off()};
 function stop(){off();var h=hg();if(h)h.roundEnd({result:'quit',item_count:asked,correct_count:hit});phase='idle';done=[];cur=-1;show(false);needle(null);face('♪');draw();say(T.ready)}
 function finish(){off();phase='end';cur=-1;needle(null);face('♪');ask(false);$('play').hidden=true;$('fin').hidden=false;$('line').hidden=true;draw();say(T.allOk+(asked?'\n'+F(T.ear,hit,asked):''));$('fin').focus();var h=hg();if(h)h.roundEnd({result:'complete',item_count:asked,correct_count:hit})}
 function ask(v){$('answers').hidden=!v}
-function listen(){phase='listen';hist=[];okSince=0;cur=-1;ask(false);needle(null);face('♪');say(count()?T.next:T.first);draw()}
+function listen(){phase='listen';quiet=performance.now();hist=[];okSince=0;cur=-1;ask(false);needle(null);face('♪');say(count()?T.next:T.first);draw()}
 function near(f){var b=0,d=1e9;strs().forEach(function(s,i){var c=1200*Math.log(f/s.f)/Math.LN2;if(Math.abs(c)<Math.abs(d)){d=c;b=i}});return{i:b,c:d}}
 function med(a){a=a.slice().sort(function(x,y){return x-y});return a[a.length>>1]}
 function tick(){
   if(!an)return;an.getFloatTimeDomainData(buf);if(!alive()||performance.now()<mute)return;
   var all=strs(),r=detectPitch(buf,ctx.sampleRate,all[0].f*.75,all[3].f*1.35);r=track(r&&r.clarity>=.88?r:null);
-  if(!r){lost++;if(lost>5){hist=[];okSince=0;if(phase==='tune')$('dot').hidden=true}return}
-  lost=0;if(phase==='ask'||phase==='show'||phase==='pause')return;var k=near(r.f);
+  if(!r){lost++;if(lost>5){hist=[];okSince=0;if(phase==='tune')$('dot').hidden=true}
+    if((phase==='listen'||phase==='tune')&&performance.now()-quiet>5000){quiet=Infinity;say(T.closer)} /* 5 秒聽不到穩定的音，提示一次；再聽到音才重新計時 */
+    return}
+  lost=0;quiet=performance.now();if(phase==='ask'||phase==='show'||phase==='pause')return;var k=near(r.f);
   if(hist.length&&hist[hist.length-1].i!==k.i)hist=[];hist.push(k);if(hist.length>12)hist.shift();
   var c=med(hist.slice(-5).map(function(h){return h.c})),n=all[k.i].n;
   if(phase==='listen'){
@@ -198,7 +201,16 @@ $('inst').onclick=function(e){var b=e.target.closest('button');if(!b)return;S.in
 $('a4').onchange=function(){S.a4=+this.value;save();ev('game_settings',{setting:'tuner_'+S.a4})};
 $('mode').onchange=function(){S.mode=this.value;save();ev('game_settings',{setting:'tuner_'+S.mode})};
 $('go').onclick=start;$('stopBtn').onclick=stop;$('again').onclick=function(){done=[];phase='idle';show(false);draw();say(T.ready)};
-document.addEventListener('visibilitychange',function(){if(document.hidden&&an)stop()});
+/* 離開：麥克風馬上關掉，已調好的弦留著；10 分鐘內回來自動繼續，更久就回到開始畫面 */
+function leave(){off();phase='away';awayAt=Date.now();cur=-1;hist=[];ask(false);needle(null);face('♪');draw()}
+function back(){
+  if(Date.now()-awayAt>6e5)return stop();
+  tries=0;say(count()?T.next:T.first);var n=0;
+  (function go(){if(document.hidden||phase!=='away')return;
+    open(function(){track=makeTracker();mute=0;tries=0;listen();kick();timer=setInterval(tick,60)},function(){if(phase==='away'&&++n<3)setTimeout(go,900);else if(phase==='away'){stop();say(T.noMic)}})})()}
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden){if(timer)leave();else if(phase==='away')job++}
+  else if(phase==='away')setTimeout(function(){if(!document.hidden&&phase==='away')back()},300)});
 window.addEventListener('resize',size);
 /* iPhone 從背景回來，canvas 可能變成灰塊：換一個新的重畫 */
 document.addEventListener('visibilitychange',function(){if(document.hidden)return;setTimeout(function(){var n=cv.cloneNode(false);cv.parentNode.replaceChild(n,cv);cv=n;g2=cv.getContext('2d');size()},60)});
