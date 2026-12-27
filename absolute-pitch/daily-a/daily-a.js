@@ -17,10 +17,10 @@ window.addEventListener('click',function(e){if(Object.keys(S.log).length&&e.targ
 try{if(/[?&]ref=share/.test(location.search)&&hg())hg().start('shared')}catch(e){}
 
 /* ---------- 聲音：合成的拉弦聲。偏高偏低只改頻率，音量和音色完全一樣，不能靠別的線索猜 ---------- */
-var ctx=null,master=null,wave=null,live=[];
+var ctx=null,master=null,wave=null,live=[],an=null;
 function audio(){
   if(!ctx){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-    ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.connect(ctx.destination);
+    ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();if(ctx.createAnalyser){an=ctx.createAnalyser();an.fftSize=4096;master.connect(an);an.connect(ctx.destination)}else master.connect(ctx.destination);
     var amp=[0,1,.72,.55,.5,.32,.22,.2,.12,.09,.07,.05,.035,.025],im=new Float32Array(amp),re=new Float32Array(amp.length);
     wave=ctx.createPeriodicWave(re,im)}
   if(ctx.state!=='running')ctx.resume();return ctx}
@@ -64,7 +64,7 @@ function bow(sr,f,nominal,sec){
   return out}
 function prep(f,dur){var x=bow(SR,f,base(),dur),b=audio().createBuffer(1,x.length,SR);b.getChannelData(0).set(x);return b}
 function tone(f,at,dur){play(prep(f,dur),at)}
-function play(b,at){var c=audio(),s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.connect(g);g.connect(master);s.start(c.currentTime+.04+at);keep(s,g)}
+function play(b,at){glow(at,b.duration);var c=audio(),s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.connect(g);g.connect(master);s.start(c.currentTime+.04+at);keep(s,g)}
 /* 干擾用的短音 */
 function blip(f,at,dur,peak){
   var c=audio(),t=c.currentTime+.04+at,o=c.createOscillator(),g=c.createGain();
@@ -79,7 +79,7 @@ function noise(at,sec){
 function mask(){ /* 四個離 A 至少 1.5 個半音、又不落在十二平均律上的音，再加雜音；回傳秒數 */
   for(var i=0;i<4;i++){var k=(1.5+Math.random()*5)*(Math.random()<.5?-1:1);blip(base()*Math.pow(2,k/12),i*.2,.19,.13)}
   noise(.85,.9);return 2}
-function hush(){live.forEach(function(x){try{x[1].gain.cancelScheduledValues(0);x[1].gain.setTargetAtTime(0,ctx.currentTime,.02);x[0].stop(ctx.currentTime+.12)}catch(e){}});live=[]}
+function hush(){glowOff();live.forEach(function(x){try{x[1].gain.cancelScheduledValues(0);x[1].gain.setTargetAtTime(0,ctx.currentTime,.02);x[0].stop(ctx.currentTime+.12)}catch(e){}});live=[]}
 
 /* ---------- 流程 ---------- */
 var tok=0,mode=null,q=null,list=[],pos=0,right=0,done=0,open=false;
@@ -88,8 +88,11 @@ function say(h){$('status').innerHTML=h}
 function answers(a){$('answers').innerHTML=a.map(function(x){return '<button type="button" class="da-a" data-a="'+x[0]+'">'+x[1]+'</button>'}).join('');lock(true)}
 function lock(v){open=!v;[].forEach.call($('answers').children,function(b){b.disabled=v})}
 function dot(c){var d=$('dot');if(c===null){d.hidden=true;return}d.hidden=false;d.style.left=(50+c/60*50)+'%';d.className='da-dot'+(c?'':' on')}
-function face(t,on){$('face').textContent=t;$('disc').classList.toggle('on',!!on)}
-function show(run){$('room').classList.remove('fin');$('idle').hidden=run;$('play').hidden=!run;$('result').hidden=true}
+function face(t,on){$('face').textContent=t;key(on&&t==='A'?'playing':'')}
+function key(c){$('keyA').className='key'+(c?' '+c:'')}
+function sub(t){$('count').textContent=t}
+function rest(){face('A');sub(base()+' Hz')}
+function show(run){$('room').classList.remove('fin');$('pick').hidden=$('idle').hidden=$('more').hidden=run;$('play').hidden=!run;$('result').hidden=true;if(!run)rest();else if($('room').scrollIntoView)$('room').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'})}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 var THREE=[['-1',T.low],['0',T.ok],['1',T.high]];
 
@@ -97,11 +100,11 @@ function start(){
   audio();tok++;hush();mode='daily';right=done=0;pos=0;
   list=[1,-1];if(Math.random()<.5)list.reverse();
   list=list.concat(shuffle([-1,-1,-1,-1,0,0,1,1,1,1]));
-  show(true);answers(THREE);ev('tutorial_begin',{});next()}
+  show(true);$('line').hidden=false;answers(THREE);ev('tutorial_begin',{});next()}
 function next(){
   if(pos>=list.length)return finish();
   var warm=pos<2,c=list[pos]*CENTS[warm?0:S.lv];q={c:c,warm:warm};dot(null);lock(true);face('?',false);
-  $('count').textContent=warm?F(T.warmN,pos+1):F(T.qN,pos-1,N);
+  sub(warm?F(T.warmN,pos+1):F(T.qN,pos-1,N));
   if(warm){say(T.warm);var w1=prep(base(),1.3),w2=prep(hz(c),1.3);face('A',true);play(w1,.1);later(function(){face('?',true)},1.9);play(w2,1.9);later(function(){say(T.ask);lock(false)},2.2);later(function(){face('?',false)},3.3)}
   else{
     if(pos===2){var h=hg();if(h)h.roundStart({option:'daily_a',level:level()});ev('tutorial_complete',{})}
@@ -111,7 +114,7 @@ function reply(a){
   if(mode==='ch')return chReply(a);
   var want=q.c?(q.c>0?1:-1):0,ok=a===want;
   [].forEach.call($('answers').children,function(b){if(+b.dataset.a===want)b.classList.add('good');else if(+b.dataset.a===a)b.classList.add('bad')});
-  dot(q.c);say('<b>'+(ok?T.right:T.wrong)+'</b> '+(q.c?F(q.c>0?T.wasHigh:T.wasLow,Math.abs(q.c)):T.wasOk));
+  dot(q.c);key(ok?'right':'wrong');say('<b>'+(ok?T.right:T.wrong)+'</b> '+(q.c?F(q.c>0?T.wasHigh:T.wasLow,Math.abs(q.c)):T.wasOk));
   if(!q.warm){done++;if(ok){right++;S.run++;if(S.run>=3){S.lv=Math.min(CENTS.length-1,S.lv+1);S.run=S.miss=0}}
     else{S.run=0;S.miss++;if(S.miss>=2){S.lv=Math.max(0,S.lv-1);S.miss=0}}}
   var wait=1.5;
@@ -127,7 +130,7 @@ function finish(){
   S.log[d]={n:(old?old.n:0)+N,c:(old?old.c:0)+right,lv:S.lv};save();
   var h=hg();if(h)h.roundEnd({result:'complete',item_count:N,correct_count:right});
   show(false);$('result').hidden=false;$('room').classList.add('fin');
-  $('rScore').textContent=right+' / '+N;
+  $('rScore').textContent=right+' / '+N;$('face').textContent=right;sub('/ '+N);key('right');
   $('rLv').innerHTML=F(T.now,CENTS[S.lv])+(prev?' '+(S.lv>prev.lv?T.up:S.lv<prev.lv?T.down:T.same):'');
   $('rNote').textContent=S.lv>=CH_LV?T.noteFine:T.note;paint();$('result').focus()}
 function stop(){tok++;hush();var h=hg();if(mode==='daily'&&pos>=2&&h)h.roundEnd({result:'quit',item_count:done,correct_count:right});if(mode==='ch'&&h)h.roundEnd({result:'quit',item_count:done,correct_count:right});mode=null;save();show(false);say2(T.stopped);paint()}
@@ -138,7 +141,7 @@ function chStart(){audio();tok++;hush();mode='ch';pos=right=done=0;show(true);an
 function chNext(){
   if(pos>=CH_N){tok++;mode=null;var win=right>=CH_PASS;S.ch=Math.max(S.ch,right);save();var h=hg();if(h)h.roundEnd({result:win?'complete':'fail',item_count:CH_N,correct_count:right});
     show(false);say2(F(win?T.chWin:T.chLose,right,CH_N));paint();return}
-  q={w:Math.random()<.5?1:2};dot(null);lock(true);$('count').textContent=F(T.qN,pos+1,CH_N);say(T.chAsk);var k=S.inst==='low'?.5:1;
+  q={w:Math.random()<.5?1:2};dot(null);lock(true);sub(F(T.qN,pos+1,CH_N));$('line').hidden=true;say(T.chAsk);var k=S.inst==='low'?.5:1;
   face('1',true);tone((q.w===1?442:440)*k,.2,1.3);later(function(){face('2',true)},1.9);tone((q.w===2?442:440)*k,1.9,1.3);later(function(){lock(false)},2.2);later(function(){face('?',false)},3.3)}
 function chReply(a){var ok=a===q.w;done++;if(ok)right++;[].forEach.call($('answers').children,function(b){if(+b.dataset.a===q.w)b.classList.add('good');else if(+b.dataset.a===a)b.classList.add('bad')});
   say('<b>'+(ok?T.right:T.wrong)+'</b> '+F(T.chWas,q.w===1?T.first:T.second));later(function(){[].forEach.call($('answers').children,function(b){b.classList.remove('good','bad')});pos++;chNext()},1.6)}
@@ -146,14 +149,16 @@ function chReply(a){var ok=a===q.w;done++;if(ok)right++;[].forEach.call($('answe
 /* ---------- 畫面 ---------- */
 function paint(){
   var st=streak(),today=S.log[dkey()];
-  $('streak').textContent=F(T.streak,st);$('streak').hidden=!st;$('nowLv').textContent=F(T.now,CENTS[S.lv]);
+  $('streak').textContent=F(T.streak,st);$('streak').hidden=!st;$('nowLv').textContent=F(T.now,CENTS[S.lv]);$('nowLv').hidden=!Object.keys(S.log).length;
   $('startBtn').firstChild.textContent=today?T.again:T.start;
   $('days').innerHTML=[13,12,11,10,9,8,7,6,5,4,3,2,1,0].map(function(i){var x=S.log[back(i)];return '<i class="'+(x?'on':'')+(i?'':' now')+'" title="'+back(i)+(x?' '+x.c+'/'+x.n:'')+'"></i>'}).join('');
   $('chBtn').hidden=S.lv<CH_LV&&!S.ch}
 $('startBtn').onclick=start;$('againBtn').onclick=start;$('stopBtn').onclick=stop;$('chBtn').onclick=chStart;
 $('answers').addEventListener('click',function(e){var b=e.target.closest('button');if(b)reply(+b.dataset.a)});
-$('hearBtn').onclick=function(){audio();hush();tone(base(),0,2);say2(F(T.heard,base()));ev('ap_daily_a_listen',{option:S.inst})};
-$('inst').value=S.inst;$('inst').onchange=function(){S.inst=this.value;save();ev('game_settings',{setting:'daily_a_'+S.inst})};
+$('keyA').onclick=function(){if(!mode)$('hearBtn').onclick()};
+$('hearBtn').onclick=function(){audio();hush();if(!$('room').classList.contains('fin'))rest();key('playing');var k=++tok;setTimeout(function(){if(k===tok)key($('room').classList.contains('fin')?'right':'')},2050);tone(base(),0,2);say2(F(T.heard,base()));ev('ap_daily_a_listen',{option:S.inst})};
+function paintPick(){[].forEach.call($('pick').children,function(b){b.setAttribute('aria-pressed',String(b.dataset.v===S.inst))})}
+$('pick').onclick=function(e){var b=e.target.closest('button');if(!b||b.dataset.v===S.inst)return;S.inst=b.dataset.v;save();hush();paintPick();rest();say2(T.ready);ev('game_settings',{setting:'daily_a_'+S.inst})};
 document.addEventListener('visibilitychange',function(){if(document.hidden&&mode)stop()});
 document.addEventListener('keydown',function(e){if(!open||e.metaKey||e.ctrlKey||e.altKey)return;var i=['1','2','3'].indexOf(e.key),b=$('answers').children[i];if(b)b.click()});
 document.querySelectorAll('[data-lang-link]').forEach(function(a){a.addEventListener('click',function(){ev('lang_switch',{source:'header',from_lang:T.lang})})});
@@ -164,6 +169,22 @@ document.querySelectorAll('[data-share]').forEach(function(b){b.onclick=function
   if(m==='copy_link'){var ok=function(){var o=b.textContent;b.textContent=T.copied;setTimeout(function(){b.textContent=o},1800)};if(navigator.clipboard)navigator.clipboard.writeText(txt+' '+url).then(ok,function(){prompt(T.copy,url)});else prompt(T.copy,url);return}
   var u={line:'https://line.me/R/share?text='+E(txt+' '+url),facebook:'https://www.facebook.com/sharer/sharer.php?u='+E(url),threads:'https://www.threads.net/intent/post?text='+E(txt+' '+url),x:'https://twitter.com/intent/tweet?text='+E(txt)+'&url='+E(url),telegram:'https://t.me/share/url?url='+E(url)+'&text='+E(txt)}[m];
   if(u)window.open(u,'_blank','noopener')}});
+
+/* ---------- 圓形聲波：固定畫 9 個週期、從波峰開始，形狀和轉動都不透露偏高偏低 ---------- */
+var cv=$('scope'),g2=cv.getContext?cv.getContext('2d'):null,wb=new Float32Array(4096),ends=0,frame=0,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function glow(at,sec){if(!g2||calm)return;ends=Math.max(ends,performance.now()+(at+sec+.1)*1000);if(!frame)frame=requestAnimationFrame(loop)}
+function glowOff(){ends=0}
+function loop(){var on=performance.now()<ends;scope(on);frame=on?requestAnimationFrame(loop):0}
+function size(){if(!g2)return;var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));scope(false)}
+function scope(on){
+  var w=cv.width,h=cv.height,R=w*.38,M=360,i,k=0,o=0,len=1,css=getComputedStyle(cv);g2.clearRect(0,0,w,h);
+  if(on&&an){an.getFloatTimeDomainData(wb);var P=ctx.sampleRate/(q&&q.c&&mode==='daily'?hz(q.c):base()),s=0,m=-9;len=P*9;
+    for(i=0;i<P;i++)if(wb[i]>m){m=wb[i];o=i}
+    for(i=0;i<1024;i++)s+=wb[i]*wb[i];s=Math.sqrt(s/1024);k=s>.004?Math.min(6,.11/s):0}
+  g2.lineWidth=w/110;g2.lineJoin='round';g2.strokeStyle=css.getPropertyValue(k?'--n9':'--dw-off')||'#c9cbd3';g2.beginPath();
+  for(i=0;i<=M;i++){var u=i/M,th=u*Math.PI*2-Math.PI/2,v=k?wb[Math.min(4095,Math.floor(o+u*len))]*k*Math.min(1,u*14,(1-u)*14)*.6:0,r=R*(1+Math.max(-.24,Math.min(.24,v)));g2[i?'lineTo':'moveTo'](w/2+r*Math.cos(th),h/2+r*Math.sin(th))}
+  g2.stroke()}
+window.addEventListener('resize',size);
 window.__daTest={S:S,get q(){return q},get open(){return open},get pos(){return pos},CENTS:CENTS};
-paint();
+paintPick();rest();paint();size();
 })();

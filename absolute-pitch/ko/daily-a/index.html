@@ -386,26 +386,34 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
 .da h1{font-size:clamp(2.2rem,8vw,3.2rem);font-weight:900;line-height:1.15}
 .da .lede{margin:10px auto 0;max-width:32em;color:var(--ink-2)}
 .da-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:14px;font-size:.92rem;font-weight:700}
-.da-room{margin-top:20px;padding:24px 18px;border:1.5px solid var(--rule);border-radius:28px}
-.da-room>div{display:grid;gap:14px;justify-items:center}
-.da-room.fin{display:flex;flex-direction:column}.da-room.fin #idle{order:2;margin-top:20px}.da-room.fin :is(#idleMsg,#startBtn,#hearBtn,#idle label){display:none}
-.da-disc{width:148px;height:148px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--n9);color:var(--n9);font:900 4rem/1 var(--serif);transition:background .2s,color .2s}
-.da-disc.on{background:var(--n9);color:#fff}
+.da .lede{text-wrap:balance}
+.da-room{--dw-off:#dfe0e6;margin-top:20px;padding:22px 18px;border-radius:32px;background:var(--well);display:grid;gap:14px;justify-items:center;scroll-margin-top:8px}
+.da-room>div{width:100%;display:grid;gap:14px;justify-items:center}.da-room>.wheel{display:block;width:min(340px,100%);margin:2px auto}
+.da-room.fin :is(#idleMsg,#startBtn,#hearBtn,#pick){display:none}
+.da-room .key{--c:var(--n9);user-select:none}
+.da-room .key.right,.da-room .key.wrong{color:#fff;transform:translate(-50%,-50%) scale(1.1)}.da-room .key.right{background:var(--ok);border-color:var(--ok)}.da-room .key.wrong{background:var(--ng);border-color:var(--ng)}.da-room .key:is(.right,.wrong)::after{background:#fff}
+.dw-face{position:absolute;left:50%;top:50%;width:36%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:2px;pointer-events:none}
+.dw-face b{font:800 clamp(3rem,15vw,4.4rem)/1 var(--num),serif}.dw-face.on b{color:var(--n9)}.dw-face span{min-height:1.4em;text-align:center;text-wrap:balance;font-size:.84rem;font-weight:700;line-height:1.35;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.da-room>.dw-pick{display:grid;justify-items:stretch;grid-template-columns:1fr 1fr;gap:4px;padding:4px;width:100%;max-width:400px;border-radius:22px;background:var(--paper)}
+.da-room>[hidden]{display:none}
+.dw-pick button{min-height:52px;padding:6px 8px;border:0;border-radius:18px;background:none;font-weight:700;line-height:1.35;color:var(--ink-2)}.dw-pick small{display:block;font-size:.76rem;font-weight:500}.dw-pick button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.dw-line{width:100%;max-width:360px}.dw-line .da-line{width:100%}.dw-line .da-line::before{background:#d3d5dd}
+.dw-go{min-height:56px;padding-inline:36px;font-size:1.08rem}#result:focus{outline:none}.dw-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:560px){.da{padding-top:16px}.da-room{gap:10px;margin-top:14px;padding:16px 14px;border-radius:24px}.da-room>div{gap:10px}.da-room>.wheel{width:min(290px,100%)}.da-room .key{font-size:1.08rem}}
+@media(max-height:720px){.da-room>.wheel{width:min(244px,100%)}.da-room .key{font-size:.98rem}.dw-face b{font-size:2.7rem}.dw-face span{font-size:.76rem}}
 .da-line{position:relative;width:min(100%,360px);height:34px}
 .da-line::before{content:"";position:absolute;left:0;right:0;top:16px;height:2px;background:var(--rule)}
 .da-line::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:22px;margin-left:-1.5px;border-radius:2px;background:var(--n9)}
 .da-dot{position:absolute;z-index:1;top:8px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--ink);transition:left .4s var(--ease)}
 .da-dot.on{background:var(--n9)}
-.da-count{font-size:.9rem;font-weight:700;color:var(--ink-3)}
-.da .status{min-height:3.5em;font-size:1rem}
+.da .status{min-height:3.2em;display:grid;place-content:center;font-size:1.02rem;line-height:1.5;color:var(--ink)}
 .da-answers{display:flex;gap:8px;width:100%}
 .da-a{flex:1 1 0;min-width:0;min-height:60px;padding:8px 4px;border:1.5px solid var(--ink);border-radius:16px;background:var(--paper);font-weight:700;overflow-wrap:anywhere}
 .da-a[disabled]{opacity:.45;cursor:default}
 .da-a.good,.da-a.bad{opacity:1;color:#fff}.da-a.good{background:#237a35;border-color:#237a35}.da-a.bad{background:#a83330;border-color:#a83330}
-.da-days{display:flex;justify-content:center;gap:5px}.da-days i{width:16px;height:16px;border-radius:5px;background:var(--rule)}.da-days i.on{background:var(--n9)}.da-days i.now{outline:2px solid var(--ink);outline-offset:1px}
+.da-days{display:flex;justify-content:center;gap:5px}.da-days i{width:16px;height:16px;border-radius:5px;background:#d9dbe2}.da-days i.on{background:var(--n9)}.da-days i.now{outline:2px solid var(--ink);outline-offset:1px}
 .da-cap{font-size:.88rem;color:var(--ink-3)}
 .da select{font:inherit;min-height:44px;padding:0 10px;border:1px solid #c7c9d1;border-radius:12px;background:var(--paper);color:var(--ink);max-width:100%}
-.da-score{font:900 3.2rem/1.1 var(--serif)}
 .da-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.da-links a.btn{text-decoration:none}
 .da-list{margin:0;padding-left:1.3em;display:grid;gap:10px}.da-body{display:grid;gap:14px}.da-body a{color:inherit}
 .da+.share{margin-top:8px}.da .btn{max-width:100%}
@@ -436,29 +444,30 @@ td.n{font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap
   <main>
   <section class="da">
     <h1>오늘의 라</h1>
-    <p class="lede">조율하기 전에 라 음을 먼저 귀에 담아 보세요. 하루 10문제, 기준음 없이 이 라가 맞는지 들어 봐요.</p>
+    <p class="lede">조율하기 전에 라 음을 먼저 귀에 담아 보세요. 하루 10문제, 기준음 없이 이 라가 맞는지 들어 봐요. 악기를 못 해도 할 수 있어요.</p>
     <div class="da-meta"><span id="streak"></span><span id="nowLv"></span></div>
     <div class="da-room" id="room">
+      <div class="wheel"><div aria-hidden="true"><svg class="ring" viewBox="0 0 100 100"><path d="M43.91 20.11 A30.5 30.5 0 0 1 56.09 20.11" stroke="var(--dw-off)"/><path d="M59.67 21.07 A30.5 30.5 0 0 1 70.22 27.16" stroke="var(--dw-off)"/><path d="M72.84 29.78 A30.5 30.5 0 0 1 78.93 40.33" stroke="var(--dw-off)"/><path d="M79.89 43.91 A30.5 30.5 0 0 1 79.89 56.09" stroke="var(--dw-off)"/><path d="M78.93 59.67 A30.5 30.5 0 0 1 72.84 70.22" stroke="var(--dw-off)"/><path d="M70.22 72.84 A30.5 30.5 0 0 1 59.67 78.93" stroke="var(--dw-off)"/><path d="M56.09 79.89 A30.5 30.5 0 0 1 43.91 79.89" stroke="var(--dw-off)"/><path d="M40.33 78.93 A30.5 30.5 0 0 1 29.78 72.84" stroke="var(--dw-off)"/><path d="M27.16 70.22 A30.5 30.5 0 0 1 21.07 59.67" stroke="var(--dw-off)"/><path d="M20.11 56.09 A30.5 30.5 0 0 1 20.11 43.91" stroke="var(--n9)"/><path d="M21.07 40.33 A30.5 30.5 0 0 1 27.16 29.78" stroke="var(--dw-off)"/><path d="M29.78 27.16 A30.5 30.5 0 0 1 40.33 21.07" stroke="var(--dw-off)"/></svg><canvas id="scope"></canvas><span class="key locked" style="left:50.00%;top:8.50%">C</span><span class="key locked" style="left:70.75%;top:14.06%">C♯</span><span class="key locked" style="left:85.94%;top:29.25%">D</span><span class="key locked" style="left:91.50%;top:50.00%">D♯</span><span class="key locked" style="left:85.94%;top:70.75%">E</span><span class="key locked" style="left:70.75%;top:85.94%">F</span><span class="key locked" style="left:50.00%;top:91.50%">F♯</span><span class="key locked" style="left:29.25%;top:85.94%">G</span><span class="key locked" style="left:14.06%;top:70.75%">G♯</span><span class="key" id="keyA" style="left:8.50%;top:50.00%">A</span><span class="key locked" style="left:14.06%;top:29.25%">A♯</span><span class="key locked" style="left:29.25%;top:14.06%">B</span></div><div class="dw-face"><b id="face" aria-hidden="true">A</b><span id="count"></span></div></div>
       <div id="idle">
         <p id="idleMsg" aria-live="polite">이어폰을 끼고 음량을 반쯤 키운 뒤 시작하세요</p>
-        <button class="btn" id="startBtn" type="button">오늘의 10문제 시작</button>
+        <button class="btn dw-go" id="startBtn" type="button">오늘의 10문제 시작</button>
         <button class="btn line" id="hearBtn" type="button">라 음 먼저 듣기</button>
-        <label class="da-cap">어떤 라로 들을까요?<br><select id="inst"><option value="high">바이올린·비올라 (440Hz)</option><option value="low">첼로 (220Hz)</option></select></label>
-        <button class="btn line" id="chBtn" type="button" hidden>도전: 440과 442를 구별할 수 있을까요?</button>
-        <p class="da-cap">최근 14일</p><div class="da-days" id="days"></div>
       </div>
+      <div class="dw-pick" id="pick" role="group" aria-label="어떤 라로 들을까요?"><button type="button" data-v="high" aria-pressed="true">높은 라<small>바이올린·비올라</small></button><button type="button" data-v="low" aria-pressed="false">낮은 라<small>첼로</small></button></div>
       <div id="play" hidden>
-        <p class="da-count" id="count"></p>
-        <div class="da-disc" id="disc" aria-hidden="true"><span id="face">?</span></div>
-        <div class="da-line" aria-hidden="true"><span class="da-dot" id="dot" hidden></span></div>
         <p class="status" id="status" aria-live="polite"></p>
+        <div class="dw-line" id="line" aria-hidden="true"><div class="da-line"><span class="da-dot" id="dot" hidden></span></div></div>
         <div class="da-answers" id="answers"></div>
         <button class="btn line" id="stopBtn" type="button">그만하기</button>
       </div>
       <div id="result" tabindex="-1" hidden>
-        <p class="da-count">오늘의 결과</p><p class="da-score" id="rScore"></p><p><b id="rLv"></b></p><p class="da-cap" id="rNote"></p>
+        <p class="dw-sr">오늘의 결과 <span id="rScore"></span></p><p><b id="rLv"></b></p><p class="da-cap" id="rNote"></p>
         <div class="da-links"><button class="btn line" id="againBtn" type="button">10문제 더 하기</button><a class="btn" href="https://games.knittinghiyori.com/absolute-pitch/ko/" data-cta="daily_a_train" data-cta-type="game">나머지 11음도 연습하기 →</a></div>
         <p><a href="https://knittinghiyori.com/ko/apps/absolute-pitch/" data-cta="daily_a_app" data-cta-type="other" style="color:inherit">절대음감 앱 보기 →</a></p>
+      </div>
+      <div id="more">
+        <button class="btn line" id="chBtn" type="button" hidden>도전: 440과 442를 구별할 수 있을까요?</button>
+        <p class="da-cap">최근 14일</p><div class="da-days" id="days"></div>
       </div>
     </div>
     <p class="da-cap" style="margin-top:12px">iPhone은 무음 모드를 꺼 주세요. 이어폰으로 들으면 가장 또렷해요.</p>
@@ -638,7 +647,7 @@ var HY_GAME_LANG = function(){ return 'ko'; };  /* 多語遊戲改成回傳目�
 /* ===== /GA4 統一追蹤 ===== */
 </script>
 <script>window.DA_TEXT={"start": "오늘의 10문제 시작", "again": "10문제 더 하기", "hear": "라 음 먼저 듣기", "stop": "그만하기", "inst": "어떤 라로 들을까요?", "high": "높아요", "low_i": "첼로 (220Hz)", "lowb": "낮아요", "okb": "딱 맞아요", "highb": "높아요", "ready": "이어폰을 끼고 음량을 반쯤 키운 뒤 시작하세요", "warmN": "준비 {0} / 2", "qN": "{0} / {1}번 문제", "warm": "준비: 기준 라를 들은 다음 두 번째 음이 나와요", "ask": "두 번째 음은 낮을까요, 같을까요, 높을까요?", "memFirst": "이제 기준음은 없어요. 먼저 잡음으로 귀를 비울게요…", "mask": "잡음은 일부러 넣은 거예요. 앞의 음을 지우고 있어요…", "askMem": "이 라, 음정이 맞나요?", "right": "맞았어요.", "wrong": "아쉬워요.", "wasLow": "{0}센트 낮은 음이었어요.", "wasOk": "딱 맞는 라였어요.", "wasHigh": "{0}센트 높은 음이었어요.", "stopped": "멈췄어요. 준비되면 다시 시작하세요", "heard": "이게 기준 라예요 ({0}Hz). 느낌을 기억해 두세요", "now": "지금 난이도: {0}센트 차이", "up": "지난번보다 조금 어려워졌어요 👏", "down": "지난번보다 조금 쉬워졌어요. 내일 또 만나요.", "same": "지난번과 같아요.", "note": "3문제를 연달아 맞히면 어려워지고, 2문제를 틀리면 쉬워져요. 내일 다시 도전해 보세요.", "noteFine": "이제 아주 작은 차이를 듣고 있어요. 440과 442도 구별해 볼까요?", "streak": "{0}일 연속", "days": "최근 14일", "resH": "오늘의 결과", "ch": "도전: 440과 442를 구별할 수 있을까요?", "chAsk": "더 높은 442Hz는 어느 쪽일까요?", "first": "첫 번째", "second": "두 번째", "chWas": "442Hz는 {0}였어요.", "chWin": "{1}문제 중 {0}문제 정답. 440과 442를 구별했어요!", "chLose": "{1}문제 중 {0}문제 정답. 약 8센트 차이라 못 들어도 자연스러워요.", "share": "기준음 없이 라 음이 맞는지 알 수 있나요?", "shareDone": "오늘의 라, {0}센트 차이까지 왔어요. 여러분은요?", "copied": "복사했어요", "copy": "이 주소를 복사하세요", "lang": "ko", "url": "https://games.knittinghiyori.com/absolute-pitch/ko/daily-a/", "low": "낮아요", "ok": "딱 맞아요"};</script>
-<script src="/absolute-pitch/daily-a/daily-a.js"></script>
+<script src="/absolute-pitch/daily-a/daily-a.js?v=24149a54"></script>
 <script src="/lib/hy-lang.js" defer></script>
 <script src="/lib/hy-fav.js" defer></script>
 <script src="/lib/hy-next.js" defer></script>
