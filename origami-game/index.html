@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>摺紙飛機試玩版</title>
+<meta name="claude:search" content="摺紙飛機的互動教學試玩版。用手指按住紅色圓點，把紙角拖到目標，一步一步摺出尖頭紙飛機，摺完往上滑就能射出去。也可以看動畫，或拿真的 A4 紙跟著摺。origami paper airplane folding game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light;--ink:#10324a;--red:#e2391f;--sky:#4fb3e6;--yel:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:10px 0 40px}
+h1{font-size:24px;line-height:1.3;margin:0 16px 8px;font-weight:900}h2{font-size:19px;margin:28px 16px 6px}
+button{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;min-height:46px;padding:4px 14px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.main{background:var(--ink);color:#fff}button.hot{background:var(--red);border-color:var(--red);color:#fff}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);margin:0 16px 10px}.modes button{border-radius:0;margin-left:-2px;padding:4px 2px}.modes button:first-child{border-radius:10px 0 0 10px;margin:0}.modes button:last-child{border-radius:0 10px 10px 0}.modes [aria-pressed=true]{background:var(--ink);color:#fff}
+.dots{display:flex;gap:5px;margin:0 16px 8px;padding:0;list-style:none}.dots li{flex:1;height:7px;border-radius:4px;background:#d5e3ec}.dots li.on{background:var(--red)}.dots li.done{background:var(--ink)}
+canvas{display:block;width:100%;height:min(56vh,500px);min-height:300px;background:var(--sky);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#cap{margin:0;padding:10px 16px;min-height:74px;font-size:18px;line-height:1.5;font-weight:700;background:var(--yel);display:flex;align-items:center}
+#cap.bad{background:#ffd9d1}#cap.good{background:#d3f0c8}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 16px 0}.row button{flex:1 1 auto}.row input{flex:1 1 100%;height:44px;margin:0;accent-color:var(--red)}
+[hidden]{display:none!important}
+ol.txt{margin:0 16px;padding-left:1.4em}ol.txt li{margin:4px 0}p{margin:8px 16px}.note{font-size:14px}a{color:#0b5f96}
+</style>
+</head>
+<body>
+<main>
+<h1>摺一架紙飛機</h1>
+<div class="modes" role="group" aria-label="選玩法"><button type="button" data-m="play" aria-pressed="true">換你摺</button><button type="button" data-m="watch" aria-pressed="false">看動畫</button><button type="button" data-m="real" aria-pressed="false">拿真紙摺</button></div>
+<ol class="dots" id="dots" aria-hidden="true"></ol>
+<canvas id="cv" role="img" aria-label="紙飛機摺法。不方便拖曳時，可以按下面的「幫我摺這一步」"></canvas>
+<p id="cap" aria-live="polite"></p>
+<div class="row" id="rPlay"><button type="button" id="turn" class="hot" hidden>翻面</button><button type="button" id="help">幫我摺這一步</button><button type="button" id="undo">上一步</button><button type="button" id="again">從頭摺</button></div>
+<div class="row" id="rWatch" hidden><input type="range" id="bar" min="0" max="1000" value="0" aria-label="拖動看每一步"><button type="button" id="pp" class="main">暫停</button><button type="button" id="slow" aria-pressed="false">慢動作</button></div>
+<div class="row" id="rReal" hidden><button type="button" id="prev">上一步</button><button type="button" id="rep">再看一次</button><button type="button" id="next" class="main">摺好了，下一步</button></div>
+<h2>文字步驟</h2>
+<ol class="txt"><li>A4 紙直放，左右對摺再打開，中間留下一條摺線。</li><li>上面兩個角摺到中線。</li><li>兩條斜邊再往中線摺一次，機頭會變尖。</li><li>沿著中線對摺。</li><li>兩片翅膀往下摺，斜邊對齊機身的直邊。</li><li>把翅膀打開，拿著機身就能射。</li></ol>
+<p class="note">畫面上的紙正面白、背面黃，只是方便看是哪一面，用一般影印紙就能摺。射紙飛機時不要對著人。</p>
+<p class="note">步驟參考 <a href="https://www.foldnfly.com/1.html" target="_blank" rel="noopener">Fold ’N Fly</a> 和 <a href="https://sites.google.com/my.hartdistrict.org/paperairplanes1/instructions" target="_blank" rel="noopener">Hart 學區課程頁</a>，動畫和文字是我們自己做的，沒有摺紙老師審訂。</p>
+</main>
+<script src="fold.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
