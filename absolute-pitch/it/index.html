@@ -1021,7 +1021,7 @@ function audio(){
   if(!ctx){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){} /* iOS 16.4+：靜音鍵打開也照樣出聲 */var A=window.AudioContext||window.webkitAudioContext;ctx=new A();
     master=ctx.createGain();an=ctx.createAnalyser();an.fftSize=2048;buf=new Float32Array(an.fftSize);
     master.connect(an);an.connect(ctx.destination)}
-  if(ctx.state==='suspended')ctx.resume();return ctx;
+  if(ctx.state!=='running')ctx.resume();return ctx;
 }
 function freq(pc,oct){var midi=12*(oct+1)+pc;return 440*Math.pow(2,(midi-69)/12)}
 function tone(f,timbre,dur){
@@ -1715,6 +1715,7 @@ paintWheel();render();sizeScope();
 })();
 </script>
 
+<script src="/absolute-pitch/lines.js?v=db61061b" defer></script>
 <script src="/lib/hy-lang.js" defer></script>
 <script src="/lib/hy-fav.js" defer></script>
 <script src="/lib/hy-next.js" defer></script>
