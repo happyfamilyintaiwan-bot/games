@@ -14,4 +14,8 @@ for(const om of[3.1,2.4,1.5])for(const p of P)for(const q of p.ls)q.p.forEach((a
 ok('立體時紙沒有拉長',e<1e-6,e.toExponential(1));
 const g=[F.M+Math.tan(Math.PI/16)*200,200];ok('翅膀和機身接在一起',d3(F.lift(g,P[0],1.5,1.47),F.lift(g,P[1],1.5,1.47))<1e-6);
 const tip=P[0].ls[0].p.reduce((m,p)=>p[0]>m[0]?p:m);ok('打開後翅膀往外、比機身底高',F.lift(tip,P[0],1.5,1.47)[0]>50&&F.lift(tip,P[0],1.5,1.47)[2]>20,F.lift(tip,P[0],1.5,1.47).map(x=>x.toFixed(0)).join(','));
+/* 丟飛機：力道、角度的結果要合理 */
+const T=require('../throw.js'),R=Math.PI/180;let w=0;for(let v=2;v<=10;v+=.5)for(let a=-28;a<=74;a+=6){const s=T.fly(v,a*R);if(!(s.t<25&&s.x>-3&&s.x<16&&s.top<6))w++}ok('怎麼丟都會落地、不會飛出畫面範圍',!w,w);
+ok('平平丟比丟太陡遠',T.fly(6,5*R).x>T.fly(6,65*R).x+3);ok('太大力會翻圈',T.fly(10,10*R).turn>1.57&&T.fly(5,10*R).turn<1.57);
+ok('每個目標距離都丟得到',[7,8,9,10,11,12,13].every(g=>{for(let v=2;v<=10;v+=.2)if(Math.abs(T.fly(v,8*R).x-g)<=1)return true}));
 console.log(bad?'有 '+bad+' 項不過':'全部過');process.exit(bad?1:0);

@@ -1,12 +1,13 @@
 {
-const F=window.PaperFold,{ACTS,M,W,H,mix,dist}=F,$=i=>document.getElementById(i),cv=$('cv'),g=cv.getContext('2d');
+const F=window.PaperFold,T=window.PaperThrow,{ACTS,M,W,H,mix,dist}=F,$=i=>document.getElementById(i),cv=$('cv'),KEY='hy_fold_v1',HG=()=>window.hyGame;let g=cv.getContext('2d'),still=false,saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
 const INK='#10324a',RED='#e2391f',YEL='#ffd23f',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ease=t=>t<0?0:t>1?1:t*t*(3-2*t),lin=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))),PANELS=F.panels();
 /* 照順序摺時，每一步之前的樣子 */
 const BEFORE=[];{let s=F.SHEET;for(const a of ACTS){BEFORE.push(s);s=F.apply(s,a)}BEFORE.push(s)}
 let cw=0,ch=0,dpr=1,cam={x:M,y:H/2,k:1},mode='play',now=0;
 /* 換你摺 */
-let i=0,done=[],st=F.SHEET,hist=[],drag=null,anim=null,fails=0,helped=new Set(),ghost=0,flights=0,fly=null,open3=0,press=null,msg='',cls='';
+let i=0,done=[],st=F.SHEET,hist=[],drag=null,anim=null,fails=0,helped=new Set(),ghost=0,field=null,open3=0,missed=new Set(),round=false,press=null,msg='',cls='';
 /* 看動畫、拿真紙摺 */
 const DUR=ACTS.map(a=>({fold:2.6,open:1.3,flip:1.2,wings:2.8})[a.type]),SUM=DUR.reduce((a,b)=>a+b,0);
 let t=0,on=true,slow=false,ri=0,rt=0;
@@ -17,7 +18,7 @@ function size(){const r=cv.getBoundingClientRect();dpr=Math.min(3,devicePixelRat
 function fit(a,s){const pts=[];for(const q of s)pts.push(...q.p);if(a){if(a.C)pts.push(a.C,a.T);for(const q of F.apply(s,a))pts.push(...q.p)}
   const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   return{x:(x0+x1)/2,y:(y0+y1)/2,k:Math.min((cw-56)/(x1-x0),(ch-52)/(y1-y0))}}
-function aim(c,fast){const r=fast?1:.14;cam={x:cam.x+(c.x-cam.x)*r,y:cam.y+(c.y-cam.y)*r,k:cam.k+(c.k-cam.k)*r}}
+function aim(c){const r=still?1:.14;cam={x:cam.x+(c.x-cam.x)*r,y:cam.y+(c.y-cam.y)*r,k:cam.k+(c.k-cam.k)*r}}
 const scr=p=>[cw/2+(p[0]-cam.x)*cam.k,ch/2+(p[1]-cam.y)*cam.k],inv=p=>[(p[0]-cw/2)/cam.k+cam.x,(p[1]-ch/2)/cam.k+cam.y];
 const path=ps=>{g.beginPath();ps.forEach((p,j)=>j?g.lineTo(...p):g.moveTo(...p));g.closePath()};
 const line=(a,b)=>{g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()};
@@ -38,16 +39,33 @@ function world(fn){g.save();g.translate(cw/2,ch/2);g.scale(cam.k,cam.k);g.transl
 function flipped(s,k){const x=k<.5?Math.cos(k*Math.PI):-Math.cos(k*Math.PI);world(()=>{const m=cam.x;g.translate(m,0);g.scale(Math.max(.02,x),1);g.translate(-m,0);paper(k<.5?s:F.flip(s))})}
 
 /* 立體飛機：k＝0 和攤平時一樣從側面看，k＝1 翅膀打開、從斜後方看 */
-function plane(k,c){const om=Math.PI*(1-.03)-(Math.PI*.97-1.52)*ease(lin(k,.12,.85)),e=ease(lin(k,0,1)),ph=Math.PI/2-(Math.PI/2-.3)*e,th=.85*e,ro=.62*e,be=1.5,s0=cam.k*(1-e)+Math.min(cw/250,ch/290)*e,sc=s0*(c?c.s:1);
-  const ox=(c?c.x:0)+cw/2,oy=(c?c.y:0)+ch/2,cx=(cam.x-M)*(1-e)+18*e,cy=cam.y*(1-e)+165*e;
-  const pr=p=>{const r=p[0]*Math.cos(ph)+p[2]*Math.sin(ph),d=-p[0]*Math.sin(ph)+p[2]*Math.cos(ph),y=(p[1]-cy)*Math.cos(th)-d*Math.sin(th),z=(p[1]-cy)*Math.sin(th)+d*Math.cos(th),x=r-cx,a=ro+(c?c.r:0);return[ox+(x*Math.cos(a)-y*Math.sin(a))*sc,oy+(x*Math.sin(a)+y*Math.cos(a))*sc,z]};
-  const P=PANELS.map(pn=>{const q=pn.ls.map(l=>({f:l.f,p:l.p.map(p=>pr(F.lift(p,pn,om,be)))}));const z=q[0].p.reduce((s,p)=>s+p[2],0)/q[0].p.length;
+function plane(k){const om=Math.PI*(1-.03)-(Math.PI*.97-1.52)*ease(lin(k,.12,.85)),e=ease(lin(k,0,1)),ph=Math.PI/2-(Math.PI/2-.3)*e,th=.85*e,ro=.62*e,be=1.5,s0=cam.k*(1-e)+Math.min(cw/250,ch/290)*e,sc=s0;
+  const ox=cw/2,oy=ch/2,cx=(cam.x-M)*(1-e)+18*e,cy=cam.y*(1-e)+165*e;
+  const pr=p=>{const r=p[0]*Math.cos(ph)+p[2]*Math.sin(ph),d=-p[0]*Math.sin(ph)+p[2]*Math.cos(ph),y=(p[1]-cy)*Math.cos(th)-d*Math.sin(th),z=(p[1]-cy)*Math.sin(th)+d*Math.cos(th),x=r-cx,a=ro;return[ox+(x*Math.cos(a)-y*Math.sin(a))*sc,oy+(x*Math.sin(a)+y*Math.cos(a))*sc,z]};
+  solid(pr,om,be)}
+function solid(pr,om,be){const P=PANELS.map(pn=>{const q=pn.ls.map(l=>({f:l.f,p:l.p.map(p=>pr(F.lift(p,pn,om,be)))}));const z=q[0].p.reduce((s,p)=>s+p[2],0)/q[0].p.length;
     const ar=(a)=>{let s=0;a.forEach((p,j)=>{const b=a[(j+1)%a.length];s+=p[0]*b[1]-b[0]*p[1]});return s};return{q,z,up:ar(q[0].p)*ar(pn.ls[0].p)>0}}).sort((a,b)=>a.z-b.z);
   g.lineJoin='round';for(const o of P)for(const l of(o.up?o.q:[o.q[0]])){path(l.p);g.fillStyle=(o.up?l.f:1-l.f)?YEL:'#fff';g.fill();g.lineWidth=1.3;g.strokeStyle=INK;g.stroke()}}
-function clouds(a){g.save();g.globalAlpha=a;g.fillStyle='#fff';for(const[x,y,r]of[[.16,.2,20],[.8,.14,15],[.86,.78,24],[.12,.84,16]]){const X=((x*cw+now*5)%(cw+160))-60;const Y=y*ch;g.beginPath();for(const[a,b,c]of[[0,0,1],[1.2,-.4,1.25],[2.5,0,.95]]){g.moveTo(X+r*(a+c),Y+r*b);g.arc(X+r*a,Y+r*b,r*c,0,Math.PI*2)}g.rect(X,Y,r*2.5,r*.95);g.fill()}g.restore()}
+function clouds(a,dx,dy){dx=dx||0;dy=dy||0;g.save();g.globalAlpha=a;g.fillStyle='#fff';for(const[x,y,r]of[[.16,.2,20],[.8,.14,15],[.86,.78,24],[.12,.84,16]]){const X=(((x*cw+now*5+dx)%(cw+160))+cw+160)%(cw+160)-60;const Y=y*ch*(field?.6:1)+dy;g.beginPath();for(const[a,b,c]of[[0,0,1],[1.2,-.4,1.25],[2.5,0,.95]]){g.moveTo(X+r*(a+c),Y+r*b);g.arc(X+r*a,Y+r*b,r*c,0,Math.PI*2)}g.rect(X,Y,r*2.5,r*.95);g.fill()}g.restore()}
+
+/* 丟飛機：往右飛，從側面稍微上方看。X、Y＝機身中間在畫面的位置，k＝大小，a＝機頭往上幾度 */
+function glider(X,Y,k,a){const A=Math.PI/16,ca=Math.cos(A),sa=Math.sin(A),yaw=.42,tilt=.42;solid(p=>{const y=p[1]-165,w=p[2]-32,f0=-(y*ca+w*sa),w0=w*ca-y*sa,f=f0*Math.cos(a)-w0*Math.sin(a),h=f0*Math.sin(a)+w0*Math.cos(a),x=f*Math.cos(yaw)+p[0]*Math.sin(yaw),z=p[0]*Math.cos(yaw)-f*Math.sin(yaw);
+  return[X+x*k,Y-(h*Math.cos(tilt)-z*Math.sin(tilt))*k,z*Math.cos(tilt)+h*Math.sin(tilt)]},1.5,1.5)}
+const PX=()=>ch/4.4,GY=()=>ch*.84,SIZE=.3;
+const sx=x=>cw*.24+(x-field.cx)*PX(),sy=h=>GY()-(h-field.cy)*PX();
+function yard(){const gy=sy(0),f=field;clouds(.95,-f.cx*14,f.cy*30);g.fillStyle='#3f9b57';g.fillRect(0,gy,cw,ch);g.fillStyle='#358a4c';g.fillRect(0,gy,cw,4);
+  /* 目標圈：飛機停在圈裡就命中 */
+  const X=sx(f.goal),R=PX();g.fillStyle='rgba(226,57,31,.9)';g.beginPath();g.ellipse(X,gy+16,R,11,0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.ellipse(X,gy+16,R*.62,6.5,0,0,7);g.fill();g.fillStyle=RED;g.beginPath();g.ellipse(X,gy+16,R*.25,2.8,0,0,7);g.fill();
+  g.font='700 14px "Noto Sans TC","PingFang TC",sans-serif';g.textAlign='center';g.fillStyle='#fff';for(let m=Math.max(0,Math.floor(f.cx)-3);m<f.cx+cw/PX()+2;m++){const x=sx(m);if(m%2===0){g.fillRect(x-1,gy,2,9);g.fillText(m+' 公尺',x,gy+44)}}
+  if(X>cw-14){g.fillStyle=RED;g.beginPath();g.roundRect(cw-132,12,120,34,8);g.fill();g.fillStyle='#fff';g.font='700 15px "Noto Sans TC","PingFang TC",sans-serif';g.fillText('目標 '+f.goal+' 公尺 →',cw-72,34)}
+  if(saved.best){const b=sx(saved.best);g.strokeStyle=YEL;g.lineWidth=3;g.setLineDash([5,5]);line([b,gy-54],[b,gy]);g.setLineDash([]);g.fillStyle=YEL;g.beginPath();g.moveTo(b,gy-54);g.lineTo(b+24,gy-46);g.lineTo(b,gy-38);g.fill()}
+  if(f.trail.length>1){g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=2.5;g.setLineDash([2,7]);g.lineCap='round';g.beginPath();f.trail.forEach((p,j)=>j?g.lineTo(sx(p[0]),sy(p[1])):g.moveTo(sx(p[0]),sy(p[1])));g.stroke();g.setLineDash([])}
+  const s=f.st,X0=s?sx(s.x):cw*.24+f.hx,Y0=s?sy(s.h):sy(T.HAND)+f.hy;g.fillStyle='rgba(10,50,30,.28)';g.beginPath();g.ellipse(X0,gy+8,34,5,0,0,7);g.fill();
+  if(f.ph==='hold'&&!f.grip){g.strokeStyle=g.fillStyle='#fff';g.lineWidth=5;const e=calm?1:.75+.25*Math.sin(now*4),a=[X0+70,Y0-14],b=[X0+70+74*e,Y0-14-26*e];line(a,b);const v=Math.atan2(b[1]-a[1],b[0]-a[0]);g.beginPath();g.moveTo(b[0]+Math.cos(v)*14,b[1]+Math.sin(v)*14);for(const w of[2.3,-2.3])g.lineTo(b[0]+Math.cos(v+w)*12,b[1]+Math.sin(v+w)*12);g.fill()}
+  glider(X0,Y0,SIZE,f.ph==='land'?0:s?s.a:f.grip?.12:.1)}
 
 /* 示範：第 n 個動作的進度 k（0–1） */
-function demo(n,k){const a=ACTS[n],s=BEFORE[n];aim(fit(a.type==='wings'?null:a,s),false);
+function demo(n,k){const a=ACTS[n],s=BEFORE[n];aim(fit(a.type==='wings'?null:a,s));
   if(a.type==='wings'){clouds(ease(k*2));return plane(Math.min(1,k*1.25))}
   if(a.type==='flip')return flipped(s,ease(lin(k,.15,.85)));
   world(()=>{if(a.type==='open'){const b=ACTS[0],e=ease(lin(k,.15,.8)),L=F.crease(b.C,mix(b.T,b.C,e));paper(L?F.fold(F.SHEET,L):F.SHEET,e>=1?ACTS[2]:null);return}
@@ -55,8 +73,8 @@ function demo(n,k){const a=ACTS[n],s=BEFORE[n];aim(fit(a.type==='wings'?null:a,s
     if(k<.7){target(a);if(!e)arrow(a.C,a.T);handle(P)}pressed(F.apply(s,a),a,lin(k,.68,.92))})}
 
 function layersFor(a,P){const L=F.crease(a.C,P);return L?F.fold(st,L,a.who,a.tag):st}
-function playDraw(){const a=act();
-  if(!a||a.type==='wings'){aim(fit(null,BEFORE[10]));clouds(ease(open3*2));return plane(open3,fly&&fly.c)}
+function playDraw(){if(field)return yard();const a=act();
+  if(!a||a.type==='wings'){aim(fit(null,BEFORE[10]));clouds(ease(open3*2));return plane(open3)}
   aim(fit(a.group?{...a,C:[0,a.C[1]]}:a,st));
   if(anim&&anim.flip)return flipped(st,ease(anim.k));
   if(a.type==='flip')return world(()=>paper(st));
@@ -71,43 +89,53 @@ function playDraw(){const a=act();
     g.beginPath();g.arc(X,Y,R,0,7);g.lineWidth=4;g.strokeStyle=drag.near?RED:'#fff';g.stroke();g.fillStyle=RED;g.beginPath();g.arc(X,Y,5,0,7);g.fill()}}
 
 const say=(s,c)=>{msg=s;cls=c||''};
+/* 丟飛機 */
+const goalFor=()=>{const l=[9,11,8,12,10,7,13],n=(field?field.hit:0)%l.length;return l[n]};
+function toField(){field={ph:'hold',st:null,hx:0,hy:0,cx:0,cy:0,trail:[],n:0,hit:0,goal:9};say('按住飛機，往右快速一滑，把它丟出去','good')}
+function ready(){Object.assign(field,{ph:'hold',st:null,hx:0,hy:0,cx:0,cy:0,trail:[],grip:false,goal:goalFor()})}
+function launch(v,a){const f=field,h=Math.max(.8,Math.min(2.2,T.HAND-f.hy/PX()));f.cx=-f.hx/PX();f.hx=f.hy=0;f.st=T.start(v,a,h);f.ph='fly';f.grip=false;f.v0=v;f.a0=a;f.n++;say('飛出去了！')}
+function landed(){const f=field,s=f.st,d=Math.max(0,Math.round(s.x*10)/10),best=d>(saved.best||0),hit=Math.abs(s.x-f.goal)<=1;f.ph='land';s.h=.1;if(best){saved.best=d;keep()}
+  const tip=f.a0>.7?'丟太陡會先往上再掉下來，試著平一點':s.turn>1.57?'太大力，翻了一圈！小力一點會更遠':f.v0<3.2?'再用力一點，會飛得更遠':s.x<f.goal?'還差 '+(f.goal-s.x).toFixed(1)+' 公尺，再加點力':'超過目標了，力道收一點';
+  if(hit)f.hit++;say('飛了 '+d.toFixed(1)+' 公尺'+(hit?'，停在目標圈裡！':best&&f.n>1?'，新紀錄！':'。')+(hit?'下一個目標 '+goalFor()+' 公尺':best&&f.n>1?'目標在 '+f.goal+' 公尺':tip),hit||best?'good':'');if(HG())HG().event('fold_throw',{option:'plane',score:d,result:hit?'complete':'fail'})}
 const HINT={short:'還差一點，角要碰到圓圈',over:'超過了，往回一點',side:'偏一邊了，對準圓圈再放開'};
 function save(){hist.push({i,done:done.slice(),st})}
-function finish(a){save();st=F.apply(st,a);done.push(a.id);press={a,k:0};fails=0;ghost=0;while(ACTS[i]&&done.includes(ACTS[i].id))i++;
+function finish(a){if(!round&&HG()){round=true;HG().roundStart({option:'plane',level:'l01'})}save();st=F.apply(st,a);done.push(a.id);press={a,k:0};fails=0;ghost=0;while(ACTS[i]&&done.includes(ACTS[i].id))i++;
   if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))try{navigator.vibrate(12)}catch(e){}
   if(act().type==='open'){say(act().cap,'good');anim={k:-.5,sp:1.1,end(){st=F.SHEET;done.push('open');i++;say('');}}}
-  else if(act().type==='wings'){say(act().cap,'good');open3=0;anim={k:-.3,sp:.55,step(k){open3=Math.max(0,k)},end(){open3=1;say('完成！在畫面上往上滑，把飛機射出去','good')}}}
+  else if(act().type==='wings'){say(act().cap,'good');open3=0;anim={k:-.3,sp:.55,step(k){open3=Math.max(0,k)},end(){open3=1;say('摺好了！拿去丟丟看','good');saved.plane=1;keep();if(round&&HG()){const n=ACTS.filter(b=>b.type==='fold').length;HG().roundEnd({result:'complete',item_count:n,correct_count:n-missed.size})}round=false;anim={k:0,sp:.8,end:toField}}}}
   else say('')}
 function move(a,from,ok){anim={a,k:0,sp:ok?5:4,P:from,step(k){this.P=ok?mix(from,a.T,ease(k)):mix(from,a.C,ease(k))},end(){if(ok)finish(a)}}}
-function help(){if(anim)return;const a=act();if(!a||a.type==='wings')return;if(a.type==='flip')return turn();const q=targets()[0];helped.add(q.step);ghost=0;anim={a:q,k:0,sp:.9,P:q.C,step(k){this.P=F.limit(q,mix(q.C,q.T,ease(k)))},end(){finish(q)}}}
+function help(){if(anim)return;const a=act();if(!a||a.type==='wings')return;if(a.type==='flip')return turn();const q=targets()[0];helped.add(q.step);missed.add(q.id);ghost=0;anim={a:q,k:0,sp:.9,P:q.C,step(k){this.P=F.limit(q,mix(q.C,q.T,ease(k)))},end(){finish(q)}}}
 function turn(){if(anim||act().type!=='flip')return;anim={flip:1,k:0,sp:1.5,end(){save();st=F.flip(st);done.push('flip');i++;say('')}}}
-function reset(){i=0;done=[];st=F.SHEET;hist=[];drag=anim=press=fly=null;fails=0;ghost=0;helped.clear();open3=0;say('')}
-function undo(){if(anim||fly)return;const h=hist.pop();if(!h)return;({i,done,st}=h);if(done.length===1&&done[0]==='half'){reset()}open3=0;press=null;ghost=0;fails=0;say('')}
+function reset(){i=0;done=[];st=F.SHEET;hist=[];drag=anim=press=null;fails=0;ghost=0;helped.clear();missed.clear();open3=0;field=null;if(round&&HG())HG().roundEnd({result:'quit'});round=false;say('')}
+function undo(){if(anim)return;if(field&&!hist.length)return reset();field=null;const h=hist.pop();if(!h)return;({i,done,st}=h);if(done.length===1&&done[0]==='half'){reset()}open3=0;press=null;ghost=0;fails=0;say('')}
 
 const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-const grab=p=>{if(mode!=='play'||anim||fly)return null;return targets().map(a=>({a,d:dist(scr(a.C),p)})).filter(q=>q.d<40).sort((a,b)=>a.d-b.d)[0]||null};
-const flying=()=>mode==='play'&&act()&&act().type==='wings'&&open3===1&&!fly;
-/* 只有按到紅點（或準備射飛機）才鎖住捲動 */
+const grab=p=>{if(mode!=='play'||anim||field)return null;return targets().map(a=>({a,d:dist(scr(a.C),p)})).filter(q=>q.d<40).sort((a,b)=>a.d-b.d)[0]||null};
+const flying=()=>mode==='play'&&!!field&&field.ph!=='fly';
+/* 只有按到紅點（或準備丟飛機）才鎖住捲動 */
 cv.addEventListener('touchstart',e=>{const q=e.changedTouches[0];if(grab(pos(q))||flying())e.preventDefault()},{passive:false});
 let down=null;
-cv.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;const p=pos(e),h=grab(p);down={p,t:performance.now(),id:e.pointerId};if(!h)return;
+cv.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;const p=pos(e),h=grab(p);down={p,t:performance.now(),id:e.pointerId};if(flying()){if(field.ph==='land')ready();field.grip=true;field.sam=[[performance.now(),...p]];cv.setPointerCapture(e.pointerId);return}if(!h)return;
   ghost=0;const c=scr(h.a.C);drag={a:h.a,P:h.a.C,off:[c[0]-p[0],c[1]-p[1]],touch:e.pointerType==='touch',near:false};say('');cv.setPointerCapture(e.pointerId)});
-cv.addEventListener('pointermove',e=>{if(!drag||!down||e.pointerId!==down.id)return;const p=pos(e);let P=F.limit(drag.a,inv([p[0]+drag.off[0],p[1]+drag.off[1]]));
+cv.addEventListener('pointermove',e=>{if(field&&field.grip&&down&&e.pointerId===down.id){const p=pos(e);field.sam.push([performance.now(),...p]);if(field.sam.length>24)field.sam.shift();field.hx=Math.max(-cw*.14,Math.min(cw*.5,p[0]-down.p[0]));field.hy=Math.max(-ch*.3,Math.min(ch*.18,p[1]-down.p[1]));return}if(!drag||!down||e.pointerId!==down.id)return;const p=pos(e);let P=F.limit(drag.a,inv([p[0]+drag.off[0],p[1]+drag.off[1]]));
   const tol=Math.max(F.TOL,20/cam.k);drag.near=dist(P,drag.a.T)<=tol;drag.raw=P;drag.P=drag.near?mix(P,drag.a.T,.75):P});
 function up(e){if(!down||e.pointerId!==down.id)return;const p=pos(e),v=[p[0]-down.p[0],p[1]-down.p[1]],dt=(performance.now()-down.t)/1000;down=null;
   if(drag){const d=drag;drag=null;if(e.type==='pointercancel')return move(d.a,d.P,false);const tol=Math.max(F.TOL,20/cam.k),r=d.raw||d.P;
     if(dist(d.a.C,r)*cam.k<12){say('按住紅點不放，拖到圓圈','bad');return move(d.a,d.P,false)}
     const j=F.judge(d.a,r,tol);if(j==='ok')return move(d.a,d.P,true);
-    fails++;say(fails>=3?'沒關係，可以按下面的「幫我摺這一步」':HINT[j],'bad');if(fails===2){ghost=2;helped.add(d.a.step)}return move(d.a,d.P,false)}
-  if(e.type==='pointercancel')return;const l=Math.hypot(...v);
-  if(flying()){if(l<30)return say('手指按住，往上滑快一點','bad');const sp=Math.min(1.6,Math.max(.6,l/Math.max(.08,dt)/900));fly={k:0,sp:.62,v:[v[0]/l,Math.min(-.35,v[1]/l)],p:sp,c:{x:0,y:0,s:1,r:0}};flights++;return}
+    fails++;missed.add(d.a.id);say(fails>=3?'沒關係，可以按下面的「幫我摺這一步」':HINT[j],'bad');if(fails===2){ghost=2;helped.add(d.a.step)}return move(d.a,d.P,false)}
+  if(e.type==='pointercancel'){if(field)Object.assign(field,{grip:false,hx:0,hy:0});return}const l=Math.hypot(...v);
+  if(field){if(!field.grip)return;field.grip=false;const S=field.sam,z=S[S.length-1],o=S.find(q=>z[0]-q[0]<=110)||S[0],ms=Math.max(16,z[0]-o[0]),sp=Math.hypot(z[1]-o[1],z[2]-o[2])/ms*1000,back=()=>{field.hx=field.hy=0};
+    if(performance.now()-z[0]>140||sp<250||l<24){back();return say('要快速滑一下再放開，像丟真的紙飛機','bad')}if(z[1]-o[1]<=0){back();return say('往右邊丟','bad')}
+    return launch(T.power(sp),Math.max(-.5,Math.min(1.3,Math.atan2(-(z[2]-o[2]),Math.max(1,z[1]-o[1])))))}
   if(mode==='play'&&l<10&&!anim){if(act().type==='flip')return turn();if(targets().length)say('先按住紅色圓點，再拖到圓圈','bad')}}
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 
 $('dots').innerHTML=F.STEPS.map(()=>'<li></li>').join('');
 function setMode(m){mode=m;document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('rPlay').hidden=m!=='play';$('rWatch').hidden=m!=='watch';$('rReal').hidden=m!=='real';if(m==='watch'){t=0;on=true}if(m==='real'){ri=0;rt=0}drag=null;cam=fit(ACTS[0],F.SHEET)}
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
-$('help').onclick=help;$('turn').onclick=turn;$('undo').onclick=undo;$('again').onclick=reset;
+$('help').onclick=help;$('turn').onclick=turn;$('undo').onclick=undo;$('skip').onclick=()=>{if(!anim)toField()};$('throw').onclick=()=>{if(!field||field.ph==='fly')return;if(field.ph==='land')ready();launch(3.5+Math.random()*4,Math.random()*.4)};$('again').onclick=reset;
 $('pp').onclick=()=>{if(t>=SUM)t=0;on=!on};$('slow').onclick=e=>{slow=!slow;e.currentTarget.setAttribute('aria-pressed',slow)};$('bar').oninput=e=>{on=false;t=e.target.value/1000*SUM};
 $('prev').onclick=()=>{ri=Math.max(0,ri-1);rt=0};$('rep').onclick=()=>{rt=0};$('next').onclick=()=>{if(ri<ACTS.length-1){ri++;rt=0}};
 const set=(e,k,v)=>{if(e[k]!==v)e[k]=v};
@@ -116,12 +144,18 @@ const locate=()=>{let r=t;for(let n=0;n<ACTS.length;n++){if(r<DUR[n]||n===ACTS.l
 function tick(dt){now+=dt;
   if(mode==='play'){if(anim){anim.k+=dt*anim.sp;const k=Math.min(1,anim.k);if(anim.step)anim.step(Math.max(0,k));if(anim.k>=1){const a=anim;anim=null;a.end&&a.end()}}
     if(press){press.k+=dt*2.2;if(press.k>=1)press=null}if(ghost>0&&!anim)ghost=Math.max(0,ghost-dt*.6);
-    if(fly){fly.k+=dt*fly.sp;const k=fly.k,d=k*Math.max(cw,ch)*1.5*fly.p;fly.c={x:fly.v[0]*d,y:fly.v[1]*d+Math.sin(k*9)*12*k,s:Math.max(.12,1-k*.8),r:Math.atan2(fly.v[0],-fly.v[1])*.7*Math.min(1,k*4)+Math.sin(k*8)*.08};if(k>=1){fly=null;const n=F.STEPS.length-1-helped.size;say('飛了 '+flights+' 次！'+(n===5?'每一步都自己摺好，':'')+'再滑一次可以再射','good')}}
-    const a=act();ui(i,msg||(a.group&&targets().length===1?'很好，換另一邊':a.cap),cls,a.type==='wings'&&open3===1);$('turn').hidden=a.type!=='flip';$('help').hidden=a.type==='flip'||a.type==='wings';$('undo').disabled=!hist.length}
+    if(field){const f=field,q=f.st;if(f.ph==='fly'){let on=true;for(let j=0;j<8&&on;j++)on=T.step(q,dt/8);const e=f.trail[f.trail.length-1];if(!e||Math.hypot(q.x-e[0],q.h-e[1])>.12)f.trail.push([q.x,q.h]);if(!on)landed()}
+      if(q){const e=1-Math.pow(.001,dt);f.cx+=(Math.max(0,q.x-.25)-f.cx)*e;f.cy+=(Math.max(0,q.h-2.9)-f.cy)*e}}
+    const a=act();ui(i,msg||(a.group&&targets().length===1?'很好，換另一邊':a.cap),cls,!!field||(a.type==='wings'&&open3===1));$('turn').hidden=a.type!=='flip'||!!field;$('help').hidden=!!field||a.type==='flip'||a.type==='wings';$('undo').hidden=!!field;$('throw').hidden=!field;$('throw').disabled=!field||field.ph==='fly';$('skip').hidden=!!field||i>0||!saved.plane;$('undo').disabled=!hist.length}
   else if(mode==='watch'){if(on){t+=dt*(slow?.4:1);if(t>=SUM){t=SUM;on=false}}const[n]=locate();ui(n,ACTS[n].cap,'',t>=SUM);set($('pp'),'textContent',on?'暫停':t>=SUM?'再看一次':'播放');$('bar').value=t/SUM*1000}
   else{rt=Math.min(1,rt+dt/DUR[ri]*.75);ui(ri,ACTS[ri].cap,'',ri===ACTS.length-1&&rt===1);$('prev').disabled=!ri;$('next').disabled=ri===ACTS.length-1}}
 function draw(){g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,cw,ch);if(mode==='play')playDraw();else if(mode==='watch')demo(...locate());else demo(ri,rt)}
-size();cam=fit(ACTS[0],F.SHEET);new ResizeObserver(()=>{size();draw()}).observe(cv);
+/* 文字步驟旁邊的小圖：用同一份動畫畫，不會和教學不一致 */
+function thumbs(){const old=[g,cw,ch,dpr,cam,now];still=true;document.querySelectorAll('[data-th]').forEach(c=>{const r=c.getBoundingClientRect();if(!r.width)return;const[n,k]=c.dataset.th.split(',').map(Number);dpr=Math.min(2,devicePixelRatio||1);cw=r.width;ch=r.height;c.width=cw*dpr;c.height=ch*dpr;g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);demo(n,k)});still=false;[g,cw,ch,dpr,cam,now]=old}
+document.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>{const u='https://games.knittinghiyori.com/origami-game/?ref=share',t=saved.best?'我摺的紙飛機飛了 '+saved.best.toFixed(1)+' 公尺，換你摺一架丟丟看':'一步一步摺紙飛機，摺好還能丟出去',m=b.dataset.share;if(HG())HG().share(m,saved.best?'result':'game');
+  if(m==='copy_link'){(navigator.clipboard?navigator.clipboard.writeText(t+' '+u):Promise.reject()).then(()=>{b.textContent='已複製'},()=>{b.textContent='複製失敗，請複製網址列'});setTimeout(()=>{b.textContent='複製連結'},2500)}else window.open(m==='line'?'https://line.me/R/msg/text/?'+encodeURIComponent(t+' '+u):'https://www.threads.net/intent/post?text='+encodeURIComponent(t+' '+u),'_blank','noopener')});
+$('game').addEventListener('pointerdown',()=>{if(HG())HG().start(new URLSearchParams(location.search).get('ref')==='share'?'shared':saved.plane?'saved':'direct')},true);
+size();cam=fit(ACTS[0],F.SHEET);thumbs();addEventListener('resize',thumbs);new ResizeObserver(()=>{size();draw()}).observe(cv);
 let last=performance.now();(function loop(ts){tick(Math.min(.05,Math.max(0,(ts-last)/1000)));last=ts;draw();requestAnimationFrame(loop)})(last);
-window.__og={get s(){return{i,id:act().id,done,fails,anim:!!anim,open3,flights,msg,mode,cam,ghost,fly:!!fly}},scr,targets,inv,tick:(n)=>{for(let j=0;j<n;j++)tick(.05);for(let j=0;j<40;j++)draw()},seek(x){on=false;t=x*SUM;for(let j=0;j<60;j++)draw()},SUM,DUR};
+window.__og={get s(){return{i,id:act().id,done,fails,anim:!!anim,open3,msg,mode,cam,ghost,field,saved,missed:[...missed]}},scr,targets,inv,tick:(n)=>{for(let j=0;j<n;j++)tick(.05);for(let j=0;j<40;j++)draw()},seek(x){on=false;t=x*SUM;for(let j=0;j<60;j++)draw()},SUM,DUR};
 }
