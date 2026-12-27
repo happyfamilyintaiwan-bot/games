@@ -62,11 +62,11 @@ let queued=false;const later=()=>{if(!queued){queued=true;requestAnimationFrame(
 /* ---------- 流程 ---------- */
 function ready(){
   finger=null;$('ask').hidden=!!S.side;$('next').hidden=$('redo').hidden=true;$('swap').hidden=!(S.side&&!S.base);
-  if(!S.side){$('now').textContent='先選你的慣用手';$('tip').textContent='把手機平放在桌上，等一下用食指描。';draw();return}
+  if(!S.side){$('now').textContent='先選你的慣用手';$('tip').textContent='手機或平板平放在桌上，用食指或觸控筆描。';draw();return}
   T=tracer(route(side()==='L'));
   const d=dayNow(),again=S.base&&d>=0&&S.days[d];
-  $('now').textContent=(d<0?'自由練習':`第 ${d+1} 天`)+`｜${who(role)}（${hand(side())}）食指`;
-  $('tip').textContent=d<0?'10 天做完了，可以繼續描，但不會改紀錄。':again?'今天描過了，再描會留下比較高分的那次。':'手機平放，從圓點出發，沿著路線描。';
+  $('now').textContent=(d<0?'自由練習':`第 ${d+1} 天`)+`｜${who(role)}（${hand(side())}）`;
+  $('tip').textContent=d<0?'10 天做完了，可以繼續描，但不會改紀錄。':again?'今天描過了，再描會留下比較高分的那次。':'用食指或觸控筆，從圓點出發，沿著路線描。';
   draw()}
 function finish(){
   const r=result(T),run={total:r.total,acc:r.acc,smo:r.smo,spd:r.spd,trail:trailOf(T,2.5)};

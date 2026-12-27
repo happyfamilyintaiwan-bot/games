@@ -149,7 +149,7 @@ article button{background:#27437a;border-color:#27437a;color:#fff}
 <div id="app">
 <div><h1>線在散步：非慣用手訓練小遊戲</h1>
 <p id="now" role="status"></p><p id="tip"></p></div>
-<div id="stage"><canvas id="pad" aria-label="描線區，用手指沿著路線描出一隻貓"></canvas>
+<div id="stage"><canvas id="pad" aria-label="描線區，用手指或觸控筆沿著路線描出一隻貓"></canvas>
 <div id="ask"><b>你平常用哪隻手寫字？</b><small>兩手都會的話，選比較熟的那隻</small><div class="row"><button class="main" id="pickL">左手</button><button class="main" id="pickR">右手</button></div></div></div>
 <div class="row" id="ctl"><button class="main" id="next" hidden></button><button id="redo" hidden>重新描</button><button class="plain" id="swap" hidden>選錯手了，重選</button></div>
 <p id="warn" hidden>這個瀏覽器不能存紀錄（可能是無痕模式），請下載今天的總結圖。</p>
@@ -218,7 +218,7 @@ article button{background:#27437a;border-color:#27437a;color:#fff}
 
 <h2>這個遊戲怎麼算分？</h2>
 <ul>
-<li><strong>準：</strong>手指離路線有多遠，占一半。</li>
+<li><strong>準：</strong>手指或筆尖離路線有多遠，占一半。</li>
 <li><strong>順：</strong>中間有沒有抖動或停頓，占三成。</li>
 <li><strong>快：</strong>花了多少時間，占兩成。</li>
 </ul>
@@ -237,8 +237,8 @@ article button{background:#27437a;border-color:#27437a;color:#fff}
 <p>正常。姿勢、手指有沒有擋住線、手汗都有影響，看幾天下來的變化比較準。</p>
 <h3>紀錄會存在哪裡？</h3>
 <p>10 天紀錄只存在你現在用的瀏覽器裡，不會上傳。網站只用匿名統計了解大家怎麼玩，例如每次的分數。換手機、清除瀏覽資料或用無痕模式，紀錄就會不見，所以建議每天下載總結圖。</p>
-<h3>可以用滑鼠或觸控筆玩嗎？</h3>
-<p>可以，但 10 天都要用同一種方式，成績才能互相比較。</p>
+<h3>可以用平板、觸控筆或滑鼠玩嗎？</h3>
+<p>可以。兩隻手都要用同一種方式，10 天也不要換裝置，成績才能互相比較。想從手指改成觸控筆，請先按「重新開始」。</p>
 <h3>受傷或中風後可以用來復健嗎？</h3>
 <p>請先問醫師或職能治療師。這個遊戲不是復健工具；練習時手痛或發麻，就先停下來。</p>
 <p><button id="play">回到上面，描一次看看</button></p>
@@ -402,7 +402,7 @@ var HY_GAME_LANG = function(){ return 'zh'; };  /* 多語遊戲改成回傳目�
 /* ===== /GA4 統一追蹤 ===== */
 </script>
 <script src="trace.js?v=1"></script>
-<script src="game.js?v=1"></script>
+<script src="game.js?v=2"></script>
 <script src="/lib/hy-fav.js" defer></script>
 <script src="/lib/hy-next.js" defer></script>
 </body>
