@@ -21,6 +21,7 @@ function zhBreaks(s,out){
     else if(/^[個條次題天種些顆首段]/.test(B)&&/[一二兩三四五六七八九十幾半0-9]$/.test(A)||/[一二兩三四五六七八九十幾半0-9][個]$/.test(s.slice(0,a[i].index)))c=W+4;
     else if(/[這那每哪某兩幾一二三四五六七八九十各第0-9}]$/.test(A)||/^(這|那|每|哪|某|幾|一|兩|整|各)[個條次題天種些顆首段]$/.test(A))c=W;
     else if(/[0-9A-Za-z♯%°]$/.test(A)&&/^[0-9A-Za-z♯%°]/.test(B))continue;
+    else if(B[0]==='（')c=N+1;
     else if(A.length===1&&ZH_TAIL.indexOf(A)<0&&/[㐀-鿿]/.test(A))c=W;
     else if(B.length===1&&/[㐀-鿿]/.test(B)&&ZH_START.indexOf(B)<0)c=W;
     else if(/^[0-9A-Za-z{]/.test(B)&&/[㐀-鿿]$/.test(A))c=N+1;
@@ -56,7 +57,7 @@ function costs(s){
   /* 不要一句話剛開頭、或快講完時才換行 */
   marks.forEach(function(k){for(i in out){var d=+i-k,z=cjk||lang==='ko'?4:9;if(marks.indexOf(+i)<0){if(d>0&&d<z)out[i]+=2;if(d<0&&-d<z)out[i]+=1.5}}});
   /* 括號裡盡量不斷 */
-  re=/[（(「『“«][^（(「『“«）)」』”»]{1,40}[）)」』”»]/g;while(m=re.exec(s))for(i in out)if(+i>m.index&&+i<m.index+m[0].length)out[i]+=/[（(]/.test(m[0][0])?3:1.5;
+  re=/[（(「『“«][^（(「『“«）)」』”»]{1,40}[）)」』”»]/g;while(m=re.exec(s))for(i in out)if(+i>m.index&&+i<m.index+m[0].length)out[i]+=/[（(]/.test(m[0][0])?(m[0].length<13?8:3):1.5;
   for(i in out){i=+i;var q=i;while(q>0&&/[ \n\u3000]/.test(s[q-1]))q--;if(CLOSE.test(s[i])&&!/^[.…]/.test(s[i])||OPEN.test(s[q-1]||''))delete out[i]}
   return out}
 function plan(P,avail,para){ /* P=[{x0:下一行起點,x1:這行終點,c}]，頭尾也在內 */
@@ -107,7 +108,7 @@ function fit(el,force){
     function at(i,end){var q=0,x;for(x=0;x<p.length;x++){var l=p[x][2]-p[x][1];if(i<q+l||end&&i===q+l||x===p.length-1)return[p[x][0],p[x][1]+Math.min(i-q,l)];q+=l}}
     function X(i,right){var g=document.createRange(),a;if(right){a=at(i-1);g.setStart(a[0],a[1]);g.setEnd(a[0],a[1]+1);return g.getBoundingClientRect().right}a=at(i);g.setStart(a[0],a[1]);g.setEnd(a[0],Math.min(a[1]+1,a[0].length));return g.getBoundingClientRect().left}
     var b=s.search(/\S/),e=s.replace(/\s+$/,'').length,c=costs(s),P=[{x0:X(b),x1:0,c:0}];
-    Object.keys(c).map(Number).sort(function(x,y){return x-y}).forEach(function(i){if(i<=b||i>=e)return;var q=i;while(/[ \n\t\u3000]/.test(s[q-1]))q--;P.push({x0:X(i)-(cjk&&/[「『（《〈【]/.test(s[i])&&/[。，、！？：；」』）》〉】]/.test(s[q-1])?half:0),x1:X(q,true),c:c[i],i:i})});
+    Object.keys(c).map(Number).sort(function(x,y){return x-y}).forEach(function(i){if(i<=b||i>=e)return;var q=i;while(/[ \n\t\u3000]/.test(s[q-1]))q--;P.push({x0:X(i)-(cjk&&/[「『（《〈【]/.test(s[i])&&/[。，、！？：；」』）》〉】]/.test(s[q-1])?half:0),x1:X(q,true)+(cjk&&/[「『（《〈【]/.test(s[i])&&/[。，、！？：；」』）》〉】]/.test(s[q-1])?half:0),c:c[i],i:i})});
     P.push({x0:0,x1:X(e,true),c:0});
     if(p===parts[0]&&lead)P[0].x0-=Math.max(0,P[0].x0-(box.getBoundingClientRect().left+parseFloat(cs.paddingLeft)+parseFloat(cs.borderLeftWidth)));
     var tot=P[P.length-1].x1-P[0].x0;if(tot<=avail)return;
