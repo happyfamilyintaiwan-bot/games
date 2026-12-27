@@ -423,12 +423,12 @@ body:has(#days:not(:has(.on))) #more>:not(.btn){display:none}
 .da+.share{margin-top:8px}.da .btn{max-width:100%}
 
 .tu-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;width:100%;max-width:400px;margin:0 auto;border-radius:999px;background:var(--paper)}
-.tu-seg button{min-height:44px;border:0;border-radius:999px;background:none;font-weight:700;color:var(--ink-2)}.tu-seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tu-seg button{min-height:44px;border:0;border-radius:999px;background:none;font-weight:700;color:var(--ink-2)}.tu-seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .room.tu{margin-top:20px;justify-items:center;text-align:center}.tu .wheel{margin:4px auto}.tu{scroll-margin-top:8px}.da .lede{text-wrap:balance}@media(max-width:560px){.da{padding-top:16px}.room.tu{gap:10px;margin-top:14px}.tu .wheel{width:min(296px,100%)}.tu .key{font-size:1.1rem}}@media(max-height:860px){.tu .wheel{width:min(300px,100%)}}@media(max-height:720px){.tu .wheel{width:min(248px,100%)}.tu .key{font-size:1rem}.da .lede{margin-top:4px}}
 .tu-face{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;pointer-events:none}.tu-face b{font:800 clamp(3rem,15vw,4.4rem)/1 var(--num),serif}.tu-face span{min-height:1.4em;font-weight:700;font-size:1rem;line-height:1.4;font-variant-numeric:tabular-nums}
 .tu .key.ringing{box-shadow:0 0 0 4px var(--well),0 0 0 7px var(--c)}
 .tu .status{min-height:3.2em;display:grid;place-content:center;font-size:1.08rem;font-weight:700;color:var(--ink);line-height:1.5;width:100%;white-space:pre-line}
-.tu-line{width:100%;max-width:360px}.tu-line .da-line{width:100%}.tu-line .da-line::before{background:#d3d5dd}.tu-line .da-line::after{left:46%;width:8%;top:7px;height:20px;margin:0;border-radius:10px;background:#cfe6d6}.tu-line .da-dot{transition:left .12s linear}.tu-line .da-dot.ok{background:var(--ok)}
+.tu-line{width:100%;max-width:360px}.tu-line .da-line{width:100%}.tu-line .da-line::before{background:var(--dw-line,#d3d5dd)}.tu-line .da-line::after{left:46%;width:8%;top:7px;height:20px;margin:0;border-radius:10px;background:var(--dw-mid,#cfe6d6)}.tu-line .da-dot{transition:left .12s linear}.tu-line .da-dot.ok{background:var(--ok)}
 .tu-ends{display:flex;justify-content:space-between;font-size:.85rem;color:var(--ink-2)}
 .tu>div{width:100%}.tu-act{display:grid;gap:14px;justify-items:center}.tu-act .da-answers{max-width:400px}
 .tu-opt{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;font-size:.88rem;color:var(--ink-2)}.tu-opt label{display:grid;gap:2px}
@@ -461,7 +461,7 @@ body:has(#days:not(:has(.on))) #more>:not(.btn){display:none}
     <h1>弦樂調音器</h1>
     <p class="lede">先用耳朵猜準不準，再看指針。</p>
     <div class="room tu" id="room">
-      <div class="tu-seg" id="inst" role="group" aria-label="你的樂器"><button type="button" data-v="vn">小提琴</button><button type="button" data-v="va">中提琴</button><button type="button" data-v="vc">大提琴</button></div>
+      <div class="tu-seg" id="inst" role="group" aria-label="弦樂調音器"><button type="button" data-v="vn">小提琴</button><button type="button" data-v="va">中提琴</button><button type="button" data-v="vc">大提琴</button></div>
       <div class="wheel" id="wheel"><svg class="ring" id="ring" viewBox="0 0 100 100" aria-hidden="true"></svg><canvas id="scope" aria-hidden="true"></canvas><div class="tu-face" aria-hidden="true"><b id="face">♪</b><span id="cents"></span></div></div>
       <p class="status" id="status" role="status" aria-live="polite"></p>
       <div class="tu-line" id="line" hidden><div class="da-line" aria-hidden="true"><span class="da-dot" id="dot" hidden></span></div><div class="tu-ends"><span>偏低</span><span>偏高</span></div></div>
@@ -655,7 +655,7 @@ var HY_GAME_LANG = function(){ return 'zh'; };  /* 多語遊戲改成回傳目�
 /* ===== /GA4 統一追蹤 ===== */
 </script>
 <script>window.TU_TEXT={"ready": "選好樂器，按「開始調音」。\n點四條弦的音名，可以聽標準音。", "allow": "請允許使用麥克風", "first": "拉一條空弦，拉滿一秒", "next": "換下一條弦，拉滿一秒", "ref": "這是標準 {0}（{1} Hz）", "key": "聽標準 {0}", "keyOk": "{0} 弦已調準，再聽一次標準音", "ask": "這條 {0} 弦，你覺得準嗎？", "right": "猜對了！", "wrong": "差一點。", "wasLow": "偏低 {0} 音分，看著指針微調。", "wasHigh": "偏高 {0} 音分，看著指針微調。", "wasOk": "剛剛好。", "low": "{0} 弦偏低，轉緊一點", "high": "{0} 弦偏高，放鬆一點", "farLow": "{0} 弦低很多，慢慢轉緊", "farHigh": "{0} 弦高很多，先放鬆", "ok": "{0} 弦準了！", "already": "{0} 弦已經準了，換下一條", "cents": "{0} 音分", "allOk": "四條弦都準了，開始練琴吧。", "ear": "耳朵猜對 {0} / {1} 次。", "denied": "沒有麥克風權限。請到瀏覽器設定允許麥克風，再按一次。", "noMic": "找不到可以用的麥克風，請檢查後再按一次。", "noApi": "這個瀏覽器不能用麥克風，請改用 Safari 或 Chrome 打開。", "share": "先用耳朵猜，再看準不準：小提琴、中提琴、大提琴的免費線上調音器", "copied": "已複製", "copy": "複製這個連結", "url": "https://games.knittinghiyori.com/absolute-pitch/tuner/"};</script>
-<script src="/absolute-pitch/tuner/tuner.js?v=644e8102"></script>
+<script src="/absolute-pitch/tuner/tuner.js?v=97103732"></script>
 <script src="/lib/hy-fav.js" defer></script>
 <script src="/lib/hy-next.js" defer></script>
 </body>
