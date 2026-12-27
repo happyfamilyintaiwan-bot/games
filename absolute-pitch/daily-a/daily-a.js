@@ -30,21 +30,23 @@ function hz(c){return base()*Math.pow(2,c/1200)}
 /* 拉弦聲（2026-12-27 Alison 真機試聽選定）：先算好整段波形再播。
    泛音大小照「標準 A」的位置算，題目偏高偏低時音色和音量都一樣，不會變成線索；
    音高只有 ±2 音分以內的自然晃動，而且扣掉平均，整段的平均音高就是目標音高。 */
+var SR=24000,SIN=null; /* 琴聲在 6 kHz 以上幾乎沒有能量，用 24 kHz 算就夠，舊手機才不會卡 */
 function bow(sr,f,nominal,sec){
+  if(!SIN){SIN=new Float32Array(8192);for(var q0=0;q0<8192;q0++)SIN[q0]=Math.sin(q0/8192*Math.PI*2)}
   var n=Math.floor(sr*sec),out=new Float32Array(n),low=nominal<330,TAU=Math.PI*2,i,h,k;
   var body=low?[[98,14,2.2],[185,22,2.4],[230,30,1.5],[420,90,1.1],[700,160,.8],[1500,600,1],[2300,700,.5]]
              :[[275,22,1.6],[460,40,2.1],[560,45,1.7],[900,140,.9],[1250,260,.9],[2500,750,1.5],[3400,900,.6]];
   function res(x){var s=.32;for(k=0;k<body.length;k++){var b=body[k],d=(x-b[0])/b[1];s+=b[2]/(1+d*d)}return s/(1+Math.pow(x/3000,4))}
-  function walk(step){var m=Math.ceil(n/step)+3,a=new Float32Array(m),s=0,j;for(j=0;j<m;j++){s=s*.9+(Math.random()*2-1)*.44;a[j]=s}
-    return function(t){var p=t/step,q=p|0,u=p-q;u=u*u*(3-2*u);return a[q]*(1-u)+a[q+1]*u}}
+  function walk(step){var m=Math.ceil((n+64)/step)+3,a=new Float32Array(m),s=0,j;for(j=0;j<m;j++){s=s*.9+(Math.random()*2-1)*.44;a[j]=s}
+    var c=new Float32Array((n>>5)+2);for(j=0;j<c.length;j++){var p=j*32/step,q=p|0,u=p-q;u=u*u*(3-2*u);c[j]=a[q]*(1-u)+a[q+1]*u}return c} /* 每 32 個取樣更新一次 */
   var w=walk(sr*.035),dev=new Float32Array(n),mean=0,ph=new Float32Array(n),p=0;
-  for(i=0;i<n;i++){dev[i]=Math.max(-2,Math.min(2,w(i)*1.2));mean+=dev[i]}mean/=n;
+  for(i=0;i<n;i++){dev[i]=Math.max(-2,Math.min(2,w[i>>5]*1.2));mean+=dev[i]}mean/=n;
   for(i=0;i<n;i++){p+=f*Math.pow(2,(dev[i]-mean)/1200)/sr;if(p>=1)p-=1;ph[i]=p}
   var H=Math.min(low?46:30,Math.floor(sr*.45/(f*1.05)));
   for(h=1;h<=H;h++){
     var A=Math.abs(Math.sin(Math.PI*h*.16))/(h*Math.sin(Math.PI*.16))*res(h*nominal);if(A<.0015)continue;
-    var fl=walk(sr*.05),dk=Math.exp(-2.2/(sr*(.045+.012*Math.min(h,12)))),e=1,dep=.07*(1+h*.12),off=h&1?0:Math.PI;
-    for(i=0;i<n;i++){out[i]+=A*(1-e)*(1+dep*fl(i))*Math.sin(TAU*h*ph[i]+off);e*=dk}}
+    var fl=walk(sr*.05),dk=Math.exp(-2.2/(sr*(.045+.012*Math.min(h,12)))),e=1,dep=.07*(1+h*.12),off=h&1?0:4096,am=0;
+    for(i=0;i<n;i++){if(!(i&31))am=A*(1+dep*fl[i>>5]);out[i]+=am*(1-e)*SIN[(h*ph[i]*8192+off+.5|0)&8191];e*=dk}}
   /* 弓毛擦弦的雜音 */
   var x1=0,x2=0,y1=0,y2=0,W=TAU*(low?1300:2600)/sr,al=Math.sin(W)/1.8,a0=1+al,b0=al/a0,a1=-2*Math.cos(W)/a0,a2=(1-al)/a0;
   for(i=0;i<n;i++){var x=Math.random()*2-1,y=b0*x-b0*x2-a1*y1-a2*y2,t=i/sr;x2=x1;x1=x;y2=y1;y1=y;
@@ -60,9 +62,9 @@ function bow(sr,f,nominal,sec){
   var g=.15/Math.sqrt(s2/(z-a)),at=.13*sr,rel=.2*sr;
   for(i=0;i<n;i++){var u=Math.min(1,i/at),r=Math.min(1,(n-1-i)/rel);out[i]*=g*u*u*(3-2*u)*r*r*(3-2*r)}
   return out}
-function tone(f,at,dur){
-  var c=audio(),x=bow(c.sampleRate,f,base(),dur),b=c.createBuffer(1,x.length,c.sampleRate),s=c.createBufferSource(),g=c.createGain();
-  b.getChannelData(0).set(x);s.buffer=b;s.connect(g);g.connect(master);s.start(c.currentTime+.04+at);keep(s,g)}
+function prep(f,dur){var x=bow(SR,f,base(),dur),b=audio().createBuffer(1,x.length,SR);b.getChannelData(0).set(x);return b}
+function tone(f,at,dur){play(prep(f,dur),at)}
+function play(b,at){var c=audio(),s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.connect(g);g.connect(master);s.start(c.currentTime+.04+at);keep(s,g)}
 /* 干擾用的短音 */
 function blip(f,at,dur,peak){
   var c=audio(),t=c.currentTime+.04+at,o=c.createOscillator(),g=c.createGain();
@@ -100,10 +102,10 @@ function next(){
   if(pos>=list.length)return finish();
   var warm=pos<2,c=list[pos]*CENTS[warm?0:S.lv];q={c:c,warm:warm};dot(null);lock(true);face('?',false);
   $('count').textContent=warm?F(T.warmN,pos+1):F(T.qN,pos-1,N);
-  if(warm){say(T.warm);face('A',true);tone(base(),.1,1.3);later(function(){face('?',true)},1.9);tone(hz(c),1.9,1.3);later(function(){say(T.ask);lock(false)},2.2);later(function(){face('?',false)},3.3)}
+  if(warm){say(T.warm);var w1=prep(base(),1.3),w2=prep(hz(c),1.3);face('A',true);play(w1,.1);later(function(){face('?',true)},1.9);play(w2,1.9);later(function(){say(T.ask);lock(false)},2.2);later(function(){face('?',false)},3.3)}
   else{
     if(pos===2){var h=hg();if(h)h.roundStart({option:'daily_a',level:level()});ev('tutorial_complete',{})}
-    say(pos===2?T.memFirst:T.mask);var s=mask();later(function(){say(T.askMem);face('?',true);tone(hz(c),0,1.5)},s);later(function(){lock(false)},s+.25);later(function(){face('?',false)},s+1.6)}}
+    say(pos===2?T.memFirst:T.mask);var s=mask(),b=prep(hz(c),1.5);later(function(){say(T.askMem);face('?',true);play(b,0)},s);later(function(){lock(false)},s+.25);later(function(){face('?',false)},s+1.6)}}
 function reply(a){
   if(!open)return;lock(true);tok++;hush();
   if(mode==='ch')return chReply(a);
