@@ -21,6 +21,7 @@ function zhBreaks(s,out){
     else if(/^[個條次題天種些顆首段]/.test(B)&&/[一二兩三四五六七八九十幾半0-9]$/.test(A)||/[一二兩三四五六七八九十幾半0-9][個]$/.test(s.slice(0,a[i].index)))c=W+4;
     else if(/[這那每哪某兩幾一二三四五六七八九十各第0-9}]$/.test(A)||/^(這|那|每|哪|某|幾|一|兩|整|各)[個條次題天種些顆首段]$/.test(A))c=W;
     else if(/[0-9A-Za-z♯%°]$/.test(A)&&/^[0-9A-Za-z♯%°]/.test(B))continue;
+    else if(B[0]==='（')c=N+1;
     else if(A.length===1&&ZH_TAIL.indexOf(A)<0&&/[㐀-鿿]/.test(A))c=W;
     else if(B.length===1&&/[㐀-鿿]/.test(B)&&ZH_START.indexOf(B)<0)c=W;
     else if(/^[0-9A-Za-z{]/.test(B)&&/[㐀-鿿]$/.test(A))c=N+1;
@@ -56,7 +57,7 @@ function costs(s){
   /* 不要一句話剛開頭、或快講完時才換行 */
   marks.forEach(function(k){for(i in out){var d=+i-k,z=cjk||lang==='ko'?4:9;if(marks.indexOf(+i)<0){if(d>0&&d<z)out[i]+=2;if(d<0&&-d<z)out[i]+=1.5}}});
   /* 括號裡盡量不斷 */
-  re=/[（(「『“«][^（(「『“«）)」』”»]{1,40}[）)」』”»]/g;while(m=re.exec(s))for(i in out)if(+i>m.index&&+i<m.index+m[0].length)out[i]+=/[（(]/.test(m[0][0])?3:1.5;
+  re=/[（(「『“«][^（(「『“«）)」』”»]{1,40}[）)」』”»]/g;while(m=re.exec(s))for(i in out)if(+i>m.index&&+i<m.index+m[0].length)out[i]+=/[（(]/.test(m[0][0])?(m[0].length<13?8:3):1.5;
   for(i in out){i=+i;var q=i;while(q>0&&/[ \n\u3000]/.test(s[q-1]))q--;if(CLOSE.test(s[i])&&!/^[.…]/.test(s[i])||OPEN.test(s[q-1]||''))delete out[i]}
   return out}
 function plan(P,avail,para){ /* P=[{x0:下一行起點,x1:這行終點,c}]，頭尾也在內 */
