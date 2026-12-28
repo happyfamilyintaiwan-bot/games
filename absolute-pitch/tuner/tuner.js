@@ -1,7 +1,8 @@
 /* 弦樂音高偵測（1.8.0 測試版）
    1. 用正規化自相關（McLeod 法）找出週期，取第一個夠高的峰，避免八度誤判
    2. 再到好幾個週期之後找同一個峰，誤差除以週期數，才夠準到 1 音分左右 */
-function detectPitch(x,sr,lo,hi){
+function detectPitch(x,sr,lo,hi,pluck){
+  if(pluck)x=lowpass(x,sr,Math.min(2400,hi*4));
   var n=x.length,W=n>>1,maxL=Math.min(W-2,Math.ceil(sr/lo)),minL=Math.max(2,Math.floor(sr/hi)),i,l,e=0,mean=0;
   for(i=0;i<n;i++)mean+=x[i];mean/=n;for(i=0;i<n;i++)e+=(x[i]-mean)*(x[i]-mean);
   var rms=Math.sqrt(e/n);if(rms<.003)return null;
@@ -13,7 +14,30 @@ function detectPitch(x,sr,lo,hi){
   function refine(l){var a=nsdf(l-1),b=nsdf(l),c=nsdf(l+1),k=a-2*b+c;return l+(k?(a-c)/(2*k):0)}
   var T=refine(pk[i]),m=1,q;
   while((m*2)*T<W-3){m*=2;q=Math.round(T*m);var bl=q,bv=-1;for(l=q-3;l<=q+3;l++){var v=nsdf(l);if(v>bv){bv=v;bl=l}}if(bv<.7){break}T=refine(bl)/m}
-  return{f:sr/T,clarity:best,rms:rms}}
+  var f=sr/T;if(pluck){var g=fund(x,sr,f,mean);if(g)f=g}
+  return{f:f,clarity:best,rms:rms}}
+/* 1.7.3 撥弦（吉他、烏克麗麗）：撥出來的弦泛音會比整數倍略高（弦有硬度），自相關會被拉高 1～4 音分。
+   一般調音器量的是第 1 個泛音（基音），所以這裡再單獨量基音：加 Hann 窗，在 ±35 音分內找頻譜最高點。
+   拉弓的弦泛音被弓鎖成整數倍，不需要這一步。基音太弱（被手機麥克風濾掉）就沿用自相關的結果 */
+/* 撥弦模式先濾掉高頻：吉他、烏克麗麗的音高資訊在 2 kHz 以下，高頻多半是雜音（嘶嘶聲），濾掉後吵的地方也抓得到。
+   兩段二階低通（Butterworth），從頭跑到尾再從尾跑回頭，不會讓波形錯位 */
+function lowpass(x,sr,fc){
+  var n=x.length,y=new Float32Array(x),w=Math.tan(Math.PI*fc/sr),q=Math.SQRT1_2,k=1/(1+w/q+w*w),b0=w*w*k,b1=2*b0,a1=2*(w*w-1)*k,a2=(1-w/q+w*w)*k,pass,i;
+  for(pass=0;pass<2;pass++){var x1=y[0],x2=y[0],y1=y[0],y2=y[0];for(i=0;i<n;i++){var v=y[i],o=b0*v+b1*x1+b0*x2-a1*y1-a2*y2;x2=x1;x1=v;y2=y1;y1=o;y[i]=o}y.reverse()}
+  return y}
+function fund(x,sr,f,mean){
+  var n=x.length,i,c=new Float32Array(n),tot=0;
+  for(i=0;i<n;i++){c[i]=(x[i]-mean)*(.5-.5*Math.cos(2*Math.PI*i/(n-1)));tot+=c[i]*c[i]}
+  function mag(g){var w=2*Math.PI*g/sr,cw=Math.cos(w),sw=Math.sin(w),re=0,im=0,cr=1,ci=0,t;
+    for(var k=0;k<n;k++){re+=c[k]*cr;im-=c[k]*ci;t=cr*cw-ci*sw;ci=cr*sw+ci*cw;cr=t;if((k&1023)===1023){t=Math.sqrt(cr*cr+ci*ci);cr/=t;ci/=t}}
+    return re*re+im*im}
+  var r=Math.pow(2,35/1200),a=f/r,b=f*r,gr=(Math.sqrt(5)-1)/2,x1=b-gr*(b-a),x2=a+gr*(b-a),m1=mag(x1),m2=mag(x2);
+  for(i=0;i<18;i++){if(m1>m2){b=x2;x2=x1;m2=m1;x1=b-gr*(b-a);m1=mag(x1)}else{a=x1;x1=x2;m1=m2;x2=a+gr*(b-a);m2=mag(x2)}}
+  var g=(a+b)/2,pk=mag(g);
+  /* 基音能量要夠：Hann 窗下純正弦的峰值約 (n/4)^2·振幅^2，和總能量 n·3/8·振幅^2/2 比較 */
+  if(pk<tot*n*.02)return null;
+  if(Math.abs(g-a)<1e-9||Math.abs(g-b)<1e-9)return null;
+  return g}
 /* 濾掉停弓後的餘音：真的大提琴停弓後基音先消失，會剩下高八度的聲音，不濾會認錯弦。每 60 毫秒餵一次 */
 function makeTracker(){
   var f=0,peak=0,quiet=0;
@@ -25,6 +49,11 @@ function makeTracker(){
         for(var h=2;h<=4;h++)if(Math.abs(c-1200*Math.log(h)/Math.LN2)<60&&r.rms<peak*.7)return null;
         peak=0}}
     f=r.f;peak=Math.max(peak,r.rms);return r}}
+/* 1.7.3 撥弦：偶爾會把音認成高（低）八度。這個音離每條弦都超過 150 音分，但除以 2（乘以 2）後
+   離某條弦不到 60 音分時，就當成八度誤判，改回那條弦的八度。fs＝這個樂器每條弦的標準頻率 */
+function snapOct(f,fs){
+  function d(g){var b=1e9;for(var i=0;i<fs.length;i++){var c=Math.abs(1200*Math.log(g/fs[i])/Math.LN2);if(c<b)b=c}return b}
+  if(d(f)<=150)return f;var a=f/2,b=f*2;if(d(a)<60)return a;if(d(b)<60)return b;return f}
 var SR=24000,SIN=null; /* 琴聲在 6 kHz 以上幾乎沒有能量，用 24 kHz 算就夠，舊手機才不會卡 */
 function bow(sr,f,nominal,sec){
   if(!SIN){SIN=new Float32Array(8192);for(var q0=0;q0<8192;q0++)SIN[q0]=Math.sin(q0/8192*Math.PI*2)}
@@ -188,7 +217,7 @@ function near(f){var b=0,d=1e9;strs().forEach(function(s,i){var c=1200*Math.log(
 function med(a){a=a.slice().sort(function(x,y){return x-y});return a[a.length>>1]}
 function tick(){
   if(!an)return;an.getFloatTimeDomainData(buf);if(!alive()||performance.now()<mute)return;
-  var all=strs(),fs=all.map(function(x){return x.f}),r=detectPitch(buf,ctx.sampleRate,Math.min.apply(0,fs)*.75,Math.max.apply(0,fs)*1.35);r=track(r&&r.clarity>=.88?r:null);
+  var all=strs(),fs=all.map(function(x){return x.f}),r=detectPitch(buf,ctx.sampleRate,Math.min.apply(0,fs)*.75,Math.max.apply(0,fs)*1.35,pl());if(r&&pl())r.f=snapOct(r.f,fs);r=track(r&&r.clarity>=.88?r:null);
   if(!r){lost++;if(lost>5){hist=[];okSince=0;if(phase==='tune')$('dot').hidden=true}
     if((phase==='listen'||phase==='tune')&&performance.now()-quiet>5000){quiet=Infinity;say(T.closer)} /* 5 秒聽不到穩定的音，提示一次；再聽到音才重新計時 */
     return}
