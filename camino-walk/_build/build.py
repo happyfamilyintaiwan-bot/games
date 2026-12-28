@@ -8,7 +8,7 @@ HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parent; BASE = 'http
 tpl = (ROOT.parent / '_template/index.html').read_text()
 cut = lambda a, b, s=tpl: s[s.index(a):s.index(b, s.index(a)) + len(b)]
 icons = cut('<link rel="icon" href="/icons/favicon.ico', 'apple-touch-icon.png?v=2">')
-drive = cut('<script nowprocket', '</script>')
+drive = ''  # core v1.15：子網域不放 Travelpayouts Drive
 ads = cut('<script async src="https://pagead2', '</script>'); vig = cut('<script>/* 所有連結', '</script>')
 track = cut('/* ===== 編織日和遊戲｜GA4', '/* ===== /GA4 統一追蹤 ===== */')
 rows = json.loads(subprocess.check_output(['node', '-e', '''
@@ -30,8 +30,6 @@ for L, p in P.items():
 <head>
 <script>/* iPhone 捷徑把步數放在 # 後面。一定要排在統計和廣告前面：先收起來、從網址拿掉，別的程式就讀不到 */
 (function(){{var m=/^#steps=(.*)$/.exec(location.hash);if(m){{window.CWALK_IN=m[1];history.replaceState(null,'',location.pathname+location.search)}}}})();</script>
-<!-- Travelpayouts Drive（放在 head 最前面） -->
-{drive}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="spec-version" content="core-v1.14/games-v1.11.5">

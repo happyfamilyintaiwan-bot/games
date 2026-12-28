@@ -145,7 +145,7 @@ def grab(p):
     return m.group(0) if m else ''
 
 
-DRIVE = grab(r'<script nowprocket.*?</script>')
+DRIVE = ''  # core v1.15：子網域不放 Travelpayouts Drive
 VIG = grab(r'<script>/\* 所有連結.*?</script>')
 HYGAME = grab(r'<script>\n/\* ===== 編織日和遊戲.*?</script>').replace("'GAME_ID'", "'tarot'").replace('#GAME_ROOT_ID', '#app')
 

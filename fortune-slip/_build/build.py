@@ -40,7 +40,7 @@ def grab(p):
     return m.group(0)
 
 
-DRIVE = grab(r'<script nowprocket.*?</script>')
+DRIVE = ''  # core v1.15：子網域不放 Travelpayouts Drive
 VIG = grab(r'<script>/\* 所有連結.*?</script>')
 ADS = grab(r'<script async src="https://pagead2[^>]*></script>')
 HYGAME = grab(r'<script>\n/\* ===== 編織日和遊戲.*?</script>').replace("'GAME_ID'", "'fortune_slip'").replace('#GAME_ROOT_ID', '#game')
@@ -75,7 +75,7 @@ def page(kind, path, title, desc, body, gt, ld=None, n=None):
     head = []
     if private:
         head.append("<script>/* 還原連結帶有使用者寫的內容：先收起來、從網址拿掉，再載入其他程式 */window.__slipHash=location.hash;if(location.hash)history.replaceState(null,'',location.pathname);</script>")
-    elif kind != 'draw':
+    elif kind != 'draw' and DRIVE:
         head.append(DRIVE)
     head += [
         '<meta charset="utf-8">',
