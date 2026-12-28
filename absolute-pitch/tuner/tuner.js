@@ -145,7 +145,7 @@ function draw(){
     if(play)i=cur;
     b.className='key'+(!on?' locked':ok?' hit':play?' playing':'');b.disabled=!on;
     if(ok)b.dataset.fb='✓';else delete b.dataset.fb;
-    b.textContent=NAMES[pc];if(idx.length>1){b.dataset.n=idx.length;var sm=document.createElement('small');sm.textContent='×'+idx.length;sm.style.cssText='font-size:.55em;margin-left:1px;opacity:.75';b.appendChild(sm)}else delete b.dataset.n;
+    b.textContent=NAMES[pc];if(idx.length>1){b.dataset.n=idx.length;var sm=document.createElement('small');sm.textContent='×'+idx.length;/* 1.7.3：×2 做成左上角小標籤，不擠到按鈕第二行（右上角留給 ✓） */sm.style.cssText='position:absolute;top:-7px;left:-7px;min-width:20px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:999px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:700 10px/16px var(--sans,sans-serif);text-align:center;white-space:nowrap;pointer-events:none';b.appendChild(sm)}else delete b.dataset.n;
     if(on)b.setAttribute('aria-label',F(ok?T.keyOk:T.key,idx.map(function(k){return all[k].n}).join(' / ')));else b.setAttribute('aria-hidden','true');if(on)b.removeAttribute('aria-hidden');
     segs[pc].style.stroke=on?COLORS[pc]:'var(--dw-off,#e3e4e9)'})}
 function say(t){if($('status').textContent!==t)$('status').textContent=t}
