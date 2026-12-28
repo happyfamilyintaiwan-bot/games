@@ -2,47 +2,69 @@
    1. 用正規化自相關（McLeod 法）找出週期，取第一個夠高的峰，避免八度誤判
    2. 再到好幾個週期之後找同一個峰，誤差除以週期數，才夠準到 1 音分左右 */
 function detectPitch(x,sr,lo,hi,pluck){
-  if(pluck)x=lowpass(x,sr,Math.min(2400,hi*4));
+  if(pluck)x=highpass(lowpass(x,sr,Math.min(2400,hi*4)),sr,lo);   /* 1.7.4：再濾掉最低那條弦以下的低頻（冷氣、碰撞的轟轟聲），輕輕彈也聽得到 */
   var n=x.length,W=n>>1,maxL=Math.min(W-2,Math.ceil(sr/lo)),minL=Math.max(2,Math.floor(sr/hi)),i,l,e=0,mean=0;
   for(i=0;i<n;i++)mean+=x[i];mean/=n;for(i=0;i<n;i++)e+=(x[i]-mean)*(x[i]-mean);
-  var rms=Math.sqrt(e/n);if(rms<.003)return null;
+  var rms=Math.sqrt(e/n);if(rms<(pluck?.0012:.003))return null;   /* 1.7.4：撥弦輕輕彈很小聲、又很快變小，門檻放低到約 -58 dB；雜音靠清晰度擋 */
   function nsdf(l){var a=0,m=0,i,p,q,N=n-l;if(N>W)N=W;for(i=0;i<N;i++){p=x[i]-mean;q=x[i+l]-mean;a+=p*q;m+=p*p+q*q}return m?2*a/m:0}
   var d=new Float32Array(maxL+2);for(l=minL-1;l<=maxL+1;l++)d[l]=nsdf(l);
   var pk=[],best=0;for(l=minL;l<=maxL;l++)if(d[l]>.3&&d[l]>=d[l-1]&&d[l]>d[l+1]){pk.push(l);if(d[l]>best)best=d[l]}
   if(!pk.length||best<.8)return null;
-  for(i=0;i<pk.length&&d[pk[i]]<best*.975;i++);
+  for(i=0;i<pk.length&&d[pk[i]]<best*(pluck?.95:.975);i++);   /* 撥弦（1.7.4）放寬到 .95：小聲時低頻雜音的長週期峰常比琴聲高一點點；認成高八度的話後面有 sub() 修回來 */
   function refine(l){var a=nsdf(l-1),b=nsdf(l),c=nsdf(l+1),k=a-2*b+c;return l+(k?(a-c)/(2*k):0)}
   var T=refine(pk[i]),m=1,q;
   while((m*2)*T<W-3){m*=2;q=Math.round(T*m);var bl=q,bv=-1;for(l=q-3;l<=q+3;l++){var v=nsdf(l);if(v>bv){bv=v;bl=l}}if(bv<.7){break}T=refine(bl)/m}
-  var f=sr/T;if(pluck){var g=fund(x,sr,f,mean);if(g)f=g}
+  var f=sr/T;if(pluck){var h=sub(x,sr,f,lo,mean);if(h)f=h;var g=fund(x,sr,f,mean);if(g)f=g}
+  if(!(f>0&&isFinite(f)))return null;   /* 1.7.4：極少數餘音格子會算出不是數字的頻率，直接當成沒聽到 */
   return{f:f,clarity:best,rms:rms}}
 /* 1.7.3 撥弦（吉他、烏克麗麗）：撥出來的弦泛音會比整數倍略高（弦有硬度），自相關會被拉高 1～4 音分。
    一般調音器量的是第 1 個泛音（基音），所以這裡再單獨量基音：加 Hann 窗，在 ±35 音分內找頻譜最高點。
    拉弓的弦泛音被弓鎖成整數倍，不需要這一步。基音太弱（被手機麥克風濾掉）就沿用自相關的結果 */
 /* 撥弦模式先濾掉高頻：吉他、烏克麗麗的音高資訊在 2 kHz 以下，高頻多半是雜音（嘶嘶聲），濾掉後吵的地方也抓得到。
    兩段二階低通（Butterworth），從頭跑到尾再從尾跑回頭，不會讓波形錯位 */
+function highpass(x,sr,fc){
+  var n=x.length,y=new Float32Array(x),w=Math.tan(Math.PI*fc/sr),q=Math.SQRT1_2,k=1/(1+w/q+w*w),b0=k,b1=-2*k,a1=2*(w*w-1)*k,a2=(1-w/q+w*w)*k,pass,i;
+  for(pass=0;pass<2;pass++){var x1=y[0],x2=y[0],y1=0,y2=0;for(i=0;i<n;i++){var v=y[i],o=b0*v+b1*x1+b0*x2-a1*y1-a2*y2;x2=x1;x1=v;y2=y1;y1=o;y[i]=o}y.reverse()}
+  return y}
 function lowpass(x,sr,fc){
   var n=x.length,y=new Float32Array(x),w=Math.tan(Math.PI*fc/sr),q=Math.SQRT1_2,k=1/(1+w/q+w*w),b0=w*w*k,b1=2*b0,a1=2*(w*w-1)*k,a2=(1-w/q+w*w)*k,pass,i;
   for(pass=0;pass<2;pass++){var x1=y[0],x2=y[0],y1=y[0],y2=y[0];for(i=0;i<n;i++){var v=y[i],o=b0*v+b1*x1+b0*x2-a1*y1-a2*y2;x2=x1;x1=v;y2=y1;y1=o;y[i]=o}y.reverse()}
   return y}
+/* 1.7.4 撥弦：低音弦響久了，最低的基音先變弱，自相關可能跳到高八度。
+   如果 f/2 還在範圍內，而且 f/2 的地方還有一定的聲音（能量 ≥ f 的 3%），又和 f 剛好是八度關係，就改回 f/2 */
+function sub(x,sr,f,lo,mean){
+  var g=f/2;if(g<lo)return null;var n=x.length,i,c=new Float32Array(n);
+  for(i=0;i<n;i++)c[i]=(x[i]-mean)*(.5-.5*Math.cos(2*Math.PI*i/(n-1)));
+  function mag(q){var w=2*Math.PI*q/sr,cw=Math.cos(w),sw=Math.sin(w),re=0,im=0,cr=1,ci=0,t;   /* 用旋轉代替每點算 cos、sin，快很多 */
+    for(var k=0;k<n;k++){re+=c[k]*cr;im-=c[k]*ci;t=cr*cw-ci*sw;ci=cr*sw+ci*cw;cr=t;if((k&1023)===1023){t=Math.sqrt(cr*cr+ci*ci);cr/=t;ci/=t}}
+    return re*re+im*im}
+  var a=0,b=0,r;for(r=-20;r<=20;r+=10){a=Math.max(a,mag(g*Math.pow(2,r/1200)));b=Math.max(b,mag(f*Math.pow(2,r/1200)))}
+  var mid=mag(g*3);   /* 真的是 g 的話，g 的 3 倍（f 的 1.5 倍）通常也有聲音；只有 f 的泛音系列時這裡是空的 */
+  return a>=b*.03&&mid>=b*.01?g:null}
 function fund(x,sr,f,mean){
   var n=x.length,i,c=new Float32Array(n),tot=0;
   for(i=0;i<n;i++){c[i]=(x[i]-mean)*(.5-.5*Math.cos(2*Math.PI*i/(n-1)));tot+=c[i]*c[i]}
   function mag(g){var w=2*Math.PI*g/sr,cw=Math.cos(w),sw=Math.sin(w),re=0,im=0,cr=1,ci=0,t;
     for(var k=0;k<n;k++){re+=c[k]*cr;im-=c[k]*ci;t=cr*cw-ci*sw;ci=cr*sw+ci*cw;cr=t;if((k&1023)===1023){t=Math.sqrt(cr*cr+ci*ci);cr/=t;ci/=t}}
     return re*re+im*im}
-  var r=Math.pow(2,35/1200),a=f/r,b=f*r,gr=(Math.sqrt(5)-1)/2,x1=b-gr*(b-a),x2=a+gr*(b-a),m1=mag(x1),m2=mag(x2);
-  for(i=0;i<18;i++){if(m1>m2){b=x2;x2=x1;m2=m1;x1=b-gr*(b-a);m1=mag(x1)}else{a=x1;x1=x2;m1=m2;x2=a+gr*(b-a);m2=mag(x2)}}
+  /* 1.7.4：輕輕彈時自相關可能偏 20～40 音分，只在 ±35 音分內找會找不到。先每 5 音分粗掃 ±60 音分，再在最高點 ±5 音分內細找 */
+  var bc=0,bm=-1;for(var cc=-60;cc<=60;cc+=5){var mv=mag(f*Math.pow(2,cc/1200));if(mv>bm){bm=mv;bc=cc}}
+  if(Math.abs(bc)>=60)return null;f*=Math.pow(2,bc/1200);
+  var r=Math.pow(2,5/1200),a=f/r,b=f*r,gr=(Math.sqrt(5)-1)/2,x1=b-gr*(b-a),x2=a+gr*(b-a),m1=mag(x1),m2=mag(x2);
+  for(i=0;i<14;i++){if(m1>m2){b=x2;x2=x1;m2=m1;x1=b-gr*(b-a);m1=mag(x1)}else{a=x1;x1=x2;m1=m2;x2=a+gr*(b-a);m2=mag(x2)}}
   var g=(a+b)/2,pk=mag(g);
   /* 基音能量要夠：Hann 窗下純正弦的峰值約 (n/4)^2·振幅^2，和總能量 n·3/8·振幅^2/2 比較 */
-  if(pk<tot*n*.02)return null;
+  if(pk<tot*n*.004)return null;   /* 1.7.4：從 .02 降到 .004。輕輕彈時基音能量一格一格忽大忽小（.007～.05），但最高點的位置很穩 */
   if(Math.abs(g-a)<1e-9||Math.abs(g-b)<1e-9)return null;
   return g}
 /* 濾掉停弓後的餘音：真的大提琴停弓後基音先消失，會剩下高八度的聲音，不濾會認錯弦。每 60 毫秒餵一次 */
-function makeTracker(){
+/* pluck（1.7.4）：撥弦的聲音會慢慢變小。峰值改成很慢才忘記（每格 ×.998），
+   餘音很小時自相關跳到高八度（或其他泛音）就不會被當成新的音 */
+function makeTracker(pluck){
   var f=0,peak=0,quiet=0;
   return function(r){
-    if(!r){if(++quiet>10)f=peak=0;return null}quiet=0;peak*=.99;
+    var pk=typeof pluck==='function'?pluck():pluck;
+    if(!r){if(++quiet>(pk?40:10))f=peak=0;return null}quiet=0;peak*=pk?.998:.99;   /* 撥弦：餘音常斷斷續續，記得上一個音久一點（約 2.4 秒） */
     if(f){var c=1200*Math.log(r.f/f)/Math.LN2;
       if(Math.abs(c)>100){
         if(r.rms<peak*.25)return null;
@@ -182,7 +204,7 @@ function start(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say(T.noApi);return}
   phase='wait';$('go').disabled=true;say(T.allow);tries=0;
   open(function(){
-    done=[];hit=asked=0;cur=-1;track=makeTracker();mute=0;show(true);$('room').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});listen();kick();timer=setInterval(tick,60);
+    done=[];hit=asked=0;cur=-1;track=makeTracker(pl);mute=0;show(true);$('room').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});listen();kick();timer=setInterval(tick,60);
     var h=hg();if(h)h.roundStart({option:'tuner_'+S.mode,level:S.inst});
   },function(e){off();$('go').disabled=false;phase='idle';var no=e&&(e.name==='NotAllowedError'||e.name==='SecurityError');say(no?T.denied:T.noMic);ev('ap_tuner_mic_error',{reason:no?'denied':'other'})})}
 /* 打開麥克風。job：只認最後一次，途中離開就把麥克風關掉 */
@@ -227,12 +249,12 @@ function tick(){
   if(phase==='listen'){
     if(hist.length<3)return;if(cur!==k.i){cur=k.i;draw();face(n)}
     if(Math.abs(c)>150&&hist.length>5){say(F(c<0?T.farLow:T.farHigh,n));hist=hist.slice(-6);return}
-    if(hist.length<(pl()?8:12))return;
+    if(hist.length<(pl()?6:12))return;   /* 1.7.4：撥弦聲音短，6 格（約 0.36 秒）就認定是哪條弦 */
     var v=hist.map(function(h){return h.c}),m=med(v),sp=med(v.map(function(x){return Math.abs(x-m)}));if(sp>6)return;
     if(done[cur])return say(F(T.already,n));
     if(S.mode==='guess'&&Math.abs(m)<=FAR){cap=m;phase='ask';say(F(T.ask,n));ask(true)}else tune();return}
   if(k.i!==cur){if(hist.length>=6)listen();return}
-  needle(c);if(Math.abs(c)<=OK){if(!okSince)okSince=performance.now();if(performance.now()-okSince>(pl()?450:700)){done[cur]=1;draw();if(count()===total())return finish();say(F(T.ok,n));phase='pause';setTimeout(function(){if(phase==='pause')listen()},1300)}}
+  needle(c);if(Math.abs(c)<=OK){if(!okSince)okSince=performance.now();if(performance.now()-okSince>(pl()?300:700)){done[cur]=1;draw();if(count()===total())return finish();say(F(T.ok,n));phase='pause';setTimeout(function(){if(phase==='pause')listen()},1300)}}
   else{okSince=0;say(F(c<0?T.low:T.high,n))}}
 function tune(){phase='tune';hist=[];okSince=0;ask(false)}
 $('answers').onclick=function(e){var b=e.target.closest('button');if(!b||phase!=='ask')return;var w=Math.abs(cap)<=JUST?0:cap<0?-1:1,g=+b.dataset.a,n=Math.round(Math.abs(cap));asked++;if(g===w)hit++;
@@ -249,7 +271,7 @@ function back(){
   if(Date.now()-awayAt>6e5)return stop();
   tries=0;say(count()?tx('next'):tx('first'));var n=0;
   (function go(){if(document.hidden||phase!=='away')return;
-    open(function(){track=makeTracker();mute=0;tries=0;listen();kick();timer=setInterval(tick,60)},function(){if(phase==='away'&&++n<3)setTimeout(go,900);else if(phase==='away'){stop();say(T.noMic)}})})()}
+    open(function(){track=makeTracker(pl);mute=0;tries=0;listen();kick();timer=setInterval(tick,60)},function(){if(phase==='away'&&++n<3)setTimeout(go,900);else if(phase==='away'){stop();say(T.noMic)}})})()}
 document.addEventListener('visibilitychange',function(){
   if(document.hidden){if(timer)leave();else if(phase==='away')job++}
   else if(phase==='away')setTimeout(function(){if(!document.hidden&&phase==='away')back()},300)});
