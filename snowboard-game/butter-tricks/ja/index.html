@@ -426,6 +426,7 @@ body{padding:8px 12px 32px;font-family:"Noto Sans JP","Hiragino Sans",system-ui,
 <p>どの技の、どこがおかしいかを教えてください。参考になる動画があれば助かります。確認して、ページを直します。</p>
 <p><a href="mailto:newsletters@knittinghiyori.com?subject=%E3%82%B0%E3%83%A9%E3%83%88%E3%83%AA%E3%81%AE%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%B8%E3%81%AE%E3%81%94%E6%84%8F%E8%A6%8B" data-cta="feedback_email" data-cta-type="other">メールを送る：newsletters@knittinghiyori.com</a></p>
 <div class="share"><button type="button" data-share="x">Xでポスト</button><button type="button" data-share="line">LINEで送る</button><button type="button" data-share="copy_link">リンクをコピー</button></div>
+<section data-gear="butter" hidden></section>
 </main>
 <!-- 遊戲底下：引導回遊戲主頁（GA4 cta_click：about_hub／game） -->
 <p style="text-align:center;margin:32px 16px"><a style="display:inline-block;background:#1d6c93;color:#fff;font-weight:700;text-decoration:none;border-radius:14px;padding:14px 26px" href="https://games.knittinghiyori.com/" data-cta="about_hub" data-cta-type="game">ほかのミニゲームを見る →</a></p>
@@ -445,6 +446,7 @@ if(m==='copy_link'){var o=b.textContent;try{await navigator.clipboard.writeText(
 else open(m==='line'?'https://social-plugins.line.me/lineit/share?url='+q(u)+A+'text='+q(w):m==='x'?'https://x.com/intent/post?text='+q(w)+A+'url='+q(u):'https://www.threads.net/intent/post?text='+q(w+' '+u),'_blank','noopener');
 gtag('event','share',{method:m,content_type:'article',game_id:'snowboard_game',page_lang:'ja',content_group:'game'})}});
 </script>
+<script src="/snowboard-game/assets/gear.js?v=2" defer></script>
 <script src="/lib/hy-fav.js" defer></script>
 </body>
 </html>
