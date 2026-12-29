@@ -1,0 +1,42 @@
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,$=(s,e=document)=>[...e.querySelectorAll(s)],press=(all,b)=>all.forEach(x=>x.setAttribute('aria-pressed',x===b));
+let mirr=false,speed=.4;
+const fit=cv=>{const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);return[g,W,H]};
+const SW={'左':'右','右':'左',left:'right',right:'left',Left:'Right',Right:'Left'},swapTxt=s=>mirr?s.replace(LANG==='en'?/left|right/gi:/[左右]/g,c=>SW[c]):s;
+const clipOf=id=>FLAT[id]||buildClip(CLIPS[id]);
+const cards=$('[data-jump],[data-clip]').map(el=>{const clip=el.dataset.clip,cv=$('canvas',el),K=clip?clipOf(clip):build(el.dataset.jump),K2=el.dataset.two&&build(el.dataset.two),r=el.querySelector('input'),pp=el.querySelector('.pp'),q={el,cv,K,K2,r,pp,cap:el.querySelector('.cap'),clip,view:K2?'top':'side',t:calm?(clip?K.T*.5:K.TO-.02):0,on:!calm,vis:false,dirty:true};
+ r.max=K.T;const stop=t=>{q.t=Math.max(0,Math.min(q.K.T,t));q.on=false;q.dirty=true};
+ pp.onclick=()=>{q.on=!q.on;q.dirty=true};r.oninput=()=>stop(+r.value);$('.st',el).forEach(b=>b.onclick=()=>stop(q.t+.04*b.dataset.step));const ky=el.querySelector('.key');if(ky)ky.onclick=()=>stop(K.TO-.06);$('[data-var]',el).forEach(b=>b.onclick=()=>{q.K=clipOf(b.dataset.var);r.max=q.K.T;q.t=calm?q.K.T*.5:0;q.on=!calm;press($('[data-var]',el),b);$('[data-for]',el).forEach(x=>x.hidden=x.dataset.for!==b.dataset.var);q.dirty=true});
+ $('[data-view]',el).forEach(b=>b.onclick=()=>{q.view=b.dataset.view;press($('[data-view]',el),b);q.dirty=true});return q});
+const all=()=>cards.forEach(q=>q.dirty=true);
+const io=new IntersectionObserver(a=>a.forEach(e=>{const q=cards.find(c=>c.cv[0]===e.target);q.vis=e.isIntersecting;q.dirty=true}),{rootMargin:'40px'});cards.forEach(q=>io.observe(q.cv[0]));
+let ef='L',ee='O',eOn=!calm,eT=0,eVis=false,eDirty=true;const ecv=document.getElementById('edgecv'),epp=document.getElementById('edgepp');
+/* 自動播放：外刃 → 平刃 → 內刃 → 平刃；按下按鈕就停在那條刃 */
+const edgeDraw=()=>{const[g,W,H]=fit(ecv);if(eOn){const s=Math.sin(eT*.9),e=s>.25?'O':s<-.25?'I':'';drawEdge(g,W,H,ef,e||(s>=0?'O':'I'),{lean:.27*Math.abs(s),flat:!e});if(e!==ee){ee=e;press($('[data-ee]'),$('[data-ee]').find(b=>b.dataset.ee===e))}}else drawEdge(g,W,H,ef,ee);epp.textContent=tr(eOn?'暫停':'播放');eDirty=false};
+$('[data-ef]').forEach(b=>b.onclick=()=>{ef=b.dataset.ef;press($('[data-ef]'),b);eDirty=true});$('[data-ee]').forEach(b=>b.onclick=()=>{ee=b.dataset.ee;eOn=false;press($('[data-ee]'),b);eDirty=true});epp.onclick=()=>{eOn=!eOn;eDirty=true};
+const minis=$('canvas[data-mini]').map(cv=>({cv,K:build(cv.dataset.mini),t:0,vis:false}));const io2=new IntersectionObserver(a=>a.forEach(e=>{if(e.target===ecv){eVis=e.isIntersecting;eDirty=true}else minis.find(m=>m.cv===e.target).vis=e.isIntersecting}),{rootMargin:'40px'});io2.observe(ecv);minis.forEach(m=>{io2.observe(m.cv);m.dirty=true});
+const slow=document.getElementById('slow');slow.onclick=()=>{const on=speed===1;speed=on?.4:1;slow.dataset.on=on?1:0;slow.textContent=tr(on?'慢動作：開':'慢動作：關')};
+const menu=document.getElementById('menu');menu.onclick=e=>{if(e.target.closest('a'))menu.open=false};addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.firstElementChild.focus()}});
+/* 旋轉方向只影響有左右之分的動畫；畫面上沒有這種動畫時先藏起來，免得按了沒反應 */
+const dirBox=document.getElementById('dir'),dirAt=()=>{dirBox.style.visibility=$('[data-turn]').some(x=>{const r=x.getBoundingClientRect();return r.top<innerHeight*.8&&r.bottom>120})?'visible':'hidden'};addEventListener('scroll',dirAt,{passive:true});addEventListener('resize',dirAt);dirAt();
+let mOn=!calm;const mpp=document.getElementById('minipp');if(mpp)mpp.textContent=tr(mOn?'暫停':'播放');if(mpp)mpp.onclick=()=>{mOn=!mOn;mpp.textContent=tr(mOn?'暫停':'播放')};
+$('[data-mir]').forEach(b=>b.onclick=()=>{mirr=b.dataset.mir==='1';press($('[data-mir]'),b);$('[data-foot]').forEach(x=>x.textContent=swapTxt(x.dataset.foot));all();minis.forEach(m=>m.dirty=true);if(Q)Q.dirty=true});
+/* 字幕區先留好最長一句的高度，播放時下面的按鈕才不會上下跳 */
+const capFit=()=>cards.forEach(q=>{const L=[q.K,...$('[data-var]',q.el).map(b=>clipOf(b.dataset.var))].flatMap(K=>K.cap.map(c=>c[1])),b=q.cap.cloneNode();if(q.K2)L.push('看兩邊的弧線往哪裡彎','兩邊都是右腳點冰，但左腳踩的刃不同','跳起來以後，兩邊往同一個方向轉');b.style.cssText='min-height:0;position:absolute;visibility:hidden;width:'+q.cap.clientWidth+'px';q.el.append(b);let h=0;for(const s of L){b.textContent=tr(s);h=Math.max(h,b.offsetHeight)}b.remove();q.cap.style.minHeight=h+'px'});capFit();if(document.fonts)document.fonts.ready.then(capFit);
+addEventListener('resize',()=>{capFit();all();eDirty=true;minis.forEach(m=>m.dirty=true);if(Q)Q.dirty=true});
+function show(q){const K=q.K;const[g,W,H]=fit(q.cv[0]);if(q.clip){g.lineCap='butt';K.draw?K.draw(g,W,H,q.t):drawClip(g,W,H,K,q.t,mirr)}else drawView(g,W,H,K,q.t,mirr,q.view,{inset:!q.K2});
+ if(q.K2){const[g2,W2,H2]=fit(q.cv[1]);drawView(g2,W2,H2,q.K2,Math.max(0,Math.min(q.K2.T,q.t-K.TO+q.K2.TO)),mirr,q.view,{inset:false})}
+ q.r.value=q.t;let c=K.cap.filter(a=>a[0]<=q.t).pop()[1];if(q.K2)c=q.t<K.PK-.3?'看兩邊的弧線往哪裡彎':q.t<K.TO?'兩邊都是右腳點冰，但左腳踩的刃不同':q.t<K.LD?'跳起來以後，兩邊往同一個方向轉':'落冰都一樣：右腳外刃向後';c=tr(c);if(!q.clip||K.mir)c=swapTxt(c);if(q.cap.textContent!==c)q.cap.textContent=c;const m=tr(q.on?'暫停':'播放');if(q.pp.textContent!==m)q.pp.textContent=m;q.dirty=false}
+/* 猜跳躍：六種各出一次，不計時。每次播一遍就停；答完再播一遍，圈出線索並停在起跳瞬間 */
+let Q=null;const qcv=document.getElementById('qcv');if(qcv){const id=s=>document.getElementById(s),nx=id('qnext'),ans=$('[data-ans]'),why=$('[data-why]'),nm=k=>ans.find(b=>b.dataset.ans===k).dataset.name;Q={vis:false,dirty:true};
+ const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},play=()=>{Q.t=Math.max(0,Q.K.TO-1.25);Q.on=true;Q.dirty=true};
+ const ask=()=>{Q.K=build(Q.list[Q.i]);Q.done=false;play();if(calm){Q.t=Q.K.TO-.06;Q.on=false}id('qn').textContent=tr('第 {n} 題，共 6 題').replace('{n}',Q.i+1);id('qres').textContent='';why.forEach(p=>p.hidden=true);nx.hidden=true;ans.forEach(b=>{b.disabled=b.hidden=false;b.className=''})};
+ const start=()=>{Q.list=mix(Object.keys(JUMPS));Q.i=0;Q.miss=[];ask()};
+ ans.forEach(b=>b.onclick=()=>{if(Q.done)return;const k=Q.list[Q.i],ok=b.dataset.ans===k;Q.done=true;if(!ok)Q.miss.push(k);ans.forEach(x=>{x.disabled=true;if(x.dataset.ans===k)x.className='ok'});if(!ok)b.className='no';ans.forEach(x=>x.hidden=!x.className);id('qres').textContent=tr(ok?'答對了！{x}':'不是這個，答案是 {x}').replace('{x}',nm(k));why.forEach(p=>p.hidden=p.dataset.why!==k);nx.textContent=tr(Q.i<5?'下一題':'看結果');nx.hidden=false;play();if(calm){Q.t=Q.K.TO-.02;Q.on=false}nx.focus({preventScroll:true})});
+ nx.onclick=()=>{if(Q.end){Q.end=false;start()}else if(Q.i<5){Q.i++;ask()}else{Q.end=true;id('qn').textContent='';ans.forEach(b=>b.hidden=true);why.forEach(p=>p.hidden=true);const r=id('qres');r.textContent=tr('答對 {n} 題，共 6 題').replace('{n}',6-Q.miss.length);if(Q.miss.length){const p=document.createElement('p');p.append(tr('再看一次：'));Q.miss.forEach(k=>{const a=document.createElement('a');a.href='#'+k;a.textContent=nm(k);p.append(a)});r.append(p)}nx.textContent=tr('再玩一次');return}qcv.scrollIntoView({block:'nearest'})};
+ id('qre').onclick=play;start();new IntersectionObserver(a=>{Q.vis=a[a.length-1].isIntersecting},{threshold:.5}).observe(qcv)}
+const quizDraw=dt=>{const K=Q.K,end=Q.done?K.TO-.02:Math.min(K.T,K.LD+.9);if(Q.on){Q.t+=dt*speed*(Q.t>K.TO-.32&&Q.t<K.TO+.04?.5:1);if(Q.t>=end){Q.t=end;Q.on=false}}const[g,W,H]=fit(qcv);drawSide(g,W,H,K,Q.t,mirr,Q.done?{}:{inset:false,nopill:1,plain:1});Q.dirty=false};
+let last=0;requestAnimationFrame(function f(n){const dt=Math.min(.05,(n-last)/1000||0);last=n;if(Q&&Q.vis&&(Q.on||Q.dirty))quizDraw(dt);for(const q of cards){if(!q.vis||!q.on&&!q.dirty)continue;
+ /* 起跳前後自動再放慢，線索才來得及看 */
+ if(q.on)q.t=(q.t+dt*(q.clip?(speed<1?.6:1):speed)*(q.t>q.K.TO-.32&&q.t<q.K.TO+.04?.35:1))%q.K.T;show(q)}if(eVis&&(eOn||eDirty)){if(eOn)eT+=dt;edgeDraw()}
+ for(const m of minis)if(m.vis&&(mOn||m.dirty)){/* 只播起跳前後，在線索那一刻停一下 */if(mOn)m.t=(m.t+dt)%4.2;const K=m.K,q=m.t,t=calm&&!mOn?K.TO-.06:q<1.8?K.TO-.95+q*.5:q<3?K.TO-.05:K.TO-.05+(q-3)*.5,[g,W,H]=fit(m.cv);drawSide(g,W,H,K,t,mirr,{inset:false,nopill:1,plain:'plain'in m.cv.dataset});m.dirty=false}
+ requestAnimationFrame(f)});
