@@ -1,0 +1,1366 @@
+# 中／英／日 對照表。每三行一組：中文、英文、日文，中間空一行。
+# 中文那一行要和 build.py、skate.js、clips.js、page.js 裡的字完全一樣。「|」後面是備註，不會顯示。
+# 改完執行 python3 build.py。少翻、多翻都會提醒。
+
+# ===== 畫面上的短字 =====
+・
+ · 
+・
+
+左腳|短
+Left
+左足
+
+右腳|短
+Right
+右足
+
+外刃|短
+Outside
+アウト
+
+內刃|短
+Inside
+イン
+
+平刃|短
+Flat
+フラット
+
+向前|短
+Forward
+前向き
+
+向後|短
+Backward
+後ろ向き
+
+左
+L
+左
+
+右
+R
+右
+
+＋
+ + 
+＋
+
+點冰|短
+toe pick
+トウ
+
+空中：往左轉（逆時針）
+In the air: turning left
+空中：左回り（反時計回り）
+
+空中：往右轉（順時針）
+In the air: turning right
+空中：右回り（時計回り）
+
+起跳前
+Before takeoff · 
+踏み切り前の
+
+弧線：
+Curve: 
+カーブ：
+
+身體：
+Body: 
+体：
+
+逆時針|短
+counterclockwise
+反時計回り
+
+順時針|短
+clockwise
+時計回り
+
+（同方向）
+ (same direction)
+（同じ向き）
+
+（反方向）
+ (opposite)
+（逆向き）
+
+← 外側
+← Outside
+← 外側
+
+← 內側
+← Inside
+← 内側
+
+內側 →
+Inside →
+内側 →
+
+外側 →
+Outside →
+外側 →
+
+安全帽
+Helmet
+ヘルメット
+
+手套
+Gloves
+手袋
+
+護腕
+Wrist guards
+リストガード
+
+護膝
+Knee pads
+ひざ当て
+
+護肘
+Elbow pads
+ひじ当て
+
+長袖長褲
+Long sleeves, long pants
+長袖・長ズボン
+
+示意圖：請跟教練學
+Sketch only: learn it from a coach
+説明図：コーチに習いましょう
+
+你
+You
+私
+
+大家都往逆時針滑
+Everyone skates counterclockwise
+みんな反時計回り
+
+慢下來
+Slow down
+減速
+
+腳跟往後
+Heel back
+かかとを奥へ
+
+這段綁緊
+Snug here
+ここをしっかり
+
+不要垂著
+Don't let them hang
+垂らさない
+
+收好了
+Tucked in
+しまえた
+
+刀齒
+Toe pick
+トウ（つま先のギザギザ）
+
+中間微微凸出，兩頭翹起
+Slightly curved, like a rocking chair
+まん中が少しふくらんだカーブ
+
+凹槽
+Hollow
+みぞ
+
+外刃
+Outside edge
+アウトサイドエッジ
+
+內刃
+Inside edge
+インサイドエッジ
+
+左腳，從後面看
+Left foot, seen from behind
+左足を後ろから見た図
+
+119
+SOS
+119
+
+暫停
+Pause
+一時停止
+
+播放
+Play
+再生
+
+# ===== 動畫字幕：跌倒和保護自己 =====
+往前滑，突然重心往後倒
+You're gliding, and suddenly you tip backward
+前に滑っていて、急に後ろへバランスをくずす
+
+不要硬撐：膝蓋彎、坐低，身體偏一邊
+Don't fight it: bend your knees, sink low, lean to one side
+ふんばらない。ひざを曲げて低くなり、体を片側へ
+
+側邊的臀部先著地，避開尾椎
+Land on the side of your hip, not your tailbone
+お尻の横から氷につく。尾てい骨は打たない
+
+下巴收緊，手收在胸前，不用手撐
+Tuck your chin, hands to your chest. Don't catch yourself with your hands
+あごを引き、手は胸の前。手をつかない
+
+停下來了，準備起身
+You've stopped. Get ready to stand up
+止まったら、起き上がる準備
+
+往前滑，突然重心往前衝
+You're gliding, and suddenly you pitch forward
+前に滑っていて、急に前へつんのめる
+
+先蹲低，不要直直撲下去
+Get low first. Don't dive straight forward
+まずしゃがむ。そのまま前へ倒れこまない
+
+肩膀轉開，改成往側邊倒
+Turn your shoulders and fall to the side instead
+肩をひねって、横に転ぶ形に変える
+
+側邊的臀部和大腿著地，手收回來
+Land on the side of your hip and thigh, and pull your hands in
+お尻の横と太ももから氷につき、手を引っこめる
+
+先確認沒有劇痛，再看兩邊有沒有人
+Check for sharp pain, then look both ways for other skaters
+強い痛みがないか確かめ、左右に人がいないか見る
+
+側翻，變成跪姿
+Roll over onto your knees
+体を横に回して、ひざ立ちになる
+
+一腳先踩穩
+Plant one skate firmly
+まず片足をしっかり立てる
+
+膝蓋彎著，慢慢站起來
+Keep your knees bent and rise slowly
+ひざを曲げたまま、ゆっくり立つ
+
+站穩後，離開大家滑行的路線
+Once you're steady, move out of the traffic
+安定したら、人の通り道から離れる
+
+翻身，雙手和膝蓋撐地
+Roll onto your hands and knees
+体を回して、よつんばいになる
+
+一腳放到兩手中間踩穩
+Place one skate between your hands
+片足を両手の間に置く
+
+另一腳也踩穩，手離開冰面
+Bring in the other skate, then lift your hands
+もう片方の足もそろえ、手を氷から離す
+
+剛跌倒，手指和腿還伸在冰上，很危險
+Just fallen, with fingers and legs still spread on the ice: dangerous
+転んだ直後。指や足を伸ばしたままは危険
+
+手和腳馬上收回來，遠離自己和別人的冰刀
+Pull your hands and feet in, away from every blade, including your own
+すぐに手足を引っこめ、自分と人のブレードから離す
+
+看有沒有人滑過來
+Look for anyone skating toward you
+滑ってくる人がいないか見る
+
+兩邊都沒人，沒受傷就快點起身離開
+All clear and not hurt? Get up and move away
+両側に人がいなくて、けがもなければ、早めに立って離れる
+
+上冰前，一樣一樣檢查
+Before you step on, check each item
+氷に乗る前に、ひとつずつ確認
+
+安全帽：戴平、前緣低一點，扣好下巴帶
+Helmet: level, low on the forehead, chin strap buckled
+ヘルメット：水平に、おでこまで深くかぶり、あごひもをとめる
+
+手套：保護手指，每次都戴
+Gloves: they protect your fingers. Wear them every time
+手袋：指を守るため、毎回つける
+
+護腕：新手建議戴
+Wrist guards: a good idea for beginners
+リストガード：初心者におすすめ
+
+長袖長褲，減少擦傷。都好了再上冰
+Long sleeves and pants help prevent scrapes. All set? Step on
+長袖・長ズボンですり傷を防ぐ。そろったら氷の上へ
+
+撞到頭：當天不要再滑，沒有不舒服也去看醫師
+Hit your head? Stop skating for the day and get checked, even if you feel fine
+頭を打ったら、その日は滑らない。元気でも受診する
+
+舉手，馬上告訴冰場人員
+Raise your hand and tell the rink staff right away
+手をあげて、すぐリンクの係の人に知らせる
+
+請人陪著，不要自己開車去醫院
+Have someone stay with you. Don't drive yourself to the hospital
+だれかに付き添ってもらう。自分で運転して病院へ行かない
+
+叫不醒、抽搐：馬上打 119
+Won't wake up, or having a seizure: call emergency services now
+呼んでも起きない、けいれんしている：すぐ119番
+
+意識混亂、反覆嘔吐：去急診或打 119
+Confused, or vomiting again and again: go to the ER or call emergency services
+意識がもうろう、何度も吐く：救急外来へ、または119番
+
+先看大家往哪個方向滑，再問初學者在哪一區
+See which way everyone is going, and ask where beginners should skate
+みんなの滑る向きを見て、初心者の場所を係の人に聞く
+
+等沒人經過再上冰，跟大家同方向
+Step on when there's a gap, and go the same direction
+人が途切れてから氷に乗り、同じ向きに滑る
+
+眼睛看前面，隨時能停下
+Eyes up, ready to stop at any time
+前を見て、いつでも止まれる速さで
+
+前面有人跌倒：先慢下來，再繞開
+Someone falls ahead: slow down first, then go around
+前の人が転んだら、まず減速してからよける
+
+不追逐、不逆向、不邊滑邊用手機
+No chasing, no skating against traffic, no phone
+追いかけっこ、逆走、ながらスマホはしない
+
+腳穿進去，腳跟往後坐到底
+Slide your foot in and push your heel all the way back
+足を入れ、かかとを奥までしっかり入れる
+
+從腳尖往上，把鞋帶一格一格拉緊
+Work up from the toes, pulling each row snug
+つま先から順に、ひもを一段ずつ引く
+
+腳踝這一段要比較緊
+Tightest around the ankle
+足首のところは、よりしっかりと
+
+鞋帶收好，不要垂著，也不要繞在鞋子外面
+Tuck in the ends. Don't let them hang, and don't wrap them around the boot
+余ったひもはしまう。垂らさない、靴に巻きつけない
+
+貼腳但不能痛。會痛就鬆開重綁
+Snug, never painful. If it hurts, loosen and re-lace
+ぴったり、でも痛くない。痛ければ結び直す
+
+刀頭有鋸齒，叫刀齒。跳躍和旋轉會用到，不是拿來推冰
+The teeth at the front are the toe pick. They're for jumps and spins, not for pushing off
+先のギザギザが「トウ」。ジャンプやスピンで使い、氷を押すためのものではない
+
+刀底不是平的，中間微微凸出
+From the side, the blade isn't flat. It curves slightly
+横から見ると平らではなく、まん中が少しふくらんでいる
+
+切開來看：中間一條凹槽，兩邊各有一條刃
+Cut across: a hollow down the middle, with an edge on each side
+断面を見ると、まん中にみぞ、両側にエッジ
+
+靠身體內側是內刃，外側是外刃
+The edge nearer your other foot is the inside edge. The other is the outside edge
+体の内側がインサイド、外側がアウトサイド
+
+# ===== 動畫字幕：基礎動作 =====
+膝蓋打直：身體僵硬，容易往後倒
+Locked knees: stiff, and easy to tip backward
+ひざが伸びていると、体が固まって後ろに倒れやすい
+
+膝蓋彎，身體微微往前
+Bend your knees and lean forward just a little
+ひざを曲げ、体をほんの少し前へ
+
+手放在身體前面兩側，眼睛看前面
+Arms out in front and to the sides, eyes up
+手はななめ前、目線は前
+
+腳尖打開，像字母 V
+Turn your toes out, like the letter V
+つま先を開いて、V字に立つ
+
+小步踏，一次換一隻腳
+Take small steps, one foot at a time
+小さな歩幅で、片足ずつ踏む
+
+踩下去的那隻腳往前滑一點
+Let each foot glide a little as it lands
+踏んだ足が、少し前に滑る
+
+膝蓋一直保持彎
+Keep your knees bent the whole time
+ひざはずっと曲げたまま
+
+腳跟靠近、腳尖打開，膝蓋彎，往外滑
+Heels close, toes out, knees bent: let your feet glide apart
+かかとを寄せてつま先を開き、ひざを曲げて外へ
+
+大約分開一個腳掌長，腳尖轉向內收回來
+About a foot apart, turn your toes in and draw your feet together
+足ひとつ分ほど開いたら、つま先を内に向けて閉じる
+
+再打開
+Out again
+もう一度開いて
+
+再收回來
+And back in
+また閉じる
+
+冰上會留下一節一節的葫蘆形
+Your tracks look like a chain of hourglasses
+氷の上に、ひょうたんの形が続いて残る
+
+兩腳平行往前滑
+Glide forward on two parallel feet
+両足をそろえて前へ滑る
+
+腳跟往外推，腳尖朝內
+Push your heels out so your toes point in
+かかとを外へ押し出し、つま先を内に向ける
+
+膝蓋彎，用內刃把冰刮成雪
+Bend your knees and scrape up some snow with your inside edges
+ひざを曲げ、インサイドエッジで氷をけずる
+
+停住。會停再加速
+Stopped. Learn this before you pick up speed
+止まれた。スピードを出すのは、止まれるようになってから
+
+先用兩隻腳滑
+Start by gliding on two feet
+まず両足で滑る
+
+重心移到左腳，右腳離開冰面
+Shift your weight onto the left foot and lift the right
+左足に体重を移し、右足を氷から離す
+
+右腳放回來
+Put the right foot back down
+右足を戻す
+
+換邊：重心移到右腳，左腳離開冰面
+Other side: weight on the right foot, lift the left
+反対側も。右足に体重を移し、左足を離す
+
+先試著慢慢數到三，兩邊都要練
+Try to hold for a slow count of three. Practice both sides
+まずはゆっくり3つ数える。両足とも練習する
+
+沿著弧線滑，身體往圓心傾
+Skate on a curve, leaning toward the center
+円に沿って滑り、体は円の中心へ傾ける
+
+外側的右腳跨過左腳前面
+The outer foot (right) crosses over in front of the left
+外側の右足を、左足の前に交差させる
+
+右腳踩下，左腳從後面收回來
+Step down on the right, and bring the left foot out from behind
+右足を置き、左足を後ろから戻す
+
+兩腳分開，再跨一次
+Feet apart, then cross again
+足を開いて、もう一度交差
+
+另一個方向也要練
+Practice the other direction too
+反対回りも練習する
+
+左腳外刃，往前滑
+Forward on the left outside edge
+左足アウトサイドエッジで前へ
+
+身體準備轉，另一隻腳靠近
+Get ready to turn, bringing the free foot in close
+回る準備。もう片方の足を引き寄せる
+
+同一隻腳轉身，變成向後
+Turn on the same foot, and now you're going backward
+同じ足のままターンして、後ろ向きに
+
+外刃也換成內刃，冰上留下「3」
+Outside becomes inside, and the ice shows a "3"
+アウトからインに変わり、氷に「3」の字が残る
+
+右腳內刃，往前滑
+Forward on the right inside edge
+右足インサイドエッジで前へ
+
+左腳靠過來，腳尖打開
+Bring the left foot in, toes turned out
+左足を寄せて、つま先を開く
+
+轉身，換左腳踩下
+Turn and step onto the left foot
+体を回して、左足に踏みかえる
+
+左腳內刃向後滑，還在同一條弧線上
+Backward on the left inside edge, still on the same curve
+左足インサイドエッジで後ろへ。カーブは同じまま
+
+# ===== 動畫字幕：跳躍 =====
+先用右腳向後滑
+Start backward on the right foot
+まず右足で後ろへ滑る
+
+轉身，左腳往前踏一步
+Turn and step forward onto the left foot
+向きを変え、左足を前に踏み出す
+
+面向前方，左腳外刃滑
+Facing forward, on the left outside edge
+前を向き、左足アウトサイドエッジで滑る
+
+往前跳起來，六種裡只有它這樣
+Takes off facing forward, the only jump that does
+前向きに踏み切る。6種類でこれだけ
+
+多轉半圈，所以落冰是背向：右腳外刃
+Half a turn extra, so it lands backward on the right outside edge
+半回転多いので、着氷は後ろ向き。右足アウトサイドエッジ
+
+右腳往前滑
+Forward on the right foot
+右足で前へ滑る
+
+轉身變成向後，踩右腳外刃
+Turn backward onto the right outside edge
+ターンして後ろ向きに。右足アウトサイドエッジ
+
+左腳往後伸
+The left foot reaches back
+左足を後ろに伸ばす
+
+左腳刀齒點冰，跳起來
+The left toe pick taps the ice, and up
+左足のトウをついて跳ぶ
+
+右腳外刃向後落冰
+Lands backward on the right outside edge
+右足アウトサイドエッジで後ろ向きに着氷
+
+左腳往前滑
+Forward on the left foot
+左足で前へ滑る
+
+轉身變成向後，踩左腳內刃
+Turn backward onto the left inside edge
+ターンして後ろ向きに。左足インサイドエッジ
+
+右腳從後面繞到前面，沒有碰冰
+The right leg swings around to the front without touching the ice
+右足を後ろから前へ回す。氷にはつかない
+
+左腳內刃跳起來
+Up off the left inside edge
+左足インサイドエッジで踏み切る
+
+右腳外刃向後滑
+Backward on the right outside edge
+右足アウトサイドエッジで後ろへ滑る
+
+左腳放在前面，兩腳像交叉
+The left foot sits in front, so the feet look crossed
+左足を前に置き、足が交差したように見える
+
+往下坐，像要坐進椅子
+Sinks down, as if sitting into a chair
+いすに座るように腰を落とす
+
+右腳直接跳起來，沒有點冰
+Straight up off the right foot, no toe pick
+右足でそのまま跳ぶ。トウはつかない
+
+同一隻腳落冰：右腳外刃向後
+Lands on the same foot: backward, right outside edge
+同じ足で着氷。右足アウトサイドエッジ、後ろ向き
+
+起跳前才轉成向後，踩左腳內刃
+Turns backward just before takeoff, onto the left inside edge
+跳ぶ直前に後ろを向き、左足インサイドエッジに乗る
+
+右腳往後伸
+The right foot reaches back
+右足を後ろに伸ばす
+
+右腳刀齒點冰，跳起來
+The right toe pick taps the ice, and up
+右足のトウをついて跳ぶ
+
+左腳外刃向後滑，滑很長
+A long backward glide on the left outside edge
+左足アウトサイドエッジで、後ろへ長く滑る
+
+右腳往後伸，左腳還是踩外刃
+The right foot reaches back, the left stays on its outside edge
+右足を後ろに伸ばす。左足はアウトサイドのまま
+
+右腳刀齒點冰，身體往弧線的反方向轉
+The right toe pick taps in, and the body turns against the curve
+右足のトウをつき、カーブと逆の向きに回る
+
+看兩邊的弧線往哪裡彎
+Watch which way each curve bends
+カーブがどちらに曲がるか見比べる
+
+兩邊都是右腳點冰，但左腳踩的刃不同
+Both tap with the right toe, but the left foot is on a different edge
+どちらも右足のトウをつく。違うのは左足のエッジ
+
+跳起來以後，兩邊往同一個方向轉
+Once in the air, both turn the same way
+空中では、どちらも同じ向きに回る
+
+落冰都一樣：右腳外刃向後
+Same landing: backward on the right outside edge
+着氷は同じ。右足アウトサイドエッジ、後ろ向き
+
+# ===== 頁首 =====
+
+我要去滑冰
+I'm going skating
+滑りに行く
+
+我在看比賽
+I'm watching skating
+試合を見る
+
+用三個問題分出六種跳躍
+Tell the six jumps apart in three questions
+3つの質問でジャンプを見分ける
+
+這是滑冰愛好者整理的圖解，<b>不能取代教練。</b>要上冰學滑冰，請找教練上課。動畫是示意圖，整理自滑冰協會教材、研究和醫療網站。
+This page is a skating fan's notes, <b>not a substitute for a coach.</b> To learn on the ice, take lessons from a coach. The animations are simplified, based on skating federation materials, research and medical sites.
+スケート好きがまとめた図解です。<b>コーチの代わりにはなりません。</b>氷の上で練習するなら、コーチのレッスンを受けてください。アニメは簡略化した図で、スケート連盟の教材、研究、医療サイトをもとにまとめました。
+
+目錄
+Contents
+目次
+
+語言
+Language
+言語
+
+先學跌倒
+How to fall
+転び方
+
+起身
+Getting up
+起き上がり方
+
+保護自己
+Staying safe
+身を守る
+
+內刃外刃
+Edges
+エッジ
+
+基礎動作
+First moves
+基本の滑り
+
+六種跳躍
+Six jumps
+ジャンプ6種
+
+Flip 和 Lutz
+Flip vs. Lutz
+フリップとルッツ
+
+旋轉方向
+Rotation direction
+回転方向
+
+往左轉
+Turns left
+左回り
+
+往右轉
+Turns right
+右回り
+
+# ===== 第一課 =====
+第一課：先學怎麼跌
+Lesson 1: Learn to fall first
+レッスン1　まずは転び方
+
+上冰之前先學這個。快失去平衡時不要硬撐，<b>膝蓋彎、蹲低，往側邊倒</b>。先在家裡的軟墊上練，上冰後請老師在旁邊看。
+Learn this before you step on the ice. When you feel yourself going, don't fight it: <b>bend your knees, get low, and fall to one side</b>. Practice on a soft mat at home first, then with a coach beside you on the ice.
+氷に乗る前に覚えましょう。バランスをくずしたら、ふんばらずに<b>ひざを曲げて低くなり、横に転びます</b>。まず家のマットの上で練習し、氷の上ではコーチに見てもらいましょう。
+
+往後快跌倒
+Falling backward
+後ろに転びそうなとき
+
+<b>收下巴</b>，後腦才不會撞到冰。
+<b>Tuck your chin</b> so the back of your head doesn't hit the ice.
+<b>あごを引く。</b>後頭部を氷に打たないためです。
+
+膝蓋彎、坐低，往一邊的臀部倒，<b>不要直直坐到尾椎</b>。
+Bend your knees, sink low and slide onto one hip. <b>Don't sit straight down on your tailbone.</b>
+ひざを曲げて低くなり、片側のお尻へ。<b>尾てい骨から真下に落ちないように。</b>
+
+手收在胸前，不要用手撐。
+Keep your hands at your chest. Don't use them to break the fall.
+手は胸の前に。氷に手をつかないようにします。
+
+往前快跌倒
+Falling forward
+前に転びそうなとき
+
+先蹲低，<b>不要往前撲</b>。
+Get low first. <b>Don't dive forward.</b>
+まずしゃがむ。<b>前に飛びこまない。</b>
+
+肩膀轉開，改成往側邊的臀部倒。
+Turn your shoulders and fall onto the side of your hip.
+肩をひねり、お尻の横から転びます。
+
+手收回來，不要打直去撐。
+Pull your hands in. Never reach out with straight arms.
+手を引っこめる。腕を伸ばして支えないこと。
+
+<b>說明：</b>美國 Learn to Skate USA 的教材寫一律往側邊倒。日本也有冰場教「手不撐冰、從臀部倒」。上課時照你的老師教的做。
+<b>Note:</b> Learn to Skate USA teaches skaters to always fall to one side. Some rinks teach it a little differently, so follow your own coach.
+<b>補足：</b>アメリカの Learn to Skate USA の教材は「必ず横に転ぶ」としています。日本には「手をつかず、お尻から」と教えるリンクもあります。教室ではコーチの教え方に合わせてください。
+
+先確認沒有哪裡劇痛，再看兩邊有沒有人滑過來。
+Check for sharp pain, then look both ways for other skaters.
+強い痛みがないか確かめ、左右から人が来ないか見ます。
+
+翻身，雙手和膝蓋撐地。也有人教先變成跪姿。
+Roll onto your hands and knees. Some coaches teach a kneeling start instead.
+体を回して、よつんばいになります。ひざ立ちから始める教え方もあります。
+
+一腳踩到兩手中間，另一腳跟上，膝蓋彎著慢慢站起來。
+Put one skate between your hands, bring in the other, and rise slowly with your knees bent.
+片足を両手の間に置き、もう片方もそろえ、ひざを曲げたままゆっくり立ちます。
+
+雙手撐地
+Hands and knees
+よつんばいから
+
+單膝起身
+From kneeling
+ひざ立ちから
+
+跌倒後，避開別人的冰刀
+After a fall: stay clear of blades
+転んだあと、ブレードから身を守る
+
+手腳收回來，遠離自己和別人的冰刀。沒受傷就快點離開大家滑行的路線。
+Pull your arms and legs in, away from every blade, including your own. If you're not hurt, get out of the traffic quickly.
+手足を引っこめ、自分と人のブレードから離します。けががなければ、早めに人の通り道から離れましょう。
+
+# ===== 保護自己 =====
+在冰上怎麼保護自己
+Staying safe on the ice
+氷の上で身を守る
+
+上冰前：穿好護具
+Before you skate: gear up
+滑る前に：防具をつける
+
+安全帽和手套每次都戴，新手再加護腕、護膝、護肘，穿長袖長褲。有些冰場規定要戴，例如臺北小巨蛋規定安全帽和手套。
+Wear a helmet and gloves every time. Beginners can add wrist guards and knee and elbow pads, plus long sleeves and pants. Some rinks require certain gear. Taipei Arena, for example, requires a helmet and gloves.
+ヘルメットと手袋は毎回つけます。初心者はリストガード、ひざ当て、ひじ当ても。服は長袖・長ズボンで。着用が義務のリンクもあり、たとえば台北アリーナではヘルメットと手袋が必須です。
+
+上冰前：綁好冰鞋
+Before you skate: lace up
+滑る前に：靴ひもを結ぶ
+
+腳跟先往後敲到底。貼腳但不能痛，腳踝那一段綁緊，<b>最上面兩個鞋鉤可以鬆一點</b>，腳踝才彎得下去。
+Tap your heel to the back of the boot first. It should feel snug, never painful. Lace firmly around the ankle, but <b>the top two hooks can be a little looser</b> so your ankle can still bend.
+まず、かかとを床に軽く打ちつけて奥まで入れます。ぴったり、でも痛くない強さで。足首はしっかり締め、<b>いちばん上のフック2つは少しゆるめ</b>にすると、足首を曲げられます。
+
+試一下：靴子後面和小腿之間，塞得進一根手指就可以。
+Quick test: you should be able to slip one finger between the back of the boot and your leg.
+確認の目安：靴の後ろと足の間に、指が1本入ればOKです。
+
+在冰上：看方向和人群
+On the ice: direction and traffic
+氷の上で：向きと周りを見る
+
+<b>跟大家同一個方向滑。</b>動畫示範的是逆時針，每個冰場不一定一樣，先看現場規定。
+<b>Skate in the same direction as everyone else.</b> The animation shows counterclockwise, but check the rules at your rink.
+<b>みんなと同じ向きに滑る。</b>アニメは反時計回りですが、リンクによって違うことがあります。その場の決まりを確認しましょう。
+
+控制速度，要隨時能停下或避開別人。
+Keep to a speed where you can always stop or steer around people.
+いつでも止まれる、よけられる速さで滑る。
+
+眼睛看前面，不邊滑邊用手機，不追逐。
+Keep your eyes up. No phone, no chasing.
+前を見る。ながらスマホや追いかけっこはしない。
+
+先問現場人員，初學者在哪一區。
+Ask the staff where beginners should skate.
+初心者はどこで滑ればよいか、係の人に聞く。
+
+這些情況要停下來求助
+When to stop and get help
+こんなときは、すぐ助けを求める
+
+<b>馬上打 119：</b>撞到頭後昏倒叫不醒，或抽搐。
+<b>Call emergency services now</b> (911 in the US and Canada, 999 in the UK, 000 in Australia): knocked out and won't wake up, or having a seizure after a blow to the head.
+<b>すぐ119番：</b>頭を打ったあと、呼んでも目を覚まさない、けいれんしている。
+
+<b>去急診或打 119：</b>撞到頭後意識混亂、反覆嘔吐、看東西有問題、手腳麻或沒力。
+<b>Go to the ER or call emergency services:</b> confusion, repeated vomiting, vision problems, or numb or weak arms or legs after a blow to the head.
+<b>救急外来へ、または119番：</b>頭を打ったあと、意識がもうろうとする、何度も吐く、見え方がおかしい、手足がしびれる・力が入らない。
+
+<b>撞到頭但沒有不舒服：</b>當天也不要再滑，去給醫師檢查。
+<b>Hit your head but feel fine:</b> still stop for the day and see a doctor.
+<b>頭を打ったが元気なとき：</b>それでもその日は滑らず、医師にみてもらう。
+
+<b>手腳變形：</b>不要動它，去急診。
+<b>An arm or leg looks bent or deformed:</b> don't move it, and go to the ER.
+<b>手足が変形している：</b>動かさずに救急外来へ。
+
+<b>腳不能踩、手腕痛到不能用：</b>停止滑冰，盡快就醫。
+<b>Can't put weight on a foot, or can't use your wrist:</b> stop skating and see a doctor soon.
+<b>足をつけない、手首が痛くて使えない：</b>滑るのをやめ、早めに受診する。
+
+受傷要馬上告訴冰場人員。這一段是整理資料，不能代替醫師判斷。
+Tell the rink staff about any injury right away. This is a summary of public health advice, not a medical opinion.
+けがをしたら、すぐ係の人に伝えましょう。これは公的な情報をまとめたもので、医師の判断に代わるものではありません。
+
+# ===== 第二課 =====
+第二課：看懂冰刀、內刃和外刃
+Lesson 2: The blade and its edges
+レッスン2　ブレードとエッジ
+
+冰刀長什麼樣子
+What a blade looks like
+ブレードのしくみ
+
+冰刀底下中間有一條凹槽，左右各有一條邊。靠身體內側的是<b class="i">內刃</b>，外側的是<b class="o">外刃</b>。
+A groove runs along the bottom of the blade, leaving an edge on each side. The one nearer your other foot is the <b class="i">inside edge</b>. The other is the <b class="o">outside edge</b>.
+ブレードの底にはみぞがあり、両側にエッジがあります。体の内側が<b class="i">インサイドエッジ</b>、外側が<b class="o">アウトサイドエッジ</b>です。
+
+腳往哪邊倒，就踩到哪條刃
+Lean the foot, and you're on that edge
+足を傾けた側のエッジに乗る
+
+你站在滑冰的人正後方看。傾斜的角度畫得比較誇張，方便看清楚。
+You're looking from directly behind the skater. The lean is exaggerated to make it easy to see.
+滑る人の真後ろから見た図です。わかりやすいように、傾きを大きめに描いています。
+
+哪隻腳
+Which foot
+どちらの足
+
+哪條刃
+Which edge
+どのエッジ
+
+左腳
+Left foot
+左足
+
+右腳
+Right foot
+右足
+
+平刃
+Flat
+フラット
+
+# ===== 第三課 =====
+第三課：基礎動作
+Lesson 3: First moves on the ice
+レッスン3　基本の滑り
+
+照這個順序練，<b>會停再加速</b>。右上角的小圖是從上面看，冰刀留下的痕跡。上冰練習時請老師在旁邊。
+Go in this order, and <b>learn to stop before you go fast</b>. The small map shows the tracks from above. Have a coach with you when you try these.
+この順番で練習します。<b>スピードを出すのは、止まれるようになってから。</b>右上の小さな図は、上から見た滑り跡です。氷の上ではコーチと一緒に練習しましょう。
+
+1. 站姿
+1. Basic stance
+1. 基本の姿勢
+
+膝蓋和腳踝微彎，手放在斜前方，抬頭看前面。腳踝不要往內倒。
+Knees and ankles slightly bent, arms out in front, head up. Don't let your ankles roll inward.
+ひざと足首を軽く曲げ、手はななめ前、顔を上げます。足首が内側に倒れないように。
+
+2. 往前踏步
+2. Marching forward
+2. 足踏みで前へ
+
+腳尖微微打開，小步小步踏。踏三、四步後，兩腳平行滑一下。
+Turn your toes out slightly and take little steps. After three or four, let both feet glide.
+つま先を少し開き、小さく足踏みします。3〜4歩進んだら、両足をそろえて滑ってみましょう。
+
+3. 葫蘆步
+3. Forward swizzles
+3. ひょうたん
+
+兩腳一開一合往前滑，冰上會畫出葫蘆的形狀。兩腳不用分太開，大約一個腳掌長就好。
+Move forward by gliding your feet apart and back together. Don't go too wide: about one foot (30 cm) is enough.
+両足を開いて閉じて、前へ進みます。滑り跡がひょうたんの形になります。開きすぎず、足ひとつ分（約30cm）で十分です。
+
+4. 犁式停止
+4. Snowplow stop
+4. ハの字ストップ
+
+膝蓋彎，腳跟往外推，用<b class="i">內刃</b>把冰刮成雪，慢慢停下來。先扶著牆練刮冰。
+Bend your knees, push your heels out and scrape the ice with your <b class="i">inside edges</b> until you stop. Hold the wall and practice the scraping motion first.
+ひざを曲げ、かかとを外へ押し出し、<b class="i">インサイドエッジ</b>で氷をけずって止まります。まず壁につかまって、けずる感覚を練習しましょう。
+
+5. 單足滑行
+5. One-foot glide
+5. 片足滑走
+
+一隻腳滑，另一隻腳抬起來，靠近滑行的腳。先試著慢慢數到三。
+Glide on one foot and lift the other, keeping it close to your skating leg. Aim for a slow count of three.
+片足で滑り、もう片方は上げて、滑る足の近くに寄せます。まずはゆっくり3つ数えるまで。
+
+6. 壓步（剪冰）
+6. Forward crossovers
+6. クロス
+
+在弧線上，外側的腳跨過內側的腳。用來轉彎，也用來加速。動畫示範逆時針，另一個方向也要練。
+On a curve, the outer foot crosses over the inner foot. It's how skaters turn and build speed. Practice both directions.
+カーブの上で、外側の足を内側の足の前に交差させます。曲がるときや加速に使います。両方向とも練習しましょう。
+
+7. 轉三（3 字轉）
+7. Three-turn
+7. スリーターン
+
+用同一隻腳轉身：往前變往後，外刃也換成內刃。動畫示範左腳外刃開始。
+Turn on one foot: forward becomes backward, and the edge changes too. Shown here from the left foot, outside edge.
+片足のままターンします。前向きが後ろ向きに、エッジも入れかわります。アニメは左足アウトサイドからの例です。
+
+8. 摩合克步
+8. Mohawk
+8. モホーク
+
+換腳轉身：往前變往後，刃不變，還在同一條弧線上。動畫示範右腳內刃換到左腳內刃。
+Turn by changing feet: forward becomes backward, but you stay on the same kind of edge and the same curve. Shown here from right foot to left foot, both inside edges.
+足を踏みかえてターンします。前向きが後ろ向きになりますが、エッジの種類もカーブも同じままです。アニメは右足インから左足インの例です。
+
+# ===== 第四課 =====
+
+這一頁教你看比賽，不是教你跳。落冰都一樣：右腳外刃、向後。差別都在<b>起跳那一刻</b>，問三件事就能分出來。
+This page is for watching, not for trying the jumps yourself. All six land the same way: backward on the right foot, outside edge. The difference is <b>the takeoff</b>, and three questions sort them out.
+このページは観戦用で、跳び方の練習ではありません。着氷はどれも同じで、右足のアウトサイドエッジ、後ろ向きです。違いは<b>踏み切りの瞬間</b>。3つの質問で見分けられます。
+
+這裡以往左轉（逆時針）的選手為例。往右轉的選手，左腳和右腳全部相反，用畫面最上面的按鈕切換。
+Shown for skaters who turn left (counterclockwise). For skaters who turn right, swap every left and right. Use the switch at the top.
+左回り（反時計回り）の選手を例にしています。右回りの選手は左右がすべて逆になります。画面上のボタンで切り替えられます。
+
+起跳時是向前，還是向後？
+Does it take off forward or backward?
+前向きに跳ぶ？　後ろ向きに跳ぶ？
+
+向前 → <a href="#axel">Axel</a>
+Forward → <a href="#axel">Axel</a>
+前向き → <a href="#axel">アクセル</a>
+
+向後 → <a href="#q2">看第 2 題</a>
+Backward → <a href="#q2">Question 2</a>
+後ろ向き → <a href="#q2">質問2へ</a>
+
+另一隻腳有沒有點冰？
+Does the other foot tap the ice?
+もう片方の足でトウをつく？
+
+沒有，兩腳張開 → <a href="#salchow">Salchow</a>
+No, feet apart → <a href="#salchow">Salchow</a>
+つかない・足が開く → <a href="#salchow">サルコウ</a>
+
+沒有，兩腳像交叉 → <a href="#loop">Loop</a>
+No, feet look crossed → <a href="#loop">Loop</a>
+つかない・足が交差 → <a href="#loop">ループ</a>
+
+有點冰 → <a href="#q3">看第 3 題</a>
+Yes → <a href="#q3">Question 3</a>
+つく → <a href="#q3">質問3へ</a>
+
+哪隻腳點冰？滑行的腳踩哪條刃？
+Which foot taps, and which edge is the other foot on?
+どちらの足でつく？　滑る足のエッジは？
+
+左腳點冰 → <a href="#toeloop">Toe Loop</a>
+Left foot taps → <a href="#toeloop">Toe loop</a>
+左足でつく → <a href="#toeloop">トウループ</a>
+
+右腳點冰，踩內刃 → <a href="#flip">Flip</a>
+Right foot taps, inside edge → <a href="#flip">Flip</a>
+右足でつく・イン → <a href="#flip">フリップ</a>
+
+右腳點冰，踩外刃 → <a href="#lutz">Lutz</a>
+Right foot taps, outside edge → <a href="#lutz">Lutz</a>
+右足でつく・アウト → <a href="#lutz">ルッツ</a>
+
+小動畫
+Small animations
+小さなアニメ
+
+一張表看六種跳躍
+All six jumps at a glance
+6種類を表で比べる
+
+跳躍
+Jump
+ジャンプ
+
+起跳方向
+Takeoff
+向き
+
+滑行腳和刃
+Foot, edge
+足とエッジ
+
+點冰
+Toe pick
+トウ
+
+代號會出現在轉播的計分畫面，前面的數字是圈數。例如 3Lz 是三圈 Lutz。
+The codes appear on TV score graphics, with the number of turns in front. 3Lz is a triple Lutz.
+記号はテレビの得点表示などに出ます。前の数字は回転数で、3Lz はトリプルルッツです。
+
+艾克索跳
+Axel
+アクセル
+
+托路普跳
+Toe loop
+トウループ
+
+沙克跳
+Salchow
+サルコウ
+
+路普跳
+Loop
+ループ
+
+菲力普跳
+Flip
+フリップ
+
+勒茲跳
+Lutz
+ルッツ
+
+新聞也會寫：阿克塞爾跳　日文：<span lang="ja">アクセル</span>
+Chinese (Taiwan): <span lang="zh-Hant">艾克索跳</span> · Japanese: <span lang="ja">アクセル</span>
+英語：<span lang="en">Axel</span>　中国語（台湾）：<span lang="zh-Hant">艾克索跳</span>
+
+新聞也會寫：後外點冰跳　日文：<span lang="ja">トウループ</span>
+Chinese (Taiwan): <span lang="zh-Hant">托路普跳</span> · Japanese: <span lang="ja">トウループ</span>
+英語：<span lang="en">Toe loop</span>　中国語（台湾）：<span lang="zh-Hant">托路普跳</span>
+
+新聞也會寫：後內跳　日文：<span lang="ja">サルコウ</span>
+Chinese (Taiwan): <span lang="zh-Hant">沙克跳</span> · Japanese: <span lang="ja">サルコウ</span>
+英語：<span lang="en">Salchow</span>　中国語（台湾）：<span lang="zh-Hant">沙克跳</span>
+
+新聞也會寫：後外跳　日文：<span lang="ja">ループ</span>
+Chinese (Taiwan): <span lang="zh-Hant">路普跳</span> · Japanese: <span lang="ja">ループ</span>
+英語：<span lang="en">Loop</span>　中国語（台湾）：<span lang="zh-Hant">路普跳</span>
+
+新聞也會寫：後內點冰跳　日文：<span lang="ja">フリップ</span>
+Chinese (Taiwan): <span lang="zh-Hant">菲力普跳</span> · Japanese: <span lang="ja">フリップ</span>
+英語：<span lang="en">Flip</span>　中国語（台湾）：<span lang="zh-Hant">菲力普跳</span>
+
+新聞也會寫：勾手跳　日文：<span lang="ja">ルッツ</span>
+Chinese (Taiwan): <span lang="zh-Hant">勒茲跳</span> · Japanese: <span lang="ja">ルッツ</span>
+英語：<span lang="en">Lutz</span>　中国語（台湾）：<span lang="zh-Hant">勒茲跳</span>
+
+向前
+Forward
+前向き
+
+向後
+Backward
+後ろ向き
+
+沒有
+None
+つかない
+
+方向
+Direction
+向き
+
+滑行腳
+Skating foot
+滑る足
+
+踩哪條刃
+Edge
+エッジ
+
+<b>怎麼認：</b>面向前方跳起來，六種裡只有它這樣。落冰是背向，所以會多轉半圈。
+<b>How to spot it:</b> the skater is facing forward at takeoff. No other jump does that. It lands backward, so it has an extra half turn.
+<b>見分け方：</b>前を向いて踏み切るのは、6種類でこれだけ。着氷は後ろ向きなので、半回転多く回ります。
+
+<b>容易搞混：</b>華爾滋跳。起跳和落冰一樣，但只轉半圈。
+<b>Easy to confuse with:</b> the waltz jump. Same takeoff and landing, but only half a turn.
+<b>まちがえやすいのは：</b>ワルツジャンプ。踏み切りも着氷も同じですが、半回転だけです。
+
+<b>怎麼認：</b>六種裡只有它用左腳點冰。
+<b>How to spot it:</b> it's the only jump where the left foot taps the ice.
+<b>見分け方：</b>左足のトウをつくのは、6種類でこれだけです。
+
+<b>容易搞混：</b>Flip。也有點冰，但是用右腳點。先看是哪隻腳往後伸。
+<b>Easy to confuse with:</b> the flip. It also uses the toe pick, but on the right foot. Watch which foot reaches back.
+<b>まちがえやすいのは：</b>フリップ。同じくトウをつきますが、右足です。どちらの足を後ろに伸ばすかに注目。
+
+<b>怎麼認：</b>沒有點冰。起跳時兩腳張開，像「八」字，另一隻腳從後面繞到前面。
+<b>How to spot it:</b> no toe pick. The feet are apart at takeoff, and the free leg swings around from back to front.
+<b>見分け方：</b>トウをつきません。踏み切るとき両足が「ハ」の字に開き、もう片方の足を後ろから前へ回します。
+
+<b>容易搞混：</b>Loop。也沒有點冰，但是兩腳像交叉。
+<b>Easy to confuse with:</b> the loop. No toe pick either, but the feet look crossed.
+<b>まちがえやすいのは：</b>ループ。同じくトウをつきませんが、足が交差したように見えます。
+
+<b>怎麼認：</b>沒有點冰。起跳前兩腳像交叉，身體像要坐進椅子。
+<b>How to spot it:</b> no toe pick. The feet look crossed, and the skater sinks as if sitting into a chair.
+<b>見分け方：</b>トウをつきません。跳ぶ前に足が交差したように見え、いすに座るように腰を落とします。
+
+<b>容易搞混：</b>Salchow。也沒有點冰，但是兩腳張開。
+<b>Easy to confuse with:</b> the Salchow. No toe pick either, but the feet are apart.
+<b>まちがえやすいのは：</b>サルコウ。同じくトウをつきませんが、足は開いています。
+
+<b>怎麼認：</b>常常先往前滑，起跳前才突然轉成背向，再用右腳點冰。
+<b>How to spot it:</b> the skater often comes in forward, turns backward just before takeoff, then taps with the right foot.
+<b>見分け方：</b>前向きに滑ってきて、跳ぶ直前に後ろを向き、右足のトウをつくことが多いジャンプです。
+
+<b>容易搞混：</b>Lutz。同樣左腳滑、右腳點冰，只差踩哪條刃。
+<b>Easy to confuse with:</b> the Lutz. Same left foot, same right toe pick. Only the edge is different.
+<b>まちがえやすいのは：</b>ルッツ。左足で滑り、右足のトウをつくのは同じ。違うのはエッジだけです。
+
+<b>怎麼認：</b>起跳前常會背向滑很長一段。弧線往一邊彎，跳起來卻往另一邊轉。
+<b>How to spot it:</b> often a long backward glide into the jump. The curve bends one way, and the body turns the other.
+<b>見分け方：</b>跳ぶ前に後ろ向きで長く滑ることが多いジャンプです。カーブとは逆の向きに回るのが特徴です。
+
+<b>容易搞混：</b>Flip。同樣左腳滑、右腳點冰，只差踩哪條刃。原本要跳 Lutz 卻倒向內刃，俗稱 flutz。
+<b>Easy to confuse with:</b> the flip. Same left foot, same right toe pick. Only the edge is different. A Lutz that slips onto the inside edge is nicknamed a "flutz."
+<b>まちがえやすいのは：</b>フリップ。左足で滑り、右足のトウをつくのは同じ。違うのはエッジだけです。ルッツのつもりがインサイドに傾いてしまうミスは、英語で「flutz」と呼ばれます。
+
+最難分的兩個：Flip 和 Lutz
+The hardest pair: flip vs. Lutz
+いちばん難しい2つ：フリップとルッツ
+
+兩個都是左腳滑、右腳點冰。左右兩邊會在同一刻起跳，看弧線往哪邊彎。
+Both glide on the left foot and tap with the right. The two jumps below take off at the same moment. Watch which way each curve bends.
+どちらも左足で滑り、右足のトウをつきます。2つのアニメは同時に踏み切ります。カーブがどちらに曲がるか見比べましょう。
+
+Flip：內刃
+Flip: inside
+フリップ：イン
+
+Lutz：外刃
+Lutz: outside
+ルッツ：アウト
+
+<b>冰痕：</b>Flip 的弧線和身體往同一個方向轉；Lutz 的弧線和身體方向相反。
+<b>From above:</b> in a flip, the curve and the body turn the same way. In a Lutz, they turn opposite ways.
+<b>滑り跡：</b>フリップはカーブと体の回転が同じ向き、ルッツは逆向きです。
+
+# ===== 按鈕和頁尾 =====
+側面
+Side
+横から
+
+冰痕|按鈕
+From above
+上から
+
+刀刃|按鈕
+Edge
+エッジ
+
+從哪裡看
+Choose a view
+見る角度
+
+選一種方法
+Choose a method
+方法を選ぶ
+
+上一格
+Step back
+1コマ戻る
+
+下一格
+Step forward
+1コマ進む
+
+動畫
+ animation
+のアニメ
+
+動畫進度
+Animation progress
+アニメの再生位置
+
+停在起跳瞬間
+Stop at takeoff
+踏み切りで止める
+
+回到三個問題
+Back to the three questions
+3つの質問へ戻る
+
+來源名稱以中文整理，連結會開到原網頁。
+Source names are listed in Chinese. The links open the original pages.
+出典名は中国語で表記しています。リンク先は元のページです。
+
+# ===== 兩頁、目錄、來源（2026-12-26 改版） =====
+來源 {n} 筆
+Sources ({n})
+出典（{n}件）
+
+往右倒
+Fall to the right
+右に転ぶ
+
+往左倒
+Fall to the left
+左に転ぶ
+
+重心往前
+Forward
+重心が前へ
+
+重心往後
+Backward
+重心が後ろへ
+
+往側邊倒
+To the side
+横へ転ぶ
+
+要上冰的話，先學怎麼跌倒
+Heading to the rink? Learn how to fall first
+氷に乗る前に、まず転び方を
+
+接著看：六種跳躍怎麼分
+Next: tell the six jumps apart
+次はジャンプ6種の見分け方
+
+兩個頁面
+Pages
+ページ
+
+滑冰新手圖解｜怎麼跌倒、起身、停下來（動畫）
+Ice Skating for Beginners: How to Fall, Get Up & Stop (Animated)
+スケート初心者の転び方・起き上がり方・止まり方｜アニメで解説
+
+第一次滑冰先看這頁：快跌倒時怎麼倒、怎麼起身、冰鞋怎麼綁、怎麼停。每個動作都有動畫，可以暫停、放慢、一格一格看，附資料來源。
+First time on the ice? Learn how to fall safely, get up, lace your skates and stop. Every move is animated, so you can pause it, slow it down or step through it.
+はじめてのスケートに。転びそうなときの転び方、起き上がり方、靴ひもの結び方、止まり方をアニメで解説。止めて、ゆっくり、コマ送りで確認できます。
+
+滑冰新手圖解
+Ice Skating for Beginners
+はじめてのスケート
+
+先學怎麼跌倒，再學怎麼滑
+Learn to fall first, then learn to skate
+まず転び方、それから滑り方
+
+花式滑冰六種跳躍怎麼分？Axel、Lutz、Flip 動畫圖解
+Figure Skating Jumps Explained: Tell All 6 Apart (Animated)
+フィギュアスケートのジャンプ6種の見分け方｜アニメで解説
+
+用三個問題分出 Axel、Lutz、Flip、Loop、Salchow、Toe Loop。每種跳躍都有動畫，可以放慢、停在起跳瞬間，最後用小遊戲測試自己看不看得出來。
+Tell the Axel, Lutz, flip, loop, Salchow and toe loop apart with three questions. Watch each jump in slow motion, stop at takeoff, then test yourself with a quiz.
+アクセル、ルッツ、フリップ、ループ、サルコウ、トウループを3つの質問で見分けます。スロー再生や踏み切りでの一時停止もでき、最後はクイズで腕だめし。
+
+看懂六種跳躍
+The Six Figure Skating Jumps
+フィギュアのジャンプ6種
+
+用三個問題，看比賽就分得出來
+Tell them apart with three questions
+3つの質問で見分けよう
+
+三個問題
+Three questions
+3つの質問
+
+總表
+At a glance
+一覧表
+
+目錄|按鈕
+Menu
+目次
+
+慢動作：開
+Slow: on
+スロー：オン
+
+慢動作：關
+Slow: off
+スロー：オフ
+
+# ===== 猜跳躍 =====
+猜跳躍
+Quiz
+クイズ
+
+小遊戲：這是哪一種跳躍？
+Quiz: Which jump is this?
+クイズ：これはどのジャンプ？
+
+看動畫選答案。不計時，可以一直重播。選完會再播一次，圈出線索。
+Watch, then pick an answer. There's no timer, and you can replay as often as you like. After you answer, it plays again with the clue circled.
+アニメを見て答えを選びます。時間制限はなく、何度でも見直せます。答えると、見分けるポイントを丸で囲んでもう一度再生します。
+
+重播
+Replay
+もう一度見る
+
+第 {n} 題，共 6 題
+Question {n} of 6
+第{n}問（全6問）
+
+答對了！{x}
+Correct! {x}
+正解！{x}
+
+不是這個，答案是 {x}
+Not quite. The answer: {x}
+残念。正解は{x}
+
+下一題
+Next
+次の問題へ
+
+看結果
+See your score
+結果を見る
+
+答對 {n} 題，共 6 題
+You got {n} out of 6
+6問中{n}問正解
+
+再看一次：
+Worth another look: 
+もう一度見ておこう：
+
+再玩一次
+Play again
+もう一度挑戦する
