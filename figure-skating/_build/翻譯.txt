@@ -133,11 +133,11 @@ Sketch only: learn it from a coach
 
 你
 You
-私
+あなた
 
 大家都往逆時針滑
 Everyone skates counterclockwise
-みんな反時計回り
+みんな反時計回りに滑る
 
 慢下來
 Slow down
@@ -157,7 +157,7 @@ Don't let them hang
 
 收好了
 Tucked in
-しまえた
+しまえばOK
 
 刀齒
 Toe pick
@@ -249,7 +249,7 @@ Keep your knees bent and rise slowly
 ひざを曲げたまま、ゆっくり立つ
 
 站穩後，離開大家滑行的路線
-Once you're steady, move out of the traffic
+Once you're steady, move out of traffic
 安定したら、人の通り道から離れる
 
 翻身，雙手和膝蓋撐地
@@ -265,7 +265,7 @@ Bring in the other skate, then lift your hands
 もう片方の足もそろえ、手を氷から離す
 
 剛跌倒，手指和腿還伸在冰上，很危險
-Just fallen, with fingers and legs still spread on the ice: dangerous
+Right after a fall, fingers and legs spread on the ice are in danger
 転んだ直後。指や足を伸ばしたままは危険
 
 手和腳馬上收回來，遠離自己和別人的冰刀
@@ -342,11 +342,11 @@ No chasing, no skating against traffic, no phone
 
 腳穿進去，腳跟往後坐到底
 Slide your foot in and push your heel all the way back
-足を入れ、かかとを奥までしっかり入れる
+足を入れ、かかとを奥までしっかり合わせる
 
 從腳尖往上，把鞋帶一格一格拉緊
 Work up from the toes, pulling each row snug
-つま先から順に、ひもを一段ずつ引く
+つま先から順に、ひもを一段ずつ締める
 
 腳踝這一段要比較緊
 Tightest around the ankle
@@ -422,7 +422,7 @@ And back in
 また閉じる
 
 冰上會留下一節一節的葫蘆形
-Your tracks look like a chain of hourglasses
+Your tracks look like a chain of lemons
 氷の上に、ひょうたんの形が続いて残る
 
 兩腳平行往前滑
@@ -766,7 +766,7 @@ After a fall: stay clear of blades
 転んだあと、ブレードから身を守る
 
 手腳收回來，遠離自己和別人的冰刀。沒受傷就快點離開大家滑行的路線。
-Pull your arms and legs in, away from every blade, including your own. If you're not hurt, get out of the traffic quickly.
+Pull your arms and legs in, away from every blade, including your own. If you're not hurt, get out of traffic quickly.
 手足を引っこめ、自分と人のブレードから離します。けががなければ、早めに人の通り道から離れましょう。
 
 # ===== 保護自己 =====
@@ -787,7 +787,7 @@ Before you skate: lace up
 滑る前に：靴ひもを結ぶ
 
 腳跟先往後敲到底。貼腳但不能痛，腳踝那一段綁緊，<b>最上面兩個鞋鉤可以鬆一點</b>，腳踝才彎得下去。
-Tap your heel to the back of the boot first. It should feel snug, never painful. Lace firmly around the ankle, but <b>the top two hooks can be a little looser</b> so your ankle can still bend.
+First, tap your heel on the floor so it settles into the back of the boot. It should feel snug, never painful. Lace firmly around the ankle, but <b>the top two hooks can be a little looser</b> so your ankle can still bend.
 まず、かかとを床に軽く打ちつけて奥まで入れます。ぴったり、でも痛くない強さで。足首はしっかり締め、<b>いちばん上のフック2つは少しゆるめ</b>にすると、足首を曲げられます。
 
 試一下：靴子後面和小腿之間，塞得進一根手指就可以。
@@ -934,7 +934,7 @@ Glide on one foot and lift the other, keeping it close to your skating leg. Aim 
 
 6. 壓步（剪冰）
 6. Forward crossovers
-6. クロス
+6. 前進クロス
 
 在弧線上，外側的腳跨過內側的腳。用來轉彎，也用來加速。動畫示範逆時針，另一個方向也要練。
 On a curve, the outer foot crosses over the inner foot. It's how skaters turn and build speed. Practice both directions.
@@ -1156,7 +1156,7 @@ Edge
 
 <b>容易搞混：</b>Flip。同樣左腳滑、右腳點冰，只差踩哪條刃。原本要跳 Lutz 卻倒向內刃，俗稱 flutz。
 <b>Easy to confuse with:</b> the flip. Same left foot, same right toe pick. Only the edge is different. A Lutz that slips onto the inside edge is nicknamed a "flutz."
-<b>まちがえやすいのは：</b>フリップ。左足で滑り、右足のトウをつくのは同じ。違うのはエッジだけです。ルッツのつもりがインサイドに傾いてしまうミスは、英語で「flutz」と呼ばれます。
+<b>まちがえやすいのは：</b>フリップ。左足で滑り、右足のトウをつくのは同じ。違うのはエッジだけです。ルッツのつもりがインサイドに傾いてしまうミスは、俗に「フラッツ（flutz）」と呼ばれます。
 
 最難分的兩個：Flip 和 Lutz
 The hardest pair: flip vs. Lutz
