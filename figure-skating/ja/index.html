@@ -54,6 +54,15 @@ h1 span{display:block;font-size:.62em;line-height:1.4;margin-top:4px}
 #slow[data-on="1"]{background:#1f2a44;color:#fff}.more{margin:28px 0}.more a{display:block;background:#eef4f9;border:3px solid #1f2a44;border-radius:14px;padding:14px 16px;color:#1f2a44;font-weight:900;font-size:19px;text-decoration:none}
 .ans{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ans button{min-height:52px;font-size:17px;font-weight:900}.ans small{display:block;color:inherit;font-size:13px}.ans .ok{background:#1d6b43;color:#fff;border-color:#1d6b43}.ans .no{background:#fff;color:#a3231c;border-color:#a3231c;text-decoration:line-through}.ans button:disabled{cursor:default}.qh{display:flex;justify-content:space-between;align-items:center;margin:8px 0}.ans{margin-top:10px}.ans [hidden]{display:none}#qres{font-weight:900;font-size:20px;margin-top:10px}#qres a{margin-right:14px}#qnext{font-size:17px;padding:4px 22px}#quiz [hidden]{display:none}
 @media(max-width:480px){#menu summary{padding:0 10px;font-size:14px}.set{gap:6px 8px}#qcv{height:290px}}@media(max-width:375px){.set{gap:6px}.set button,#menu summary{padding:4px 6px;font-size:13px}.set div{gap:4px}th,td{padding:9px 4px}td,tbody th{font-size:14px}.tw small{font-size:12px}}@media(min-width:680px){.ans{grid-template-columns:1fr 1fr 1fr}}
+/* 看比賽頁：深藍霧金，像轉播字卡 */
+body.watch{background:#f6f3ec}.watch h1 span{color:#8a7346}.watch main>section{border-color:#ddd5c3}
+#season{background:#33425e;color:#f3eee2;border:0!important;border-radius:18px;padding:20px!important;margin:16px 0 0}#season h2{color:#e2cd98}#season a{color:#e2cd98}#season .mini,#season .ref{color:#c9d0dc}
+.cal{list-style:none;padding:0;margin:12px 0}.cal li{display:grid;grid-template-columns:8.5em 1fr;gap:10px;padding:10px 0;border-top:1px solid rgba(243,238,226,.18);margin:0}.cal b{color:#e2cd98;font-variant-numeric:tabular-nums}
+.board{background:#33425e;color:#f3eee2;border-radius:14px;padding:14px 16px;font-size:18px;font-weight:700}.board b{color:#e2cd98}
+.pts{grid-template-columns:1fr}.pts div{background:#ece5d4}.pts dd{font-size:16px;font-weight:500}.pts dt{font-weight:900;color:#33425e;font-size:16px}
+.sym code{display:inline-block;min-width:2.4em;text-align:center;font:900 16px ui-monospace,Menlo,monospace;background:#33425e;color:#e2cd98;border-radius:6px;padding:2px 6px}.sym td{white-space:normal}
+@media(max-width:480px){.cal li{grid-template-columns:1fr;gap:0}}
+@media(min-width:481px){html:lang(ja) .cal li,html:lang(en) .cal li{grid-template-columns:10.5em 1fr}}.watch .set{background:#f6f3ec;border-color:#ddd5c3}.watch .go [aria-current],.watch #slow[data-on="1"],.watch button[aria-pressed=true]{background:#33425e;border-color:#33425e}.watch .go a{border-color:#33425e}
 </style><meta name="spec-version" content="core-v1.15/games-v1.11.16">
 <link rel="icon" href="/icons/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=2">
@@ -108,7 +117,7 @@ header>p.mini{background:#fff3cc;border:2px solid #1f2a44;border-radius:12px;pad
 <meta name="twitter:image" content="https://games.knittinghiyori.com/assets/og-figure-skating-ja.jpg">
 </head><body>
 <header><div class="kh-brand-row"><a class="kh-brand" href="https://games.knittinghiyori.com/" data-cta="brand_hub" data-cta-type="game"><img src="/icons/logo-knitting-120.webp" width="40" height="40" alt="">編織日和<span class="kh-brand-sub">・ミニゲーム</span></a><nav class="langs" aria-label="言語"><a href="../" lang="zh-Hant" hreflang="zh-Hant">中文</a><a href="../en/" lang="en" hreflang="en">English</a><a href="../ja/" lang="ja" hreflang="ja" aria-current=page>日本語</a></nav></div>
-<nav class="go" aria-label="ページ"><a href="../ja/" aria-current=page>滑りに行く</a><a href="../ja/jumps/">試合を見る</a></nav>
+<nav class="go" aria-label="ページ"><a href="../ja/jumps/">試合を見る</a><a href="../ja/" aria-current=page>滑りに行く</a></nav>
 <h1>はじめてのスケート<span>まず転び方、それから滑り方</span></h1>
 <p class="mini">スケート好きがまとめた図解です。<b>コーチの代わりにはなりません。</b>氷の上で練習するなら、コーチのレッスンを受けてください。アニメは簡略化した図で、スケート連盟の教材、研究、医療サイトをもとにまとめました。</p>
 <nav aria-label="目次"><ul class="toc"><li><a href="#fall">転び方</a></li><li><a href="#getup">起き上がり方</a></li><li><a href="#protect">身を守る</a></li><li><a href="#edge">エッジ</a></li><li><a href="#basics">基本の滑り</a></li></ul></nav></header>

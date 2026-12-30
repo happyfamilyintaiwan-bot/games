@@ -1364,3 +1364,184 @@ Worth another look:
 再玩一次
 Play again
 もう一度挑戦する
+
+# ===== 看比賽：賽季、看什麼、計分板（2026-12-30 Zoe 加） =====
+接下來看哪場比賽
+What to watch next
+次に見たい大会
+
+花式滑冰每年 10 月開季，隔年 3 月的世界錦標賽收尾。冬季奧運四年一次，下一屆在 2030 年。
+The season starts in October and ends with the World Championships in March. The Winter Olympics come every four years, and the next ones are in 2030.
+フィギュアのシーズンは10月に始まり、3月の世界選手権で締めくくられます。冬季オリンピックは4年に1度、次は2030年です。
+
+10～12 月
+October to December
+10〜12月
+
+大獎賽：一季六站，成績最好的六位選手進總決賽。
+Grand Prix: six events a season, and the top six skaters go on to the Final.
+グランプリシリーズ：全6戦。成績上位6人がファイナルに進みます。
+
+2027/2/9～14
+Feb 9 to 14, 2027
+2027年2月9〜14日
+
+四大洲錦標賽（哈薩克阿斯塔納）：歐洲以外的選手參加，台灣也在這一區。
+Four Continents (Astana, Kazakhstan): for skaters from the Americas, Asia, Africa and Oceania.
+四大陸選手権（カザフスタン・アスタナ）：ヨーロッパ以外の選手の大会で、日本からも出場します。
+
+2027/3/17～21
+Mar 17 to 21, 2027
+2027年3月17〜21日
+
+世界錦標賽（芬蘭坦佩雷）：一季最重要的比賽。
+World Championships (Tampere, Finland): the biggest event of the season.
+世界選手権（フィンランド・タンペレ）：シーズンでいちばん大きな大会。
+
+2030 年
+2030
+2030年
+
+冬季奧運。
+Winter Olympics.
+冬季オリンピック。
+
+日期以國際滑冰總會（ISU）公告為準，每季更新。轉播時間請看各地的轉播單位。
+Dates follow the International Skating Union (ISU) and are updated each season. Check your local broadcaster for times.
+日程は国際スケート連盟（ISU）の発表にもとづき、毎シーズン更新します。放送・配信の時間は各局の情報を確認してください。
+
+看比賽，一次只看一件事
+Watch one thing at a time
+観戦は、ひとつずつ見る
+
+比賽分兩天：短節目約 2 分 40 秒，自由滑約 4 分鐘，兩場分數加起來排名。動作很快，第一次看，挑一件事盯著看就好。
+A competition has two parts: the short program (about 2 min 40 s) and the free skate (about 4 min). The two scores are added up. It all moves fast, so the first time, pick one thing and watch only that.
+試合はショートプログラム（約2分40秒）とフリー（約4分）の2本で、合計点で順位が決まります。動きが速いので、はじめはひとつだけに注目して見ましょう。
+
+<b>起跳那一刻：</b>用下面的三個問題，猜這是哪一種跳躍。
+<b>The takeoff:</b> use the three questions below to guess which jump it is.
+<b>踏み切りの瞬間：</b>下の3つの質問で、どのジャンプか当ててみる。
+
+<b>落冰乾不乾淨：</b>單腳落冰、順順滑出去，是好的落冰。晃動、手扶冰、兩腳落地，都會被扣執行分。
+<b>The landing:</b> a good landing is on one foot, flowing smoothly away. A wobble, a hand down or a two-foot landing all cost GOE.
+<b>着氷はきれいか：</b>片足で降りて、すっと流れるのがよい着氷。ぐらつき、手をつく、両足着氷は、出来栄え点（GOE）が引かれます。
+
+<b>計分字卡：</b>每做完一個動作，畫面角落的技術分會跳動。節目結束後，選手在等分區（kiss and cry）看總分。
+<b>The score graphic:</b> the technical score in the corner of the screen updates after each element. After the program, the skater waits for the total in the kiss and cry.
+<b>得点表示：</b>要素を終えるたびに、画面の隅の技術点が変わります。演技のあとは、キス・アンド・クライで合計点を待ちます。
+
+<b>重播慢動作：</b>轉播常會重播跳躍，這時最好認。這一頁的動畫也可以按「停在起跳瞬間」練習。
+<b>The slow-motion replay:</b> it's the easiest time to spot a jump. You can practice here too with "Stop at takeoff."
+<b>スロー再生：</b>放送のリプレイがいちばん見分けやすいタイミング。このページのアニメでも「踏み切りで止める」で練習できます。
+
+看懂計分板
+Reading the scores
+得点の見方
+
+總分
+Total
+合計点
+
+技術分（TES）
+Technical score (TES)
+技術点（TES）
+
+節目內容分（PCS）
+Program components (PCS)
+演技構成点（PCS）
+
+扣分
+Deductions
+減点
+
+每個跳躍、旋轉、步法都有基礎分，越難分數越高。裁判再打執行分（GOE），從 -5 到 +5，做得漂亮加分，失誤扣分。
+Every jump, spin and step sequence has a base value, and harder elements are worth more. Judges then give a Grade of Execution (GOE) from -5 to +5: points added for quality, taken off for mistakes.
+ジャンプ、スピン、ステップにはそれぞれ基礎点があり、難しい要素ほど高くなります。そこにジャッジが出来栄え点（GOE）を -5〜+5 でつけ、よければ加点、ミスがあれば減点します。
+
+看整套節目，分三項：構成（編排）、表現、滑行技術。
+Judged across the whole program in three parts: Composition, Presentation and Skating Skills.
+プログラム全体を3項目で評価します：コンポジション（構成）、プレゼンテーション（表現）、スケーティングスキル。
+
+摔倒、超時這類違規，直接從總分扣掉。
+Falls and rule breaks, like going over time, come straight off the total.
+転倒や時間超過などの違反は、合計点から直接引かれます。
+
+計分表上的符號
+Symbols on the score sheet
+採点表の記号
+
+符號
+Symbol
+記号
+
+意思
+Meaning
+意味
+
+分數
+Effect
+得点への影響
+
+差四分之一圈落冰
+Landed a quarter turn short
+4分の1回転足りずに着氷（クォーター）
+
+執行分會被扣
+Lower GOE
+GOE が下がる
+
+轉不足：差超過四分之一圈
+Under-rotated: more than a quarter turn short
+回転不足：4分の1回転より多く足りない
+
+基礎分打折
+Reduced base value
+基礎点が下がる
+
+降組：差半圈以上
+Downgraded: half a turn or more short
+ダウングレード：半回転以上足りない
+
+當成少一圈的跳躍計分
+Scored as a jump with one fewer turn
+1回転少ないジャンプとして採点
+
+用錯刃
+Wrong edge
+エッジエラー（踏み切りのエッジ違反）
+
+基礎分和執行分都會被扣
+Lower base value and GOE
+基礎点も GOE も下がる
+
+刃不清楚
+Unclear edge
+エッジが不明確（アテンション）
+
+執行分可能被扣
+GOE may be lowered
+GOE が下がることがある
+
+還記得 Flip 和 Lutz 嗎？Lutz 起跳時倒向內刃（俗稱 flutz），計分表就會寫 <b>3Lz e</b>，意思是裁判抓到用錯刃。
+Remember the flip and the Lutz? If a Lutz slips onto the inside edge (a "flutz"), the score sheet shows <b>3Lz e</b>: the judges caught the wrong edge.
+フリップとルッツを覚えていますか？ルッツの踏み切りがインサイドに傾くと（いわゆるフラッツ）、採点表には <b>3Lz e</b> と出ます。エッジ違反をとられたという意味です。
+
+代號怎麼讀：3Lz 是三圈 Lutz，3Lz+3T 是三圈 Lutz 接三圈 Toe Loop 的連跳。
+Reading the codes: 3Lz is a triple Lutz, and 3Lz+3T is a triple Lutz followed by a triple toe loop.
+記号の読み方：3Lz はトリプルルッツ、3Lz+3T はトリプルルッツ＋トリプルトウループのコンビネーションです。
+
+計分細則每一季都會微調，這裡只整理看比賽用得到的基本概念。
+The fine print changes a little every season. This covers only the basics you need to follow a competition.
+採点の細かいルールは毎シーズン少しずつ変わります。ここでは観戦に必要な基本だけをまとめています。
+
+賽事
+Events
+大会
+
+看什麼
+What to watch
+見どころ
+
+計分板
+Scores
+得点
