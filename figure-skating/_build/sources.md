@@ -70,6 +70,12 @@
 52. Learn to Skate USA 官方教材 Basic Techniques：跌倒、起身、葫蘆步、壓步、停止（Broadmoor 冰場刊載，PDF 共 2 頁）：https://www.broadmoorworldarena.com/assets/doc/Basic-Skating-Techniques-871b010801.pdf
 53. Learn to Skate USA 官方教材 The First Day of Skating：安全帽、手套、綁鞋（Grand Forks 公園處刊載，PDF）：https://www.gfparks.org/wp-content/uploads/sites/12/2012/10/LTS-First-Day-of-Skating.pdf
 54. 日本兵庫縣西宮冰場，滑冰教室各級課題（日文動作名稱和跌倒教法）：https://nishinomiya-icearena.jp/level/
+55. 國際滑冰總會 ISU，2026/27 賽季行事曆：https://isu.org/news/save-the-dates-isu-unveils-202627-season-calendar/
+56. 國際滑冰總會 ISU，2027 世界錦標賽賽程（芬蘭坦佩雷）：https://isu-skating.com/figure-skating/news/isu-figure-skating-world-championships-2027-schedule/
+57. 國際滑冰總會 ISU，2027 四大洲錦標賽在哈薩克阿斯塔納舉辦：https://www.isu.org/news/astana-kaz-set-to-host-isu-figure-skating-four-continents-championships-2027/
+58. 奧運官網 Olympics.com，花式滑冰怎麼計分：https://olympics.com/en/news/how-does-figure-skating-scoring-system-work
+59. 中華民國滑冰協會，ISU 2788 號通告繁體中文版（2026-27 賽季動作難度和執行分標準，PDF）：https://ctsu.com.tw/wp-content/uploads/2026/07/ISU-國際滑冰總會2788號-通告（2026-27賽季單雙人滑動作難度等級和GOE評分標準）繁體中文.pdf
+60. 國際滑冰總會 ISU，各項通告（計分規則）：https://isu.org/isu-communications/
 
 ### 打不開、沒有採用的
 
