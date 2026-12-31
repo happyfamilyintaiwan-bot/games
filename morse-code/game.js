@@ -169,25 +169,45 @@
     var bits = el ? el.querySelectorAll('i') : [];
     return function (on, kind, i, e) { var b = bits[e.si]; if (b) b.classList.toggle('on', on); };
   }
+  /* 「下一步」還不能按時：不用 disabled（按了沒反應，會以為壞掉），改成按得到並說明還差什麼 */
+  function setReady(id, ready) {
+    var b = $(id), h = $(id === 's1aNext' ? 's1aHint' : 's1bHint');
+    b.disabled = false;
+    b.setAttribute('aria-disabled', ready ? 'false' : 'true');
+    if (h) h.textContent = '';
+  }
+  function isReady(id) { return $(id).getAttribute('aria-disabled') !== 'true'; }
+  function needMore(hintId, text, els) {
+    var h = $(hintId);
+    if (h) h.textContent = text;
+    els.forEach(function (el) { el.classList.remove('nudge'); void el.offsetWidth; el.classList.add('nudge'); });
+  }
   var heard = {};
   function startS1() {
     ev('tutorial_begin', {});
     heard = {};
     $('cLabel').textContent = T.labelS1;
-    $('s1aNext').disabled = true;
-    $('ddDit').classList.remove('heard'); $('ddDah').classList.remove('heard');
+    setReady('s1aNext', false);
+    $('ddDit').classList.remove('heard', 'nudge'); $('ddDah').classList.remove('heard', 'nudge');
     show('s1a', true);
     bringConsole();
   }
   function ddPress(btn, kind) {
+    btn.classList.remove('nudge');
     btn.classList.add('heard');
     heard[kind] = 1;
     play(kind === '.' ? 'E' : 'T', { eff: 0, onTone: lightPat(btn.querySelector('.pat')) });
-    if (heard['.']) { if (heard['-']) $('s1aNext').disabled = false; }
+    setReady('s1aNext', heard['.'] ? !!heard['-'] : false);
   }
   $('ddDit').addEventListener('click', function () { ddPress(this, '.'); });
   $('ddDah').addEventListener('click', function () { ddPress(this, '-'); });
-  $('s1aNext').addEventListener('click', function () { s1b(); });
+  $('s1aNext').addEventListener('click', function () {
+    if (isReady('s1aNext')) { s1b(); return; }
+    var left = [];
+    if (!heard['.']) left.push($('ddDit'));
+    if (!heard['-']) left.push($('ddDah'));
+    needMore('s1aHint', left.length > 1 ? T.s1aNeedBoth : F(T.s1aNeedOne, left[0].querySelector('.nm').textContent), left);
+  });
 
   var cardHeard = {};
   function s1b() {
@@ -199,15 +219,19 @@
     box.querySelectorAll('.card').forEach(function (c) {
       c.addEventListener('click', function () {
         var ch = c.getAttribute('data-ch');
-        cardHeard[ch] = 1; c.classList.add('heard');
+        cardHeard[ch] = 1; c.classList.remove('nudge'); c.classList.add('heard');
         play(ch, { eff: 0, onTone: lightPat(c.querySelector('.pat')) });
-        $('s1bNext').disabled = Object.keys(cardHeard).length < S1_LETTERS.length;
+        setReady('s1bNext', Object.keys(cardHeard).length >= S1_LETTERS.length);
       });
     });
-    $('s1bNext').disabled = true;
+    setReady('s1bNext', false);
     show('s1b', true);
   }
-  $('s1bNext').addEventListener('click', function () { s1Quiz(2); });
+  $('s1bNext').addEventListener('click', function () {
+    if (isReady('s1bNext')) { s1Quiz(2); return; }
+    var left = Array.prototype.slice.call($('s1Cards').querySelectorAll('.card')).filter(function (c) { return !cardHeard[c.getAttribute('data-ch')]; });
+    needMore('s1bHint', F(T.s1bNeed, left.length), left);
+  });
 
   /* 小考：step 2 看著聽（4 題）、step 3 只用耳朵（6 題） */
   var q1 = null;
@@ -419,6 +443,8 @@
     play(text).then(function (done) { if (done) { if (R) R.endAt = Date.now(); } });
   }
   $('disc').addEventListener('click', function () { if (R) { if (!R.busy) replay(); } });
+  /* 喇叭下面那行字也能點（Clarity 看到有人一直點它） */
+  if ($('discLbl')) $('discLbl').addEventListener('click', function () { $('disc').click(); });
   function paintSlots(result) {
     var sl = $('slots').children;
     for (var i = 0; i < 3; i++) {

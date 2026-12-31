@@ -172,6 +172,13 @@ p{margin:0}
 .btn.quiet{background:none;border-color:transparent;color:var(--ink-2);padding:0 10px;text-decoration:underline;text-underline-offset:4px;min-height:44px}
 .btn.quiet:hover{color:var(--ink);background:none}
 .btn[disabled]{opacity:.4;pointer-events:none}
+/* 還不能按的「下一步」：看起來淡，但按得到，按了會說明還差什麼（2026-12-31） */
+.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.btn[aria-disabled="true"]:active{transform:none}
+.hint{color:var(--signal-ink);font-weight:500;font-size:.95rem;margin:0}
+.nudge{outline:3px solid var(--signal);outline-offset:3px;animation:nudge .45s ease-in-out 3}
+@keyframes nudge{50%{transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.nudge{animation:none}}
 
 /* 第一頁：步驟條 */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0;padding:0;list-style:none}
@@ -224,6 +231,8 @@ p{margin:0}
 .disc.on::before{opacity:1}
 .disc svg{position:relative}
 .disc-lbl{font-size:.85rem;color:var(--ink-3)}
+#discLbl{cursor:pointer;padding:10px 16px;margin-block:-8px;text-decoration:underline;text-underline-offset:4px}
+@media(hover:none){#discLbl .kbd{display:none}}
 .status{min-height:1.75em;text-align:center;font-weight:500}
 .status.ok{color:var(--ink)}
 .status.no{color:var(--signal-ink)}
@@ -532,7 +541,7 @@ p{margin:0}
           <button type="button" id="ddDit"><span class="pat"><i class="dot"></i></span><span class="nm">嘀</span><span class="sub">短</span></button>
           <button type="button" id="ddDah"><span class="pat"><i class="dash"></i></span><span class="nm">噠</span><span class="sub">長</span></button>
         </div>
-        <div class="btns"><button class="btn" type="button" id="s1aNext" disabled>下一步</button></div>
+        <div class="btns"><button class="btn" type="button" id="s1aNext" aria-disabled="true">下一步</button><p class="hint" id="s1aHint" aria-live="polite"></p></div>
       </div>
 
       <div class="v" data-view="s1b" hidden>
@@ -541,7 +550,7 @@ p{margin:0}
         <h2>看著聽：四個字母</h2>
         <p class="d" id="s1bD">點卡片聽聲音，圖案會跟著聲音亮起來。四張都聽過，就來小考。</p>
         <div class="cards" id="s1Cards"></div>
-        <div class="btns"><button class="btn" type="button" id="s1bNext" disabled>開始小考</button></div>
+        <div class="btns"><button class="btn" type="button" id="s1bNext" aria-disabled="true">開始小考</button><p class="hint" id="s1bHint" aria-live="polite"></p></div>
       </div>
 
       <div class="v" data-view="s1q" hidden>
@@ -587,7 +596,7 @@ p{margin:0}
           <button class="disc" type="button" id="disc" aria-label="再聽一次（空白鍵）">
             <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 15 H14 L22 8 V32 L14 25 H8 Z" fill="#1B2430"/><path d="M27 13 C31 17 31 23 27 27" stroke="#1B2430" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M31 9 C38 15 38 25 31 31" stroke="#1B2430" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
           </button>
-          <span class="disc-lbl">再聽一次（空白鍵）</span>
+          <span class="disc-lbl" id="discLbl">再聽一次<span class="kbd">（空白鍵）</span></span>
         </div>
         <div class="slots" id="slots" hidden><span></span><span></span><span></span></div>
         <p class="status" id="status" aria-live="polite">聽到了嗎？選出字母</p>
@@ -991,8 +1000,8 @@ window.MORSE_LINKS = { eluanbi: 'https://klook.tpk.ro/6eB8W3S8', fuguijiao: 'htt
 <script>document.querySelectorAll('[data-lang-link]').forEach(function(a){a.addEventListener('click',function(){try{if(window.hyGame)window.hyGame.event('lang_switch',{source:'header',from_lang:'zh-Hant'},true)}catch(e){}})});</script>
 <script src="/lib/hy-trainer/hy-trainer.js"></script>
 <script src="morse.js"></script>
-<script src="lang-zh.js"></script>
-<script src="game.js"></script>
+<script src="lang-zh.js?v=20261231"></script>
+<script src="game.js?v=20261231"></script>
 <script src="/lib/hy-fav.js" defer></script>
 <script src="/lib/hy-next.js" defer></script>
 <script>/* 2027-01-01（訪客當地時間）起，把其他 4 處早鳥文字和 FAQ JSON-LD 換成原價。文案同 PR #49；#49 合併後找不到舊文字就不做事，可以刪掉這段 */
