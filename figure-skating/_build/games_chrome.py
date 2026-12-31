@@ -122,7 +122,11 @@ def wrap(out, lang, kind, url, title, desc):
     fb = (f'<section class="fb"><h2>{t["fb"]}</h2><p>{t["fbp"]}</p><p><a href="mailto:newsletters@knittinghiyori.com?subject={quote(t["fbs"])}" '
           f'data-cta="feedback_email" data-cta-type="other">{t["fbl"]}</a></p></section>')
     share = '<div class="fs-share">' + ''.join(f'<button type="button" data-share="{m}">{s}</button>' for m, s in t['share']) + '</div>'
-    bottom = (fb + aff + share + '\n<section data-hy-next hidden></section>\n'
+    # 介紹文（主站部落格，2026-12-31 上線；英文版還沒有）
+    ART = {'zh': ('https://knittinghiyori.com/figure-skating-how-to-watch/', '看比賽小抄：2027 四大洲、世錦賽賽程和計分怎麼看'),
+           'ja': ('https://knittinghiyori.com/figure-skating-how-to-watch-ja/', '観戦ガイド2027：世界選手権・四大陸の日程と採点の見方')}
+    art = (f'<p class="more"><a href="{ART[lang][0]}" data-cta="about_article" data-cta-type="article">{ART[lang][1]} →</a></p>' if lang in ART else '')
+    bottom = (art + fb + aff + share + '\n<section data-hy-next hidden></section>\n'
               f'<!-- 回遊戲主頁（GA4 cta_click：about_hub／game） -->\n<p class="kh-hubbtn"><a href="https://games.knittinghiyori.com/" data-cta="about_hub" data-cta-type="game">{t["hub"]}</a></p>\n'
               f'<div class="kh-ad kh-ad--game" aria-label="{t["ad"]}">\n  <span class="kh-ad__label">{t["ad"]}</span>\n'
               '  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2022028565680247" data-ad-slot="5316670118" data-ad-format="auto" data-full-width-responsive="true"></ins>\n'
