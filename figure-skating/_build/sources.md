@@ -76,6 +76,7 @@
 58. 奧運官網 Olympics.com，花式滑冰怎麼計分：https://olympics.com/en/news/how-does-figure-skating-scoring-system-work
 59. 中華民國滑冰協會，ISU 2788 號通告繁體中文版（2026-27 賽季動作難度和執行分標準，PDF）：https://ctsu.com.tw/wp-content/uploads/2026/07/ISU-國際滑冰總會2788號-通告（2026-27賽季單雙人滑動作難度等級和GOE評分標準）繁體中文.pdf
 60. 國際滑冰總會 ISU，各項通告（計分規則）：https://isu.org/isu-communications/
+61. 國際滑冰總會 ISU，2026-27 大獎賽總決賽成績和詳細計分表：https://results.isu.org/results/season2627/gpf2026/index.htm
 
 ### 打不開、沒有採用的
 
