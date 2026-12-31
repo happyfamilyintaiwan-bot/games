@@ -1341,7 +1341,7 @@ Question {n} of 6
 Correct! {x}
 正解！{x}
 
-不是這個，答案是 {x}
+不是這個，答案是「{x}」
 Not quite. The answer: {x}
 残念。正解は{x}
 
@@ -1412,9 +1412,9 @@ Dates follow the International Skating Union (ISU) and are updated each season. 
 
 看比賽，一次只看一件事
 Watch one thing at a time
-観戦は、ひとつずつ見る
+観戦のコツは、ひとつに絞って見ること
 
-比賽分兩天：短節目約 2 分 40 秒，自由滑約 4 分鐘，兩場分數加起來排名。動作很快，第一次看，挑一件事盯著看就好。
+比賽分兩天：短曲（短節目）約 2 分 40 秒，長曲（自由滑）約 4 分鐘，兩場分數加起來排名。動作很快，第一次看，挑一件事盯著看就好。
 A competition has two parts: the short program (about 2 min 40 s) and the free skate (about 4 min). The two scores are added up. It all moves fast, so the first time, pick one thing and watch only that.
 試合はショートプログラム（約2分40秒）とフリー（約4分）の2本で、合計点で順位が決まります。動きが速いので、はじめはひとつだけに注目して見ましょう。
 
@@ -1424,7 +1424,7 @@ A competition has two parts: the short program (about 2 min 40 s) and the free s
 
 <b>落冰乾不乾淨：</b>單腳落冰、順順滑出去，是好的落冰。晃動、手扶冰、兩腳落地，都會被扣執行分。
 <b>The landing:</b> a good landing is on one foot, flowing smoothly away. A wobble, a hand down or a two-foot landing all cost GOE.
-<b>着氷はきれいか：</b>片足で降りて、すっと流れるのがよい着氷。ぐらつき、手をつく、両足着氷は、出来栄え点（GOE）が引かれます。
+<b>着氷はきれいか：</b>片足で降りて、すっと流れるのがよい着氷。ぐらつき、手をつく、両足着氷は、出来栄え点（GOE）で減点されます。
 
 <b>計分字卡：</b>每做完一個動作，畫面角落的技術分會跳動。節目結束後，選手在等分區（kiss and cry）看總分。
 <b>The score graphic:</b> the technical score in the corner of the screen updates after each element. After the program, the skater waits for the total in the kiss and cry.
@@ -1463,7 +1463,7 @@ Judged across the whole program in three parts: Composition, Presentation and Sk
 プログラム全体を3項目で評価します：コンポジション（構成）、プレゼンテーション（表現）、スケーティングスキル。
 
 摔倒、超時這類違規，直接從總分扣掉。
-Falls and rule breaks, like going over time, come straight off the total.
+Falls and rule violations, such as going over time, come straight off the total.
 転倒や時間超過などの違反は、合計点から直接引かれます。
 
 計分表上的符號
@@ -1498,7 +1498,7 @@ Under-rotated: more than a quarter turn short
 80% of the base value
 基礎点が80%になる
 
-降組：差半圈以上
+降級：差半圈以上
 Downgraded: half a turn or more short
 ダウングレード：半回転以上足りない
 
@@ -1522,8 +1522,8 @@ Unclear edge
 GOE may be lowered
 GOE が下がることがある
 
-還記得 Flip 和 Lutz 嗎？Lutz 起跳時倒向內刃（俗稱 flutz），計分表就會寫 <b>3Lz e</b>，意思是裁判抓到用錯刃。
-Remember the flip and the Lutz? If a Lutz slips onto the inside edge (a "flutz"), the score sheet shows <b>3Lz e</b>: the judges caught the wrong edge.
+還記得 Flip 和 Lutz 嗎？Lutz 起跳時倒向內刃（俗稱 flutz），計分表就會寫 <b>3Lz e</b>，意思是技術裁判判定用錯刃。
+Remember the flip and the Lutz? If a Lutz slips onto the inside edge (a "flutz"), the score sheet shows <b>3Lz e</b>: the technical panel called a wrong edge.
 フリップとルッツを覚えていますか？ルッツの踏み切りがインサイドに傾くと（いわゆるフラッツ）、採点表には <b>3Lz e</b> と出ます。エッジ違反をとられたという意味です。
 
 代號怎麼讀：3Lz 是三圈 Lutz，3Lz+3T 是三圈 Lutz 接三圈 Toe Loop 的連跳。
@@ -1551,7 +1551,7 @@ Scores
 Fall (F on its own)
 転倒（単独の F）
 
-執行分扣很多，總分再扣
+執行分扣很多，總分也扣
 Much lower GOE, plus a deduction from the total
 GOE が大きく下がり、合計点からも減点
 
@@ -1564,20 +1564,20 @@ Base value × 1.1
 基礎点が1.1倍
 
 F 要看位置
-F depends on where it is
+F can mean two things
 F は位置で意味が変わる
 
 連在數字後面的 F 是 Flip，例如 3F。<b>旁邊單獨的 F 是 fall，摔倒的意思。</b>執行分會扣很多，第一次摔倒還會從總分再扣 1 分。
-Right after a number, F means flip, as in 3F. <b>On its own, F means fall.</b> The GOE drops sharply, and a first fall also takes 1 point off the total.
+Right after a number, F means flip, as in 3F. <b>On its own, F means fall.</b> The GOE drops sharply, and the first fall also takes 1 point off the total.
 数字のすぐ後ろの F はフリップです（例：3F）。<b>単独の F は fall（転倒）。</b>GOE が大きく下がり、1回目の転倒では合計点からも1点引かれます。
 
 x 是加成，不是打叉
 x is a bonus, not a mistake
 x はミスではなくボーナス
 
-排在節目後半段的跳躍比較累，<b>基礎分乘 1.1</b>。例如三圈 Flip 從 5.30 變成 5.83。短節目最多一個跳躍動作有加成，自由滑最多三個。
-Jumping in the second half, on tired legs, is harder, so <b>the base value is multiplied by 1.1</b>. A triple flip goes from 5.30 to 5.83. At most one jumping pass gets this in the short program, and three in the free skate.
-疲れてくる後半のジャンプは、<b>基礎点が1.1倍</b>になります。たとえばトリプルフリップは 5.30 から 5.83 に。対象になるジャンプ要素は、ショートで最大1つ、フリーで最大3つです。
+排在節目後半段的跳躍比較累，<b>基礎分乘 1.1</b>。例如三圈 Flip 從 5.30 變成 5.83。短曲最多一個跳躍動作有加成，長曲最多三個。
+Jumps are harder on tired legs, so in the second half <b>the base value is multiplied by 1.1</b>. A triple flip goes from 5.30 to 5.83. This covers up to one jumping pass in the short program and three in the free skate.
+疲れの出る後半のジャンプは、<b>基礎点が1.1倍</b>になります。たとえばトリプルフリップは 5.30 から 5.83 に。対象になるジャンプ要素は、ショートで最大1つ、フリーで最大3つです。
 
 做 10 題猜符號
 Try the 10-question symbol quiz
@@ -1631,8 +1631,8 @@ The number tells you how many turns, and Lz means Lutz. A loop is Lo and a flip 
 What does the plus sign mean?
 真ん中の「+」の意味は？
 
-兩個跳躍連著跳
-Two jumps done back to back
+接連跳了兩個跳躍
+Two jumps in a row
 2つのジャンプを続けて跳んだ
 
 同一個跳躍跳了兩次
@@ -1665,7 +1665,7 @@ Exactly a quarter turn short
 
 q 是 quarter，四分之一的意思。基礎分照算，執行分會被扣。
 q stands for quarter. The base value stays the same, but the GOE is reduced.
-q は quarter（4分の1）の略です。基礎点はそのままで、GOE が引かれます。
+q は quarter（4分の1）の略です。基礎点はそのままで、GOE で減点されます。
 
 旁邊的 &lt; 是什麼意思？
 What does the &lt; mean?
@@ -1688,24 +1688,24 @@ A jump gets &lt; when it is more than a quarter turn but less than half a turn s
 4分の1回転より多く、半回転未満の不足につく記号です。基礎点は80%になります。
 
 這一跳的基礎分怎麼算？
-How is the base value counted?
+What base value does it get?
 基礎点はどうなる？
 
 完全不給分
-It gets no points
+None at all
 0点になる
 
 當成兩圈 Lutz
-As a double Lutz
-ダブルルッツとして数える
+Same as a double Lutz
+ダブルルッツと同じ
 
 當成三圈 Flip
-As a triple flip
-トリプルフリップとして数える
+Same as a triple flip
+トリプルフリップと同じ
 
-&lt;&lt; 代表差半圈以上，叫做降組。基礎分用少一圈的跳躍來算。
+&lt;&lt; 代表差半圈以上，叫做降級。基礎分用少一圈的跳躍來算。
 &lt;&lt; means the jump was downgraded: it was half a turn or more short, so it gets the base value of the jump with one fewer turn.
-&lt; が2つならダウングレード。半回転以上足りず、1回転少ないジャンプの基礎点になります。
+&lt;&lt; はダウングレード。半回転以上足りないので、1回転少ないジャンプの基礎点になります。
 
 旁邊的 e 是什麼意思？
 What does the e mean?
@@ -1719,7 +1719,7 @@ Landed on two feet
 Not enough rotation
 回転が足りない
 
-e 是 edge，冰刀刃的意思。Lutz 要踩外刃起跳，這一跳踩成內刃，基礎分和執行分都會被扣。
+e 是 edge，刀刃的意思。Lutz 要踩外刃起跳，這一跳踩成內刃，基礎分和執行分都會被扣。
 e stands for edge. A Lutz should take off from the outside edge, but this one was on the inside, so it loses base value and GOE.
 e は edge（エッジ）の略です。ルッツはアウトサイドで踏み切りますが、これはインサイドでした。基礎点も GOE も下がります。
 
@@ -1740,12 +1740,12 @@ The jump does not count
 このジャンプは無得点
 
 驚嘆號不是稱讚。基礎分不變，但裁判打執行分時會扣。
-It is not praise. The base value stays the same, but the judges take something off the GOE.
-ほめているわけではありません。基礎点はそのままですが、GOE で引かれます。
+It's not a compliment. The base value stays the same, but the GOE goes down.
+ほめているわけではありません。基礎点はそのままですが、GOE で減点されます。
 
 旁邊單獨的 F 是什麼意思？
-What does the separate F mean?
-横に単独で付いている F の意味は？
+What does the F on its own mean?
+横に離れて付いている F の意味は？
 
 後面又接了一個 Flip
 A flip was added after it
@@ -1756,11 +1756,11 @@ The skater fell
 転倒した
 
 拿到滿分
-Full marks
+A perfect score
 満点だった
 
 單獨的 F 是 fall，摔倒的意思。執行分會扣很多，第一次摔倒還會從總分再扣 1 分。
-On its own, F means fall. The GOE drops sharply, and a first fall also takes 1 point off the total.
+On its own, F means fall. The GOE drops sharply, and the first fall also takes 1 point off the total.
 単独の F は fall（転倒）です。GOE が大きく下がり、1回目の転倒では合計点からも1点引かれます。
 
 旁邊的 x 是什麼意思？
@@ -1776,12 +1776,12 @@ The jump was repeated
 同じジャンプをくり返した
 
 排在後半段，分數有加成
-Placed late, so it earns a bonus
+It came late, so it earns a bonus
 後半のジャンプで、基礎点が上がる
 
-後半段體力比較差，所以基礎分乘 1.1。短節目最多一個跳躍動作有加成，自由滑最多三個。
-Jumping late on tired legs is harder, so the base value is multiplied by 1.1. At most one jumping pass gets this in the short program, and three in the free skate.
-疲れてくる後半のジャンプは、基礎点が1.1倍になります。対象になるジャンプ要素は、ショートで最大1つ、フリーで最大3つです。
+後半段體力比較差，所以基礎分乘 1.1。短曲最多一個跳躍動作有加成，長曲最多三個。
+Jumps are harder on tired legs, so in the second half the base value is multiplied by 1.1. This covers up to one jumping pass in the short program and three in the free skate.
+疲れの出る後半のジャンプは、基礎点が1.1倍になります。対象になるジャンプ要素は、ショートで最大1つ、フリーで最大3つです。
 
 同樣是三圈 Lutz，哪一個基礎分最高？
 All three are triple Lutzes. Which has the highest base value?
