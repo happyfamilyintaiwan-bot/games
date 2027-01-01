@@ -3,7 +3,7 @@
 .th-rose{--paper:#eee9e5;--deep:#72524d;--mid:#a98c86;--pale:#dccbc5;--stone:#8f716b}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink)}
-body{font:400 16px/1.65 "Zen Kaku Gothic New","Noto Sans TC","Hiragino Sans","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding:0 0 40px;overflow-wrap:break-word}
+body{font:400 16px/1.65 "Zen Kaku Gothic New","Noto Sans TC","PingFang TC","Microsoft JhengHei","Hiragino Sans",system-ui,sans-serif;padding:0 0 40px;overflow-wrap:break-word}
 button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0;cursor:pointer;text-align:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--deep);outline-offset:3px}
 .wrap{max-width:460px;margin:0 auto;padding:12px 26px 0}

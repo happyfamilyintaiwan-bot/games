@@ -37,6 +37,7 @@ games/
 4. [ ] 首頁 `index.html`：複製一張遊戲卡片，改連結、名稱、說明、標籤
 5. [ ] 首頁 `index.html` 最上方的結構化資料（ItemList）加一筆
    - 卡片加好後跑 `python3 _template/home_fonts.py`，把新標題的字加進首頁字型（需要網路，約 5 秒）
+   - 遊戲做好、改文字、或重跑 `_build` 之後，跑 `python3 _template/page_fonts.py <資料夾>`，把 Google 中文字型換成小檔（`--check` 可檢查有沒有缺字）
 6. [ ] `sitemap.xml` 加一行網址
 7. [ ] 上傳並 Commit，1–2 分鐘後開網址確認
 8. [ ] 用 LINE 傳給自己，確認分享預覽圖正常
