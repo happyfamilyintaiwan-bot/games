@@ -40,3 +40,9 @@ let last=0;requestAnimationFrame(function f(n){const dt=Math.min(.05,(n-last)/10
  if(q.on)q.t=(q.t+dt*(q.clip?(speed<1?.6:1):speed)*(q.t>q.K.TO-.32&&q.t<q.K.TO+.04?.35:1))%q.K.T;show(q)}if(eVis&&(eOn||eDirty)){if(eOn)eT+=dt;edgeDraw()}
  for(const m of minis)if(m.vis&&(mOn||m.dirty)){/* 只播起跳前後，在線索那一刻停一下 */if(mOn)m.t=(m.t+dt)%4.2;const K=m.K,q=m.t,t=calm&&!mOn?K.TO-.06:q<1.8?K.TO-.95+q*.5:q<3?K.TO-.05:K.TO-.05+(q-3)*.5,[g,W,H]=fit(m.cv);drawSide(g,W,H,K,t,mirr,{inset:false,nopill:1,plain:'plain'in m.cv.dataset});m.dirty=false}
  requestAnimationFrame(f)});
+/* 猜符號：10 題照順序，不計時。答完顯示解說，最後列出答錯的代號（文字都從 #sq 的 data- 讀，不用另外翻） */
+{const S=document.getElementById('sq');if(S){const qs=[...S.querySelectorAll('.sqq')],res=S.querySelector('.sqres'),nx=S.querySelector('.sqnext'),d=S.dataset;let i=0,miss=[];
+ const show=()=>{qs.forEach((q,j)=>{q.hidden=j!==i;q.querySelector('.why').hidden=true;q.querySelectorAll('button').forEach(b=>{b.disabled=false;b.className=''})});res.textContent='';nx.hidden=true};
+ qs.forEach((q,j)=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{const bs=[...q.querySelectorAll('button')],r=bs[+q.dataset.a],ok=b===r;bs.forEach(x=>x.disabled=true);r.className='ok';if(!ok){b.className='no';miss.push(j)}res.textContent=(ok?d.ok:d.no).replace('{x}',r.textContent);q.querySelector('.why').hidden=false;nx.textContent=j<qs.length-1?d.next:d.see;nx.hidden=false;nx.focus({preventScroll:true})}));
+ nx.onclick=()=>{if(i>=qs.length){i=0;miss=[];show();qs[0].scrollIntoView({block:'nearest'});return}i++;if(i<qs.length){show();qs[i].scrollIntoView({block:'nearest'});return}
+  qs.forEach(q=>q.hidden=true);res.textContent=d.done.replace('{n}',qs.length-miss.length);if(miss.length){const e=document.createElement('p');e.append(d.miss);miss.forEach(j=>{const c=document.createElement('code');c.textContent=qs[j].querySelector('.sqc').textContent;e.append(c)});res.append(e)}nx.textContent=d.again}}}

@@ -132,16 +132,35 @@ def page(lang,kind):
     watch=f'''<section id="watch"><h2>{t('看比賽，一次只看一件事')}</h2>
 {P('比賽分兩天：短節目約 2 分 40 秒，自由滑約 4 分鐘，兩場分數加起來排名。動作很快，第一次看，挑一件事盯著看就好。')}
 {li(['<b>起跳那一刻：</b>用下面的三個問題，猜這是哪一種跳躍。','<b>落冰乾不乾淨：</b>單腳落冰、順順滑出去，是好的落冰。晃動、手扶冰、兩腳落地，都會被扣執行分。','<b>計分字卡：</b>每做完一個動作，畫面角落的技術分會跳動。節目結束後，選手在等分區（kiss and cry）看總分。','<b>重播慢動作：</b>轉播常會重播跳躍，這時最好認。這一頁的動畫也可以按「停在起跳瞬間」練習。'],'ol')}{ref(58)}</section>'''
-    SYM=[('q','差四分之一圈落冰','執行分會被扣'),('&lt;','轉不足：差超過四分之一圈','基礎分打折'),('&lt;&lt;','降組：差半圈以上','當成少一圈的跳躍計分'),('e','用錯刃','基礎分和執行分都會被扣'),('!','刃不清楚','執行分可能被扣')]
+    SYM=[('q','差四分之一圈落冰','執行分會被扣'),('&lt;','轉不足：差超過四分之一圈','基礎分打八折'),('&lt;&lt;','降組：差半圈以上','當成少一圈的跳躍計分'),('e','用錯刃','基礎分和執行分都會被扣'),('!','刃不清楚','執行分可能被扣'),('F','摔倒','執行分扣很多，總分再扣'),('x','節目後半段的跳躍','基礎分乘 1.1')]
     score=f'''<section id="score"><h2>{t('看懂計分板')}</h2>
 <p class="board"><b>{t('總分')}</b> ＝ {t('技術分（TES）')} ＋ {t('節目內容分（PCS）')} － {t('扣分')}</p>
 <dl class="pts"><div><dt>{t('技術分（TES）')}</dt><dd>{t('每個跳躍、旋轉、步法都有基礎分，越難分數越高。裁判再打執行分（GOE），從 -5 到 +5，做得漂亮加分，失誤扣分。')}</dd></div><div><dt>{t('節目內容分（PCS）')}</dt><dd>{t('看整套節目，分三項：構成（編排）、表現、滑行技術。')}</dd></div><div><dt>{t('扣分')}</dt><dd>{t('摔倒、超時這類違規，直接從總分扣掉。')}</dd></div></dl>
-<h3>{t('計分表上的符號')}</h3><div class="tw"><table class="sym"><thead><tr><th scope="col">{t('符號')}</th><th scope="col">{t('意思')}</th><th scope="col">{t('分數')}</th></tr></thead><tbody>'''+''.join(f'<tr><th scope="row"><code>{a}</code></th><td>{t(b)}</td><td>{t(c)}</td></tr>' for a,b,c in SYM)+f'''</tbody></table></div>
+<h3>{t('計分表上的符號')}</h3><div class="tw"><table class="sym"><thead><tr><th scope="col">{t('符號')}</th><th scope="col">{t('意思')}</th><th scope="col">{t('分數')}</th></tr></thead><tbody>'''+''.join(f'<tr><th scope="row"><code>{a}</code></th><td>{t(b)}'+(f'<small>{t("單獨的 F")}</small>' if a=='F' else '')+f'</td><td>{t(c)}</td></tr>' for a,b,c in SYM)+f'''</tbody></table></div>
 {P('還記得 Flip 和 Lutz 嗎？Lutz 起跳時倒向內刃（俗稱 flutz），計分表就會寫 <b>3Lz e</b>，意思是裁判抓到用錯刃。')}
 {P('代號怎麼讀：3Lz 是三圈 Lutz，3Lz+3T 是三圈 Lutz 接三圈 Toe Loop 的連跳。')}
 <p class="mini">{t('計分細則每一季都會微調，這裡只整理看比賽用得到的基本概念。')}</p>{ref(58,59,60)}</section>'''
+    # 猜符號小測驗（Alison 2026-12-31 交件）：10 題照順序，不計時；答完顯示解說，最後列出答錯的代號
+    SQ=[('3Lz','這是哪一種跳躍？',('三圈 Loop','三圈 Lutz','三圈 Flip'),1,'數字是圈數，Lz 是 Lutz。Loop 寫成 Lo，Flip 寫成 F。'),
+        ('3Lz+3T','中間的加號是什麼意思？',('兩個跳躍連著跳','同一個跳躍跳了兩次','裁判多給了 3 分'),0,'這是連跳：三圈 Lutz 落冰後，馬上接三圈 Toe Loop。'),
+        ('3F q','旁邊的 q 是什麼意思？',('起跳時用錯刃','落冰時手扶冰','剛好差四分之一圈'),2,'q 是 quarter，四分之一的意思。基礎分照算，執行分會被扣。'),
+        ('3A<','旁邊的 < 是什麼意思？',('轉不足，差超過四分之一圈','跳得不夠高','比上一位選手低分'),0,'差超過四分之一圈、但不到半圈，就會標 <。基礎分只剩八成。'),
+        ('3Lz<<','這一跳的基礎分怎麼算？',('完全不給分','當成兩圈 Lutz','當成三圈 Flip'),1,'<< 代表差半圈以上，叫做降組。基礎分用少一圈的跳躍來算。'),
+        ('3Lz e','旁邊的 e 是什麼意思？',('落冰時兩腳著地','圈數不夠','起跳時用錯刃'),2,'e 是 edge，冰刀刃的意思。Lutz 要踩外刃起跳，這一跳踩成內刃，基礎分和執行分都會被扣。'),
+        ('3F!','旁邊的 ! 是什麼意思？',('起跳的刃不夠清楚','跳得特別漂亮','這一跳不算分'),0,'驚嘆號不是稱讚。基礎分不變，但裁判打執行分時會扣。'),
+        ('4Lz F','旁邊單獨的 F 是什麼意思？',('後面又接了一個 Flip','摔倒了','拿到滿分'),1,'單獨的 F 是 fall，摔倒的意思。執行分會扣很多，第一次摔倒還會從總分再扣 1 分。'),
+        ('3F x','旁邊的 x 是什麼意思？',('跳錯了，不算分','同一種跳躍重複了','排在後半段，分數有加成'),2,'後半段體力比較差，所以基礎分乘 1.1。短節目最多一個跳躍動作有加成，自由滑最多三個。'),
+        ('3Lz<　3Lz q　3Lz<<','同樣是三圈 Lutz，哪一個基礎分最高？',('`3Lz<','`3Lz q','`3Lz<<'),1,'q 的基礎分不變，< 剩八成，<< 只算兩圈 Lutz 的分數。')]
+    sqo=lambda o:f'<code>{html.escape(o[1:])}</code>' if o[0]=='`' else t(o)
+    sqc=lambda c:' '.join(f'<code>{html.escape(x)}</code>' for x in c.split('　'))
+    symq=(f'''<section id="symquiz"><h2>{t('小測驗：計分表上的符號是什麼意思？')}</h2>
+<p>{t('看計分表選答案，一共 10 題，不計時。例子是編的，不是真實選手的成績。')}</p>
+<div id="sq" data-ok="{esc(t('答對了！{x}'))}" data-no="{esc(t('不是這個，答案是 {x}'))}" data-next="{esc(t('下一題'))}" data-see="{esc(t('看結果'))}" data-again="{esc(t('再玩一次'))}" data-done="{esc(t('答對 {n} 題，共 10 題'))}" data-miss="{esc(t('再看一次：'))}">'''
+      +''.join(f'<div class="sqq" data-a="{a}"'+(' hidden' if i else '')+f'><p class="qh"><b>{i+1} / {len(SQ)}</b></p><p class="sqc">{sqc(c)}</p><p class="sqt">{t(q)}</p><div class="ans" role="group" aria-label="{esc(t(q))}">'
+               +''.join(f'<button type="button" data-k="{k}">{sqo(o)}</button>' for k,o in enumerate(opts))+f'</div><p class="why" hidden>{esc(t(w))}</p></div>' for i,(c,q,opts,a,w) in enumerate(SQ))
+      +'<div class="sqres" role="status"></div><p><button type="button" class="key sqnext" hidden></button></p></div></section>')
     more=lambda k,s:f'<p class="more"><a href="{link(lang,k)}">{t(s)} →</a></p>'
-    if jp: body=season+watch+ask+f'<section id="edge">{lean}</section>'+''.join(map(card,J))+cmp_+score+quiz+more('skate','要上冰的話，先學怎麼跌倒')
+    if jp: body=season+watch+ask+f'<section id="edge">{lean}</section>'+''.join(map(card,J))+cmp_+score+symq+quiz+more('skate','要上冰的話，先學怎麼跌倒')
     else: body=fall+protect+edge+basics+more('jumps','接著看：六種跳躍怎麼分')
     if lang!='zh': body+=f'<p class="mini">{t("來源名稱以中文整理，連結會開到原網頁。")}</p>'
     used=[x for x in used if html.escape(SRC[x][1]) in body]   # 只留這一頁真的有列出的來源
@@ -151,7 +170,7 @@ def page(lang,kind):
     tag,og,sub=LOC[lang]; tail='jumps/' if jp else ''; url=BASE+sub+tail
     ld={'@context':'https://schema.org','@type':'Article','headline':title,'description':desc,'inLanguage':tag,'url':url,'mainEntityOfPage':url,'isAccessibleForFree':True,'author':{'@type':'Organization','name':'編織日和 Knitting Hiyori','url':'https://knittinghiyori.com/'},'publisher':{'@type':'Organization','name':'編織日和 Knitting Hiyori','url':'https://knittinghiyori.com/'},'citation':[SRC[x][1] for x in used]}
     head=('' if PUBLISH else '<meta name="robots" content="noindex">\n')+f'<title>{html.escape(title)}</title>\n<meta name="description" content="{esc(desc)}">\n<link rel="canonical" href="{url}">\n'+''.join(f'<link rel="alternate" hreflang="{LOC[l][0]}" href="{BASE+LOC[l][2]+tail}">\n' for l in LOC)+f'<link rel="alternate" hreflang="x-default" href="{BASE+tail}">\n<meta property="og:type" content="article">\n<meta property="og:url" content="{url}">\n<meta property="og:locale" content="{og}">\n<meta property="og:site_name" content="編織日和 Knitting Hiyori">\n<meta property="og:title" content="{esc(title)}">\n<meta property="og:description" content="{esc(desc)}">\n<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>'
-    toc=[('season','賽事'),('watch','看什麼'),('ask','三個問題'),('table','總表'),('edge','內刃外刃'),('axel','六種跳躍'),('compare','Flip 和 Lutz'),('score','計分板'),('quiz','猜跳躍')] if jp else [('fall','先學跌倒'),('getup','起身'),('protect','保護自己'),('edge','內刃外刃'),('basics','基礎動作')]
+    toc=[('season','賽事'),('watch','看什麼'),('ask','三個問題'),('table','總表'),('edge','內刃外刃'),('axel','六種跳躍'),('compare','Flip 和 Lutz'),('score','計分板'),('symquiz','猜符號'),('quiz','猜跳躍')] if jp else [('fall','先學跌倒'),('getup','起身'),('protect','保護自己'),('edge','內刃外刃'),('basics','基礎動作')]
     names={'zh':'中文','en':'English','ja':'日本語'}
     items=''.join(f'<li><a href="#{a}">{t(b)}</a></li>' for a,b in toc)
     tabs=''.join(f'<a href="{link(lang,k)}"{" aria-current=page" if k==kind else ""}>{t(s)}</a>' for k,s in(('jumps','我在看比賽'),('skate','我要去滑冰')))

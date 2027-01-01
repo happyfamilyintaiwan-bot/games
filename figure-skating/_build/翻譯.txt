@@ -1494,9 +1494,9 @@ GOE が下がる
 Under-rotated: more than a quarter turn short
 回転不足：4分の1回転より多く足りない
 
-基礎分打折
-Reduced base value
-基礎点が下がる
+基礎分打八折
+Base value × 0.8
+基礎点が80%になる
 
 降組：差半圈以上
 Downgraded: half a turn or more short
@@ -1545,3 +1545,240 @@ What to watch
 計分板
 Scores
 得点
+
+# ===== 猜符號小測驗（Alison 2026-12-31 交件，2027-01-01 上線） =====
+# 猜符號小測驗：中／英／日，三行一組，格式同 翻譯.txt。「#」開頭是說明。
+# 題目卡上的代號（例如 3Lz e）三種語言都一樣，寫在每題的「#」那一行。
+# 重複的句子只寫一次。合併進 翻譯.txt 時，原本就有的句子已經拿掉。
+
+# ===== 標題和說明 =====
+小測驗：計分表上的符號是什麼意思？
+Quiz: what does that symbol mean?
+クイズ：採点表のこの記号、どういう意味？
+
+看計分表選答案，一共 10 題，不計時。例子是編的，不是真實選手的成績。
+Read the score sheet and pick an answer. 10 questions, no timer. The examples are made up, not real results.
+採点表を見て答えを選びます。全10問、時間制限はありません。例はすべて架空で、実在の選手の成績ではありません。
+
+答對 {n} 題，共 10 題
+You got {n} out of 10
+10問中{n}問正解
+
+# ===== 第 1 題｜題目卡：3Lz｜答案：B =====
+這是哪一種跳躍？
+Which jump is this?
+これはどのジャンプ？
+
+三圈 Loop
+Triple loop
+トリプルループ
+
+三圈 Lutz
+Triple Lutz
+トリプルルッツ
+
+三圈 Flip
+Triple flip
+トリプルフリップ
+
+數字是圈數，Lz 是 Lutz。Loop 寫成 Lo，Flip 寫成 F。
+The number tells you how many turns, and Lz means Lutz. A loop is Lo and a flip is F.
+数字は回転数、Lz はルッツです。ループは Lo、フリップは F と書きます。
+
+# ===== 第 2 題｜題目卡：3Lz+3T｜答案：A =====
+中間的加號是什麼意思？
+What does the plus sign mean?
+真ん中の「+」の意味は？
+
+兩個跳躍連著跳
+Two jumps done back to back
+2つのジャンプを続けて跳んだ
+
+同一個跳躍跳了兩次
+The same jump done twice
+同じジャンプを2回跳んだ
+
+裁判多給了 3 分
+The judges added 3 points
+ジャッジが3点加えた
+
+這是連跳：三圈 Lutz 落冰後，馬上接三圈 Toe Loop。
+It is a combination: a triple Lutz, then a triple toe loop straight from the landing.
+コンビネーションジャンプです。トリプルルッツの着氷から、すぐにトリプルトウループを跳びます。
+
+# ===== 第 3 題｜題目卡：3F q｜答案：C =====
+旁邊的 q 是什麼意思？
+What does the q mean?
+横の q の意味は？
+
+起跳時用錯刃
+Took off from the wrong edge
+踏み切りのエッジが違う
+
+落冰時手扶冰
+Put a hand down on the landing
+着氷で手をついた
+
+剛好差四分之一圈
+Exactly a quarter turn short
+ちょうど4分の1回転足りない
+
+q 是 quarter，四分之一的意思。基礎分照算，執行分會被扣。
+q stands for quarter. The base value stays the same, but the GOE is reduced.
+q は quarter（4分の1）の略です。基礎点はそのままで、GOE が引かれます。
+
+# ===== 第 4 題｜題目卡：3A<｜答案：A =====
+旁邊的 < 是什麼意思？
+What does the < mean?
+横の < の意味は？
+
+轉不足，差超過四分之一圈
+More than a quarter turn short
+4分の1回転より多く足りない
+
+跳得不夠高
+Not high enough
+高さが足りない
+
+比上一位選手低分
+Scored lower than the last skater
+前の選手より得点が低い
+
+差超過四分之一圈、但不到半圈，就會標 <。基礎分只剩八成。
+A jump gets < when it is more than a quarter turn but less than half a turn short. Only 80% of the base value counts.
+4分の1回転より多く、半回転未満の不足につく記号です。基礎点は80%になります。
+
+# ===== 第 5 題｜題目卡：3Lz<<｜答案：B =====
+這一跳的基礎分怎麼算？
+How is the base value counted?
+基礎点はどうなる？
+
+完全不給分
+It gets no points
+0点になる
+
+當成兩圈 Lutz
+As a double Lutz
+ダブルルッツとして数える
+
+當成三圈 Flip
+As a triple flip
+トリプルフリップとして数える
+
+<< 代表差半圈以上，叫做降組。基礎分用少一圈的跳躍來算。
+<< means the jump was downgraded: it was half a turn or more short, so it gets the base value of the jump with one fewer turn.
+< が2つならダウングレード。半回転以上足りず、1回転少ないジャンプの基礎点になります。
+
+# ===== 第 6 題｜題目卡：3Lz e｜答案：C =====
+旁邊的 e 是什麼意思？
+What does the e mean?
+横の e の意味は？
+
+落冰時兩腳著地
+Landed on two feet
+両足で着氷した
+
+圈數不夠
+Not enough rotation
+回転が足りない
+
+e 是 edge，冰刀刃的意思。Lutz 要踩外刃起跳，這一跳踩成內刃，基礎分和執行分都會被扣。
+e stands for edge. A Lutz should take off from the outside edge, but this one was on the inside, so it loses base value and GOE.
+e は edge（エッジ）の略です。ルッツはアウトサイドで踏み切りますが、これはインサイドでした。基礎点も GOE も下がります。
+
+# ===== 第 7 題｜題目卡：3F!｜答案：A =====
+旁邊的 ! 是什麼意思？
+What does the ! mean?
+横の ! の意味は？
+
+起跳的刃不夠清楚
+The takeoff edge was unclear
+踏み切りのエッジがあいまい
+
+跳得特別漂亮
+An especially good jump
+とくにすばらしいジャンプ
+
+這一跳不算分
+The jump does not count
+このジャンプは無得点
+
+驚嘆號不是稱讚。基礎分不變，但裁判打執行分時會扣。
+It is not praise. The base value stays the same, but the judges take something off the GOE.
+ほめているわけではありません。基礎点はそのままですが、GOE で引かれます。
+
+# ===== 第 8 題｜題目卡：4Lz F｜答案：B =====
+旁邊單獨的 F 是什麼意思？
+What does the separate F mean?
+横に単独で付いている F の意味は？
+
+後面又接了一個 Flip
+A flip was added after it
+続けてフリップを跳んだ
+
+摔倒了
+The skater fell
+転倒した
+
+拿到滿分
+Full marks
+満点だった
+
+單獨的 F 是 fall，摔倒的意思。執行分會扣很多，第一次摔倒還會從總分再扣 1 分。
+On its own, F means fall. The GOE drops sharply, and a first fall also takes 1 point off the total.
+単独の F は fall（転倒）です。GOE が大きく下がり、1回目の転倒では合計点からも1点引かれます。
+
+# ===== 第 9 題｜題目卡：3F x｜答案：C =====
+旁邊的 x 是什麼意思？
+What does the x mean?
+横の x の意味は？
+
+跳錯了，不算分
+A mistake, so no points
+失敗で無得点
+
+同一種跳躍重複了
+The jump was repeated
+同じジャンプをくり返した
+
+排在後半段，分數有加成
+Placed late, so it earns a bonus
+後半のジャンプで、基礎点が上がる
+
+後半段體力比較差，所以基礎分乘 1.1。短節目最多一個跳躍動作有加成，自由滑最多三個。
+Jumping late on tired legs is harder, so the base value is multiplied by 1.1. At most one jumping pass gets this in the short program, and three in the free skate.
+疲れてくる後半のジャンプは、基礎点が1.1倍になります。対象になるジャンプ要素は、ショートで最大1つ、フリーで最大3つです。
+
+# ===== 第 10 題｜題目卡：3Lz<　3Lz q　3Lz<<｜答案：B =====
+同樣是三圈 Lutz，哪一個基礎分最高？
+All three are triple Lutzes. Which has the highest base value?
+どれもトリプルルッツ。基礎点がいちばん高いのは？
+
+q 的基礎分不變，< 剩八成，<< 只算兩圈 Lutz 的分數。
+With q the base value is unchanged, < leaves 80% of it, and << counts only as a double Lutz.
+q は基礎点がそのまま、< は80%、<< はダブルルッツの基礎点になります。
+
+# ===== 建議加進「計分表上的符號」表格的兩列（F、x） =====
+單獨的 F
+F on its own
+単独の F
+
+摔倒
+Fall
+転倒
+
+執行分扣很多，總分再扣
+Much lower GOE, plus a deduction from the total
+GOE が大きく下がり、合計点からも減点
+
+節目後半段的跳躍
+Jump late in the program
+演技後半のジャンプ
+
+基礎分乘 1.1
+Base value × 1.1
+基礎点が1.1倍
+
+猜符號
+Symbol quiz
+記号クイズ
