@@ -51,10 +51,12 @@
   gtag('set', { content_group: 'game', game_id: 'hub', page_lang: 'zh-Hant', page_title: 'games|遊戲|遊戲主頁|日文程式音感學習小遊戲' });
   gtag('config', 'G-ZQZHTYTRMQ');
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700">
+<!-- 字型：內文用手機／電腦內建的中文字；標題圓體只放用到的字（改標題或加卡片後跑 python3 _template/home_fonts.py） -->
+<link rel="preload" href="/assets/fonts/zen-maru-gothic-home-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Zen Maru Gothic";font-weight:500;font-display:swap;src:url("/assets/fonts/zen-maru-gothic-home-500.woff2") format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-weight:700;font-display:swap;src:url("/assets/fonts/zen-maru-gothic-home-700.woff2") format("woff2")}
+</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CollectionPage","name":"編織日和小遊戲","url":"https://games.knittinghiyori.com/","inLanguage":"zh-Hant","publisher":{"@type":"Organization","name":"編織日和 Knitting Hiyori","url":"https://knittinghiyori.com/"},
 "mainEntity":{"@type":"ItemList","itemListElement":[
@@ -91,11 +93,11 @@
   --matcha:#7fae8a; --matcha-soft:#eef6f0;
   --sora:#7fb3d5;   --sora-soft:#edf5fb;
   --yuzu:#f2b33d;
-  --jp:"Zen Maru Gothic","Noto Sans TC",sans-serif;
+  --jp:"Zen Maru Gothic","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{background:#fff;margin:0;color:var(--ink)}
-body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.8;padding:0 16px 48px;overflow-x:hidden;letter-spacing:.02em}
+body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.8;padding:0 16px 48px;overflow-x:hidden;letter-spacing:.02em}
 a{color:inherit}
 .wrap{max-width:960px;margin:0 auto;position:relative}
 
@@ -254,7 +256,7 @@ footer a:hover{text-decoration:underline}
 <style>
 /* 編織日和品牌列（所有遊戲頁共用寫法，同 absolute-pitch） */
 .kh-brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;padding:4px 0 8px;border-bottom:1px solid #e7e8ed;position:relative;z-index:1}
-.kh-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#16161a;text-decoration:none;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:14.4px;font-weight:700;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
+.kh-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#16161a;text-decoration:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-size:14.4px;font-weight:700;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
 .kh-brand img{width:40px;height:40px;border-radius:8px;flex:none}
 .kh-brand:hover{text-decoration:underline;text-underline-offset:4px}
 </style>

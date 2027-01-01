@@ -36,6 +36,7 @@ games/
 3. [ ] 封面圖（1200×630）放進 `assets/`，檔名 `og-SLUG.jpg`
 4. [ ] 首頁 `index.html`：複製一張遊戲卡片，改連結、名稱、說明、標籤
 5. [ ] 首頁 `index.html` 最上方的結構化資料（ItemList）加一筆
+   - 卡片加好後跑 `python3 _template/home_fonts.py`，把新標題的字加進首頁字型（需要網路，約 5 秒）
 6. [ ] `sitemap.xml` 加一行網址
 7. [ ] 上傳並 Commit，1–2 分鐘後開網址確認
 8. [ ] 用 LINE 傳給自己，確認分享預覽圖正常
